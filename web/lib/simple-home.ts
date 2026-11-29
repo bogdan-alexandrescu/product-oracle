@@ -492,21 +492,6 @@ export function withLate(plan: PlanStrip, inputs: PlanInput[]): PlanStrip {
   };
 }
 
-/** A roadmap item as the plan strip reads it: one input per slice when the plan slices it
- * (each in its milestone, dated by the PRD's plan), else the item itself. */
-export const planInputs = (i: Item): PlanInput[] =>
-  (i.slices ?? []).length
-    ? i.slices.map((s) => ({
-        start: s.start_date ?? i.start.date,
-        end: s.end_date ?? i.end.date,
-        estimated: !(s.milestone_start && s.milestone_end),
-        milestone: `${s.milestone} · ${s.milestone_name}`,
-        milestoneDate: s.milestone_end ?? null,
-        milestoneStart: s.milestone_start ?? null,
-        id: i.id,
-      }))
-    : [planInput(i)];
-
 /** A roadmap item (with no slices) as the plan strip reads it. */
 export const planInput = (i: Item): PlanInput => ({
   start: i.start.date,
