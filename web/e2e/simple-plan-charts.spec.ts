@@ -159,7 +159,8 @@ for (const v of VIEWS) {
         'This plan, Nov 2 – Feb 12: 56 engineer-weeks over three milestones (51 planned + 5 spare). Bars are engineer-weeks.',
       );
       // #1894: the plan's own M1-M3 are not its roadmap codes (the roadmap's M1 is Beta): their names stand in.
-      // B's legend: a swatch, the code in bold, its dates and how full ("M1 Oct 19 – Nov 13 · 14 of 14 weeks").
+      // B's legend: a swatch, the code in bold (here the name, as no code is the plan milestone's own), its dates and
+      // how full ("Prove it Nov 2 – Nov 27 · 13 of 16 weeks").
       await expect(head.getByTestId('milestone-chip')).toHaveText([
         'Prove it Nov 2 – Nov 27 · 13 of 16 weeks',
         'Scale volume Nov 30 – Dec 25 · 15 of 16 weeks',
