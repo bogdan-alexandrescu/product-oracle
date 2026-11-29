@@ -4,6 +4,59 @@ import { ADMIN, login, openRoadmapItem } from './helpers';
 import { expect, test, type Page } from './test';
 
 /*
+ * CENSUS (#1960 round 5): every place in web/ and api/ that prints or builds a milestone number, found by grep
+ * (`M${`, `'M' +`, `"M" +`, f"M{, `.code`, `roadmap_code`, `milestone_name`, `index + 1`, `at + 1`, `n + 1` in
+ * web/app, web/components, web/lib and api/oracle; SVG path data "M${x}" left out). Three numberings exist:
+ * (a) the roadmap-wide code (roadmap_codes.assign), (b) a PRD plan's own number, (c) a position in a track. Only (a)
+ * reaches a person; (b) is shown only when no other milestone holds it (milestone_words / planWords), (c) never.
+ *
+ * Web (each visited by the sweep below, in simple-plan, simple-plan-two and milestone-one-number):
+ * - web/lib/milestone-code.ts trackWords, keyDateWords, joinedNames, joinedWords, planCode, planWords, sliceWords,
+ *   planFlag: the one rule, (a), else (b) when free. Every web line below goes through them.
+ * - web/app/simple/roadmap/_lanes.tsx:824, 956 (trackWords): Roadmap lanes' milestone marks. (a)
+ * - web/app/simple/roadmap/_keydates.tsx:270-272 (keyDateWords): Roadmap PRD key dates. (b) re-read as (a)
+ * - web/app/simple/roadmap/_card.tsx:36, _fields.tsx:19, 412 (sliceWords, codedMilestone): Roadmap card and panel. (a)/(b)
+ * - web/app/simple/roadmap/_lib.ts:660-759, 877, 884 (codedMilestone, planWords, sliceWords, trackWords): Roadmap
+ *   lists, groups and Home's plan rows. (a)/(b)
+ * - web/app/simple/roadmap/_roadmap.tsx:1330, 1360, 3495 (sliceWords, planWords): Oracle's dates hints, rows. (a)/(b)
+ * - web/app/simple/roadmap/_timeline.tsx:606, 744, 1446, 2399 (joinedNames, joinedWords, planWords, sliceWords):
+ *   Roadmap Timeline, Gantt and Waterfall marks and bars. (a)/(b)
+ * - web/app/simple/roadmap/_zoom.tsx:593, 775, 797 (joinedWords): Roadmap zoom. (a)
+ * - web/app/simple/roadmap/_milestones.tsx:54-83, 1345-1409, 3015-3022 (msCode, joinedWords): Roadmap milestones. (a)
+ * - web/app/simple/roadmap/_milestones.tsx:328 nextCode `M${...}`: the code a milestone being added will take, the
+ *   twin of roadmap_codes.assign (a), in the "added" toast.
+ * - web/app/simple/priorities/milestone-codes.ts:42, 52 (roadmap_code ?? the plan's code by planWords' rule):
+ *   Priorities rows, panel, Goal buckets and plan buckets. (a)/(b)
+ * - web/app/simple/goals/_map.tsx:1765 (roadmap_code): Goal map and its panel. (a)
+ * - web/app/plan/_tracks.tsx:121 milestoneTitle: /plan Table and Timeline track milestone cards and the milestone
+ *   inspector's title. Was `M${at + 1} · dates`, (c); now the roadmap code from the Roadmap read (useMilestoneCodes),
+ *   else no number ("Oct 19 – Nov 30"). (a)
+ * - web/app/plan/_timeline.tsx:69 trackMarks: /plan Timeline marks of track milestones the roadmap does not mark. Was
+ *   `M${n + 1} name`, (c); now the name alone (the roadmap gives it no code). The roadmap's own marks carry (a).
+ * - /plan Table rows and the Plan inspector, /company, /documents: no milestone number (grep: none); visited anyway.
+ *
+ * API:
+ * - api/oracle/simple/roadmap_codes.py:245 assign `f"M{n}"`: the source of (a), every roadmap_code.
+ * - api/oracle/simple/roadmap_codes.py:53 milestone_words: the API's one rule, (a) else free (b).
+ * - api/oracle/simple/suggestions.py _words_of/_planned: a plan suggestion's basis ("Placed inside M71 Rollout ..."),
+ *   written by milestone_words with its own roadmap's codes where it is generated; the Roadmap read, the Inbox and
+ *   the date-suggestions routes serve it as stored. (a)/(b); pytest tests/test_milestone_words.py.
+ * - api/oracle/simple/service.py:2100: an item's milestone name `{roadmap_code or code} {name}`; :1866 a health line,
+ *   roadmap_code or code. (a), (b) only for a milestone outside the roadmap read.
+ * - api/oracle/simple/one_pager_text.py:335-411 roadmap_codes_of, :393 and plan_strip.py:71, 90, 112
+ *   `{code} · {name}`: the one-pager's rows, re-read through roadmap_codes_of. (a)
+ * - api/oracle/simple/key_dates.py:321 `{m.code} · {m.name}`: a PRD key date's name, (b); the web re-reads it by
+ *   keyDateWords before a person sees it.
+ * - api/oracle/simple/goal_milestones.py:472 _next_code `f"M{n + 1}"`: a stored goal milestone code, (b), shown only
+ *   where the read gives no roadmap_code (milestone-codes.ts).
+ * - api/oracle/simple/plan.py:191, 233, 278, 371-388, 508: parse a PRD's own M numbers, (b); build no label.
+ * - api/oracle/simple/note_codes.py:76: reads "M<n>" written in a note; builds no label.
+ * - NOT converted: api/oracle/simple/one_pager_pdf.py:105, 261 milestone_words(code, name): the one-pager PDF's
+ *   plan flags, a PRD's own plan alone, (b); and fit_date_router.py:570, 623 `{p.milestone} ...`, (b), read only by
+ *   components/simple/FitDate.tsx, which nothing imports. Left for a later pass (handoff).
+ */
+
+/*
  * #1894: one milestone, one number, on every page, and the number is that milestone's own roadmap-wide code. The
  * "milestone-one-number" scenario has the live shape (invented names): the PRD's key dates are the roadmap's M3 Alpha,
  * M16 Bravo, M17 Gamma (the PRD numbers them M1, M2, M3); the PRD's plan has its own M1 Zeta, M2 "(Epsilon ...)",
@@ -27,11 +80,21 @@ const WRONG = /\bM(1|2|3|16|17) (· )?(Zeta|\(Epsilon|\(Delta)/;
 /** A plan milestone's name without its bracket ("Epsilon"). */
 const bare = (f: { name: string }) => f.name.replace('(', '');
 
-/** Every "M<n> <name>" a page shows: one number names one milestone (its name's first word). */
+/** A date or a span of dates as a page prints it ("Oct 19", "Oct 19 – Nov 30", "Oct 30, 2026", "no date"). */
+const DAY = String.raw`(?:[A-Z][a-z]{2} \d{1,2}(?:, \d{4})?|no date)`;
+const SPAN = String.raw`(?:${DAY}(?: [–-] ${DAY})?)`;
+/**
+ * Every "M<n> <name>" a page shows: one number names one milestone (its name's first word). #1960 round 5: a number
+ * followed by the '·' separator and a date ("M1 · Oct 19 – Nov 30  First release", the Plan's track milestone card)
+ * names the milestone whose name follows the date, so it beside "M1 Beta" names two.
+ */
 function namesByNumber(words: string): Map<string, Set<string>> {
   const named = new Map<string, Set<string>>();
-  for (const m of words.matchAll(/\bM(\d{1,2})\b(?: ·)? \(?([A-Z][\w-]*)/g))
-    named.set(m[1], (named.get(m[1]) ?? new Set()).add(m[2]));
+  const re = new RegExp(
+    String.raw`\bM(\d{1,2})\b(?:\s*·)?(?:\s*${SPAN})?(?:\s*·)?\s+\(?([A-Z][\w-]*)`,
+    'g',
+  );
+  for (const m of words.matchAll(re)) named.set(m[1], (named.get(m[1]) ?? new Set()).add(m[2]));
   return named;
 }
 function oneNamePerNumber(words: string, where: string) {
@@ -334,6 +397,40 @@ for (const s of SWEEP)
     await page.goto('/simple/goals');
     await expect(page.getByTestId('gm-grid')).toBeVisible();
     await check('Goal map');
+
+    // #1960 round 5: the Detailed pages. The Plan in Table (its track milestones' cards, a row's inspector, a track
+    // milestone's inspector) and in Timeline, Company and Documents.
+    await page.goto('/plan');
+    await expect(page.getByTestId('plan-table')).toBeVisible();
+    await expect(page.getByTestId('track-milestone').first()).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await check('Plan Table');
+    await page.getByTestId('plan-row').first().click();
+    await page.waitForLoadState('networkidle');
+    await check('Plan Table, a row inspector');
+    const cards = page.getByTestId('track-milestone');
+    for (let i = 0; i < (await cards.count()); i++) {
+      await cards.nth(i).click();
+      await expect(page.getByTestId('plan-milestone')).toBeVisible();
+      await check(`Plan Table, track milestone ${i + 1} inspector`);
+    }
+    await page
+      .getByRole('group', { name: 'Roadmap view' })
+      .getByRole('button', { name: 'Timeline', exact: true })
+      .click();
+    await expect(
+      page.getByTestId('plan-timeline').getByTestId('label-title').first(),
+    ).toBeVisible();
+    await check('Plan Timeline');
+    for (const [where, path] of [
+      ['Company', '/company'],
+      ['Documents', '/documents'],
+    ] as const) {
+      await page.goto(path);
+      await expect(page.locator('main')).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      await check(where);
+    }
 
     // #1960 round 4: the Inbox (each date suggestion's basis, as text and title), Home and Decisions, tips opened.
     for (const [where, path, ready] of [

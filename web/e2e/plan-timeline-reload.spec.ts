@@ -80,13 +80,14 @@ test("the Timeline draws the Plan's track milestones and a draft's own dates, or
 }) => {
   await inScenario(page, 'plan-timeline');
   const timeline = await openTimeline(page);
-  // The track's milestone listed above the roadmap, by its number and name.
+  // The track's milestone listed above the roadmap, by its dates and name: #1960 round 5, no number, as the roadmap
+  // gives it no code (never its place in the track, "M1", beside the roadmap's M1 Beta).
   await expect(
     page
       .getByTestId('track-milestone')
       .filter({ hasText: 'First release' })
       .getByTestId('milestone-title'),
-  ).toHaveText(/^M1 · /);
+  ).toHaveText('Oct 19 – Nov 30');
   // #1894, #1960: on the Timeline the roadmap's M1 is Beta; First release, which the plan dates (no roadmap code),
   // reads its name alone, never M1 beside Beta's.
   const labels = timeline.getByTestId('track-milestone').getByTestId('track-milestone-label');
