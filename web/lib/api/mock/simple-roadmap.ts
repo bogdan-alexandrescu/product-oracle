@@ -29,6 +29,7 @@ import {
 import { unitOk } from './goal-units';
 import { newCompany, seeded, stableUuid } from './ids';
 import { codedTitle, inheritedCode, prdCode, shownCode } from './item-code';
+import { oneNumberRoadmap } from './milestone-one-number';
 import { COMPANY_SLUG, COMPANY_TITLE } from './one-roadmap';
 import { byPrdRank, prdRanker } from './prd-rank';
 import { withRoadmapCodes } from './roadmap-codes';
@@ -50,7 +51,6 @@ import {
   type PlanDb,
 } from './simple-plan';
 import { featureKeyOf, startEffort, withOrder } from './simple-priorities';
-import { oneNumberRoadmap } from './milestone-one-number';
 import { liveShapeRoadmap } from './simple-priorities-live';
 import { plainFlow, bundleFlow, flowFor, flowsOfBets, type VisualsDb } from './simple-visuals';
 import { reply } from './typed';

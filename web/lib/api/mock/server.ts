@@ -3,7 +3,6 @@
  * into openapi-fetch as its `fetch`, so pages call the typed client exactly as they
  * will against the real API. State lives in localStorage, so it survives reloads.
  */
-import { MILESTONE_ONE_NUMBER_SCENARIO } from './milestone-one-number';
 import type { Schemas } from '@/lib/api/client';
 import { addMonths, todayIn } from '@/lib/dates';
 import { sectionDiff } from '@/lib/diff';
@@ -7646,7 +7645,7 @@ function load(): Db {
                                                                                                                                                                                             : scenario ===
                                                                                                                                                                                                   'simple-plan' ||
                                                                                                                                                                                                 scenario ===
-                                                                                                                                                                                                  MILESTONE_ONE_NUMBER_SCENARIO
+                                                                                                                                                                                                  'milestone-one-number'
                                                                                                                                                                                               ? () =>
                                                                                                                                                                                                   seedSimplePlanScenario()
                                                                                                                                                                                               : scenario ===
