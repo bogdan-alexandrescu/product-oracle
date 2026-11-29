@@ -75,22 +75,22 @@ async function setUp(page: Page, scheme: 'light' | 'dark', scenario: string | nu
 const GOALS = [
   {
     goal: 'Reliability',
-    parts: ['M1 Prove it · 4 weeks', 'M2 Scale volume · 3 weeks', 'M3 Open to all · 4 weeks'],
+    parts: ['Prove it · 4 weeks', 'Scale volume · 3 weeks', 'Open to all · 4 weeks'],
     total: '11 weeks',
   },
   {
     goal: 'Growth',
-    parts: ['M1 Prove it · 3 weeks', 'M2 Scale volume · 7 weeks', 'M3 Open to all · 6 weeks'],
+    parts: ['Prove it · 3 weeks', 'Scale volume · 7 weeks', 'Open to all · 6 weeks'],
     total: '16 weeks',
   },
   {
     goal: 'Activation',
-    parts: ['M1 Prove it · 6 weeks', 'M2 Scale volume · 3 weeks', 'M3 Open to all · 4 weeks'],
+    parts: ['Prove it · 6 weeks', 'Scale volume · 3 weeks', 'Open to all · 4 weeks'],
     total: '13 weeks',
   },
   {
     goal: 'Revenue',
-    parts: ['M2 Scale volume · 2 weeks', 'M3 Open to all · 9 weeks'],
+    parts: ['Scale volume · 2 weeks', 'Open to all · 9 weeks'],
     total: '11 weeks',
   },
 ];
@@ -158,16 +158,17 @@ for (const v of VIEWS) {
       await expect(head.getByTestId('buckets-summary-full')).toHaveText(
         'This plan, Nov 2 – Feb 12: 56 engineer-weeks over three milestones (51 planned + 5 spare). Bars are engineer-weeks.',
       );
+      // #1894: the plan's own M1-M3 are not its roadmap codes (the roadmap's M1 is Beta): their names stand in.
       // B's legend: a swatch, the code in bold, its dates and how full ("M1 Oct 19 – Nov 13 · 14 of 14 weeks").
       await expect(head.getByTestId('milestone-chip')).toHaveText([
-        'M1 Nov 2 – Nov 27 · 13 of 16 weeks',
-        'M2 Nov 30 – Dec 25 · 15 of 16 weeks',
-        'M3 Dec 28 – Feb 12 · 23 of 24 weeks',
+        'Prove it Nov 2 – Nov 27 · 13 of 16 weeks',
+        'Scale volume Nov 30 – Dec 25 · 15 of 16 weeks',
+        'Open to all Dec 28 – Feb 12 · 23 of 24 weeks',
       ]);
       // The milestone's name is in its title (hover), not its words.
       await expect(head.getByTestId('milestone-chip').nth(1)).toHaveAttribute(
         'title',
-        'M2 Scale volume',
+        'Scale volume',
       );
       const bars = head.getByTestId('goal-bar');
       await expect(bars).toHaveCount(4);
@@ -264,14 +265,14 @@ for (const v of VIEWS) {
       );
       const invites = growth.locator('[data-testid="plan-feature"][data-code="F-05"]');
       await expect(invites).toContainText('F-05 Team invites');
-      await expect(invites.getByTestId('plan-chip')).toHaveText(['M1 Prove it', 'M2 Scale volume']);
+      await expect(invites.getByTestId('plan-chip')).toHaveText(['Prove it', 'Scale volume']);
       await expect(invites.getByTestId('plan-chip').first()).toHaveAttribute(
         'title',
-        'M1 Prove it: 3 weeks',
+        'Prove it: 3 weeks',
       );
       await expect(invites.getByTestId('plan-feature-total')).toHaveText('5 weeks');
       const launch = growth.locator('[data-testid="plan-feature"][data-code="F-10"]');
-      await expect(launch.getByTestId('plan-chip')).toHaveText(['M2 Scale volume']);
+      await expect(launch.getByTestId('plan-chip')).toHaveText(['Scale volume']);
       await expect(launch.getByTestId('plan-feature-total')).toHaveText('PM-owned');
       await expect(page.getByTestId('plan-goal')).toHaveCount(4);
       await nothingCut(page.locator('[data-testid="plan-chip"]'));

@@ -271,7 +271,8 @@ for (const phone of [false, true]) {
         await openRoadmapItem(page, 'plan-f-05');
         const card = page.getByTestId('floating-card');
         await expect(card).toBeVisible();
-        await expect(card.getByTestId('card-milestone')).toHaveText('M1 Prove it, M2 Scale volume');
+        // #1894: the plan's own numbers are not its roadmap codes: the names alone.
+        await expect(card.getByTestId('card-milestone')).toHaveText('Prove it, Scale volume');
         const rows = card.getByTestId('card-slice');
         await expect(rows).toHaveCount(2);
         // qa4-simple-roadmap-32: the slice by its name, no feature code.
