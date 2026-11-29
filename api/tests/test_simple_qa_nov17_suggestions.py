@@ -21,6 +21,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 from tests.test_simple_changes_api import CHANGES, World, make_people
+from tests.test_simple_changes_api import clock as clock  # noqa: F401 - the autouse clock (#1958)
 from tests.test_simple_roadmap_api import by_key, get
 
 WAITING = "/v1/simple/roadmap/waiting"
