@@ -37,9 +37,19 @@ let timer = 0;
 // The value the panels last wrote: the address may catch up after a panel has already switched,
 // and the link must not open that old value again. Back and Forward (history moving) clear it.
 let written: string | null = null;
-if (typeof window !== 'undefined') window.addEventListener('popstate', () => (written = null));
+// #1936: earlier writes not landed yet (a second row tapped before the first address landed).
+const early = new Set<string>();
+if (typeof window !== 'undefined')
+  window.addEventListener('popstate', () => {
+    written = null;
+    early.clear();
+  });
 /** Whether ?feature=<value> is the address a shown panel wrote, not a link or the history. */
-export const panelWrote = (value: string): boolean => value === written;
+export function panelWrote(value: string | null): boolean {
+  if (value !== written) return value !== null && early.delete(value);
+  early.clear();
+  return true;
+}
 function settle(go: (href: string, replace: boolean) => void) {
   window.clearTimeout(timer);
   timer = window.setTimeout(() => {
@@ -49,6 +59,7 @@ function settle(go: (href: string, replace: boolean) => void) {
     if (url.searchParams.get('feature') === want) return;
     if (want) url.searchParams.set('feature', want);
     else url.searchParams.delete('feature');
+    if (written !== null && written !== want) early.add(written);
     written = want;
     go(`${url.pathname}${url.search}${url.hash}`, replace);
   }, 0);

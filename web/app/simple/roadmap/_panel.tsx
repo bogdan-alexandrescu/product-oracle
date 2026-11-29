@@ -295,13 +295,15 @@ export function LinkedFeature() {
   const param = useSearchParams().get('feature');
   const [open, setOpen] = useState<string | null>(null);
   const closing = useRef<string | null>(null);
+  const own = useRef<string | null>(null);
   useEffect(() => {
     if (closing.current !== param) closing.current = null;
+    if (own.current !== param) own.current = panelWrote(param) ? param : null;
     // The address (the outside system here) names the feature; the panels shown are read once it does.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!param) return setOpen(null);
     if (open === param || closing.current === param) return;
-    if (featureShown(param) || panelWrote(param)) return;
+    if (featureShown(param) || own.current === param) return;
     setOpen(param);
   }, [param, open]);
   // A page's own panel (a bar, a row) takes the link's place: one panel at a time.
