@@ -40,7 +40,9 @@ for (const phone of [false, true]) {
         // qa-simple-decide-6: a prose summary; qa-simple-decide-1: the comment is no decision.
         await expect(past).toContainText('1 decision taken.');
         await expect(past).not.toContainText('Comment:');
-        await expect(past).toContainText('Attendees: Avery Stone, Priya Raman, Theo Brandt');
+        await expect(past).toContainText(
+          'Attendees: Avery Stone (admin@example.com), Priya Raman (approver@example.com), Theo Brandt (commenter@example.com)',
+        );
         await expect(past).toContainText('D-8: Should muted teams still get the weekly digest?');
         await expect(past).toContainText('Draft the quiet hours copy · Theo Brandt · by');
         await expect(past).toContainText('Usage alerts: the working draft is not approved yet');

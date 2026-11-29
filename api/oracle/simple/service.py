@@ -45,7 +45,7 @@ from oracle.base_model import BaseModel
 from oracle.baseline.goal_order import goal_position, goal_sort_key
 from oracle.baseline.models import Edge, Entity
 from oracle.docs.models import Document, DocumentVersion
-from oracle.members.names import display_name
+from oracle.members.names import deciders_of, display_name
 from oracle.priorities.scoring import effort_weeks
 from oracle.review.models import DocumentReviewPolicy
 from oracle.roadmap import codes, company
@@ -126,8 +126,9 @@ class Entry:
     cut_dependents: list["Entry"] = field(default_factory=list)
     # The track owner's role now (None: no owner, or a disabled one): D-a.
     owner_role: str | None = None
-    # S4: the track owner's name (or e-mail) when enabled.
+    # S4: the track owner's name (or e-mail) when enabled; #1763: and their email beside it.
     owner_name: str | None = None
+    owner_email: str | None = None
     # The heading of the PRD section the item was imported from (the walk: "F-06 Loop
     # and blast-radius guards" in the card's reasons).
     prd_heading: str | None = None
@@ -475,7 +476,7 @@ async def load(
         rows.sort(key=lambda r: (r.position, r.item_key))
     tracks: dict[uuid.UUID, ProductTrack] = {}
     owner_roles: dict[uuid.UUID, str] = {}
-    owner_names: dict[uuid.UUID, str] = {}
+    owner_names: dict[uuid.UUID, tuple[uuid.UUID | None, str | None, str | None]] = {}
     # roadmap-speed: the tracks and members the rest of the read reads too, once.
     if light:
         owned = (
@@ -493,13 +494,13 @@ async def load(
         ]
     for t, role, name, email in owned:
         tracks[t.id] = t
+        owner_names[t.id] = (t.owner_id, display_name(email or "", name) or None, email)
         if role is not None:
             owner_roles[t.id] = role
-            owner_names[t.id] = display_name(email or "", name)
     # chat-actions: an item's own owner (set_owner) is named over its track's.
     people = (
         {
-            u.id: (u.role, display_name(u.email, u.name))
+            u.id: (u.role, display_name(u.email, u.name), u.email)
             for u in await drafts.all_users(db)
             if u.disabled_at is None
         }
@@ -628,6 +629,8 @@ async def load(
             cands, windows, effort.get(row.id), suggested, row.picked_quarter
         )
         milestone = _milestone(row, track, track_ms)
+        who = (row.owner_id, *people[row.owner_id][1:]) if row.owner_id in people else None
+        who = who or (owner_names[track.id] if track is not None else (None, None, None))
         entries.append(
             Entry(
                 row=row,
@@ -651,12 +654,9 @@ async def load(
                 suggestion=suggestions.get(row.id),
                 suggestion_span=spans.get(row.id),
                 owner_role=owner_roles.get(track.id) if track is not None else None,
-                owner_name=people[row.owner_id][1]
-                if row.owner_id in people
-                else (owner_names.get(track.id) if track is not None else None),
-                owner_id=row.owner_id
-                if row.owner_id in people
-                else (track.owner_id if track is not None else None),
+                owner_name=who[1],
+                owner_email=who[2],
+                owner_id=who[0],
             )
         )
     if not light:
@@ -1543,7 +1543,7 @@ def item_out(
         depends_on=list(e.depends_on),
         needed_by=list(e.needed_by),
         flags=flags_out(e, lambda d: can_decide(principal, d, deciders)),
-        owner=_built(SimpleOwnerRef, id=e.owner_id, name=e.owner_name)
+        owner=_built(SimpleOwnerRef, id=e.owner_id, name=e.owner_name, email=e.owner_email)
         if e.owner_id is not None and e.owner_name
         else None,
         own_owner_id=str(row.owner_id) if row.owner_id else None,
@@ -1553,7 +1553,7 @@ def item_out(
         depends_keys_of={str(d): list(ks) for d, ks in e.depends_keys_of.items()},
         parent_key=row.parent_key,
         can_decide=may,
-        deciders=[names[i] for i in decider_ids(e, deciders) or owners or [] if i in names],
+        **deciders_of(names, decider_ids(e, deciders) or owners or []),
         reasons=_reasons(e),
         open_decisions=list((decisions or {}).get(row.id, [])),
         goal_ids=[str(g) for g in (row.goal_ids if e.goal_ids is None else e.goal_ids) or []],
@@ -1972,7 +1972,7 @@ async def _build(
         if u.role == "owner" and u.disabled_at is None
     ]
     people = set(owners) | {i for e in shown for i in decider_ids(e, read.deciders)}
-    names = {u.id: display_name(u.email, u.name) for u in users if u.id in people}
+    names = {u.id: (display_name(u.email, u.name), u.email) for u in users if u.id in people}
     decisions = await _open_decisions(db, {e.row.id for e in shown})
     from oracle.simple import additions
 

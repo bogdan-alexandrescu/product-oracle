@@ -286,7 +286,9 @@ test('the Decider and Horizon are changed in place', async ({ page }) => {
     .getByLabel('Decider')
     .selectOption({ label: 'Priya Raman' });
   await expect(toasts(page)).toContainText('Decider changed');
-  await expect(panel(page).getByTestId('card-decider')).toHaveText('Priya Raman');
+  await expect(panel(page).getByTestId('card-decider')).toHaveText(
+    'Priya Raman (approver@example.com)',
+  );
 
   await tap(panel(page).getByRole('button', { name: 'Change the horizon' }));
   await panel(page).getByTestId('card-horizon-edit').getByLabel('Horizon').selectOption('later');

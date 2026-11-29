@@ -134,6 +134,8 @@ export interface SimpleChangesCtx {
   replaced?: string[];
   /** Person id -> name. */
   names: Record<string, string>;
+  /** #1763: person id -> email, shown beside the name (a change's author). */
+  emails?: Record<string, string>;
   /** Person id -> role (D-a: whether a track owner decides). */
   roles?: Record<string, Role>;
   /** The company's confirmed goals (the Ground Truth's), as the API lists them for suggestions (qa4-simple-home-4). */
@@ -1207,6 +1209,7 @@ function view(db: SimpleDb, ctx: SimpleChangesCtx, c: Change): Change {
     can_undo:
       c.status === 'applied' && c.by === ctx.id && !undone && !!s && !s.closed_at && !idle(s),
     words: changeWords(db, c),
+    by_email: ctx.emails?.[c.by] ?? null,
   };
 }
 

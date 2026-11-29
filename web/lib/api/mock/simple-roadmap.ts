@@ -384,6 +384,8 @@ export interface Who {
   /** The company's owners (who decide an item with no decider) and every member's display name. */
   owners?: string[];
   names?: Record<string, string>;
+  /** #1763: every member's email, shown beside the name (an item's owner). */
+  emails?: Record<string, string>;
 }
 
 /** A working draft of one roadmap (oracle.simple.drafts): the items in `db.items` are the
@@ -2410,9 +2412,15 @@ export function shiftPlan(
 }
 
 /** S4: the item's owner, by name (service: an enabled track owner), from the people /v1/people lists. */
-function ownerOf(db: SimpleDb, s: SeedItem, names?: Record<string, string>): Item['owner'] {
+function ownerOf(db: SimpleDb, s: SeedItem, me?: Who): Item['owner'] {
   const id = itemOwnerId(db, s.key);
-  return id ? { id, name: names?.[id] ?? db.people?.[id] ?? 'Track owner' } : null;
+  return id
+    ? {
+        id,
+        name: me?.names?.[id] ?? db.people?.[id] ?? 'Track owner',
+        email: me?.emails?.[id] ?? null,
+      }
+    : null;
 }
 
 /** A chat card's set_owner / set_decider (the targets kept by item id), if any: the item's own owner or decider. */
@@ -3016,12 +3024,13 @@ function roadmapRead(
   knowExtraRoadmaps(db);
   foldPrdCopies(db);
   const decides = (s: SeedItem) => canDecideItem(db, s, me ?? { id: '', role });
-  const deciders = (s: SeedItem) => {
+  const deciderIdsOf = (s: SeedItem) => {
     const ids = deciderIds(db, s, me?.roles);
-    return (ids.length ? ids : (me?.owners ?? []))
-      .map((id) => me?.names?.[id])
-      .filter((n): n is string => !!n);
+    return (ids.length ? ids : (me?.owners ?? [])).filter((id) => !!me?.names?.[id]);
   };
+  const deciders = (s: SeedItem) => deciderIdsOf(s).map((id) => me!.names![id]);
+  // #1763: each decider's email, in the order of deciders.
+  const deciderEmails = (s: SeedItem) => deciderIdsOf(s).map((id) => me?.emails?.[id] ?? null);
   const reader = {
     ...(me
       ? readerView(db, me)
@@ -3237,7 +3246,7 @@ function roadmapRead(
         .filter((x) => x.key !== s.key)
         .map((x) => db.ids[x.key]),
       flags: flagsOf(s, r, all, w[s.horizon], !!itemOwnerId(db, s.key)),
-      owner: ownerOf(db, s, me?.names),
+      owner: ownerOf(db, s, me),
       // one-feature-panel: the item's own owner (set_owner's before) and its stored dependency keys.
       own_owner_id: namedOn(db, s.key, 'owner_id') ?? null,
       // one-feature-panel: the item's own decider (set_decider's before).
@@ -3261,6 +3270,7 @@ function roadmapRead(
       ),
       can_decide: decides(s),
       deciders: deciders(s),
+      decider_emails: deciderEmails(s),
       reasons: [
         ...(s.notes ?? []),
         ...(s.why ? [s.why] : []),

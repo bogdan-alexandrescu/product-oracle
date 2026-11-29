@@ -123,7 +123,9 @@ test('a commenter proposes a decision that lands in the decision log', async ({ 
     .getByRole('textbox', { name: 'Options' })
     .fill('Referral link first\nSetup checklist first');
   // The pickers read GET /v1/decisions/people, which has no names: they show the email's.
-  await form.getByRole('combobox', { name: 'Who decides' }).selectOption({ label: 'Approver' });
+  await form
+    .getByRole('combobox', { name: 'Who decides' })
+    .selectOption({ label: 'Approver (approver@example.com)' });
   await form.getByRole('button', { name: 'Propose' }).click();
 
   const mine = change(page, `Decide: ${DECISION}`);
@@ -259,7 +261,9 @@ test('a commenter writes a question for a person and asks it', async ({ page }) 
   await login(page, COMMENTER);
   await openDiscussion(page);
   const form = await propose(page, 'Ask someone');
-  await form.getByRole('combobox', { name: 'Ask whom' }).selectOption({ label: 'Approver' });
+  await form
+    .getByRole('combobox', { name: 'Ask whom' })
+    .selectOption({ label: 'Approver (approver@example.com)' });
   await form.getByRole('textbox', { name: 'Question' }).fill('Who owns cart expiry?');
   await form.getByRole('button', { name: 'Propose' }).click();
   const asked = 'Ask Priya Raman: Who owns cart expiry?';

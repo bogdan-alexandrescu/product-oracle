@@ -81,13 +81,15 @@ test('members: removing the approver previews what it ends and hands everything 
   );
 
   // Avery Stone is an owner: every row qualifies.
-  await dialog.getByLabel('Hand everything to').selectOption({ label: 'Avery Stone' });
+  await dialog
+    .getByLabel('Hand everything to')
+    .selectOption({ label: 'Avery Stone (admin@example.com)' });
   for (const label of [
     'Decides document reviews',
     'Owns document sections',
     'Has open questions to answer',
   ]) {
-    await expect(chosen(page, `Hand over ${label}`)).toHaveText('Avery Stone');
+    await expect(chosen(page, `Hand over ${label}`)).toHaveText('Avery Stone (admin@example.com)');
   }
   await dialog.getByRole('button', { name: 'Remove member' }).click();
   await expect(dialog).toBeHidden();
@@ -118,7 +120,7 @@ test("members: a removed member's Still assigned sections are handed to the comm
   await sections.getByRole('button', { name: 'Hand over', exact: true }).click();
   await sections
     .getByLabel('Hand over Owns document sections')
-    .selectOption({ label: 'Theo Brandt' });
+    .selectOption({ label: 'Theo Brandt (commenter@example.com)' });
   await sections.getByRole('button', { name: 'Hand over', exact: true }).click();
   await expect(
     held.getByTestId('responsibility-row').filter({ hasText: 'Owns document sections' }),
@@ -164,7 +166,7 @@ test('members: demoting the approver asks first, and Cancel keeps Priya Raman; a
   await page.getByLabel('Role for approver@example.com').selectOption('commenter');
   await dialog
     .getByLabel('Hand over Decides document reviews')
-    .selectOption({ label: 'Avery Stone' });
+    .selectOption({ label: 'Avery Stone (admin@example.com)' });
   await dialog.getByRole('button', { name: 'Change role' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByLabel('Role for approver@example.com')).toHaveValue('commenter');

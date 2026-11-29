@@ -993,10 +993,10 @@ class RunDecision(BaseModel):
     status: Literal["approved", "changes_requested", "skipped"]
     decided_at: datetime | None = None
     decided_by_role: Role | None = None
-    # The person who decided: their name, else their email (a personal API token acts as
-    # its member, so names them; a service token, which acts for nobody, by its own name);
-    # None for a skipped checkpoint or one nobody is recorded for.
+    # Who decided: name, else email (a personal token names its member, a service token itself);
+    # None if skipped or unrecorded. #1763: the email, for Simple's Decisions only (never sent).
     decided_by_name: str | None = None
+    decided_by_email: str | None = Field(default=None, exclude=True)
     # oracle: the Inbox, the web app or MCP; swarmcloud_console: SwarmCloud's console.
     via: Literal["oracle", "swarmcloud_console"] = "oracle"
     note: str | None = None

@@ -112,7 +112,7 @@ from oracle import audit, company_time
 from oracle.auth.models import User
 from oracle.authz import has_role
 from oracle.baseline.models import Entity
-from oracle.members.names import names_of
+from oracle.members.names import emails_of, names_of
 from oracle.review.models import DocumentReviewPolicy
 from oracle.roadmap import codes
 from oracle.roadmap import company as roadmap_company
@@ -582,8 +582,7 @@ def current_route(
 
 
 async def _names(db: AsyncSession, ids: set[uuid.UUID]) -> dict[uuid.UUID, str]:
-    ids = {i for i in ids if i is not None}
-    return await names_of(db, ids)
+    return await names_of(db, {i for i in ids if i is not None})
 
 
 def _touched(c: SimpleChange) -> set[str]:
@@ -2203,12 +2202,12 @@ def _target(c: SimpleChange, v: _View) -> dict:
     return {**c.target, "name": name_of(d)}
 
 
-def _out(c: SimpleChange, v: _View, names: dict[uuid.UUID, str]) -> SimpleChangeOut:
+def _out(c: SimpleChange, v: _View, names: dict, emails: dict | None = None) -> SimpleChangeOut:
     asked = v.meeting(c)
     target = _target(c, v)
     return SimpleChangeOut(
         id=c.id, session_id=c.session_id, document_id=c.document_id, op=c.op,  # type: ignore[arg-type]
-        draft_ids=list(c.draft_ids or []),
+        draft_ids=list(c.draft_ids or []), by_email=(emails or {}).get(c.by),  # #1763
         target=target, before=c.before, after=c.after, status=c.status,  # type: ignore[arg-type]
         by=c.by, by_name=names.get(c.by, "someone"), at=c.at, decided_by=c.decided_by,
         decided_at=c.decided_at, reason=c.reason, decision_reason=c.decision_reason,
@@ -2320,7 +2319,7 @@ async def one_out(
     """The change as the reader reads it; ``read_``: the roadmap read with the drafts the
     reader sees, as it is now, when the caller has it (else it is built)."""
     v = await _view(db, principal, [c], read_)
-    return _out(c, v, await _names(db, {c.by}))
+    return _out(c, v, await _names(db, {c.by}), await emails_of(db, {c.by}))
 
 
 async def listing(
@@ -2341,7 +2340,8 @@ async def listing(
     if mine:
         q = q.where(SimpleChange.by == getattr(principal, "user_id", None))
     v, seen, names = await visible(db, principal, list(await db.scalars(q)))
-    return [_out(c, v, names) for c in seen]
+    emails = await emails_of(db, {c.by for c in seen})  # #1763: beside each author's name
+    return [_out(c, v, names, emails) for c in seen]
 
 
 async def visible(

@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useMemo, useState, type ReactNode } from 'react';
 
 import {
@@ -11,9 +10,11 @@ import {
   InspectorSection,
   confirmInPage,
 } from '@/components/ds';
+import { PersonLabel } from '@/components/PersonLabel';
 import { ErrorNote, INPUT, LoadError } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { formatMoney } from '@/lib/format';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import {
@@ -26,8 +27,7 @@ import {
   localDate,
   localTime,
   memberName,
-  personEmail,
-  personName,
+  personOf,
   presetOf,
   ruleOf,
   scheduleOf,
@@ -274,13 +274,7 @@ export function RitualInspector({
           </InspectorRow>
         </InspectorSection>
         <InspectorSection label="People">
-          <InspectorRow
-            value={
-              <span title={personEmail(people, ritual.owner_id)}>
-                {personName(people, ritual.owner_id)}
-              </span>
-            }
-          >
+          <InspectorRow value={<PersonLabel {...personOf(people, ritual.owner_id)} />}>
             Owner
           </InspectorRow>
           <InspectorRow value={ritual.attendee_ids.length}>Attendees</InspectorRow>

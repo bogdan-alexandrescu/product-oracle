@@ -59,12 +59,15 @@ VIEWS = {
 # names-wording (#1763): the five roadmap views name each owner and decider from their email
 # ("approver@example.com" -> "Approver": owner.name, decided_in[].decided_by.name) and nothing
 # else (JSON diff against main dcf1e64ce); the two counts are unchanged.
+# person-label (#1763): the five roadmap views gain owner.email (400 on this seed), decider_emails
+# (400) and decided_in[].decided_by.email (60), each the person's email, and nothing else (JSON
+# diff against main ebeae18f); the two counts are unchanged.
 DIGESTS = {
-    "goal": "151d31efad3a20e7e81a3f14cc1dd72839c88fe0148b7e99a56688e93be4b19e",
-    "track": "b2e4834dafad1fa8b62f25cc4d7a27ebff88158b9b4cb1f6f59e9b4561da8c41",
-    "prd": "dd67503090d65a2e9a8dd4de0f7b89a5cd2d6051e6c7ff24d75c6d54f78af81b",
-    "one-roadmap": "8c4643d5ece9ec8e167d231614ccd0bcf0e143d4f72997aa78f1e4a0cca26c4f",
-    "viewer": "84a8ee43733d921e42daa816d5f00c715b0c2a42bcd952363605208a04cb3b97",
+    "goal": "4b28d782b7bb1e56441cc009a3e5b7a403645c1ec8219439df0aad661c030df6",
+    "track": "b09770ab0c9222ff7eba55195e0dc5a17c214462607062d1b224e8ae735d7955",
+    "prd": "fd4af6e10aa6f9d2943e99859837aaa2bcd5e27e9881ddd18f30215da6373b50",
+    "one-roadmap": "3dbeff2b40dcbc71474bac6968cdaa8eec9a17269c58608acc3075c5f9608dce",
+    "viewer": "c53a4bf6031990436498846bc1580b722881f5a9a0b7684b56151c883ffc0acb",
     "waiting": "6ec46197015480da730ce7e5d0b228599ec45f31eb3ddac72fe02b136eef19b6",
     "waiting-viewer": "8e3c599ef74b60ae7cc28c7bbcbee560464dfc074a18d9e9ac36e11f81feded5",
 }

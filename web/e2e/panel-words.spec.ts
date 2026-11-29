@@ -30,7 +30,9 @@ test.beforeEach(async ({ context, page }) => {
 
 test('#1906 several deciders read as any one of them, with why behind an (i)', async ({ page }) => {
   const decider = panel(page).getByTestId('card-decider');
-  await expect(decider).toContainText(/^Any of: .*Robin Hart, Sam Ortiz/);
+  await expect(decider).toContainText(
+    /^Any of: .*Robin Hart \(robin\.hart@example\.com\), Sam Ortiz \(sam\.ortiz@example\.com\)/,
+  );
   await tap(decider.getByRole('button', { name: 'About who decides' }));
   await expect(page.getByText('Any one of them can decide.')).toBeVisible();
 });

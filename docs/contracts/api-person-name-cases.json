@@ -1,0 +1,86 @@
+[
+  {
+    "case": "a set name wins",
+    "email": "ana@example.com",
+    "name": "Ana Example",
+    "label": "Ana Example"
+  },
+  {
+    "case": "a blank name derives",
+    "email": "ana.example@example.com",
+    "name": "  ",
+    "label": "Ana Example"
+  },
+  {
+    "case": "dots",
+    "email": "ana.example@example.com",
+    "name": null,
+    "label": "Ana Example"
+  },
+  {
+    "case": "underscores",
+    "email": "ana_example@example.com",
+    "name": null,
+    "label": "Ana Example"
+  },
+  {
+    "case": "hyphens",
+    "email": "ana-maria-example@example.com",
+    "name": null,
+    "label": "Ana Maria Example"
+  },
+  {
+    "case": "plus-addressing drops the tag",
+    "email": "ana.example+billing@example.com",
+    "name": null,
+    "label": "Ana Example"
+  },
+  {
+    "case": "digits are dropped",
+    "email": "ana2.example99@example.com",
+    "name": null,
+    "label": "Ana Example"
+  },
+  {
+    "case": "a word of digits only is dropped",
+    "email": "ana.2024@example.com",
+    "name": null,
+    "label": "Ana"
+  },
+  {
+    "case": "one word",
+    "email": "approver@example.com",
+    "name": null,
+    "label": "Approver"
+  },
+  {
+    "case": "nothing usable shows the email",
+    "email": "a1@example.com",
+    "name": null,
+    "label": "a1@example.com"
+  },
+  {
+    "case": "only digits shows the email",
+    "email": "12345@example.com",
+    "name": null,
+    "label": "12345@example.com"
+  },
+  {
+    "case": "only a plus tag shows the email",
+    "email": "+news@example.com",
+    "name": null,
+    "label": "+news@example.com"
+  },
+  {
+    "case": "single letters with no word show the email",
+    "email": "a.b@example.com",
+    "name": null,
+    "label": "a.b@example.com"
+  },
+  {
+    "case": "an initial beside a word is kept",
+    "email": "j.example@example.com",
+    "name": null,
+    "label": "J Example"
+  }
+]

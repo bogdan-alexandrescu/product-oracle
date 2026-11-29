@@ -484,10 +484,9 @@ async def read(
     from oracle.members.names import display_name
 
     # Export QA X-15: a name, never an email ("mira.santos@example.com" reads "Mira Santos").
-    names = {
-        u.id: display_name(u.email, u.name)
-        for u in await db.scalars(select(User).where(User.id.in_(ids)))
-    }
+    members = list(await db.scalars(select(User).where(User.id.in_(ids))))
+    names = {u.id: display_name(u.email, u.name) for u in members}
+    emails = {u.id: u.email for u in members}  # #1763: beside the name of who it waits on
     now = company_time.now()
     from oracle.simple import visuals
 
@@ -742,7 +741,8 @@ async def read(
             else None,
             decider_approved=d.decider_approval is not None,
             waiting_on=[
-                SimplePersonRef(id=i, name=names.get(i, "someone")) for i in d.waiting_on or []
+                SimplePersonRef(id=i, name=names.get(i, "someone"), email=emails.get(i))
+                for i in d.waiting_on or []
             ],
             reviewers=[SimplePersonRef(id=i, name=names.get(i, "someone")) for i in required],
             can_submit=d.status == "working" and decides(principal, w),
@@ -763,7 +763,9 @@ async def read(
         for x in b.sections
         if x.section_key in used
     ]
-    person = lambda i: SimplePersonRef(id=i, name=names.get(i, "someone")) if i else None  # noqa: E731
+    person = lambda i: (  # noqa: E731
+        SimplePersonRef(id=i, name=names.get(i, "someone"), email=emails.get(i)) if i else None
+    )
     waits = (
         [person(i) for i in d.waiting_on or []] if d is not None and d.status == "submitted" else []
     )

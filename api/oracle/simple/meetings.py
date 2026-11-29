@@ -57,7 +57,7 @@ from oracle.docs.models import Document
 from oracle.docs.parser import DraftError as ImportRejected
 from oracle.docs.prd_order import sort_prds
 from oracle.errors import exception_text
-from oracle.members.names import display_name
+from oracle.members.names import display_name, emails_of
 from oracle.roadmap.models import RoadmapItem
 from oracle.simple import drafts, minutes
 from oracle.simple.meetings_agenda import (
@@ -573,6 +573,7 @@ async def briefs(db: AsyncSession, ms: list[SimpleMeeting]) -> list[SimpleMeetin
         ).all()
     ) if ms else {}  # fmt: skip
     names = await _names(db, {i for m in ms for i in [m.presenter_id, *m.attendee_ids]})
+    emails = await emails_of(db, set(names))
     # read-speed: every meeting's PRD's decider, reviewers and owners in two reads.
     whos = await prd_whos(db, list(docs.values()))
     out = []
@@ -586,8 +587,8 @@ async def briefs(db: AsyncSession, ms: list[SimpleMeeting]) -> list[SimpleMeetin
                 prd=SimpleDocRef(id=doc.id, slug=doc.slug, title=doc.title),
                 origin=m.origin,  # type: ignore[arg-type]
                 status=m.status,  # type: ignore[arg-type]
-                presenter=_ref(m.presenter_id, names),
-                attendees=_attendees(m, w, names),
+                presenter=_ref(m.presenter_id, names, emails),
+                attendees=_attendees(m, w, names, emails),
                 length_min=m.length_min,
                 started_at=m.started_at,
                 ended_at=m.ended_at,
@@ -953,9 +954,7 @@ async def _upcoming(
                 continue
             fresh = edited[rid] is None or at is None or at >= edited[rid]
             held[rid] = [i for i in ids or [] if i not in (absent or [])] if fresh else []
-    missing = {i for ids in held.values() for i in ids} - set(names)
-    if missing:
-        names.update(await _names(db, missing))
+    names.update(await _names(db, {i for ids in held.values() for i in ids} - set(names)))
     # A ritual whose documents are all in Trash reviews nothing live (Home says so).
     trashed: dict[str, bool] = {}
     for kind in {REVIEWS[r.kind] for _, r in rows if r.kind in REVIEWS}:
@@ -964,6 +963,7 @@ async def _upcoming(
     deleted: dict[str, datetime | None] = {}
     for kind in {REVIEWS[r.kind] for _, r in rows if r.kind in REVIEWS}:
         deleted[kind] = await trash_service.deleted_for_good(db, kind)
+    emails = await emails_of(db, set(names))  # #1763: beside each attendee's name
     out = []
     for o, r in rows:
         due = o.due_at if o is not None else r.next_due_at
@@ -975,7 +975,7 @@ async def _upcoming(
             ends_at=o.ends_at if o is not None else due + timedelta(minutes=r.duration_min),
             length_min=min(max(r.duration_min, 5), 240),
             attendees=[
-                SimplePersonRef(id=i, name=names.get(i, "someone"))
+                SimplePersonRef(id=i, name=names.get(i, "someone"), email=emails.get(i))
                 for i in dict.fromkeys([r.owner_id, *(r.attendee_ids or []), *held.get(r.id, [])])
             ],
             meeting_id=started.get(o.id) if o is not None else None,

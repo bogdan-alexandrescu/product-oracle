@@ -248,7 +248,7 @@ test('Record a decision on a Plan item opens Propose decision about the item', a
   await dialog.getByLabel('Option 2', { exact: true }).fill('Ship Beta without the digest');
   await dialog
     .getByLabel('Approver', { exact: true })
-    .selectOption({ label: 'Priya Raman · approver@example.com' });
+    .selectOption({ label: 'Priya Raman (approver@example.com)' });
   await dialog.getByRole('button', { name: 'Propose', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByTestId('decision-inspector').filter({ visible: true })).toContainText(

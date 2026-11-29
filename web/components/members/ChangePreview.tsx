@@ -15,7 +15,7 @@ import {
   type Responsibility,
   type Role,
 } from '@/lib/api/members-types';
-import { displayName } from '@/lib/names';
+import { displayName, personLabel } from '@/lib/names';
 import { errorMessage } from '@/lib/use-query';
 
 /*
@@ -53,7 +53,6 @@ const kindWord = (kind: string) => {
  * "Admin", or "Viewer" for viewer@example.com with no name: the one name rule (lib/names, the
  * API's), as GET /v1/people names everyone for every role (qa-settings-5).
  */
-export const personName = (m: Pick<Member, 'email' | 'name'>) => displayName(m.email, m.name);
 
 function Group({
   title,
@@ -227,7 +226,7 @@ export function HandOverSelect({
       <option value="clear">Clear</option>
       {holders(people, subjectId, r.needs_role).map((p) => (
         <option key={p.id} value={p.id}>
-          {personName(p)}
+          {personLabel(p.email, p.name)}
         </option>
       ))}
     </select>
@@ -282,7 +281,7 @@ function HandOverRows({
           <option value="">Choose per row</option>
           {everyone.map((p) => (
             <option key={p.id} value={p.id}>
-              {personName(p)}
+              {personLabel(p.email, p.name)}
             </option>
           ))}
         </select>
@@ -370,7 +369,7 @@ export function RemoveDialog({
   return (
     <ConfirmDialog
       open={!!member}
-      title={member ? `Remove ${personName(member)}?` : ''}
+      title={member ? `Remove ${displayName(member.email, member.name)}?` : ''}
       subject={member ? `${member.email} · ${ROLE_WORD[member.role]}` : undefined}
       testId="remove-dialog"
       confirmLabel="Remove member"
@@ -452,7 +451,11 @@ export function RoleDialog({
   return (
     <ConfirmDialog
       open={!!member && !!role && !!impact}
-      title={member && role ? `Change ${personName(member)} to ${ROLE_WORD[role]}?` : ''}
+      title={
+        member && role
+          ? `Change ${displayName(member.email, member.name)} to ${ROLE_WORD[role]}?`
+          : ''
+      }
       subject={member ? `${member.email} · ${ROLE_WORD[member.role]}` : undefined}
       testId="role-dialog"
       confirmLabel="Change role"
@@ -476,7 +479,7 @@ export function RoleDialog({
             subjectId={member.id}
             choices={choices}
             setChoices={setChoices}
-            rowLabel={(r) => canNoLonger(personName(member), r)}
+            rowLabel={(r) => canNoLonger(displayName(member.email, member.name), r)}
             countInLabel
           />
         </>

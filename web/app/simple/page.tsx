@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { copyOf, setupOpen } from '@/app/home/_setup';
@@ -15,27 +14,27 @@ import {
   SkeletonRows,
   Top,
 } from '@/app/simple/_home/cards';
-import { Walk } from '@/app/simple/_home/walk';
+import { GtWaitingLine, useGtCheck } from '@/app/simple/_home/gt-flags';
 import { runStopsOf, StopCard } from '@/app/simple/_home/run-stops';
 import { LEAD } from '@/app/simple/_home/skeleton';
+import { Walk } from '@/app/simple/_home/walk';
 import { SimpleWelcome } from '@/app/simple/_home/welcome';
-import { GtWaitingLine, useGtCheck } from '@/app/simple/_home/gt-flags';
 import { MarkForItem, WithFeatureMarks } from '@/components/current-state/CurrentState';
-import { Icon } from '@/components/ds/Icon';
 import { Button } from '@/components/ds/Button';
-import { InfoTip } from '@/components/ds/InfoTip';
 import { Dialog } from '@/components/ds/Dialog';
+import { Icon } from '@/components/ds/Icon';
+import { InfoTip } from '@/components/ds/InfoTip';
 import { setToastPlace, toast } from '@/components/ds/Toast';
-import { LoadError } from '@/components/ui';
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
+import { usePhone } from '@/components/simple/FlowViews';
+import { meetingMoment } from '@/components/simple/FlowVisual';
+import { GoalNum, GoalOrderEdit } from '@/components/simple/GoalOrder';
 import {
   GoalPanel,
   SuggestionsButton,
   useGoalSuggestions,
   type GoalBrief,
 } from '@/components/simple/GoalSuggestions';
-import { usePhone } from '@/components/simple/FlowViews';
-import { GoalNum, GoalOrderEdit } from '@/components/simple/GoalOrder';
-import { meetingMoment } from '@/components/simple/FlowVisual';
 import {
   NewPrdButton,
   NewPrdSheet,
@@ -43,6 +42,11 @@ import {
   useCanStartPrd,
   useStartedPrds,
 } from '@/components/simple/NewPrd';
+import {
+  FeatureFoundContext,
+  OpenFeatureContext,
+  type OpenFeature,
+} from '@/components/simple/OpenFeature';
 import { PlanByMonth } from '@/components/simple/PlanByMonth';
 import {
   DecisionSheetHost,
@@ -50,23 +54,19 @@ import {
   showOutdated,
   useDecisionSheet,
 } from '@/components/simple/questions/DecisionSheet';
-import { Named } from './roadmap/_fields';
-import { FeaturePanel, itemFor, useItemChanged } from './roadmap/_panel';
-import {
-  FeatureFoundContext,
-  OpenFeatureContext,
-  type OpenFeature,
-} from '@/components/simple/OpenFeature';
-import { MsCard, MsProvider, MsToast, renameOf, useMilestones } from './roadmap/_milestones';
 import {
   QuestionRow,
   useQuestionActions,
   type Question,
 } from '@/components/simple/questions/Questions';
 import { SimplePage } from '@/components/simple/SimplePage';
+import { WAITING_KIND, WaitingRow } from '@/components/simple/WaitingItems';
+import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { calendarDay, formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
+import { shownTitle } from '@/lib/placeholders';
 import {
   beforeAfter,
   brokenLinks,
@@ -87,16 +87,18 @@ import {
   type FixOp,
   type GoalTile,
 } from '@/lib/simple-home';
-import { errorMessage, useQuery } from '@/lib/use-query';
-import { shownTitle } from '@/lib/placeholders';
-import { drawnOnHome, loadInbox, loadMyQuestions, waitingCount } from '@/lib/waiting';
 import {
   invalidateWaiting,
   loadWaiting,
   onWaitingChanged,
   waitingChanged,
 } from '@/lib/simple-waiting';
-import { WAITING_KIND, WaitingRow } from '@/components/simple/WaitingItems';
+import { errorMessage, useQuery } from '@/lib/use-query';
+import { drawnOnHome, loadInbox, loadMyQuestions, waitingCount } from '@/lib/waiting';
+
+import { Named } from './roadmap/_fields';
+import { MsCard, MsProvider, MsToast, renameOf, useMilestones } from './roadmap/_milestones';
+import { FeaturePanel, itemFor, useItemChanged } from './roadmap/_panel';
 
 type Change = Schemas['SimpleChangeOut'];
 type Decision = Schemas['DecisionOut'];
@@ -891,7 +893,12 @@ function SimpleHome() {
       testId="home-proposal"
       lead={<Avatar name={c.by_name} />}
       title={`${opWords(c.op)}: ${typeof c.target.goal_id === 'string' && typeof c.target.title === 'string' ? c.target.title : targetTitle(c)}${typeof c.after.title === 'string' && NEW_FLOW_OPS.has(c.op) ? ` · ${c.after.title}` : ''}`}
-      meta={`${c.by === myId ? 'You' : c.by_name} · ${formatInZone(c.at, zone, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${c.reason ? ` · ${c.reason}` : ''}`}
+      meta={
+        <>
+          {c.by === myId ? 'You' : <PersonLabel email={c.by_email} name={c.by_name} />}
+          {` · ${formatInZone(c.at, zone, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${c.reason ? ` · ${c.reason}` : ''}`}
+        </>
+      }
       change={NEW_FLOW_OPS.has(c.op) ? null : beforeAfter(c)}
       thumb={NEW_FLOW_OPS.has(c.op)}
       inlineActions
@@ -1867,11 +1874,11 @@ function SimpleHome() {
                                 <br />
                                 {next.attendees.length}{' '}
                                 {next.attendees.length === 1 ? 'attendee' : 'attendees'}
-                                {next.attendees.length > 0 &&
-                                  `: ${next.attendees
-                                    .slice(0, 4)
-                                    .map((a) => a.name)
-                                    .join(', ')}`}
+                                {next.attendees.length > 0 && (
+                                  <>
+                                    : <PersonList people={next.attendees.slice(0, 4)} />
+                                  </>
+                                )}
                                 {/* home-honest-loading: a review of roadmaps that are all in Trash says so. */}
                                 {next.reviews_in_trash === 'roadmap' && (
                                   <>

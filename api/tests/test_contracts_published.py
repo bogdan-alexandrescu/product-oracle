@@ -32,6 +32,8 @@ PUBLISHED = {
     "api-code-left-out-cases": lambda: _json("code_left_out_cases.json"),
     # #1913: the verbs a waiting change is asked by (the Inbox's table, web/app/inbox).
     "api-request-verbs": lambda: _request_verbs(),
+    # #1763: the one name rule's cases (members/names.py and web/lib/names.ts).
+    "api-person-name-cases": lambda: _json("person_name_cases.json"),
     "api-one-pager-contract": lambda: {
         "prd": (FIXTURES / "one_pager_contract.md").read_text(encoding="utf-8"),
         "contract": _json("one_pager_contract.json"),

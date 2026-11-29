@@ -26,7 +26,8 @@ Test cards (protects / fails_when / no_claim):
   no_claim=how the page shows them (web/e2e/run-note-codes.spec.ts).
 - test_runs_group_names_a_member_without_a_name: protects=#1763: a run stop decided by a
   member who set no name shows a name made from their email ("approver@example.com" reads
-  "Approver"), on the stop and on each step of its trail, never the email;
+  "Approver"), on the stop and on each step of its trail, with the email beside it
+  (``who_email``, #1763 Nov 25) and never in place of the name;
   fails_when=the Runs group names that member by their email; no_claim=how the page shows it
   (web/e2e/people-by-name.spec.ts).
 """
@@ -121,7 +122,13 @@ async def test_runs_group_names_a_member_without_a_name(client):
     (stop,) = r.json()["runs"][0]["stops"]
     assert stop["who"] == "Approver"
     assert [t["who"] for t in stop["trail"]] == ["Approver", "Approver"]
-    assert "approver@example.com" not in r.text
+    # #1763 (Nov 25): the email beside the name, on the stop and each step.
+    assert stop["who_email"] == "approver@example.com"
+    assert [t["who_email"] for t in stop["trail"]] == ["approver@example.com"] * 2
+    # The runs API itself does not grow the field (a run's own token reads it).
+    rid = r.json()["runs"][0]["run_id"]
+    d = await client.get(f"/v1/runs/{rid}/decisions", headers=w.ctx.as_("owner"))
+    assert d.status_code == 200 and "approver@example.com" not in d.text
 
 
 async def _runs_with_a_stop(w, n):

@@ -142,6 +142,8 @@ class SimpleItemMilestone(BaseModel):
 class SimpleOwnerRef(BaseModel):
     id: uuid.UUID
     name: str
+    # #1763: shown beside the name.
+    email: str | None = None
 
 
 class SimpleMilestoneTarget(BaseModel):
@@ -391,6 +393,8 @@ class SimpleRoadmapItem(BaseModel):
     before_override: dict[str, Any] | None = None
     can_decide: bool = False
     deciders: list[str] = []
+    # #1763: each decider's email, in the order of ``deciders``, shown beside the name.
+    decider_emails: list[str | None] = []
     reasons: list[str] = []
     open_decisions: list[SimpleOpenDecision] = []
     # S7 (oracle.simple.additions): a draft's likely duplicates (not kept both; at most 2,
@@ -918,6 +922,8 @@ class SimpleDecisionIn(BaseModel):
 class SimplePersonRef(BaseModel):
     id: uuid.UUID
     name: str
+    # #1763: shown beside the name where the read sends it (a meeting's presenter).
+    email: str | None = None
 
 
 class SimpleMeetingRef(BaseModel):
@@ -990,6 +996,8 @@ class SimpleChangeOut(BaseModel):
     status: ChangeStatus
     by: uuid.UUID
     by_name: str
+    # #1763: shown beside the name.
+    by_email: str | None = None
     at: dt.datetime
     decided_by: uuid.UUID | None
     decided_at: dt.datetime | None

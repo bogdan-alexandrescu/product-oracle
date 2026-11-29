@@ -44,7 +44,6 @@ import {
   STATE_KIND,
   STATE_LABEL,
   isCheckpoint,
-  personName,
   shortDate,
   type ClassFilter,
   type Decision,
@@ -185,14 +184,17 @@ function Decisions() {
   );
   const people = useMemo((): Person[] => {
     const names = new Map((namesQ.data ?? []).map((p) => [p.user_id, p.name]));
-    return (peopleQ.data ?? []).map((p) => ({ ...p, name: names.get(p.id) ?? personName(p) }));
+    return (peopleQ.data ?? []).map((p) => ({
+      ...p,
+      name: names.get(p.id) ?? displayName(p.email),
+    }));
   }, [peopleQ.data, namesQ.data]);
   const nameOf = (
     id: string | null | undefined,
     email: string | null | undefined,
   ): string | null => {
     const p = people.find((x) => x.id === id);
-    return p ? personName(p) : email ? displayName(email) : null;
+    return p ? displayName(p.email, p.name) : email ? displayName(email) : null;
   };
   const urlState = params.get('state') as StateFilter | null;
   const stateParam: StateFilter | null =

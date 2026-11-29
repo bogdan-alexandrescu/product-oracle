@@ -658,7 +658,10 @@ async def test_remind_per_role(client):
     view = await in_review(client, ctx)
     d = view["draft"]
     assert d["status"] == "submitted"
-    assert [p["name"] for p in d["waiting_on"]] == ["Ann Prover"]
+    # #1763: who it waits on reads with their email beside the name.
+    approver = ctx.users["approver"]
+    assert d["waiting_on"] == [{"id": str(approver.id), "name": "Ann Prover",
+                                "email": approver.email}]  # fmt: skip
     assert d["can_remind"] is True and d["reminded_at"] is None
     for who in ("approver", "commenter", "viewer"):
         seen = (await get(client, ctx, who))["draft"]

@@ -15,6 +15,7 @@ import {
   Sheet,
 } from '@/components/ds';
 import { usePhone } from '@/components/ds/page-info';
+import { PersonLabel } from '@/components/PersonLabel';
 import { INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText } from '@/lib/codes';
@@ -137,10 +138,10 @@ export type NameOf = (key: string) => string;
  */
 export type WhoOf = (by: string) => { name: string; email: string | null };
 
-/** A person's name, their email on hover. */
+/** A person as PersonLabel shows them (#1763): the name, the email beside it. */
 export function Who({ by, who }: { by: string; who: WhoOf }) {
   const p = who(by);
-  return <span title={p.email ?? undefined}>{p.name}</span>;
+  return <PersonLabel email={p.email} name={p.name} />;
 }
 
 /**

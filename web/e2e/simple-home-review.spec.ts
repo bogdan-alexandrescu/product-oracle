@@ -99,8 +99,8 @@ test('people by name; Start meeting stays in Simple and opens the start sheet', 
 }) => {
   await signIn(page, 'simple-home', ADMIN.email);
   const next = page.getByTestId('home-meeting-next');
-  await expect(next).toContainText('Avery Stone');
-  await expect(next).not.toContainText(/\badmin\b/);
+  // #1763: the name, then the email beside it.
+  await expect(next).toContainText('Avery Stone (admin@example.com)');
   // fix4 (qa-simple-home-27): days before the meeting, the start says it is early.
   const start = next.getByRole('link', { name: 'Start now' });
   await expect(start).toHaveAttribute('href', /^\/simple\/meetings\?start=[0-9a-f-]+$/);
