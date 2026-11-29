@@ -28,12 +28,32 @@ Base d6e51fc (prio-new-tag head). Commits: 9c034df fixture + red spec; fe7d89d t
   the same name. A PRD's own number is dropped (name alone) when another milestone of the same PRD holds it.
 - Goal buckets legend reads the code by the roadmap's (renamed) name (prio-milestone-one-read kept green).
 
-## Decision taken (by me, Jev split 0.50/0.47): held-number check scope
-- A roadmap-wide "another milestone holds this number" check stripped the plan's numbers in the default
-  simple-plan mock (its dated plan track milestones carry no roadmap_code, unlike the API, which codes every track
-  milestone; Beta and the goal targets hold M1-M8), changing the owner's picked legend and ~10 older specs. Narrowed
-  to the same PRD's milestones (the live clash). Follow-up: give the mock's track milestones roadmap codes as the API
-  does, then the check can go roadmap-wide.
+## Review round 2 (verdict NOT_YET, two majors): fixed
+- Major 1: `codeHeld` (web/lib/milestone-link.ts) is now roadmap-wide: a PRD's own number is dropped when ANY roadmap
+  milestone (goal milestones, goal targets, track milestones) holds it. Callers pass the read's track milestones:
+  milestone-codes.ts (Priorities), _fields.tsx milestoneShown (every page's panel), _lib.ts prdKeyDateName (Roadmap).
+  The panel and Priorities now drop the held number alike.
+- The reviewer's "give the mock's track milestones roadmap codes as the API does" rests on a premise that does not
+  hold: api/oracle/simple/roadmap_codes.py `assign` codes no dated PRD-plan track milestone
+  (`not (m.start_date and m.end_date)`), and web/lib/api/mock/roadmap-codes.ts does the same. So the mock already
+  equals the API, and the default plan's own "M1 Prove it" etc. (roadmap M1 is Beta, M2 Activation, M3 Reliability)
+  now read "Prove it", "Scale volume", "Open to all". 8 older specs expected the PRD's own number there; their
+  expectations now name the milestone without it, still exact (Jev: update_specs 0.92). Files: prio-line-once,
+  priorities-keydates, goal-buckets-editing, goal-buckets-tasks, qa3-simple-plan, simple-plan-charts,
+  simple-roadmap-gantt (panel slices).
+- Major 2: the scenario now also has (a) the Goal map: Zeta/Epsilon/Delta (the roadmap's goal milestones M25/M24/M23,
+  as the API folds them) holding F-01/F-07/F-13; (b) a PRD-only plan milestone M4 "Theta" (F-14 Plan limits, no
+  roadmap milestone) while the roadmap's M4 is Growth. The spec asserts the same code on the Priorities row, chip,
+  panel from Priorities, panel from the Roadmap, Home (M25, M24, M23), the Goal map chips and the panel from the Goal
+  map; the line picker's M3 Alpha / M16 Bravo / M17 Gamma; "one number names one milestone" and the WRONG pairs on
+  Priorities, Goal buckets, Roadmap, Home and the Goal map; Theta with no number on the row, chips and both panels.
+- Red: with the old (same-PRD) codeHeld the spec fails: panel "M4 Theta" from Priorities and from the Roadmap
+  (artifact red-before-fix.txt). The Goal map test passes on the old code too: the Goal map already read
+  roadmap_code (proven, not changed).
+- Follow-up for the owner (questions.json): the Roadmap Timeline's labels for the plan's dated milestones still read
+  the PRD's own "M1 · Prove it" (a separate code path, outside this finding); Priorities and the panel now read
+  "Prove it".
+- Minors not done (out of scope: majors only): one exported codeFor(); linkedCode name agreement; Bravo vs Beta.
 
 ## Proof
 - Mock scenario `milestone-one-number` (`web/lib/api/mock/milestone-one-number.ts`, invented names): the live shape.
@@ -47,6 +67,12 @@ Base d6e51fc (prio-new-tag head). Commits: 9c034df fixture + red spec; fe7d89d t
 - Unit: `web/lib/milestone-link.test.ts` (linked, same name, number in the name, no roadmap milestone, two PRDs).
 
 ## Gates
+- Round 2: tsc 0; full `npm run lint` exit 0; format:check ok; vitest milestone-link 10/10, _panel-words 5/5.
+  Playwright --retries=0, 2 workers, prebuilt mock: the 29 specs reading prio-milestone, card-milestone, plan-chip,
+  key dates or the line picker ran (357 tests); the 8 updated specs + ms-one-number 152 passed; simple-goal-map,
+  goal-map-code-once, home-milestone-labels 39 passed. Not run: prose guard (no visible words added), API suite
+  (no API change), whole mock suite (CI).
+- Round 1:
 - tsc 0; full `npm run lint` exit 0; format:check ok; vitest milestone-link 9/9.
 - Playwright --retries=0, 2 workers, prebuilt mock: all 47 specs that read milestone codes on Priorities, Roadmap,
   Home, panel (milestone-chip, prio-milestone, plan-chip, card-milestone, key dates, home-plan, line picker): every
