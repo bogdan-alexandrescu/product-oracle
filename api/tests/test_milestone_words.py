@@ -121,8 +121,11 @@ async def test_basis_is_written_with_its_own_roadmaps_codes(client):
         (code,) = [m["roadmap_code"] for m in read["goal_milestones"]
                    if m["name"] == "Prove it" and m["prd"]["id"] == str(prd_id)]  # fmt: skip
         want[title] = f"Placed inside {code} Prove it by"
-    # Beta (Oct 30) holds M1, so neither PRD's own "M1 Prove it" may say M1.
-    assert want["F-03"] == "Placed inside M2 Prove it by" and "M1" not in want["F-03 TWO"]
+    # Beta (Oct 30) holds M1, so neither PRD's own "M1 Prove it" may say M1. The two
+    # Prove its share dates and rank, so which one is M2 is the id's chance: only
+    # that they differ is fixed.
+    assert all(" M1 " not in w for w in want.values())
+    assert want["F-03"] != want["F-03 TWO"]
     proves = {t: {b[:28] for b in bs if "Prove it" in b} for t, bs in stored.items()}
     assert proves == {t: {w} for t, w in want.items()}
     listed = (
