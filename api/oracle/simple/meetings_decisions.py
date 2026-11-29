@@ -369,7 +369,7 @@ async def decided_refs(db: AsyncSession, ds: list[Decision]) -> dict[uuid.UUID, 
     its minutes' page, /simple/meetings/<id>) it was taken in, if any."""
     if not ds:
         return {}
-    from oracle.simple import meetings
+    from oracle.simple import drafts, meetings
 
     links = {
         row.decision_id: (row, m)
@@ -383,7 +383,12 @@ async def decided_refs(db: AsyncSession, ds: list[Decision]) -> dict[uuid.UUID, 
     }
     who_ids = {i for d in ds if (i := d.decided_by or d.approver_id)}
     names = await meetings._names(db, who_ids)
-    emails = await emails_of(db, who_ids)  # #1763: the email beside who decided
+    # #1763: the email beside who decided, from the members the read already holds.
+    emails = (
+        {u.id: u.email for u in await drafts.all_users(db) if u.id in who_ids}
+        if drafts.reading()
+        else await emails_of(db, who_ids)
+    )
     out: dict[uuid.UUID, SimpleDecidedRef] = {}
     for d in ds:
         row, m = links.get(d.id, (None, None))
