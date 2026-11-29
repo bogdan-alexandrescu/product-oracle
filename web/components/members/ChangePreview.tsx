@@ -451,7 +451,11 @@ export function RoleDialog({
   return (
     <ConfirmDialog
       open={!!member && !!role && !!impact}
-      title={member && role ? `Change ${displayName(member.email, member.name)} to ${ROLE_WORD[role]}?` : ''}
+      title={
+        member && role
+          ? `Change ${displayName(member.email, member.name)} to ${ROLE_WORD[role]}?`
+          : ''
+      }
       subject={member ? `${member.email} · ${ROLE_WORD[member.role]}` : undefined}
       testId="role-dialog"
       confirmLabel="Change role"

@@ -2415,7 +2415,11 @@ export function shiftPlan(
 function ownerOf(db: SimpleDb, s: SeedItem, me?: Who): Item['owner'] {
   const id = itemOwnerId(db, s.key);
   return id
-    ? { id, name: me?.names?.[id] ?? db.people?.[id] ?? 'Track owner', email: me?.emails?.[id] ?? null }
+    ? {
+        id,
+        name: me?.names?.[id] ?? db.people?.[id] ?? 'Track owner',
+        email: me?.emails?.[id] ?? null,
+      }
     : null;
 }
 

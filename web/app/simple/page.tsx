@@ -60,20 +60,13 @@ import {
   type Question,
 } from '@/components/simple/questions/Questions';
 import { SimplePage } from '@/components/simple/SimplePage';
-import { shownTitle } from '@/lib/placeholders';
-import { drawnOnHome, loadInbox, loadMyQuestions, waitingCount } from '@/lib/waiting';
-import {
-  invalidateWaiting,
-  loadWaiting,
-  onWaitingChanged,
-  waitingChanged,
-} from '@/lib/simple-waiting';
 import { WAITING_KIND, WaitingRow } from '@/components/simple/WaitingItems';
 import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { calendarDay, formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
 import { Link } from '@/lib/nav';
+import { shownTitle } from '@/lib/placeholders';
 import {
   beforeAfter,
   brokenLinks,
@@ -94,7 +87,14 @@ import {
   type FixOp,
   type GoalTile,
 } from '@/lib/simple-home';
+import {
+  invalidateWaiting,
+  loadWaiting,
+  onWaitingChanged,
+  waitingChanged,
+} from '@/lib/simple-waiting';
 import { errorMessage, useQuery } from '@/lib/use-query';
+import { drawnOnHome, loadInbox, loadMyQuestions, waitingCount } from '@/lib/waiting';
 
 import { Named } from './roadmap/_fields';
 import { MsCard, MsProvider, MsToast, renameOf, useMilestones } from './roadmap/_milestones';

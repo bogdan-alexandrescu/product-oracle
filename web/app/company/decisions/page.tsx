@@ -184,7 +184,10 @@ function Decisions() {
   );
   const people = useMemo((): Person[] => {
     const names = new Map((namesQ.data ?? []).map((p) => [p.user_id, p.name]));
-    return (peopleQ.data ?? []).map((p) => ({ ...p, name: names.get(p.id) ?? displayName(p.email) }));
+    return (peopleQ.data ?? []).map((p) => ({
+      ...p,
+      name: names.get(p.id) ?? displayName(p.email),
+    }));
   }, [peopleQ.data, namesQ.data]);
   const nameOf = (
     id: string | null | undefined,
