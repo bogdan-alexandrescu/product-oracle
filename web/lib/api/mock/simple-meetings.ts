@@ -362,7 +362,7 @@ function decidedRef(ctx: MeetingsCtx, db: MeetingsDb, d: Decision): Schemas['Sim
     id: d.id,
     number: d.number,
     title: d.title,
-    decided_by: d.approver_id ? ref(ctx, d.approver_id) : null,
+    decided_by: d.approver_id ? refWithEmail(ctx, d.approver_id) : null,
     decided_at: d.at,
     meeting: d.meeting_id ? { id: d.meeting_id, title: m?.title ?? 'Review meeting' } : null,
     minutes_url: d.meeting_id ? `/simple/meetings/${d.meeting_id}` : null,
