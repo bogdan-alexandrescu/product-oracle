@@ -78,9 +78,11 @@ for (const width of [1440, 1024]) {
       await expect(page.getByTestId('item-panel').getByTestId('card-dates')).toContainText(
         words(s1),
       );
-      await page.reload();
       // The panel wrote ?feature= to the address, so after a reload it reopens (the shareable
-      // link's rule); it covers the draft banner, so it is closed before Undo.
+      // link's rule); it covers the draft banner, so it is closed before Undo. #1936: the address
+      // is written just after the panel opens; a reload before it lands reloads the plain page.
+      await expect(page).toHaveURL(/[?&]feature=/);
+      await page.reload();
       const reopened = page.getByTestId('item-panel');
       await expect(reopened).toBeVisible();
       await reopened.getByRole('button', { name: 'Close' }).click();

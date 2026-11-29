@@ -55,24 +55,35 @@ export function KeyTips({ go }: { go: Key[] }) {
   useEffect(() => {
     if (phone) return;
     let timer = 0;
-    const over = (e: Event) => {
+    let hovered: Element | null = null;
+    // Placed when it shows, on the name still under the pointer.
+    const arm = (el: Element) => {
       window.clearTimeout(timer);
-      const t = e.target instanceof Element ? tipFor(e.target, go) : null;
-      if (!t) return setTip(null);
-      timer = window.setTimeout(() => setTip(t), 400);
+      if (!tipFor(el, go)) return setTip(null);
+      timer = window.setTimeout(() => setTip(el.matches(':hover') ? tipFor(el, go) : null), 400);
+    };
+    const over = (e: Event) => {
+      hovered = e.target instanceof Element ? e.target : null;
+      if (hovered) arm(hovered);
+      else out();
     };
     const out = () => {
       window.clearTimeout(timer);
       setTip(null);
     };
+    // #1936: a scroll (the Timeline opening on its milestone) hides the tip; a name still under the pointer gets it again.
+    const scrolled = () => {
+      out();
+      if (hovered?.isConnected && hovered.matches(':hover')) arm(hovered);
+    };
     document.addEventListener('mouseover', over);
     document.addEventListener('keydown', out);
-    document.addEventListener('scroll', out, true);
+    document.addEventListener('scroll', scrolled, true);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener('mouseover', over);
       document.removeEventListener('keydown', out);
-      document.removeEventListener('scroll', out, true);
+      document.removeEventListener('scroll', scrolled, true);
     };
   }, [phone, go]);
   if (phone || !tip) return null;
