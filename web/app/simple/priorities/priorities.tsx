@@ -29,7 +29,6 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { sendCardChanged, ITEM_CHANGED_EVENT } from '@/lib/api/simple-chat';
 import { calendarDay } from '@/lib/dates';
 import { useMe } from '@/lib/me';
-import { bareName } from '@/lib/milestone-link';
 import { ShowFilter } from '@/components/current-state/CurrentState';
 import { useSetParams } from '@/lib/use-set-params';
 import { topGoalSuggestions } from '@/lib/key-results';
@@ -76,7 +75,7 @@ import {
   usePriorityKeyResults,
   type PriorityKeyResults,
 } from './key-results';
-import { codedLine, useCodedMilestone } from './milestone-codes';
+import { bareName, codedLine, useCodedMilestone } from './milestone-codes';
 import { pinAt, placed } from './places';
 import { knownCode, TaskRow, useBucketTasks, type Task } from './task-edit';
 import { MsCard, MsProvider, MsToast, useMilestones } from '../roadmap/_milestones';

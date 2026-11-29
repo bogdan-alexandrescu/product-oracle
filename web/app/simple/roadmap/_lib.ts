@@ -874,7 +874,7 @@ export function lanes(data: Roadmap, by: Lane): Roadmap {
           order.set(key, [first.milestone, prd?.title ?? '']);
           put(
             key,
-            `${sliceWords(item!, first, planLinks(data))}${many && prd ? ` (${prd.title})` : ''}`,
+            `${sliceWords(item, first, planLinks(data))}${many && prd ? ` (${prd.title})` : ''}`,
             id,
           );
         } else if (tm) {

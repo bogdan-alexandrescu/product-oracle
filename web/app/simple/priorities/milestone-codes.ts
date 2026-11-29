@@ -2,6 +2,8 @@ import { api, type Schemas } from '@/lib/api/client';
 import { codeHeld, linkedCodes, oneCode, prdMilestoneCode } from '@/lib/milestone-link';
 import { useQuery } from '@/lib/use-query';
 
+export { bareName } from '@/lib/milestone-link';
+
 type Read = Schemas['SimpleRoadmapOut'];
 type By = NonNullable<Parameters<typeof codedMilestone>[2]>;
 

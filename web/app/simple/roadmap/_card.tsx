@@ -1,6 +1,5 @@
 'use client';
 
-import { sliceWords } from '@/lib/milestone-code';
 import { Link } from '@/lib/nav';
 import {
   createContext,
@@ -33,6 +32,7 @@ import { askThread, itemTalkPage, sendCardChanged, type ChatCard } from '@/lib/a
 import { DecidedWho } from '@/components/simple/DecidedWho';
 import { FeatureComments } from '@/components/simple/FeatureComments';
 import { useMe } from '@/lib/me';
+import { sliceWords } from '@/lib/milestone-code';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { errorMessage } from '@/lib/use-query';
 
