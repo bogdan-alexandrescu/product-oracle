@@ -1054,7 +1054,11 @@ export function FloatingCard({
   // The card takes the focus once, as it opens (it is keyed by item), never scrolling the page:
   // the clicked row stays where it was. onClose is new on each render of the page, so focusing
   // with it would take the focus back from a field (the row's name) each time the page redraws.
+  // #1936: never from a field the person opened before it mounted (the add row's next title).
   useEffect(() => {
+    const at = document.activeElement;
+    if (at?.matches('input, textarea, [contenteditable="true"]') && !ref.current?.contains(at))
+      return;
     ref.current?.focus({ preventScroll: true });
   }, []);
   const beside = talk && !phone;
