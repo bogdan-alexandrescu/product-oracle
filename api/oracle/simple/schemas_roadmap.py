@@ -142,6 +142,8 @@ class SimpleItemMilestone(BaseModel):
 class SimpleOwnerRef(BaseModel):
     id: uuid.UUID
     name: str
+    # #1763: shown beside the name.
+    email: str | None = None
 
 
 class SimpleMilestoneTarget(BaseModel):

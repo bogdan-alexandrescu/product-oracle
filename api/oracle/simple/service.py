@@ -128,6 +128,8 @@ class Entry:
     owner_role: str | None = None
     # S4: the track owner's name (or e-mail) when enabled.
     owner_name: str | None = None
+    # #1763: the owner's email, shown beside the name.
+    owner_email: str | None = None
     # The heading of the PRD section the item was imported from (the walk: "F-06 Loop
     # and blast-radius guards" in the card's reasons).
     prd_heading: str | None = None
@@ -476,6 +478,7 @@ async def load(
     tracks: dict[uuid.UUID, ProductTrack] = {}
     owner_roles: dict[uuid.UUID, str] = {}
     owner_names: dict[uuid.UUID, str] = {}
+    owner_emails: dict[uuid.UUID, str] = {}
     # roadmap-speed: the tracks and members the rest of the read reads too, once.
     if light:
         owned = (
@@ -496,10 +499,11 @@ async def load(
         if role is not None:
             owner_roles[t.id] = role
             owner_names[t.id] = display_name(email or "", name)
+            owner_emails[t.id] = email
     # chat-actions: an item's own owner (set_owner) is named over its track's.
     people = (
         {
-            u.id: (u.role, display_name(u.email, u.name))
+            u.id: (u.role, display_name(u.email, u.name), u.email)
             for u in await drafts.all_users(db)
             if u.disabled_at is None
         }
@@ -654,6 +658,9 @@ async def load(
                 owner_name=people[row.owner_id][1]
                 if row.owner_id in people
                 else (owner_names.get(track.id) if track is not None else None),
+                owner_email=people[row.owner_id][2]
+                if row.owner_id in people
+                else (owner_emails.get(track.id) if track is not None else None),
                 owner_id=row.owner_id
                 if row.owner_id in people
                 else (track.owner_id if track is not None else None),
@@ -1543,7 +1550,7 @@ def item_out(
         depends_on=list(e.depends_on),
         needed_by=list(e.needed_by),
         flags=flags_out(e, lambda d: can_decide(principal, d, deciders)),
-        owner=_built(SimpleOwnerRef, id=e.owner_id, name=e.owner_name)
+        owner=_built(SimpleOwnerRef, id=e.owner_id, name=e.owner_name, email=e.owner_email)
         if e.owner_id is not None and e.owner_name
         else None,
         own_owner_id=str(row.owner_id) if row.owner_id else None,

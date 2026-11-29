@@ -43981,6 +43981,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
         };
         /**
          * SimplePartRef
