@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { copyOf, setupOpen } from '@/app/home/_setup';
@@ -15,28 +14,27 @@ import {
   SkeletonRows,
   Top,
 } from '@/app/simple/_home/cards';
-import { Walk } from '@/app/simple/_home/walk';
+import { GtWaitingLine, useGtCheck } from '@/app/simple/_home/gt-flags';
 import { runStopsOf, StopCard } from '@/app/simple/_home/run-stops';
 import { LEAD } from '@/app/simple/_home/skeleton';
+import { Walk } from '@/app/simple/_home/walk';
 import { SimpleWelcome } from '@/app/simple/_home/welcome';
-import { GtWaitingLine, useGtCheck } from '@/app/simple/_home/gt-flags';
-import { PersonList } from '@/components/PersonLabel';
 import { MarkForItem, WithFeatureMarks } from '@/components/current-state/CurrentState';
-import { Icon } from '@/components/ds/Icon';
 import { Button } from '@/components/ds/Button';
-import { InfoTip } from '@/components/ds/InfoTip';
 import { Dialog } from '@/components/ds/Dialog';
+import { Icon } from '@/components/ds/Icon';
+import { InfoTip } from '@/components/ds/InfoTip';
 import { setToastPlace, toast } from '@/components/ds/Toast';
-import { LoadError } from '@/components/ui';
+import { PersonList } from '@/components/PersonLabel';
+import { usePhone } from '@/components/simple/FlowViews';
+import { meetingMoment } from '@/components/simple/FlowVisual';
+import { GoalNum, GoalOrderEdit } from '@/components/simple/GoalOrder';
 import {
   GoalPanel,
   SuggestionsButton,
   useGoalSuggestions,
   type GoalBrief,
 } from '@/components/simple/GoalSuggestions';
-import { usePhone } from '@/components/simple/FlowViews';
-import { GoalNum, GoalOrderEdit } from '@/components/simple/GoalOrder';
-import { meetingMoment } from '@/components/simple/FlowVisual';
 import {
   NewPrdButton,
   NewPrdSheet,
@@ -44,6 +42,11 @@ import {
   useCanStartPrd,
   useStartedPrds,
 } from '@/components/simple/NewPrd';
+import {
+  FeatureFoundContext,
+  OpenFeatureContext,
+  type OpenFeature,
+} from '@/components/simple/OpenFeature';
 import { PlanByMonth } from '@/components/simple/PlanByMonth';
 import {
   DecisionSheetHost,
@@ -51,23 +54,26 @@ import {
   showOutdated,
   useDecisionSheet,
 } from '@/components/simple/questions/DecisionSheet';
-import { Named } from './roadmap/_fields';
-import { FeaturePanel, itemFor, useItemChanged } from './roadmap/_panel';
-import {
-  FeatureFoundContext,
-  OpenFeatureContext,
-  type OpenFeature,
-} from '@/components/simple/OpenFeature';
-import { MsCard, MsProvider, MsToast, renameOf, useMilestones } from './roadmap/_milestones';
 import {
   QuestionRow,
   useQuestionActions,
   type Question,
 } from '@/components/simple/questions/Questions';
 import { SimplePage } from '@/components/simple/SimplePage';
+import { shownTitle } from '@/lib/placeholders';
+import { drawnOnHome, loadInbox, loadMyQuestions, waitingCount } from '@/lib/waiting';
+import {
+  invalidateWaiting,
+  loadWaiting,
+  onWaitingChanged,
+  waitingChanged,
+} from '@/lib/simple-waiting';
+import { WAITING_KIND, WaitingRow } from '@/components/simple/WaitingItems';
+import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { calendarDay, formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import {
   beforeAfter,
   brokenLinks,
@@ -89,15 +95,10 @@ import {
   type GoalTile,
 } from '@/lib/simple-home';
 import { errorMessage, useQuery } from '@/lib/use-query';
-import { shownTitle } from '@/lib/placeholders';
-import { drawnOnHome, loadInbox, loadMyQuestions, waitingCount } from '@/lib/waiting';
-import {
-  invalidateWaiting,
-  loadWaiting,
-  onWaitingChanged,
-  waitingChanged,
-} from '@/lib/simple-waiting';
-import { WAITING_KIND, WaitingRow } from '@/components/simple/WaitingItems';
+
+import { Named } from './roadmap/_fields';
+import { MsCard, MsProvider, MsToast, renameOf, useMilestones } from './roadmap/_milestones';
+import { FeaturePanel, itemFor, useItemChanged } from './roadmap/_panel';
 
 type Change = Schemas['SimpleChangeOut'];
 type Decision = Schemas['DecisionOut'];

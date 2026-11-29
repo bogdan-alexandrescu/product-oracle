@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, usePathname, useSearchParams } from '@/lib/nav';
 import {
   createContext,
   Fragment,
@@ -14,10 +13,10 @@ import {
   type ReactNode,
 } from 'react';
 
-import { PersonLabel, PersonList } from '@/components/PersonLabel';
 import { Icon } from '@/components/ds/Icon';
 import { InfoTip } from '@/components/ds/InfoTip';
 import { setToastPlace, toast } from '@/components/ds/Toast';
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
 import {
   FeatureFoundContext,
   OpenFeatureContext,
@@ -30,7 +29,6 @@ import {
   SheetHandle,
   useDecisionSheet,
 } from '@/components/simple/questions/DecisionSheet';
-import { FeaturePanel, itemFor, useItemChanged } from '../roadmap/_panel';
 import {
   QuestionRow,
   useQuestionActions,
@@ -38,16 +36,18 @@ import {
   type Question,
 } from '@/components/simple/questions/Questions';
 import { SimpleEmpty, SimplePage } from '@/components/simple/SimplePage';
+import { foldWaiting, useWaitingList, WaitingRow } from '@/components/simple/WaitingItems';
 import { ErrorNote, LoadError, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { calendarDay, useCompanyZone } from '@/lib/dates';
 import { zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, usePathname, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
-import { foldWaiting, useWaitingList, WaitingRow } from '@/components/simple/WaitingItems';
 
 import { DeliveryLine, emailWords, slackWords } from '../meetings/_delivery';
 import { DecidedItem, LINK, momentWords } from '../meetings/_flow';
+import { FeaturePanel, itemFor, useItemChanged } from '../roadmap/_panel';
 
 import { RunNote, WaitingSkeleton } from './_run-note';
 

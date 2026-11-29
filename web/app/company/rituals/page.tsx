@@ -1,8 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { PersonLabel } from '@/components/PersonLabel';
-import { Link, useSearchParams } from '@/lib/nav';
 import { Suspense, useState } from 'react';
 
 import {
@@ -21,15 +19,17 @@ import {
   confirmInPage,
 } from '@/components/ds';
 import { PHONE, usePhone } from '@/components/ds/page-info';
+import { PersonLabel } from '@/components/PersonLabel';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { useCompanyZone } from '@/lib/dates';
 import { formatMoney, zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CompanyHeader } from '../_nav';
-import { RitualInspector } from './_components/RitualInspector';
+
 import {
   estimateText,
   latestPreRead,
@@ -45,6 +45,7 @@ import {
   type Ritual,
   type SummarySettings,
 } from './_components/lib';
+import { RitualInspector } from './_components/RitualInspector';
 
 function RitualsPage() {
   return (

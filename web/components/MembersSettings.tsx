@@ -1,22 +1,9 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 
-import { ActedCell, SETTLING, Unavailable, useActed } from '@/components/account/acted';
-import { AccessRequests } from '@/components/members/AccessRequests';
-import { RemoveDialog, RoleDialog } from '@/components/members/ChangePreview';
-import { displayName } from '@/lib/names';
-import { MemberInspector } from '@/components/members/MemberInspector';
-import {
-  loadRevokeFailures,
-  RevokeBadge,
-  RevokeFailuresSection,
-  type RevokeFailure,
-} from '@/components/members/RevokeFailures';
-import { ADD_DOMAIN_EVENT, SignInRules } from '@/components/members/SignInRules';
-import { FindPerson, matches, NoMatch, PeopleReadOnly } from '@/components/members/PeopleReadOnly';
 import { Field, INPUT, SELECT, TEXTAREA } from '@/app/settings/_components/fields';
+import { ActedCell, SETTLING, Unavailable, useActed } from '@/components/account/acted';
 import {
   Avatar,
   Button,
@@ -36,11 +23,24 @@ import {
   ViewOnly,
   type Column,
 } from '@/components/ds';
+import { AccessRequests } from '@/components/members/AccessRequests';
+import { RemoveDialog, RoleDialog } from '@/components/members/ChangePreview';
+import { MemberInspector } from '@/components/members/MemberInspector';
+import { FindPerson, matches, NoMatch, PeopleReadOnly } from '@/components/members/PeopleReadOnly';
+import {
+  loadRevokeFailures,
+  RevokeBadge,
+  RevokeFailuresSection,
+  type RevokeFailure,
+} from '@/components/members/RevokeFailures';
+import { ADD_DOMAIN_EVENT, SignInRules } from '@/components/members/SignInRules';
 import { LoadError } from '@/components/ui';
 import { api, unwrap, type Invite, type Member } from '@/lib/api/client';
 import { hasRole, membersApi, type HandOver, type Impact } from '@/lib/api/members-types';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { useMe, type Role } from '@/lib/me';
+import { displayName } from '@/lib/names';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 const ROLES: { role: Role; label: string; can: string }[] = [
@@ -1023,7 +1023,11 @@ function OwnerView({ selfId, manage = true }: { selfId: string | null; manage?: 
       cell: (m) => (
         <span className="flex min-w-0 items-start gap-2.5">
           <span className="flex-none">
-            <Avatar name={displayName(m.email, m.name)} size={28} tone={m.id === selfId ? 'me' : 'default'} />
+            <Avatar
+              name={displayName(m.email, m.name)}
+              size={28}
+              tone={m.id === selfId ? 'me' : 'default'}
+            />
           </span>
           <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
             {/* A5: the name in bold (the one name rule, as everyone's People list), the email under it;

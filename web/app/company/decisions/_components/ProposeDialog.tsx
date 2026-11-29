@@ -9,20 +9,15 @@ import {
   type SetStateAction,
 } from 'react';
 
-import { PersonLabel, PersonList } from '@/components/PersonLabel';
-import { displayName, personLabel } from '@/lib/names';
 import { Button, useFocusTrap } from '@/components/ds';
+import { PersonLabel } from '@/components/PersonLabel';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { hasRole } from '@/lib/me';
+import { personLabel } from '@/lib/names';
 import { errorMessage } from '@/lib/use-query';
 
-import {
-  optionKey,
-  type Decision,
-  type DecisionOption,
-  type Person,
-} from './lib';
+import { optionKey, type Decision, type DecisionOption, type Person } from './lib';
 import { LinksPicker, type Links } from './LinksPicker';
 
 /** An option as typed; `key` keeps an existing option's key (and so its evidence and recommendation). */

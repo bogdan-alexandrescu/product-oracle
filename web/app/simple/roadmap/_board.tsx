@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from 'react';
 
-import { PersonLabel } from '@/components/PersonLabel';
 import { InfoTip } from '@/components/ds';
+import { PersonLabel } from '@/components/PersonLabel';
 import { CommentCount } from '@/components/simple/FeatureComments';
 import { LINK_KINDS } from '@/lib/roadmap-links';
 

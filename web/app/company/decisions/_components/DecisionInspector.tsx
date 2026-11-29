@@ -1,8 +1,5 @@
 'use client';
 
-import { PersonLabel, PersonList } from '@/components/PersonLabel';
-import { displayName, personLabel } from '@/lib/names';
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
 import {
@@ -13,9 +10,12 @@ import {
   InspectorSection,
   LinkButton,
 } from '@/components/ds';
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { hasRole, useMe } from '@/lib/me';
+import { displayName, personLabel } from '@/lib/names';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import {
@@ -343,24 +343,28 @@ export function DecisionInspector({
         <InspectorRow value={label(d.approver_id, d.approver_email) ?? '—'}>Approver</InspectorRow>
         <InspectorRow value={driver}>Driver</InspectorRow>
         {d.contributor_ids.length > 0 && (
-          <InspectorRow value={
+          <InspectorRow
+            value={
               <PersonList
                 people={d.contributor_ids.map(
                   (i) => people.find((x) => x.id === i) ?? { name: 'a member' },
                 )}
               />
-            }>
+            }
+          >
             Contributors
           </InspectorRow>
         )}
         {d.informed_ids.length > 0 && (
-          <InspectorRow value={
+          <InspectorRow
+            value={
               <PersonList
                 people={d.informed_ids.map(
                   (i) => people.find((x) => x.id === i) ?? { name: 'a member' },
                 )}
               />
-            }>
+            }
+          >
             Informed
           </InspectorRow>
         )}

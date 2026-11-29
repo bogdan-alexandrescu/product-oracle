@@ -5,10 +5,10 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
-import { PersonLabel } from '@/components/PersonLabel';
 import { Button, toast } from '@/components/ds';
 import { Icon } from '@/components/ds/Icon';
 import { InfoTip } from '@/components/ds/InfoTip';
+import { PersonLabel } from '@/components/PersonLabel';
 import { Named, NOT_IN_GT, NotInGt } from '@/components/simple/FeatureName';
 import { LoadError, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';

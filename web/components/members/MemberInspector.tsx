@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { Fragment, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 import { Field, INPUT } from '@/app/settings/_components/fields';
@@ -14,7 +13,6 @@ import {
   Notice,
 } from '@/components/ds';
 import { HandOverSelect } from '@/components/members/ChangePreview';
-import { displayName, personLabel } from '@/lib/names';
 import { MemberApprovals } from '@/components/members/MemberApprovals';
 import type { Member } from '@/lib/api/client';
 import {
@@ -24,6 +22,8 @@ import {
   type Responsibility,
 } from '@/lib/api/members-types';
 import { formatDate, formatDateTime } from '@/lib/format';
+import { displayName, personLabel } from '@/lib/names';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 const ROLE_WORD = {
@@ -324,7 +324,8 @@ export function MemberInspector({
       {holdsNothing ? (
         <InspectorSection label={removed ? 'Still assigned' : 'Holds'} testId="member-holds">
           <p data-testid="member-holds-nothing" className="text-base text-text2">
-            {displayName(member.email, member.name)} holds nothing: no approvals and no responsibilities.
+            {displayName(member.email, member.name)} holds nothing: no approvals and no
+            responsibilities.
           </p>
         </InspectorSection>
       ) : (

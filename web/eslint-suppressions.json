@@ -233,9 +233,6 @@
     "@typescript-eslint/no-misused-promises": {
       "count": 1
     },
-    "import-x/order": {
-      "count": 2
-    },
     "max-lines": {
       "count": 1
     },
@@ -437,9 +434,6 @@
     "@typescript-eslint/no-misused-promises": {
       "count": 3
     },
-    "import-x/order": {
-      "count": 2
-    },
     "max-lines": {
       "count": 1
     },
@@ -450,9 +444,6 @@
   "app/company/rituals/page.tsx": {
     "@typescript-eslint/no-misused-promises": {
       "count": 2
-    },
-    "import-x/order": {
-      "count": 5
     },
     "max-lines": {
       "count": 1
@@ -1939,9 +1930,6 @@
     "design-system/no-raw-button": {
       "count": 9
     },
-    "import-x/order": {
-      "count": 11
-    },
     "max-lines": {
       "count": 1
     }
@@ -2097,9 +2085,6 @@
     },
     "design-system/no-raw-button": {
       "count": 21
-    },
-    "import-x/order": {
-      "count": 29
     },
     "max-lines": {
       "count": 1
@@ -2685,9 +2670,6 @@
     "design-system/no-raw-button": {
       "count": 4
     },
-    "import-x/order": {
-      "count": 9
-    },
     "max-lines": {
       "count": 1
     },
@@ -3253,9 +3235,6 @@
     },
     "design-system/no-raw-button": {
       "count": 1
-    },
-    "import-x/order": {
-      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
