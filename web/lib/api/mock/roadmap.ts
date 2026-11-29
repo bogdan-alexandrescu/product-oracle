@@ -203,6 +203,9 @@ export const PLAN_TWO_ROADMAPS_SCENARIO = 'plan-two-roadmaps';
 export const REPORT_OFF_TRACK_SCENARIO = 'report-off-track';
 /** qa5-plan-at-risk review: "alignment-report" with no First release track milestone; the Plan's Now items name it. */
 export const REPORT_ITEM_MILESTONE_SCENARIO = 'report-item-milestone';
+/** #1960 round 6: First release stored with a number of its own ("M1 First release"), as a PRD's import keeps it; the
+ * Simple roadmap read lists it by its id with its roadmap code (another milestone is M1). */
+export const PLAN_OWN_NUMBER_SCENARIO = 'plan-own-number';
 /** tracks-goal: GET /v1/tracks with the Plan's track holding a second PRD (Annual billing) and a third track with none. */
 export const TRACK_PRDS_SCENARIO = 'track-prds';
 
@@ -558,7 +561,7 @@ export function seedRoadmap(
       db.milestones.push({
         id: mockUuid(),
         track_id: track.id,
-        name: 'First release',
+        name: scenario === PLAN_OWN_NUMBER_SCENARIO ? 'M1 First release' : 'First release',
         horizon: 'now',
         target_date: firstDated ? firstDated.supports_date : null,
         basis_ids: firstDated ? [firstDated.id] : [],

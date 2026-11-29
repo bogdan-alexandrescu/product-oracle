@@ -308,6 +308,9 @@ interface SimpleDb {
   record_dates?: Record<string, string>;
   /** home-milestones-current: track milestone records that were dropped (record names). */
   record_dropped?: string[];
+  /** #1960 round 6 ("plan-own-number"): the Plan's own track milestones (GET /v1/tracks), read here by the same ids
+   * as the API's one roadmap read gives them (server.ts sets them before each read). */
+  plan_milestones?: { id: string; track: string; name: string; date: string }[];
   /** approved-roadmap-to-simple: roadmaps Simple knows besides ROADMAPS (slug -> its title,
    * PRD, track key and track title), known while their items are the roadmap's. */
   extra_roadmaps?: Record<
@@ -3425,6 +3428,17 @@ function roadmapRead(
         ...UNDATED,
       };
     }),
+    // #1960 round 6: the Plan's track milestones, as stored ("M1 First release"), by their own ids.
+    ...(db.plan_milestones ?? []).map((m) => ({
+      id: m.id,
+      track_id: stableUuid(`simple-track/${m.track}`),
+      name: m.name,
+      date: m.date,
+      horizon: 'now' as const,
+      status: 'planned' as const,
+      item_ids: [],
+      ...UNDATED,
+    })),
     // approved-roadmap-to-simple: each shown roadmap's applied version's milestones.
     ...slugs.flatMap((slug) => appliedMilestones(db, slug)),
     // The plan's dated milestones (M1-M3), each naming the items with a slice in it.
