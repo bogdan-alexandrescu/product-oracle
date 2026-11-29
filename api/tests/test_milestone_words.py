@@ -78,3 +78,58 @@ async def test_roadmap_and_inbox_read_the_basis_by_the_rule(client):
     inbox = (await client.get("/v1/inbox", headers=ctx.as_("owner"))).json()
     (row,) = inbox["simple_date_suggestions"]
     assert row["basis"].startswith("Placed inside M2 Prove it by the PRD's order")
+
+
+async def test_basis_is_written_with_its_own_roadmaps_codes(client):
+    """#1960 round 5: the generator writes the basis with the codes of the item's own roadmap,
+    so the stored row, GET /v1/simple/roadmap/date-suggestions and the Inbox all read it; on the
+    roadmap where "Beta" (Oct 30) holds M1 the PRD's "M1 Prove it" reads M2, on the other
+    roadmap it keeps M1. fails_when: the stored basis says "M1 Prove it" on the first roadmap,
+    or the Inbox reads one roadmap's codes for the other's item."""
+    from sqlalchemy import select
+
+    from oracle.docs.models import Document
+    from oracle.roadmap.models import ProductTrack, RoadmapItem
+    from oracle.simple.models import RoadmapDateSuggestion
+    from tests.test_simple_plan_api import FIXTURE, version
+
+    ctx = await make_ctx()
+    ids = await seed(ctx, items=("f-03",))
+    async with tenant_session(ctx.tenant_id) as s:
+        prd = Document(slug="guided-setup-two", title="Guided setup two", kind="prd",
+                       status="approved", visibility="company")  # fmt: skip
+        rm = Document(slug="setup-roadmap-two", title="Setup roadmap two", kind="roadmap",
+                      status="approved", visibility="company")  # fmt: skip
+        s.add_all([prd, rm])
+        await s.flush()
+        pv = await version(s, prd, 1, FIXTURE)
+        rv = await version(s, rm, 1, "# Setup roadmap two\n")
+        track = ProductTrack(prd_document_id=prd.id, started_version_id=pv.id,
+                             current_version_id=pv.id, roadmap_document_id=rm.id,
+                             title="Guided setup two")  # fmt: skip
+        s.add(track)
+        await s.flush()
+        s.add(RoadmapItem(roadmap_document_id=rm.id, roadmap_version_id=rv.id, item_key="f-03",
+                          prd_document_id=prd.id, prd_version_id=pv.id, prd_section_key="f-03",
+                          title="F-03 TWO", horizon="now", position=0, track_id=track.id))  # fmt: skip
+        s.add(TrackMilestone(track_id=track.id, name="M1 Prove it", item_keys=["f-03"]))
+        s.add(TrackMilestone(track_id=ids["track"], name="Beta", target_date=date(2026, 10, 30),
+                             basis_ids=[uuid.uuid4()], item_keys=[]))  # fmt: skip
+        await s.flush()
+        await suggestions.regenerate(s)
+        await s.commit()
+        stored: dict[str, set[str]] = {}
+        titles = {i.id: i.title for i in await s.scalars(select(RoadmapItem))}
+        for r in await s.scalars(select(RoadmapDateSuggestion)):
+            stored.setdefault(titles[r.item_id], set()).add(r.basis)
+    want = {"F-03": "Placed inside M2 Prove it by", "F-03 TWO": "Placed inside M1 Prove it by"}
+    proves = {t: {b[:28] for b in bs if "Prove it" in b} for t, bs in stored.items()}
+    assert proves == {t: {w} for t, w in want.items()}
+    listed = (
+        await client.get("/v1/simple/roadmap/date-suggestions", headers=ctx.as_("owner"))
+    ).json()
+    assert {x["basis"] for x in listed} == set().union(*stored.values())
+    inbox = (await client.get("/v1/inbox", headers=ctx.as_("owner"))).json()
+    rows = inbox["simple_date_suggestions"]
+    assert {r["item_title"] for r in rows} == set(want)
+    assert all(r["basis"] in stored[r["item_title"]] for r in rows)
