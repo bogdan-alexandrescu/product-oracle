@@ -53,3 +53,15 @@ async def test_each_attendee_carries_their_email_beside_the_name(client):
     )
     async with tenant_session(w.ctx.tenant_id) as s:
         assert (await s.get(User, who.id)).name is None
+
+
+async def test_an_upcoming_reviews_attendees_carry_their_email(client):
+    """#1763 (Nov 25): Home's next meeting and the Meetings list's upcoming rows name each
+    attendee with their email beside the name."""
+    from tests.test_simple_meetings_walk import ritual
+
+    w = await world()
+    ritual_id, _ = await ritual(w, owner="owner")
+    body = (await client.get(MEETINGS, headers=w.ctx.as_("viewer"))).json()
+    row = next(x for x in body["upcoming"] if x["ritual_id"] == ritual_id)
+    assert [a["email"] for a in row["attendees"]] == [w.ctx.users["owner"].email]
