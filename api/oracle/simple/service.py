@@ -126,9 +126,8 @@ class Entry:
     cut_dependents: list["Entry"] = field(default_factory=list)
     # The track owner's role now (None: no owner, or a disabled one): D-a.
     owner_role: str | None = None
-    # S4: the track owner's name (or e-mail) when enabled.
+    # S4: the track owner's name (or e-mail) when enabled; #1763: and their email beside it.
     owner_name: str | None = None
-    # #1763: the owner's email, shown beside the name.
     owner_email: str | None = None
     # The heading of the PRD section the item was imported from (the walk: "F-06 Loop
     # and blast-radius guards" in the card's reasons).
@@ -477,8 +476,7 @@ async def load(
         rows.sort(key=lambda r: (r.position, r.item_key))
     tracks: dict[uuid.UUID, ProductTrack] = {}
     owner_roles: dict[uuid.UUID, str] = {}
-    owner_names: dict[uuid.UUID, str] = {}
-    owner_emails: dict[uuid.UUID, str] = {}
+    owner_names: dict[uuid.UUID, tuple[uuid.UUID | None, str | None, str | None]] = {}
     # roadmap-speed: the tracks and members the rest of the read reads too, once.
     if light:
         owned = (
@@ -496,10 +494,9 @@ async def load(
         ]
     for t, role, name, email in owned:
         tracks[t.id] = t
+        owner_names[t.id] = (t.owner_id, display_name(email or "", name) or None, email)
         if role is not None:
             owner_roles[t.id] = role
-            owner_names[t.id] = display_name(email or "", name)
-            owner_emails[t.id] = email
     # chat-actions: an item's own owner (set_owner) is named over its track's.
     people = (
         {
@@ -632,6 +629,8 @@ async def load(
             cands, windows, effort.get(row.id), suggested, row.picked_quarter
         )
         milestone = _milestone(row, track, track_ms)
+        who = (row.owner_id, *people[row.owner_id][1:]) if row.owner_id in people else None
+        who = who or (owner_names[track.id] if track is not None else (None, None, None))
         entries.append(
             Entry(
                 row=row,
@@ -655,15 +654,9 @@ async def load(
                 suggestion=suggestions.get(row.id),
                 suggestion_span=spans.get(row.id),
                 owner_role=owner_roles.get(track.id) if track is not None else None,
-                owner_name=people[row.owner_id][1]
-                if row.owner_id in people
-                else (owner_names.get(track.id) if track is not None else None),
-                owner_email=people[row.owner_id][2]
-                if row.owner_id in people
-                else (owner_emails.get(track.id) if track is not None else None),
-                owner_id=row.owner_id
-                if row.owner_id in people
-                else (track.owner_id if track is not None else None),
+                owner_name=who[1],
+                owner_email=who[2],
+                owner_id=who[0],
             )
         )
     if not light:

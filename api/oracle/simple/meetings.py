@@ -572,9 +572,8 @@ async def briefs(db: AsyncSession, ms: list[SimpleMeeting]) -> list[SimpleMeetin
             )
         ).all()
     ) if ms else {}  # fmt: skip
-    people = {i for m in ms for i in [m.presenter_id, *m.attendee_ids]}
-    names = await _names(db, people)
-    emails = await emails_of(db, people)
+    names = await _names(db, {i for m in ms for i in [m.presenter_id, *m.attendee_ids]})
+    emails = await emails_of(db, set(names))
     # read-speed: every meeting's PRD's decider, reviewers and owners in two reads.
     whos = await prd_whos(db, list(docs.values()))
     out = []
@@ -955,9 +954,7 @@ async def _upcoming(
                 continue
             fresh = edited[rid] is None or at is None or at >= edited[rid]
             held[rid] = [i for i in ids or [] if i not in (absent or [])] if fresh else []
-    missing = {i for ids in held.values() for i in ids} - set(names)
-    if missing:
-        names.update(await _names(db, missing))
+    names.update(await _names(db, {i for ids in held.values() for i in ids} - set(names)))
     # A ritual whose documents are all in Trash reviews nothing live (Home says so).
     trashed: dict[str, bool] = {}
     for kind in {REVIEWS[r.kind] for _, r in rows if r.kind in REVIEWS}:
@@ -966,10 +963,7 @@ async def _upcoming(
     deleted: dict[str, datetime | None] = {}
     for kind in {REVIEWS[r.kind] for _, r in rows if r.kind in REVIEWS}:
         deleted[kind] = await trash_service.deleted_for_good(db, kind)
-    # #1763: each attendee's email beside the name.
-    emails = await emails_of(
-        db, {i for _, r in rows for i in [r.owner_id, *(r.attendee_ids or []), *held.get(r.id, [])]}
-    )
+    emails = await emails_of(db, set(names))  # #1763: beside each attendee's name
     out = []
     for o, r in rows:
         due = o.due_at if o is not None else r.next_due_at
