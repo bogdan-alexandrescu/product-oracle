@@ -42,7 +42,7 @@ from oracle.auth.models import User
 from oracle.authz import has_role
 from oracle.decisions.models import Decision, DecisionReview
 from oracle.discussions.models import Discussion, DiscussionMessage, DiscussionParticipant
-from oracle.members.names import display_name
+from oracle.members.names import display_name, emails_of
 from oracle.roadmap.models import RoadmapItem
 from oracle.simple import (
     agenda,
@@ -232,6 +232,7 @@ async def rules_out(db: AsyncSession, principal: Any, rules: Any) -> ChatRulesOu
     ended_by = getattr(rules, "ended_by", None) if rules.ended and not by_itself else None
     ids = {rules.presenter_id, *(rules.change_people or []), *([ended_by] if ended_by else [])}
     names = await _names(db, ids)
+    emails = await emails_of(db, [ended_by]) if ended_by else {}  # #1763: beside who ended it
     me = _me(principal)
     bar = meeting_bar(principal, rules)
     return ChatRulesOut(
@@ -243,8 +244,8 @@ async def rules_out(db: AsyncSession, principal: Any, rules: Any) -> ChatRulesOu
         is_presenter=me == rules.presenter_id, may_apply=bar is None,
         ask_only=not has_role(principal.role, "commenter"), ended=bool(rules.ended),
         ended_at=getattr(rules, "ended_at", None) if rules.ended else None,
-        ended_by=SimplePersonRef(id=ended_by, name=names.get(ended_by, "someone"))
-        if ended_by else None,
+        ended_by=SimplePersonRef(id=ended_by, name=names.get(ended_by, "someone"),
+                                 email=emails.get(ended_by)) if ended_by else None,
         ended_by_itself=bool(rules.ended) and by_itself,
     )  # fmt: skip
 
