@@ -339,7 +339,8 @@ async def test_the_minutes_name_whom_a_working_draft_waits_on(client):
     m = await ended(client, w)
     [wait] = [x for x in m["minutes"]["waits"] if "working draft" in x["what"]]
     decider = w.ctx.users["decider"]
-    assert wait["on"] == [{"id": str(decider.id), "name": decider.name or decider.email}]
+    name = decider.name or decider.email
+    assert wait["on"] == [{"id": str(decider.id), "name": name, "email": None}]
 
 
 def test_the_sent_minutes_say_when_the_meeting_was_in_words():
