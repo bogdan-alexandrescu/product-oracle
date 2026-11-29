@@ -8,7 +8,8 @@ import { MOCK_SCENARIO_KEY, stableUuid } from './ids';
  * M16 Bravo (Feb 5) and M17 Gamma (Feb 12), whose PRD-own codes are M1, M2, M3; three undated track ones, M23 Delta,
  * M24 Epsilon, M25 Zeta, holding the plan's features. The PRD's plan has its own M1, M2, M3 named as Zeta, Epsilon
  * (written longer, starting with a bracket) and Delta (written longer): the same milestones as M25, M24, M23, not M3,
- * M16, M17. Each plan row's milestone carries the PRD's own number ("M1 · Zeta").
+ * M16, M17. Each plan row's milestone carries the PRD's own number ("M1 · Zeta"). On the Goal map, a goal's milestones
+ * Zeta, Epsilon, Delta (the roadmap's goal milestones of the same codes, as the API folds them) hold one feature each.
  */
 export const MILESTONE_ONE_NUMBER_SCENARIO = 'milestone-one-number';
 
@@ -37,6 +38,55 @@ const DAY_WORDS: Record<string, string> = {
 const PRD_SLUG = 'guided-setup';
 /** The goal targets' roadmap codes that the scenario's codes take (M3): moved past the others, never repeated. */
 const FREE: Record<string, string> = { M3: 'M9' };
+
+/** The Goal map's milestones of the plan (the roadmap's goal milestones of their codes) and the feature each holds. */
+const MAP: { key: string; name: string; code: string; item: string; title: string }[] = [
+  { key: 'zeta', name: 'Zeta', code: 'M25', item: 'setup-checklist', title: 'Setup checklist' },
+  { key: 'epsilon', name: 'Epsilon', code: 'M24', item: 'plan-f-07', title: 'Bulk import' },
+  { key: 'delta', name: 'Delta', code: 'M23', item: 'plan-f-13', title: 'Public signup' },
+];
+const mapMsId = (key: string) => stableUuid(`goal-map/one-number-${key}`);
+const itemId = (key: string) => stableUuid(`simple-item/${key}`);
+/** The Goal map's first goal (sign-ups), whose milestones the plan's join. */
+const MAP_GOAL = stableUuid('goal-map/signups');
+
+/** The Goal map of the scenario: the seeded map plus the plan's three milestones, one plan feature in each. */
+export function oneNumberGoalMap<
+  M extends {
+    milestones: { id: string; goal: string; name: string; depends: string[] }[];
+    features: {
+      id: string;
+      name: string;
+      milestones: string[];
+      links: { milestone: string }[];
+    }[];
+  },
+>(map: M, scenario: string | null): M {
+  if (scenario !== MILESTONE_ONE_NUMBER_SCENARIO) return map;
+  const base = map.milestones.find((m) => m.goal === MAP_GOAL) ?? map.milestones[0];
+  const feature = map.features[0];
+  if (!base || !feature) return map;
+  return {
+    ...map,
+    milestones: [
+      ...map.milestones,
+      ...MAP.map((x) => ({ ...base, id: mapMsId(x.key), name: x.name, depends: [] })),
+    ],
+    features: [
+      ...map.features,
+      ...MAP.map((x) => ({
+        ...feature,
+        id: itemId(x.item),
+        name: x.title,
+        milestones: [mapMsId(x.key)],
+        links: feature.links.slice(0, 1).map((l) => ({ ...l, milestone: mapMsId(x.key) })),
+      })),
+    ],
+  };
+}
+
+/** A PRD-only milestone: the plan's own M4 "Theta", which no roadmap milestone is (the roadmap's M4 is another one). */
+const LONE = { code: 'M4', name: 'Theta', title: 'Plan limits', feature: 'F-14' };
 
 const rowWords = (code: string) => {
   const p = PLAN[code];
@@ -84,6 +134,24 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
       can_change: false,
       can_propose: false,
     })),
+    ...MAP.map((x) => ({
+      id: mapMsId(x.key),
+      roadmap_id: roadmap.id,
+      track_id: null,
+      goal_id: MAP_GOAL,
+      code: '',
+      roadmap_code: x.code,
+      name: x.name,
+      date: null,
+      item_ids: [itemId(x.item)],
+      gates: [],
+      counts_when: '',
+      progress: 'not_started' as const,
+      prd: null,
+      goal_target: false,
+      can_change: false,
+      can_propose: false,
+    })),
   ] as typeof out.goal_milestones;
   const kds = (out.key_dates ?? []).filter((k) => k.prd?.slug === PRD_SLUG);
   const key_dates = [
@@ -94,18 +162,37 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
       date,
     })),
   ];
+  const lone = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === LONE.title);
+  const free = <T extends { item_ids: string[] }>(m: T): T =>
+    lone && m.item_ids.includes(lone.id)
+      ? { ...m, item_ids: m.item_ids.filter((x) => x !== lone.id) }
+      : m;
   const items = out.items.map((i) =>
-    i.prd?.slug === PRD_SLUG
+    i === lone
       ? {
           ...i,
-          slices: i.slices.map((s) => ({
-            ...s,
-            milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
-          })),
+          milestone: null,
+          slices: i.slices
+            .slice(0, 1)
+            .map((s) => ({ ...s, milestone: LONE.code, milestone_name: LONE.name })),
         }
-      : i,
+      : i.prd?.slug === PRD_SLUG
+        ? {
+            ...i,
+            slices: i.slices.map((s) => ({
+              ...s,
+              milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
+            })),
+          }
+        : i,
   );
-  return { ...out, milestones, goal_milestones, key_dates, items };
+  return {
+    ...out,
+    milestones: milestones.map(free),
+    goal_milestones: goal_milestones?.map(free),
+    key_dates,
+    items,
+  };
 }
 
 export function oneNumberPriorities(
@@ -128,16 +215,21 @@ export function oneNumberPriorities(
       })),
     ],
     rows: out.rows.map((r) => {
+      if (r.own_key === LONE.feature) return { ...r, milestone: `${LONE.code} · ${LONE.name}` };
       const code = r.own_key ? first.get(r.own_key) : undefined;
       return code && PLAN[code] ? { ...r, milestone: rowWords(code) } : r;
     }),
     plan: {
       ...plan,
-      milestones: plan.milestones.map((m) => ({ ...m, name: PLAN[m.code]?.name ?? m.name })),
-      slices: plan.slices.map((s) => ({
-        ...s,
-        milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
-      })),
+      milestones: [
+        ...plan.milestones.map((m) => ({ ...m, name: PLAN[m.code]?.name ?? m.name })),
+        ...plan.milestones.slice(-1).map((m) => ({ ...m, code: LONE.code, name: LONE.name })),
+      ],
+      slices: plan.slices.map((s) =>
+        s.feature_code === LONE.feature
+          ? { ...s, milestone: LONE.code, milestone_name: LONE.name }
+          : { ...s, milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name },
+      ),
     },
   };
 }

@@ -9,7 +9,8 @@ import { expect, test, type Page } from './test';
  * M16 Bravo, M17 Gamma (the PRD numbers them M1, M2, M3); the PRD's plan has its own M1 Zeta, M2 "(Epsilon ...)",
  * M3 "(Delta ...)", which are the roadmap's track milestones M25 Zeta, M24 Epsilon, M23 Delta (the features sit in
  * them). fails_when = a page pairs a plan milestone's name with the number of the PRD key date in its position
- * ("M3 Zeta", "M16 (Epsilon ..."), shows the PRD's own number ("M1 Zeta"), or labels Gamma "M3 · Gamma".
+ * ("M3 Zeta", "M16 (Epsilon ..."), shows the PRD's own number ("M1 Zeta"), or labels Gamma "M3 · Gamma"; or a page
+ * names two milestones by one number. The Goal map's plan milestones are the roadmap's goal milestones of the same codes.
  */
 
 const FEATURES = [
@@ -17,8 +18,22 @@ const FEATURES = [
   { key: 'plan-f-07', code: 'F-07', title: 'Bulk import', want: 'M24', name: '(Epsilon' },
   { key: 'plan-f-13', code: 'F-13', title: 'Public signup', want: 'M23', name: '(Delta' },
 ];
+/** A feature of the plan's own M4 "Theta", which no roadmap milestone is: its name, never a number (M4 is Growth's). */
+const LONE = { key: 'plan-f-14', title: 'Plan limits' };
+const NUMBERED_THETA = /\bM\d+ (· )?Theta/;
 /** A plan milestone's name beside a number not its own. */
 const WRONG = /\bM(1|2|3|16|17) (· )?(Zeta|\(Epsilon|\(Delta)/;
+
+/** A plan milestone's name without its bracket ("Epsilon"). */
+const bare = (f: { name: string }) => f.name.replace('(', '');
+
+/** Every "M<n> <name>" a page shows: one number names one milestone (its name's first word). */
+function oneNamePerNumber(words: string, where: string) {
+  const named = new Map<string, Set<string>>();
+  for (const m of words.matchAll(/\bM(\d{1,2})\b(?: ·)? \(?([A-Z][\w-]*)/g))
+    named.set(m[1], (named.get(m[1]) ?? new Set()).add(m[2]));
+  for (const [code, names] of named) expect([...names], `${where}: M${code}`).toHaveLength(1);
+}
 
 async function setUp(page: Page) {
   await page.setViewportSize({ width: 1512, height: 900 });
@@ -48,12 +63,20 @@ test('Priorities rows, their panel and the Goal buckets chips read each mileston
   expect(words).not.toMatch(WRONG);
 
   // One number names one milestone on the page.
-  const named = new Map<string, Set<string>>();
-  for (const w of words.split(' | ')) {
-    const m = /^(M\d+) (.*)$/.exec(w.trim());
-    if (m) named.set(m[1], (named.get(m[1]) ?? new Set()).add(m[2].split(' (')[0]));
-  }
-  for (const [code, names] of named) expect([...names], code).toHaveLength(1);
+  oneNamePerNumber(words, 'Priorities rows');
+  // The line picker reads the PRD's key dates by their roadmap codes.
+  const options = await page
+    .getByTestId('line-picker')
+    .getByLabel('Line', { exact: true })
+    .locator('option')
+    .allTextContents();
+  for (const kd of [
+    'M3 Alpha · Jan 15, 2027',
+    'M16 Bravo · Feb 5, 2027',
+    'M17 Gamma · Feb 12, 2027',
+  ])
+    expect(options.join(' | ')).toContain(kd);
+  expect(options.join(' | ')).not.toMatch(/\bM[12] (· )?(Alpha|Bravo)|\bM3 (· )?Gamma/);
 
   // The panel opened from a ranked row.
   for (const f of FEATURES) {
@@ -63,6 +86,16 @@ test('Priorities rows, their panel and the Goal buckets chips read each mileston
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('floating-card')).toHaveCount(0);
   }
+
+  // A PRD-only milestone: its name alone, on the row and in its panel.
+  const lone = page.getByTestId('prio-row').filter({ hasText: LONE.title }).first();
+  await expect(lone.getByTestId('prio-milestone')).toContainText('Theta');
+  await expect(lone.getByTestId('prio-milestone')).not.toContainText(NUMBERED_THETA);
+  await lone.getByTestId('prio-title').first().click();
+  await expect(panelMilestone(page)).toContainText('Theta');
+  await expect(panelMilestone(page)).not.toContainText(NUMBERED_THETA);
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('floating-card')).toHaveCount(0);
 
   await page.getByRole('tab', { name: 'Goal buckets' }).click();
   for (const f of FEATURES) {
@@ -74,6 +107,8 @@ test('Priorities rows, their panel and the Goal buckets chips read each mileston
   }
   const chipWords = (await page.getByTestId('plan-chip').allInnerTexts()).join(' | ');
   expect(chipWords).not.toMatch(WRONG);
+  expect(chipWords).not.toMatch(NUMBERED_THETA);
+  oneNamePerNumber(chipWords, 'Goal buckets chips');
 });
 
 test('the Roadmap panel, its PRD key dates and Home read the same codes', async ({ page }) => {
@@ -85,6 +120,10 @@ test('the Roadmap panel, its PRD key dates and Home read the same codes', async 
     await expect(panelMilestone(page)).not.toContainText(WRONG);
     await page.keyboard.press('Escape');
   }
+  await openRoadmapItem(page, LONE.key);
+  await expect(panelMilestone(page)).toContainText('Theta');
+  await expect(panelMilestone(page)).not.toContainText(NUMBERED_THETA);
+  await page.keyboard.press('Escape');
   // Gamma is the roadmap's M17: its key date never reads the PRD's own M3, which is Alpha's code.
   const marks = page.getByTestId('timeline-key-date');
   await expect(marks.filter({ hasText: 'Alpha' }).first()).toBeAttached();
@@ -92,10 +131,32 @@ test('the Roadmap panel, its PRD key dates and Home read the same codes', async 
   expect(names).toEqual(expect.arrayContaining(['M3 · Alpha', 'M16 · Bravo', 'M17 · Gamma']));
   expect(names.join(' | ')).not.toMatch(/\bM3 · Gamma\b|\bM[12] · (Alpha|Bravo)\b/);
 
+  const roadmapWords = await page.locator('main').innerText();
+  expect(roadmapWords).not.toMatch(WRONG);
+  oneNamePerNumber(roadmapWords, 'Roadmap');
+
   await page.goto('/simple');
   const plan = page.getByTestId('home-plan');
   await expect(plan).toContainText('Zeta');
   const home = await plan.innerText();
-  expect(home).toMatch(/M25 (· )?Zeta/);
+  for (const f of FEATURES) expect(home).toMatch(new RegExp(`\\b${f.want} (· )?\\(?${bare(f)}`));
   expect(home).not.toMatch(WRONG);
+  oneNamePerNumber(await page.locator('main').innerText(), 'Home');
+});
+
+test('the Goal map reads the same codes, and its panel too', async ({ page }) => {
+  await setUp(page);
+  await page.goto('/simple/goals');
+  await expect(page.getByTestId('gm-grid')).toBeVisible();
+  for (const f of FEATURES) {
+    const chip = page.getByTestId('gm-chip').filter({ hasText: f.title }).first();
+    await expect(chip.getByTestId('gm-chip-ms')).toHaveText(`${f.want} ${bare(f)}`);
+    await chip.getByTestId('gm-chip-name').click();
+    await expect(panelMilestone(page)).toContainText(`${f.want} ${f.name}`);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('floating-card')).toHaveCount(0);
+  }
+  const words = await page.locator('main').innerText();
+  expect(words).not.toMatch(WRONG);
+  oneNamePerNumber(words, 'Goal map');
 });
