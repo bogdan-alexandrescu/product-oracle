@@ -25,6 +25,13 @@ def display_name(email: str, name: str | None = None) -> str:
     return " ".join(w[:1].upper() + w[1:] for w in words)
 
 
+def deciders_of(people: dict, ids) -> dict:
+    """An item read's deciders (#1763): their names and, in the same order, their emails;
+    ``people`` maps a member's id to (name, email)."""
+    who = [people[i] for i in ids if i in people]
+    return {"deciders": [n for n, _ in who], "decider_emails": [m for _, m in who]}
+
+
 async def emails_of(db, ids) -> dict:
     """Each member of ``ids`` by their email, in one read, to show beside the name (#1763);
     the read is the caller's tenant session, so only the company's own members."""

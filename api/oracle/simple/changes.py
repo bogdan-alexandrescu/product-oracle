@@ -582,8 +582,7 @@ def current_route(
 
 
 async def _names(db: AsyncSession, ids: set[uuid.UUID]) -> dict[uuid.UUID, str]:
-    ids = {i for i in ids if i is not None}
-    return await names_of(db, ids)
+    return await names_of(db, {i for i in ids if i is not None})
 
 
 def _touched(c: SimpleChange) -> set[str]:
@@ -2203,17 +2202,14 @@ def _target(c: SimpleChange, v: _View) -> dict:
     return {**c.target, "name": name_of(d)}
 
 
-def _out(
-    c: SimpleChange, v: _View, names: dict[uuid.UUID, str], emails: dict | None = None
-) -> SimpleChangeOut:
+def _out(c: SimpleChange, v: _View, names: dict, emails: dict | None = None) -> SimpleChangeOut:
     asked = v.meeting(c)
     target = _target(c, v)
     return SimpleChangeOut(
         id=c.id, session_id=c.session_id, document_id=c.document_id, op=c.op,  # type: ignore[arg-type]
-        draft_ids=list(c.draft_ids or []),
+        draft_ids=list(c.draft_ids or []), by_email=(emails or {}).get(c.by),  # #1763
         target=target, before=c.before, after=c.after, status=c.status,  # type: ignore[arg-type]
-        by=c.by, by_name=names.get(c.by, "someone"), by_email=(emails or {}).get(c.by), at=c.at,
-        decided_by=c.decided_by,
+        by=c.by, by_name=names.get(c.by, "someone"), at=c.at, decided_by=c.decided_by,
         decided_at=c.decided_at, reason=c.reason, decision_reason=c.decision_reason,
         routed_to=v.route(c), undoes_id=c.undoes_id, undone=c.id in v.undone,
         can_decide=c.status == "proposed" and v.may_decide(c), can_undo=v.can_undo(c),
