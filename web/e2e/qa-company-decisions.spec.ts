@@ -192,16 +192,17 @@ test("people are named: the approver menu and the inspector's People read names"
   await login(page);
   await page.goto('/company/decisions?state=all');
   await row(page, CAPS).click();
-  await expect(peopleRow(page, 'Approver')).toContainText('Priya Raman');
-  await expect(peopleRow(page, 'Approver')).not.toContainText('@');
-  await expect(peopleRow(page, 'Contributors')).toContainText('Theo Brandt');
-  await expect(peopleRow(page, 'Contributors')).not.toContainText('@');
+  // #1763: the name, then the email beside it.
+  await expect(peopleRow(page, 'Approver')).toContainText('Priya Raman (approver@example.com)');
+  await expect(peopleRow(page, 'Contributors')).toContainText(
+    'Theo Brandt (commenter@example.com)',
+  );
 
   await page.getByRole('button', { name: 'Propose decision' }).click();
   const dialog = page.getByRole('dialog', { name: 'Propose decision' });
   await expect(
     dialog.getByLabel('Approver', { exact: true }).locator('option', { hasText: APPROVER }),
-  ).toHaveText(`Priya Raman · ${APPROVER}`);
+  ).toHaveText(`Priya Raman (${APPROVER})`);
   await expect(dialog.getByRole('group', { name: 'Contributors' })).toContainText('Theo Brandt');
 });
 
@@ -303,6 +304,8 @@ test('people are named: a cleared name reads by the email, not the old name', as
 
   await page.goto('/company/decisions?state=all');
   await row(page, CAPS).click();
-  await expect(peopleRow(page, 'Approver')).toHaveText(/^Approver\s*Approver$/);
+  await expect(peopleRow(page, 'Approver')).toHaveText(
+    /^Approver\s*Approver \(approver@example\.com\)$/,
+  );
   await expect(peopleRow(page, 'Approver')).not.toContainText('Priya Raman');
 });
