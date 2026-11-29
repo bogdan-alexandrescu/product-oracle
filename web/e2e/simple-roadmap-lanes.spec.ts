@@ -230,13 +230,13 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(slice(page, 'F-05b')).toHaveAttribute('data-milestone', 'M2');
       await expect(bar(page, 'plan-f-05')).toHaveAttribute(
         'aria-label',
-        /F-05a in M1 Prove it, F-05b in M2 Scale volume/,
+        /F-05a in Prove it, F-05b in M2 Scale volume/,
       );
       const a = (await slice(page, 'F-05a').locator('rect[data-slice-body]').boundingBox())!;
       const b = (await slice(page, 'F-05b').locator('rect[data-slice-body]').boundingBox())!;
       expect(Math.abs(a.y - b.y)).toBeLessThan(1);
       await expect(slice(page, 'F-05a').locator('title')).toHaveText(
-        /^Team invites, part 1 of 2 · M1 Prove it/,
+        /^Team invites, part 1 of 2 · Prove it/,
       );
       await expect(slice(page, 'F-05b').locator('title')).toHaveText(
         /^Team invites, part 2 of 2 · M2 Scale volume/,
@@ -257,8 +257,8 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.getByTestId('today-pill')).toHaveText('Today');
       const m1 = page
         .getByTestId('milestone-end')
-        .filter({ has: page.getByTestId('milestone-end-label').getByText(/^M1 ends/) });
-      await expect(m1.getByTestId('milestone-end-label')).toHaveText('M1 ends Nov 27');
+        .filter({ has: page.getByTestId('milestone-end-label').getByText(/^Prove it ends/) });
+      await expect(m1.getByTestId('milestone-end-label')).toHaveText('Prove it ends Nov 27');
       await expect(m1.getByTestId('milestone-end-line')).toHaveAttribute('stroke-dasharray', /\d/);
       await expect(
         page.getByTestId('milestone-end-label').filter({ hasText: /^M2 ends/ }),
@@ -284,7 +284,7 @@ for (const scheme of ['light', 'dark'] as const) {
       const ends = page.getByTestId('milestone-end');
       await expect(ends).toHaveCount(3);
       await expect(ends.getByTestId('milestone-end-label')).toHaveText([
-        'M1 ends Nov 27',
+        'Prove it ends Nov 27',
         'M2 ends Dec 25',
         /^M3 ends Feb 12/,
       ]);
@@ -347,16 +347,16 @@ for (const scheme of ['light', 'dark'] as const) {
       ]);
       await page.getByTestId('group-milestone').click();
       await expect(page.getByTestId('group-milestone')).toHaveAttribute('aria-pressed', 'true');
-      for (const t of ['M1 Prove it', 'M2 Scale volume', 'M3 Open to all'])
+      for (const t of ['Prove it', 'M2 Scale volume', 'M3 Open to all'])
         await expect(group(page, t)).toHaveCount(1);
       await expect(group(page, 'PM-owned')).toHaveCount(0);
-      await expect.poll(() => groupOf(page, 'F-05 Team invites')).toBe('M1 Prove it');
+      await expect.poll(() => groupOf(page, 'F-05 Team invites')).toBe('Prove it');
       await expect(slice(page, 'F-05b')).toBeAttached();
       for (const g of ['milestone', 'track', 'prd'] as const) {
         await page.getByTestId(`group-${g}`).click();
         await expect(page.getByTestId(`group-${g}`)).toHaveAttribute('aria-pressed', 'true');
         const title =
-          g === 'track' ? 'Guided setup track' : g === 'prd' ? 'Guided setup' : 'M1 Prove it';
+          g === 'track' ? 'Guided setup track' : g === 'prd' ? 'Guided setup' : 'Prove it';
         await expect(group(page, title)).toHaveCount(1);
         await expect(group(page, 'Activation')).toHaveCount(0);
         await expect
@@ -385,7 +385,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.getByTestId('group-milestone')).toHaveAttribute('aria-pressed', 'true');
       // (Team invites counts once, under M1, its first slice.)
       for (const [t, n] of [
-        ['M1 Prove it', '6 items'],
+        ['Prove it', '6 items'],
         ['M2 Scale volume', '6 items'],
         ['M3 Open to all', '8 items'],
       ])
@@ -458,7 +458,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await format(page, 'gantt');
       await page.getByTestId('group-milestone').click();
       await expect(page.getByTestId('group-milestone')).toHaveAttribute('aria-pressed', 'true');
-      for (const t of ['M1 Prove it', 'M2 Scale volume', 'M3 Open to all'])
+      for (const t of ['Prove it', 'M2 Scale volume', 'M3 Open to all'])
         await expect(group(page, t)).toHaveCount(1);
       await expect(group(page, 'PM-owned')).toHaveCount(0);
     });

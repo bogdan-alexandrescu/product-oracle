@@ -132,7 +132,17 @@ export function sliceWords(
   sep = ' ',
 ): string {
   const one = new Set(item.slices.map((x) => x.milestone)).size === 1;
-  const linked = one ? oneCode(linkedCodes(item, links.goals, links.tracks)) : null;
+  // #1960: the code its item's link gives only when that milestone is this one by name (its first word: "Epsilon" and
+  // "(Epsilon per agent ...)"), never another's number beside it ("M1 Prove it" for the roadmap's M1 Beta).
+  const word = (n: string) => bareName(n).replace(/^\(/, '').split(/\s/)[0].toLowerCase();
+  const code = one ? oneCode(linkedCodes(item, links.goals, links.tracks)) : null;
+  const linked =
+    code &&
+    [...links.goals, ...links.tracks].some(
+      (m) => m.roadmap_code === code && word(m.name) === word(slice.milestone_name),
+    )
+      ? code
+      : null;
   return planWords(
     { name: slice.milestone_name, code: slice.milestone },
     { ...links, prd: item.prd, linked },

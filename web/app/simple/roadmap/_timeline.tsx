@@ -54,7 +54,7 @@ import {
   type Lifted,
   milestonePrd,
   ms,
-  planLinks,
+  planMsLinks,
   planMilestones,
   planPrds,
   currentMilestone,
@@ -726,7 +726,7 @@ export const Chart = memo(function Chart({
     ];
     for (const m of planMilestones(data)) {
       const prd = many ? milestonePrd(data, m) : null;
-      const code = `${planFlag(m, planLinks(data))}${prd ? ` ${prd.title}` : ''}`;
+      const code = `${planFlag(m, planMsLinks(data, m))}${prd ? ` ${prd.title}` : ''}`;
       list.push({
         key: `end-${m.id}`,
         kind: 'end',
@@ -825,7 +825,7 @@ export const Chart = memo(function Chart({
     const el = box.current;
     if (!el || !onOffscreen) return;
     const ends = planMilestones(data).map((m) => ({
-      code: planFlag(m, planLinks(data)),
+      code: planFlag(m, planMsLinks(data, m)),
       x: sc.x(m.end_date!) + sc.px,
     }));
     const tell = () =>
@@ -1443,7 +1443,7 @@ export const Chart = memo(function Chart({
               const code = codeOf(m.name);
               // Two or more planned PRDs: each end names its PRD ("M1 Prove it (Usage alerts)").
               const prd = planPrds(data).size > 1 ? milestonePrd(data, m) : null;
-              const words = `${planWords(m, planLinks(data))}${prd ? ` (${prd.title})` : ''} ends ${shortDay(m.end_date!)}`;
+              const words = `${planWords(m, planMsLinks(data, m))}${prd ? ` (${prd.title})` : ''} ends ${shortDay(m.end_date!)}`;
               const by = baseline(mk?.row ?? 0);
               const cy = by - 4;
               return (

@@ -31,7 +31,7 @@ import {
   type Lifted,
   milestonePrd,
   ms,
-  planLinks,
+  planMsLinks,
   planMilestones,
   planPrds,
   quarters,
@@ -807,7 +807,7 @@ function useMarks(data: Roadmap, sc: Scale, width: number, compact: boolean, fon
     for (const m of planMilestones(data)) {
       const prd = many ? milestonePrd(data, m) : null;
       // #1960: a plan milestone's flag reads its roadmap code, else its name where its own number is another's.
-      const code = `${planFlag(m, planLinks(data))}${prd ? ` ${prd.title}` : ''}`;
+      const code = `${planFlag(m, planMsLinks(data, m))}${prd ? ` ${prd.title}` : ''}`;
       list.push({
         key: `end-${m.id}`,
         kind: 'end',
@@ -872,7 +872,7 @@ function Marks({
         const code = m.name.split(/[\s·]/)[0];
         const prd = many ? milestonePrd(data, m) : null;
         const x = clampX(sc.x(m.end_date!) + sc.px);
-        const name = `${planWords(m, planLinks(data))}${prd ? ` (${prd.title})` : ''} ends ${dm(m.end_date!)}`;
+        const name = `${planWords(m, planMsLinks(data, m))}${prd ? ` (${prd.title})` : ''} ends ${dm(m.end_date!)}`;
         const cy = rowY(mk?.row ?? 0);
         const after = mk?.side === 'after';
         const tw = mk ? mk.w - 23 : 0;

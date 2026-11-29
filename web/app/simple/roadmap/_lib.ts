@@ -782,13 +782,22 @@ export function planPrds(data: Roadmap): Map<string, string> {
 
 /** A dated milestone's PRD: the PRD of the planned items it names, else of its track's (null: none). */
 export function milestonePrd(data: Roadmap, m: Milestone): { slug: string; title: string } | null {
-  const ids = new Set(m.item_ids);
-  const planned = data.items.filter((i) => i.slices.length && i.prd);
-  const prd = (
-    planned.find((i) => ids.has(i.id)) ?? planned.find((i) => i.track?.id === m.track_id)
-  )?.prd;
+  const prd = planItemPrd(data, m);
   return prd ? { slug: prd.slug, title: prd.title } : null;
 }
+
+const planItemPrd = (data: Roadmap, m: Milestone) => {
+  const ids = new Set(m.item_ids);
+  const planned = data.items.filter((i) => i.slices.length && i.prd);
+  return (planned.find((i) => ids.has(i.id)) ?? planned.find((i) => i.track?.id === m.track_id))
+    ?.prd;
+};
+
+/** #1960: a plan milestone's links (planLinks) with its PRD, so its flag reads the code its PRD's milestone holds. */
+export const planMsLinks = (data: Roadmap, m: Milestone) => ({
+  ...planLinks(data),
+  prd: planItemPrd(data, m) ?? null,
+});
 
 /** The goal a planned item's PRD gives it: the one most of its slices name (the first on a tie); null: none. */
 export function planGoal(item: Item | undefined): string | null {

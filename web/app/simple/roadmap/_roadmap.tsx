@@ -111,7 +111,7 @@ import {
   deciderWords,
   lanes,
   nearWords,
-  planLinks,
+  planMsLinks,
   planMilestones,
   nextQuarter,
   propose,
@@ -3490,9 +3490,9 @@ export function SimpleRoadmap() {
                     (() => {
                       // #20: the hint named only the milestone's code ("M2"); write its name too (#1960: planFlag, planWords).
                       const ms = planMilestones(data).find(
-                        (m) => planFlag(m, planLinks(data)) === offscreen,
+                        (m) => planFlag(m, planMsLinks(data, m)) === offscreen,
                       );
-                      const full = ms ? planWords(ms, planLinks(data)) : offscreen;
+                      const full = ms ? planWords(ms, planMsLinks(data, ms)) : offscreen;
                       return (
                         <span data-testid="swipe-hint" className="whitespace-normal break-words">
                           Swipe sideways for {full}
