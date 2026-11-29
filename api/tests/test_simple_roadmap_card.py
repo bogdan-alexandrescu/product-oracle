@@ -86,7 +86,9 @@ async def test_card_fields_owner_reasons_and_decisions(client):
         await s.commit()
     body = await get(client, ctx, "viewer")
     i = by_key(body)["digest"]
-    assert i["owner"] == {"id": str(ctx.users["approver"].id), "name": "Avery Lane"}
+    # #1763: the owner reads with their email beside the name.
+    owner = {"id": str(ctx.users["approver"].id), "name": "Avery Lane"}
+    assert i["owner"] == {**owner, "email": "approver@example.com"}
     assert i["reasons"] == [
         "Most asked for by admins.",
         "Serves the goal Activation.",
