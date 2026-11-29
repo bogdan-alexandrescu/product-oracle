@@ -42026,6 +42026,8 @@ export interface components {
             by: string;
             /** By Name */
             by_name: string;
+            /** By Email */
+            by_email?: string | null;
             /**
              * At
              * Format: date-time
@@ -45026,6 +45028,11 @@ export interface components {
              * @default []
              */
             deciders: string[];
+            /**
+             * Decider Emails
+             * @default []
+             */
+            decider_emails: (string | null)[];
             /**
              * Reasons
              * @default []

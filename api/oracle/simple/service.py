@@ -1486,6 +1486,7 @@ def item_out(
     extra: dict[uuid.UUID, dict[str, Any]] | None = None,
     decided: dict[uuid.UUID, list[SimpleOpenDecision]] | None = None,
     refs: dict | None = None,
+    emails: dict | None = None,
 ) -> SimpleRoadmapItem:
     """roadmap-speed: built from the read's own typed values without validating them again
     (:func:`_built`): pydantic deep-copied every list default of the ~60 fields per item.
@@ -1495,6 +1496,7 @@ def item_out(
     may = can_decide(principal, e, deciders) if principal is not None else False
     prd = _prd_code(row.prd_section_key)
     code, title = coded_title(row.title, e.code or prd)
+    who = [i for i in decider_ids(e, deciders) or owners or [] if i in names]
     return _built(
         SimpleRoadmapItem,
         id=row.id,
@@ -1553,7 +1555,8 @@ def item_out(
         depends_keys_of={str(d): list(ks) for d, ks in e.depends_keys_of.items()},
         parent_key=row.parent_key,
         can_decide=may,
-        deciders=[names[i] for i in decider_ids(e, deciders) or owners or [] if i in names],
+        deciders=[names[i] for i in who],
+        decider_emails=[(emails or {}).get(i) for i in who],
         reasons=_reasons(e),
         open_decisions=list((decisions or {}).get(row.id, [])),
         goal_ids=[str(g) for g in (row.goal_ids if e.goal_ids is None else e.goal_ids) or []],
@@ -1973,6 +1976,7 @@ async def _build(
     ]
     people = set(owners) | {i for e in shown for i in decider_ids(e, read.deciders)}
     names = {u.id: display_name(u.email, u.name) for u in users if u.id in people}
+    emails = {u.id: u.email for u in users if u.id in people}  # #1763: the deciders'
     decisions = await _open_decisions(db, {e.row.id for e in shown})
     from oracle.simple import additions
 
@@ -1998,7 +2002,9 @@ async def _build(
     flows = await visuals.flows_for(db, "feature", [e.row.id for e in shown])
     refs: dict = {}
     items = [
-        item_out(e, principal, read.deciders, names, owners, decisions, extra, decided, refs)
+        item_out(
+            e, principal, read.deciders, names, owners, decisions, extra, decided, refs, emails
+        )
         for e in shown
     ]
     for it in items:

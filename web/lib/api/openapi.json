@@ -125640,6 +125640,17 @@
             "type": "string",
             "title": "By Name"
           },
+          "by_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By Email"
+          },
           "at": {
             "type": "string",
             "format": "date-time",
@@ -133263,6 +133274,21 @@
             },
             "type": "array",
             "title": "Deciders",
+            "default": []
+          },
+          "decider_emails": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Decider Emails",
             "default": []
           },
           "reasons": {
