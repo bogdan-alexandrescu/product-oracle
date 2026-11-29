@@ -69,7 +69,7 @@ Base d6e51fc (prio-new-tag head). Commits: 9c034df fixture + red spec; fe7d89d t
 ## Gates
 - Round 2: tsc 0; full `npm run lint` exit 0; format:check ok; vitest milestone-link 10/10, _panel-words 5/5.
   Playwright --retries=0, 2 workers, prebuilt mock: the 29 specs reading prio-milestone, card-milestone, plan-chip,
-  key dates or the line picker ran (357 tests); the 8 updated specs + ms-one-number 152 passed; simple-goal-map,
+  key dates or the line picker ran (386 tests; the 29 failures, all in the 8 specs that expected the held number, are fixed); the 8 updated specs + ms-one-number 152 passed; simple-goal-map,
   goal-map-code-once, home-milestone-labels 39 passed. Not run: prose guard (no visible words added), API suite
   (no API change), whole mock suite (CI).
 - Round 1:
