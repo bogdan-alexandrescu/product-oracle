@@ -1,4 +1,5 @@
 import type { Schemas } from '@/lib/api/client';
+import { planWords } from '@/lib/milestone-code';
 
 import { MOCK_SCENARIO_KEY, stableUuid } from './ids';
 
@@ -231,5 +232,41 @@ export function oneNumberPriorities(
           : { ...s, milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name },
       ),
     },
+  };
+}
+
+const PLACED = /^Placed inside (M\d{1,2}) (.*?) by the PRD's order/;
+
+/**
+ * #1960 (suggestions.placed_basis, the API's twin): a plan suggestion's basis ("Placed inside M1 Prove it by the PRD's
+ * order ...") read with its milestone's words by the one rule (planWords): its roadmap code, else its own number only
+ * when no other milestone holds it, else its name alone. Any other basis is kept.
+ */
+export function placedBasis(
+  basis: string,
+  read: Pick<Schemas['SimpleRoadmapOut'], 'goal_milestones' | 'milestones'>,
+  prd: { id: string; slug: string } | null | undefined,
+): string {
+  const m = PLACED.exec(basis);
+  if (!m) return basis;
+  const words = planWords(
+    { name: m[2], code: m[1] },
+    { goals: read.goal_milestones ?? [], tracks: read.milestones, prd },
+  );
+  return `Placed inside ${words} by the PRD's order${basis.slice(m[0].length)}`;
+}
+
+/** #1960 (service.build's roadmap_bases): each item's suggestion basis read by placedBasis. */
+export function placedBases(out: Schemas['SimpleRoadmapOut']): Schemas['SimpleRoadmapOut'] {
+  return {
+    ...out,
+    items: out.items.map((i) =>
+      i.suggestion?.basis
+        ? {
+            ...i,
+            suggestion: { ...i.suggestion, basis: placedBasis(i.suggestion.basis, out, i.prd) },
+          }
+        : i,
+    ),
   };
 }

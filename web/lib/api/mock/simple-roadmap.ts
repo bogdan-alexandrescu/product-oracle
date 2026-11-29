@@ -29,7 +29,7 @@ import {
 import { unitOk } from './goal-units';
 import { newCompany, seeded, stableUuid } from './ids';
 import { codedTitle, inheritedCode, prdCode, shownCode } from './item-code';
-import { oneNumberRoadmap } from './milestone-one-number';
+import { oneNumberRoadmap, placedBases, placedBasis } from './milestone-one-number';
 import { COMPANY_SLUG, COMPANY_TITLE } from './one-roadmap';
 import { byPrdRank, prdRanker } from './prd-rank';
 import { withRoadmapCodes } from './roadmap-codes';
@@ -3004,7 +3004,7 @@ export function roadmapOut(
   me?: Who,
 ): Schemas['SimpleRoadmapOut'] | null {
   const out = roadmapRead(db, role, q, me);
-  return out && oneNumberRoadmap(liveShapeRoadmap(out));
+  return out && placedBases(oneNumberRoadmap(liveShapeRoadmap(out)));
 }
 
 function roadmapRead(
@@ -4115,6 +4115,12 @@ export function dateSuggestionInboxRows(
   afterDependencies(all);
   const out: Schemas['InboxSimpleDateSuggestion'][] = [];
   const done = new Set<string>();
+  // #1960 (suggestions.inbox_rows): a plan basis reads its milestone by the one rule, with the roadmap read's codes.
+  const read = db.suggestions.some(
+    (x) => x.status === 'open' && x.basis.startsWith('Placed inside '),
+  )
+    ? roadmapOut(db, me.role, new URLSearchParams(), me)
+    : null;
   for (const x of [...db.suggestions]
     .filter((y) => y.status === 'open')
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))) {
@@ -4135,7 +4141,9 @@ export function dateSuggestionInboxRows(
       document_id: roadmapId(s.roadmap),
       start_date: span.start_date,
       end_date: span.end_date,
-      basis: span.basis,
+      basis: read
+        ? placedBasis(span.basis, read, read.items.find((i) => i.id === x.item_id)?.prd)
+        : span.basis,
       at: x.created_at,
       state: !seen || x.created_at > seen ? 'new' : 'open',
     });
