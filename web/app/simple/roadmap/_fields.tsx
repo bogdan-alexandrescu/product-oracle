@@ -8,6 +8,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Button, toast } from '@/components/ds';
 import { Icon } from '@/components/ds/Icon';
 import { InfoTip } from '@/components/ds/InfoTip';
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
 import { Named, NOT_IN_GT, NotInGt } from '@/components/simple/FeatureName';
 import { LoadError, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
@@ -358,10 +359,18 @@ const windowOnly = (item: Item): boolean =>
   item.estimated && !item.estimate_basis && !item.suggestion && !item.picked_quarter;
 
 /** panel-2 #1906: who decides; several names are the company's owners, any one of whom decides. */
-function DeciderNames({ names }: { names: readonly string[] }) {
+function DeciderNames({
+  names,
+  emails,
+}: {
+  names: readonly string[];
+  emails?: readonly (string | null)[];
+}) {
   if (!names.length) return <span className="text-text2">No decider yet</span>;
-  if (names.length === 1) return <>{names[0]}</>;
-  return <>Any of: {names.join(', ')}</>;
+  // #1763: each decider with their email beside the name (PersonLabel).
+  const people = <PersonList people={names.map((name, i) => ({ name, email: emails?.[i] }))} />;
+  if (names.length === 1) return <>{people}</>;
+  return <>Any of: {people}</>;
 }
 
 /** Which the dates are: set here, from a date source, or Oracle's estimate. */
@@ -823,7 +832,13 @@ export function PanelFields({
         label="Owner"
         testId="card-owner"
         canChange={canChange}
-        value={item.owner?.name ?? <span className="text-text2">No owner yet</span>}
+        value={
+          item.owner ? (
+            <PersonLabel email={item.owner.email} name={item.owner.name} />
+          ) : (
+            <span className="text-text2">No owner yet</span>
+          )
+        }
         editor={(done) =>
           peopleRead ?? (
             <Pick
@@ -853,7 +868,7 @@ export function PanelFields({
         label="Decider"
         testId="card-decider"
         canChange={canChange}
-        value={<DeciderNames names={item.deciders} />}
+        value={<DeciderNames names={item.deciders} emails={item.decider_emails} />}
         extra={
           item.deciders.length > 1 && (
             <InfoTip label="who decides" align="start" testId="card-decider-why">

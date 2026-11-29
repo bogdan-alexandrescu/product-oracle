@@ -121,7 +121,7 @@ test.describe('desktop', () => {
     ).toHaveCount(1);
     await reassign
       .getByLabel('New approver')
-      .selectOption({ label: 'Avery Stone · admin@example.com' });
+      .selectOption({ label: 'Avery Stone (admin@example.com)' });
     await expect(reassign.getByRole('button', { name: 'Reassign to Avery Stone' })).toBeEnabled();
     await expect(
       inspector(page).getByRole('button', { name: 'Reassign', exact: true }),
@@ -194,7 +194,7 @@ test.describe('desktop', () => {
     await dialog.getByLabel('Option 2', { exact: true }).fill('Monthly only');
     await dialog
       .getByLabel('Approver', { exact: true })
-      .selectOption({ label: `Priya Raman · ${APPROVER}` });
+      .selectOption({ label: `Priya Raman (${APPROVER})` });
     await dialog.getByRole('button', { name: 'Propose', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await expect(row(page, title)).toContainText('Proposed');

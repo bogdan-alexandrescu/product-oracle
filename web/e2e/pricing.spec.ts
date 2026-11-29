@@ -249,8 +249,8 @@ test('10f: an owner sets the Pricing owner on Settings › Company; after a relo
   const field = page
     .getByTestId('pricing-owner-panel')
     .getByRole('combobox', { name: 'Decides prices' });
-  await expect(field.locator('option:checked')).toHaveText('Avery Stone');
-  await field.selectOption({ label: 'Riley Park' });
+  await expect(field.locator('option:checked')).toHaveText('Avery Stone (admin@example.com)');
+  await field.selectOption({ label: 'Riley Park (riley@example.com)' });
   await page.getByTestId('pricing-owner-panel').getByRole('button', { name: 'Save' }).click();
   await expect(page.getByTestId('pricing-owner-panel').getByRole('status')).toHaveText('Saved');
   await page.reload();
@@ -259,7 +259,7 @@ test('10f: an owner sets the Pricing owner on Settings › Company; after a relo
       .getByTestId('pricing-owner-panel')
       .getByRole('combobox', { name: 'Decides prices' })
       .locator('option:checked'),
-  ).toHaveText('Riley Park');
+  ).toHaveText('Riley Park (riley@example.com)');
 
   await openMemo(page, 'Team plan pricing');
   await expect(page.getByTestId('pricing-waiting')).toHaveText('Waiting for Riley Park to decide');

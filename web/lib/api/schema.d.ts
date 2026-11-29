@@ -41910,6 +41910,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
             /**
              * Roles
              * @default []
@@ -42024,6 +42026,8 @@ export interface components {
             by: string;
             /** By Name */
             by_name: string;
+            /** By Email */
+            by_email?: string | null;
             /**
              * At
              * Format: date-time
@@ -43979,6 +43983,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
         };
         /**
          * SimplePartRef
@@ -44021,6 +44027,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
         };
         /** SimplePhase */
         SimplePhase: {
@@ -45021,6 +45029,11 @@ export interface components {
              */
             deciders: string[];
             /**
+             * Decider Emails
+             * @default []
+             */
+            decider_emails: (string | null)[];
+            /**
              * Reasons
              * @default []
              */
@@ -45233,6 +45246,8 @@ export interface components {
             what: string;
             /** Who */
             who?: string | null;
+            /** Who Email */
+            who_email?: string | null;
             /** Day */
             day?: string | null;
             /** Note */
@@ -45270,6 +45285,8 @@ export interface components {
             dates_changed: number;
             /** Who */
             who?: string | null;
+            /** Who Email */
+            who_email?: string | null;
             /** Role */
             role?: string | null;
             /** Day */
@@ -45401,6 +45418,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
             /** Can Change */
             can_change: boolean;
         };

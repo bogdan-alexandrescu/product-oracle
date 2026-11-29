@@ -11,6 +11,7 @@
  */
 import type { Schemas } from '@/lib/api/client';
 import { formatInZone } from '@/lib/dates';
+import { displayName as nameOf } from '@/lib/names';
 import { mockName as personName } from './people';
 
 import { NO_GOAL_FLAG, boardGroup, type BoardItem } from './audience';
@@ -289,7 +290,8 @@ function passcode(): string {
   return [0, 4, 8, 12].map((i) => chars.slice(i, i + 4).join('')).join('-');
 }
 const sourceHash = (title: string) => `src:${title}`;
-const displayName = (m: MemberLike | undefined) => (m ? m.name || m.email.split('@')[0] : null);
+// The API's rule (shares/router.py: display_name), #1763.
+const displayName = (m: MemberLike | undefined) => (m ? nameOf(m.email, m.name) : null);
 
 function state(link: LinkRow, at: string): 'active' | 'expired' | 'revoked' {
   if (link.revoked_at) return 'revoked';

@@ -92,7 +92,7 @@ test('a commenter proposes but never decides; one option is refused before it is
   // qa4-company-8: Remove is gone at two options; the second is left empty.
   await dialog
     .getByLabel('Approver', { exact: true })
-    .selectOption({ label: `Priya Raman · ${APPROVER}` });
+    .selectOption({ label: `Priya Raman (${APPROVER})` });
   await dialog.getByRole('button', { name: 'Propose', exact: true }).click();
   await expect(dialog).toContainText('Add at least two options');
   await expect(dialog).toBeVisible();
@@ -252,7 +252,7 @@ test("a section's Record a decision opens Propose decision about that section", 
   await dialog.getByLabel('Option 2', { exact: true }).fill('Monthly active buyers');
   await dialog
     .getByLabel('Approver', { exact: true })
-    .selectOption({ label: `Priya Raman · ${APPROVER}` });
+    .selectOption({ label: `Priya Raman (${APPROVER})` });
   await dialog.getByRole('button', { name: 'Propose', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(rows(page)).toHaveCount(1);

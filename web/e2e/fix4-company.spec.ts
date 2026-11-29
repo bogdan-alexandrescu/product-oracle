@@ -138,15 +138,15 @@ test("qa-settings-13: the pricing owner's Save waits for another owner", async (
   await page.goto('/settings/company');
   const pricing = page.getByTestId('pricing-owner-panel');
   const field = pricing.getByRole('combobox', { name: 'Decides prices' });
-  await expect(field.locator('option:checked')).toHaveText('Avery Stone');
+  await expect(field.locator('option:checked')).toHaveText('Avery Stone (admin@example.com)');
   await expect(pricing.getByRole('button', { name: 'Save' })).toBeDisabled();
   await expect(pricing.getByTestId('pricing-owner-save-reason')).toHaveText(
     'Not chosen yet: Avery Stone decides',
   );
-  await field.selectOption({ label: 'Riley Park' });
+  await field.selectOption({ label: 'Riley Park (riley@example.com)' });
   await expect(pricing.getByRole('button', { name: 'Save' })).toBeEnabled();
   await expect(pricing.getByTestId('pricing-owner-save-reason')).toHaveCount(0);
-  await field.selectOption({ label: 'Avery Stone' });
+  await field.selectOption({ label: 'Avery Stone (admin@example.com)' });
   await expect(pricing.getByRole('button', { name: 'Save' })).toBeDisabled();
 });
 

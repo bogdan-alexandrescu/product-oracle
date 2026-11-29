@@ -138,22 +138,21 @@ test.describe('desktop', () => {
     await expect(panel.getByRole('status')).not.toContainText('Bulk import');
   });
 
-  test('qa4-plan-15: the Changes list and Your change name the mover; the email is on hover', async ({
+  test('qa4-plan-15: the Changes list and Your change name the mover, the email beside the name', async ({
     page,
   }) => {
+    // #1763: the email shows beside the name, so no hover repeats it.
     await open(page);
     await moveUp(page, 'F-01');
     const log = page.getByTestId('change-log');
     await expect(log.getByRole('listitem')).toHaveCount(1);
-    await expect(log).toContainText('Priya Raman');
-    await expect(log).not.toContainText(APPROVER);
-    await expect(log.getByTitle(APPROVER)).toHaveText('Priya Raman');
+    await expect(log.locator('[data-person-label]')).toHaveText(`Priya Raman (${APPROVER})`);
+    await expect(log.getByTitle(APPROVER)).toHaveCount(0);
 
     await rowOf(page, 'F-01').getByTestId('feature-name').click();
     const change = page.getByTestId('your-change');
-    await expect(change).toContainText('Priya Raman');
-    await expect(change).not.toContainText(APPROVER);
-    await expect(change.getByTitle(APPROVER)).toHaveText('Priya Raman');
+    await expect(change.locator('[data-person-label]')).toHaveText(`Priya Raman (${APPROVER})`);
+    await expect(change.getByTitle(APPROVER)).toHaveCount(0);
     await expect(rowOf(page, 'F-01').getByTestId('override-chip')).toHaveText(
       'Moved by Priya Raman',
     );

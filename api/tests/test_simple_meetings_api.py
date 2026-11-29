@@ -670,7 +670,9 @@ async def test_decided_in_says_who_when_and_where_the_minutes_are(client, monkey
     view = await roadmap(client, w, "decider")
     item = next(i for i in view["items"] if i["key"] == "edit_title-a")
     [d] = [x for x in item["decided_in"] if x["title"].startswith("Renamed")]
-    assert d["decided_by"] == {"id": uid(w, "decider"), "name": "Dee Cider"}
+    # #1763: who decided reads with their email beside the name.
+    who = {"id": uid(w, "decider"), "name": "Dee Cider", "email": "decider@example.com"}
+    assert d["decided_by"] == who
     assert d["decided_at"] and d["decided_at"].startswith(str(company_time.now().year))
     assert d["minutes_url"] == f"/simple/meetings/{m['id']}"
     assert d["meeting"]["title"] == "Payments review"
@@ -678,7 +680,7 @@ async def test_decided_in_says_who_when_and_where_the_minutes_are(client, monkey
     assert r.status_code == 200, r.text
     planned = next(i for i in r.json()["items"] if i["key"] == "edit_title-a")
     [p] = [x for x in planned["decisions"] if x["title"].startswith("Renamed")]
-    assert (p["decided_by"]["name"], p["minutes_url"]) == ("Dee Cider", d["minutes_url"])
+    assert (p["decided_by"], p["minutes_url"]) == (who, d["minutes_url"])
     assert p["decided_at"] == d["decided_at"]
 
 

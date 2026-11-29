@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useSearchParams } from '@/lib/nav';
 import { Suspense, useState } from 'react';
 
 import {
@@ -20,15 +19,17 @@ import {
   confirmInPage,
 } from '@/components/ds';
 import { PHONE, usePhone } from '@/components/ds/page-info';
+import { PersonLabel } from '@/components/PersonLabel';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { useCompanyZone } from '@/lib/dates';
 import { formatMoney, zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CompanyHeader } from '../_nav';
-import { RitualInspector } from './_components/RitualInspector';
+
 import {
   estimateText,
   latestPreRead,
@@ -36,8 +37,7 @@ import {
   localTime,
   monthlyText,
   perMonthText,
-  personEmail,
-  personName,
+  personOf,
   scheduleOf,
   whenText,
   zoneText,
@@ -45,6 +45,7 @@ import {
   type Ritual,
   type SummarySettings,
 } from './_components/lib';
+import { RitualInspector } from './_components/RitualInspector';
 
 function RitualsPage() {
   return (
@@ -170,9 +171,7 @@ function Rituals() {
       narrow: 'laptop',
       wrap: true,
       cell: (r) => (
-        <span className="text-sm" title={personEmail(peopleQ.data, r.owner_id)}>
-          {personName(peopleQ.data, r.owner_id)}
-        </span>
+        <PersonLabel compact className="text-sm" {...personOf(peopleQ.data, r.owner_id)} />
       ),
     },
     {

@@ -94,11 +94,12 @@ const words = (kind: string) =>
 export function runGroupsOut(
   runs: RunOut[],
   docs: { id: string; slug: string; title: string }[],
-  members: { id: string; name: string }[],
+  members: { id: string; name: string; email?: string }[],
   prd?: string | null,
   named: Record<string, NoteCode> = {},
 ): Schemas['SimpleRunGroup'][] {
   const names = new Map(members.map((m) => [m.id, m.name]));
+  const emails = new Map(members.map((m) => [m.id, m.email ?? null]));
   const shown = docs.filter((d) => !prd || d.slug === prd || d.id === prd);
   return [...runs]
     .filter((r) => shown.some((d) => d.id === r.document_id))
@@ -119,9 +120,16 @@ export function runGroupsOut(
           ...(byStop.get(`${c.segment_seq ?? 0}|${c.kind}`) ?? []),
           c,
         ]);
+      const byOf = (c: (typeof decided)[number]) =>
+        (c.payload.decided as { by?: string | null } | undefined)?.by ?? c.decided_by;
       const who = (c: (typeof decided)[number]) => {
-        const by = (c.payload.decided as { by?: string | null } | undefined)?.by ?? c.decided_by;
+        const by = byOf(c);
         return (by && names.get(by)) || null;
+      };
+      // #1763: the email beside the name (meetings_decisions: who_email).
+      const whoEmail = (c: (typeof decided)[number]) => {
+        const by = byOf(c);
+        return (by && emails.get(by)) || null;
       };
       const stops = [...byStop.values()].map((steps) => {
         const last = steps[steps.length - 1]!;
@@ -135,6 +143,7 @@ export function runGroupsOut(
             last.status === 'approved' && sentBack ? 'Approved after a change' : stepWords(last),
           dates_changed: datesChanged(last),
           who: who(last),
+          who_email: whoEmail(last),
           role: role ? role.replace(/_/g, ' ') : null,
           day: last.decided_at ? companyDayIso(last.decided_at) : null,
           note: last.note ?? null,
@@ -144,6 +153,7 @@ export function runGroupsOut(
               ? steps.map((c) => ({
                   what: stepWords(c),
                   who: who(c),
+                  who_email: whoEmail(c),
                   day: c.decided_at ? companyDayIso(c.decided_at) : null,
                   note: c.note ?? null,
                   codes: codesOf(c.note, named),

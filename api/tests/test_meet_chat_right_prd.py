@@ -244,7 +244,9 @@ async def test_an_ended_meeting_says_who_ended_it(client):
     r = await client.get(CHAT.format(mid), headers=w.ctx.as_("approver"))
     rules = r.json()["rules"]
     assert rules["ended"] is True
-    assert rules["ended_by"] == {"id": str(w.ctx.users["decider"].id), "name": "Dee Cider"}
+    # #1763: who ended it reads with their email beside the name.
+    assert rules["ended_by"] == {"id": str(w.ctx.users["decider"].id), "name": "Dee Cider",
+                                 "email": "decider@example.com"}  # fmt: skip
     assert rules["ended_by_itself"] is False
     assert rules["ended_at"]
     # A second meeting nobody ends: its session goes idle and it ends by itself.

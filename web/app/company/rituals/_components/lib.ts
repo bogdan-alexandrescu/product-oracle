@@ -182,13 +182,12 @@ export function perMonthText(runs: number): string {
   return months >= 12 ? 'about 1 a year' : `about 1 every ${months} months`;
 }
 
-/** A person's name from the member directory (GET /v1/people), which every member may read. */
-export const personName = (people: Person[] | undefined, id: string) =>
-  people?.find((p) => p.user_id === id)?.name ?? '—';
-
-/** A person's email from the member directory, shown beside the name (qa-company-28). */
-export const personEmail = (people: Person[] | undefined, id: string) =>
-  people?.find((p) => p.user_id === id)?.email;
+/** A person from the member directory (GET /v1/people), which every member may read, as
+ * PersonLabel shows them (#1763): the name, the email beside it; "—" when not found. */
+export const personOf = (people: Person[] | undefined, id: string) => {
+  const p = people?.find((x) => x.user_id === id);
+  return p ? { name: p.name, email: p.email } : { name: '—', email: null };
+};
 
 /** A member's name as everywhere else (lib/names.ts), the email kept for second. */
 export const memberName = (m: Member) => displayName(m.email, m.name);

@@ -10,6 +10,7 @@ import {
 } from 'react';
 
 import { InfoTip } from '@/components/ds';
+import { PersonLabel } from '@/components/PersonLabel';
 import { CommentCount } from '@/components/simple/FeatureComments';
 import { LINK_KINDS } from '@/lib/roadmap-links';
 
@@ -593,7 +594,7 @@ export function Board({
               </span>
             )}
             {item.confidence && <span>{item.confidence} confidence</span>}
-            {item.owner && <span>{item.owner.name}</span>}
+            {item.owner && <PersonLabel compact email={item.owner.email} name={item.owner.name} />}
           </p>
           {item.drafting && (
             <p className="mt-1 text-sm text-accent-ink" data-testid="item-drafting">

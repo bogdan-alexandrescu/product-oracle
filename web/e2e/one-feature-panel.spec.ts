@@ -184,7 +184,11 @@ for (const size of SIZES) {
       const names = (await pick.locator('option').allTextContents()).slice(1);
       const name = names[names.length - 1];
       await pick.selectOption({ label: name });
-      await expect(panel(page).getByTestId('card-owner')).toHaveText(name);
+      // #1763: the Owner field shows the picked name with its email beside it.
+      expect(name).toBe('Theo Brandt');
+      await expect(panel(page).getByTestId('card-owner')).toHaveText(
+        'Theo Brandt (commenter@example.com)',
+      );
     });
 
     test("another PRD's feature added as a dependency reads code and name and opens its panel; an unknown one is not found", async ({

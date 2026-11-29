@@ -22,6 +22,7 @@ import {
 import { useFeatureDelete } from '@/components/simple/FeatureDelete';
 import { FeatureName } from '@/components/simple/FeatureName';
 import { InfoTip } from '@/components/ds/InfoTip';
+import { PersonLabel } from '@/components/PersonLabel';
 import { LoadError, Loading } from '@/components/ui';
 import { useFitViewport } from '@/lib/fit-viewport';
 import { FlowPanel, subjectOf, type FlowSubject } from '@/components/simple/FlowVisual';
@@ -1646,7 +1647,8 @@ export function FloatingCard({
                       />
                     )}
                     <span className="min-w-0 flex-1">
-                      {opWords(c.op)} · <span className="text-text2">{c.by_name}</span>
+                      {opWords(c.op)} ·{' '}
+                      <PersonLabel className="text-text2" email={c.by_email} name={c.by_name} />
                       {c.from_meeting && (
                         <span
                           className="block text-sm text-text2"

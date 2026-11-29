@@ -2329,6 +2329,41 @@ function seedSimplePlanScenario(datedAll = false): Db {
 }
 
 /**
+ * #1763 "person-label" scenario: the default company with three more invented people, each an
+ * attendee of every ritual: Ana Example (ana@example.com), a nameless ana.example@example.com
+ * (who reads "Ana Example" too) and a nameless a1@example.com (who reads as the email).
+ */
+export const PERSON_LABEL_SCENARIO = 'person-label';
+const PERSON_LABEL_PEOPLE = [
+  { email: 'ana@example.com', name: 'Ana Example' },
+  { email: 'ana.example@example.com', name: null },
+  { email: 'a1@example.com', name: null },
+];
+function seedPersonLabelScenario(): Db {
+  const db = seed();
+  for (const p of PERSON_LABEL_PEOPLE)
+    db.members.push({
+      ...p,
+      role: 'commenter',
+      engineering_lead: false,
+      created_at: '2026-09-10T09:00:00Z',
+      id: uuid(),
+      disabled_at: null,
+      disabled_by: null,
+      status: 'active',
+      open_tokens: 0,
+    });
+  return db;
+}
+
+/** The default seed, or the "person-label" one when that scenario is picked. */
+function seedOrPersonLabel(): Db {
+  return localStorage.getItem(MOCK_SCENARIO_KEY) === PERSON_LABEL_SCENARIO
+    ? seedPersonLabelScenario()
+    : seed();
+}
+
+/**
  * The "one-pager-heading-count" scenario (owner, Nov 5, 'Fix the heading too'): Guided setup's
  * one-pager counts "Later · 8 items" in a heading over six listed, and the PRD's approved
  * version 3 holds the same sections, so its full page reads what a submitted draft imports;
@@ -6517,6 +6552,12 @@ function ensureRituals(db: Db, me: MemberRow): RitualsDb {
   const ctx = ritualsContext(db, me);
   const scenario = localStorage.getItem(MOCK_SCENARIO_KEY);
   db.rituals = seedRituals(ctx, scenario === 'rituals');
+  if (scenario === PERSON_LABEL_SCENARIO) {
+    const ids = db.members
+      .filter((x) => PERSON_LABEL_PEOPLE.some((p) => p.email === x.email))
+      .map((x) => x.id);
+    for (const r of db.rituals.rituals) r.attendee_ids = [...r.attendee_ids, ...ids];
+  }
   if (scenario === 'metrics') {
     const metrics = ensureMetrics(db, me);
     addMetricsReview(ctx, db.rituals, (id, asOf) =>
@@ -9025,7 +9066,7 @@ function load(): Db {
                                                                                                                                                                                                                                                                                                                                   : scenario ===
                                                                                                                                                                                                                                                                                                                                       'milestone-codes-prd'
                                                                                                                                                                                                                                                                                                                                     ? seedMilestoneCodesPrdScenario
-                                                                                                                                                                                                                                                                                                                                    : seed,
+                                                                                                                                                                                                                                                                                                                                    : seedOrPersonLabel,
   );
   // The 500-item scenario's plans, known only while its items are the roadmap's.
   knowManyPlans(db.simple_roadmap);
@@ -12683,6 +12724,7 @@ function simplePlanReply(
     roles: Object.fromEntries(live.map((x) => [x.id, x.role])),
     owners: live.filter((x) => x.role === 'owner').map((x) => x.id),
     names: Object.fromEntries(db.members.map((x) => [x.id, displayName(x.email, x.name)])),
+    emails: Object.fromEntries(db.members.map((x) => [x.id, x.email])),
   };
   const answer = planAnswer((db.simple_roadmap ??= seedSimpleRoadmap()), ctx, question);
   return answer ? { pieces: [answer.text], citations: answer.citations } : null;
@@ -14435,6 +14477,8 @@ async function route(db: Db, req: Request): Promise<Response> {
   const simpleNames = Object.fromEntries(
     db.members.map((x) => [x.id, displayName(x.email, x.name)]),
   );
+  // #1763: every member's email, shown beside the name (as members.names.emails_of).
+  const simpleEmails = Object.fromEntries(db.members.map((x) => [x.id, x.email]));
   // S9: a feature ask applied from Simple is a request in Requests (targets.py add_feature_ask).
   const askFiling: Pick<SimpleChangesCtx, 'fileAsk' | 'dropAsk'> = {
     fileAsk: (input) => {
@@ -14826,7 +14870,14 @@ async function route(db: Db, req: Request): Promise<Response> {
     if (goalMapRes) return goalMapRes;
     const simpleRes = await routeSimpleRoadmap(
       db.simple_roadmap!,
-      { id: me.id, role: me.role, roles: simpleRoles, owners: simpleOwners, names: simpleNames },
+      {
+        id: me.id,
+        role: me.role,
+        roles: simpleRoles,
+        owners: simpleOwners,
+        names: simpleNames,
+        emails: simpleEmails,
+      },
       r,
       p,
       q,
@@ -14857,6 +14908,7 @@ async function route(db: Db, req: Request): Promise<Response> {
         role: me.role,
         owners: simpleOwners,
         names: simpleNames,
+        emails: simpleEmails,
         roles: simpleRoles,
         companyGoals,
         trash: bin.trash,
@@ -15401,6 +15453,7 @@ async function route(db: Db, req: Request): Promise<Response> {
         db.members.filter((x) => x.status !== 'disabled').map((x) => [x.id, x.role]),
       ),
       names: Object.fromEntries(db.members.map((x) => [x.id, displayName(x.email, x.name)])),
+      emails: Object.fromEntries(db.members.map((x) => [x.id, x.email])),
       companyGoals: db.baseline.entities
         .filter((e) => e.type === 'goal' && e.status === 'confirmed')
         .map((e) => ({ id: e.id, key: e.key, title: e.title })),

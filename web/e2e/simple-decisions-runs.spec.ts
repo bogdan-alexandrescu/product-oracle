@@ -56,21 +56,23 @@ for (const phone of [false, true]) {
       await expect(rows).toHaveCount(5);
       await expect(rows.nth(0)).toContainText('Feature set: approved');
       await expect(rows.nth(0)).toContainText(
-        'Keep the weekly digest; leave text messages for later. · Avery Stone (owner) · Tue Oct 20',
+        'Keep the weekly digest; leave text messages for later. · Avery Stone (admin@example.com) (owner) · Tue Oct 20',
       );
       await expect(rows.nth(1)).toContainText('Engineering check: approved after a change');
       await expect(rows.nth(1)).toContainText(
-        "Quiet hours now follow each workspace's time zone. · Priya Raman (approver) · Thu Oct 22",
+        "Quiet hours now follow each workspace's time zone. · Priya Raman (approver@example.com) (approver) · Thu Oct 22",
       );
       await expect(rows.nth(2)).toContainText('Order: approved');
-      await expect(rows.nth(2)).toContainText('Avery Stone (owner) · Thu Oct 22');
+      await expect(rows.nth(2)).toContainText(
+        'Avery Stone (admin@example.com) (owner) · Thu Oct 22',
+      );
       await expect(rows.nth(3)).toContainText('PRD review: approved');
       await expect(rows.nth(3)).toContainText(
-        'Good to build from version 3. · Priya Raman (approver) · Mon Oct 26',
+        'Good to build from version 3. · Priya Raman (approver@example.com) (approver) · Mon Oct 26',
       );
       await expect(rows.nth(4)).toContainText('Dates: approved with one date changed');
       await expect(rows.nth(4)).toContainText(
-        'Weekly alert digest moved from Nov 20 to Dec 4. · Avery Stone (owner) · Tue Oct 27',
+        'Weekly alert digest moved from Nov 20 to Dec 4. · Avery Stone (admin@example.com) (owner) · Tue Oct 27',
       );
       await expect(runs).not.toContainText('approved by an owner');
 
@@ -80,11 +82,15 @@ for (const phone of [false, true]) {
         .getByRole('button', { name: 'Sent back once, then approved. Show what happened' })
         .click();
       const steps = check.getByRole('list', { name: 'What happened' });
-      await expect(steps).toContainText('Sent back by Priya Raman · Wed Oct 21');
+      await expect(steps).toContainText(
+        'Sent back by Priya Raman (approver@example.com) · Wed Oct 21',
+      );
       await expect(steps).toContainText(
         '“Quiet hours need a time zone per workspace, not one for the company.”',
       );
-      await expect(steps).toContainText('Approved by Priya Raman · Thu Oct 22');
+      await expect(steps).toContainText(
+        'Approved by Priya Raman (approver@example.com) · Thu Oct 22',
+      );
       await expect(steps.getByRole('link', { name: 'Open Usage alerts PRD' })).toHaveAttribute(
         'href',
         '/simple/one-pagers/usage-alerts',
@@ -107,7 +113,7 @@ for (const phone of [false, true]) {
       const changed = usage.getByTestId('run-stop-row').filter({ hasText: 'Dates:' });
       await expect(changed.locator('b')).toHaveText('Dates: approved with one date changed');
       await expect(changed).toContainText(
-        'Weekly alert digest moved from Nov 20 to Dec 4. · Avery Stone (owner) · Tue Oct 27',
+        'Weekly alert digest moved from Nov 20 to Dec 4. · Avery Stone (admin@example.com) (owner) · Tue Oct 27',
       );
       // A Dates stop whose dates were taken as proposed reads as before.
       const carts = runs.getByTestId('decisions-run').filter({ hasText: 'Referral link plan' });
