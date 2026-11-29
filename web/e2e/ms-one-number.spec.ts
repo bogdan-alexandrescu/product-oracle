@@ -28,11 +28,15 @@ const WRONG = /\bM(1|2|3|16|17) (· )?(Zeta|\(Epsilon|\(Delta)/;
 const bare = (f: { name: string }) => f.name.replace('(', '');
 
 /** Every "M<n> <name>" a page shows: one number names one milestone (its name's first word). */
-function oneNamePerNumber(words: string, where: string) {
+function namesByNumber(words: string): Map<string, Set<string>> {
   const named = new Map<string, Set<string>>();
   for (const m of words.matchAll(/\bM(\d{1,2})\b(?: ·)? \(?([A-Z][\w-]*)/g))
     named.set(m[1], (named.get(m[1]) ?? new Set()).add(m[2]));
-  for (const [code, names] of named) expect([...names], `${where}: M${code}`).toHaveLength(1);
+  return named;
+}
+function oneNamePerNumber(words: string, where: string) {
+  for (const [code, names] of namesByNumber(words))
+    expect([...names], `${where}: M${code}`).toHaveLength(1);
 }
 
 async function setUp(page: Page) {
@@ -189,3 +193,112 @@ test('the Roadmap reads a PRD plan milestone by its name alone where its number 
   expect(labels.join(' | ')).toMatch(/◆ Prove it/);
   oneNamePerNumber(words, 'Roadmap (simple-plan)');
 });
+
+/** Every word a person can read or hear on the page: the visible text, each aria-label and title, SVG titles and texts, picker options. */
+const everyWord = (page: Page) =>
+  page.locator('body').evaluate((body) => {
+    const out = [(body as HTMLElement).innerText];
+    for (const n of body.querySelectorAll('[aria-label],[title]'))
+      out.push(n.getAttribute('aria-label') ?? '', n.getAttribute('title') ?? '');
+    for (const n of body.querySelectorAll('svg title, svg text, option'))
+      out.push(n.textContent ?? '');
+    return out.filter(Boolean).join(' | ');
+  });
+
+/** The words of the plan milestones of each scenario beside a number another milestone holds. */
+const SWEEP = [
+  {
+    scenario: 'simple-plan',
+    wrong: /\bM[123] (· )?(Prove it|Scale volume|Open to all)|\bM[123] ends\b/,
+  },
+  {
+    scenario: 'milestone-one-number',
+    wrong: new RegExp(`${WRONG.source}|${NUMBERED_THETA.source}`),
+  },
+];
+
+/*
+ * #1960 third re-review: the sweep, not a sample. In each scenario, every Roadmap format the switch offers under every
+ * grouping its Group by offers (clicked as found), Home, every Priorities tab, the Goal map and the feature panel of each
+ * ranked row: the whole of their words (text, aria-labels, titles). fails_when = a view reads a plan milestone by a
+ * number another milestone holds ("M1 ends Nov 27", "F-01 in M1 Prove it" beside the roadmap's M1 Beta), or one number
+ * names two milestones.
+ */
+for (const s of SWEEP)
+  test(`every view of the ${s.scenario} scenario reads one name per number`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1512, height: 900 });
+    await page
+      .context()
+      .addInitScript(([k, v]) => localStorage.setItem(k, v), [
+        MOCK_SCENARIO_KEY,
+        s.scenario,
+      ] as const);
+    await login(page, ADMIN.email);
+    // Every view is read before the one assertion, so a failure lists each view and each wrong word at once.
+    const bad: string[] = [];
+    const check = async (where: string) => {
+      const words = await everyWord(page);
+      for (const m of words.matchAll(new RegExp(s.wrong.source, 'g')))
+        bad.push(`${where}: "${words.slice(Math.max(0, m.index - 30), m.index + 40)}"`);
+      for (const [code, names] of namesByNumber(words))
+        if (names.size > 1) bad.push(`${where}: M${code} names ${[...names].join(', ')}`);
+    };
+
+    await page.goto('/simple/roadmap');
+    await expect(page.getByTestId('simple-roadmap')).toBeVisible();
+    const formats = page.getByTestId('format-switch').locator('[data-testid^="format-"]');
+    const formatIds = await formats.evaluateAll((els) =>
+      els.map((e) => e.getAttribute('data-testid')!),
+    );
+    expect(formatIds.length).toBeGreaterThan(1);
+    let views = 0;
+    for (const fid of formatIds) {
+      await page.getByTestId(fid).click();
+      await expect(page.getByTestId(fid)).toHaveAttribute('aria-pressed', 'true');
+      const groups = page.getByRole('group', { name: 'Group by' }).locator('[data-testid]');
+      const groupIds = await groups.evaluateAll((els) =>
+        els.map((e) => e.getAttribute('data-testid')!),
+      );
+      if (!groupIds.length) {
+        await check(`Roadmap ${fid}`);
+        views++;
+      }
+      for (const gid of groupIds) {
+        await page.getByTestId(gid).click();
+        await expect(page.getByTestId(gid)).toHaveAttribute('aria-pressed', 'true');
+        await check(`Roadmap ${fid} ${gid}`);
+        views++;
+      }
+    }
+    expect(views).toBeGreaterThan(formatIds.length);
+
+    await page.goto('/simple');
+    await expect(page.getByTestId('home-plan')).toBeVisible();
+    await check('Home');
+
+    await page.goto('/simple/priorities');
+    await expect(page.getByTestId('simple-priorities')).toBeVisible();
+    const tabs = await page.getByRole('tab').allInnerTexts();
+    expect(tabs.length).toBeGreaterThan(1);
+    for (const tab of tabs) {
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      await check(`Priorities ${tab}`);
+    }
+    await page.getByRole('tab', { name: tabs[0], exact: true }).click();
+    const rows = page.getByTestId('prio-row');
+    const n = await rows.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      await rows.nth(i).getByTestId('prio-title').first().click();
+      await expect(page.getByTestId('floating-card')).toBeVisible();
+      await check(`the panel of Priorities row ${i + 1}`);
+      await page.keyboard.press('Escape');
+      await expect(page.getByTestId('floating-card')).toHaveCount(0);
+    }
+
+    await page.goto('/simple/goals');
+    await expect(page.getByTestId('gm-grid')).toBeVisible();
+    await check('Goal map');
+    expect([...new Set(bad)]).toEqual([]);
+  });
