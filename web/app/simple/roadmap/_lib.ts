@@ -760,7 +760,7 @@ function prdKeyDateName(data: Roadmap, k: KeyDate): string {
   const code = namedCode(k.name, goals, data.milestones, k.prd);
   const rest = bareName(k.name);
   if (code) return `${code} · ${rest}`;
-  return codeHeld(own[1], goals, k.prd) ? rest : k.name;
+  return codeHeld(own[1], goals, data.milestones) ? rest : k.name;
 }
 
 /** The milestone a person is in now: the one running today, else the next one, else the last. */

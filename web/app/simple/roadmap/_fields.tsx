@@ -391,7 +391,7 @@ function milestoneShown(
     const codeOf = (x: Item['slices'][number]) =>
       (plans.size === 1 ? linked : null) ??
       namedCode(x.milestone_name, milestones, planned, item.prd) ??
-      (codeHeld(x.milestone, milestones, item.prd) ? null : x.milestone);
+      (codeHeld(x.milestone, milestones, planned) ? null : x.milestone);
     return [
       ...new Map(
         item.slices.map((x) => [

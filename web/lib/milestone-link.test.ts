@@ -89,9 +89,15 @@ describe('prdMilestoneCode', () => {
 });
 
 describe('codeHeld', () => {
-  it("says whether one of the PRD's own milestones holds a number", () => {
-    expect(codeHeld('M3', goals, ONE)).toBe(true);
-    expect(codeHeld('M2', goals, ONE)).toBe(false);
-    expect(codeHeld('M3', goals, TWO)).toBe(false);
+  it('says whether any roadmap milestone holds a number', () => {
+    expect(codeHeld('M3', goals, tracks)).toBe(true);
+    expect(codeHeld('M25', goals, tracks)).toBe(true);
+    expect(codeHeld('M2', goals, tracks)).toBe(false);
+  });
+  it("counts another PRD's milestone, a goal target and a track milestone", () => {
+    // PRD Two's own M3 "Foo" has no roadmap milestone; the roadmap's M3 is PRD One's Alpha.
+    expect(codeHeld('M3', goals, [])).toBe(true);
+    expect(codeHeld('M40', [gm('g', '60% by Dec', 'M40', { goal_target: true })], [])).toBe(true);
+    expect(codeHeld('M23', [], tracks)).toBe(true);
   });
 });

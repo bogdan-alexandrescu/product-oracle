@@ -137,7 +137,7 @@ export function codedMilestone(
   // #1894: never a number the roadmap gives another milestone.
   if (
     named.some((m) => OWN.exec(m.name.trim())?.[1]?.toUpperCase() === own[1].toUpperCase()) &&
-    !codeHeld(own[1], read.goal_milestones ?? [], by.prd)
+    !codeHeld(own[1], read.goal_milestones ?? [], read.milestones)
   )
     return name;
   return withoutOwnNumber(read, name, own, by);
