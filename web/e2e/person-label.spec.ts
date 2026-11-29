@@ -1,6 +1,6 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
-import { login } from './helpers';
+import { login, openRoadmapItem } from './helpers';
 import { expect, test, type Page } from './test';
 
 /**
@@ -17,10 +17,10 @@ const LABELS = [
   'a1@example.com',
 ];
 
-async function open(page: Page) {
+async function open(page: Page, scenario = 'person-label') {
   await page.addInitScript(([key, s]) => localStorage.setItem(key, s), [
     MOCK_SCENARIO_KEY,
-    'person-label',
+    scenario,
   ] as const);
   await login(page);
 }
@@ -76,4 +76,30 @@ test('at 390 wide an email wraps under its name and nothing is clipped', async (
   }
   // At least one email does not fit beside its name and sits on the line under it.
   expect(boxes.some((b) => b.emailTop > b.nameTop + 4)).toBe(true);
+});
+
+test('the feature panel names each decider with their email', async ({ page }) => {
+  await open(page, 'panel-words');
+  await page.goto('/simple/roadmap');
+  await openRoadmapItem(page, 'alert-digest');
+  const decider = page.getByTestId('card-decider');
+  await expect(decider.locator('[data-person-email]')).toHaveText([
+    '(admin@example.com)',
+    '(robin.hart@example.com)',
+    '(sam.ortiz@example.com)',
+  ]);
+  await expect(decider).toContainText('Robin Hart (robin.hart@example.com)');
+});
+
+test("Home names a proposal's author with their email", async ({ page }) => {
+  await open(page, 'simple-home');
+  await page.goto('/simple');
+  const row = page
+    .getByTestId('home-proposal')
+    .filter({ hasText: 'Weekly alert digest' })
+    .filter({ hasText: 'Theo Brandt' })
+    .first();
+  await expect(row.locator('[data-person-label]')).toHaveText(
+    'Theo Brandt (commenter@example.com)',
+  );
 });

@@ -3024,12 +3024,13 @@ function roadmapRead(
   knowExtraRoadmaps(db);
   foldPrdCopies(db);
   const decides = (s: SeedItem) => canDecideItem(db, s, me ?? { id: '', role });
-  const deciders = (s: SeedItem) => {
+  const deciderIdsOf = (s: SeedItem) => {
     const ids = deciderIds(db, s, me?.roles);
-    return (ids.length ? ids : (me?.owners ?? []))
-      .map((id) => me?.names?.[id])
-      .filter((n): n is string => !!n);
+    return (ids.length ? ids : (me?.owners ?? [])).filter((id) => !!me?.names?.[id]);
   };
+  const deciders = (s: SeedItem) => deciderIdsOf(s).map((id) => me!.names![id]!);
+  // #1763: each decider's email, in the order of deciders.
+  const deciderEmails = (s: SeedItem) => deciderIdsOf(s).map((id) => me?.emails?.[id] ?? null);
   const reader = {
     ...(me
       ? readerView(db, me)
@@ -3269,6 +3270,7 @@ function roadmapRead(
       ),
       can_decide: decides(s),
       deciders: deciders(s),
+      decider_emails: deciderEmails(s),
       reasons: [
         ...(s.notes ?? []),
         ...(s.why ? [s.why] : []),

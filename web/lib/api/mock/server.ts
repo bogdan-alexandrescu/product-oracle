@@ -14475,6 +14475,8 @@ async function route(db: Db, req: Request): Promise<Response> {
   const simpleNames = Object.fromEntries(
     db.members.map((x) => [x.id, displayName(x.email, x.name)]),
   );
+  // #1763: every member's email, shown beside the name (as members.names.emails_of).
+  const simpleEmails = Object.fromEntries(db.members.map((x) => [x.id, x.email]));
   // S9: a feature ask applied from Simple is a request in Requests (targets.py add_feature_ask).
   const askFiling: Pick<SimpleChangesCtx, 'fileAsk' | 'dropAsk'> = {
     fileAsk: (input) => {
@@ -14866,7 +14868,14 @@ async function route(db: Db, req: Request): Promise<Response> {
     if (goalMapRes) return goalMapRes;
     const simpleRes = await routeSimpleRoadmap(
       db.simple_roadmap!,
-      { id: me.id, role: me.role, roles: simpleRoles, owners: simpleOwners, names: simpleNames },
+      {
+        id: me.id,
+        role: me.role,
+        roles: simpleRoles,
+        owners: simpleOwners,
+        names: simpleNames,
+        emails: simpleEmails,
+      },
       r,
       p,
       q,
@@ -14897,6 +14906,7 @@ async function route(db: Db, req: Request): Promise<Response> {
         role: me.role,
         owners: simpleOwners,
         names: simpleNames,
+        emails: simpleEmails,
         roles: simpleRoles,
         companyGoals,
         trash: bin.trash,

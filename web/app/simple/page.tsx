@@ -25,7 +25,7 @@ import { Dialog } from '@/components/ds/Dialog';
 import { Icon } from '@/components/ds/Icon';
 import { InfoTip } from '@/components/ds/InfoTip';
 import { setToastPlace, toast } from '@/components/ds/Toast';
-import { PersonList } from '@/components/PersonLabel';
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
 import { usePhone } from '@/components/simple/FlowViews';
 import { meetingMoment } from '@/components/simple/FlowVisual';
 import { GoalNum, GoalOrderEdit } from '@/components/simple/GoalOrder';
@@ -893,7 +893,12 @@ function SimpleHome() {
       testId="home-proposal"
       lead={<Avatar name={c.by_name} />}
       title={`${opWords(c.op)}: ${typeof c.target.goal_id === 'string' && typeof c.target.title === 'string' ? c.target.title : targetTitle(c)}${typeof c.after.title === 'string' && NEW_FLOW_OPS.has(c.op) ? ` · ${c.after.title}` : ''}`}
-      meta={`${c.by === myId ? 'You' : c.by_name} · ${formatInZone(c.at, zone, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${c.reason ? ` · ${c.reason}` : ''}`}
+      meta={
+        <>
+          {c.by === myId ? 'You' : <PersonLabel email={c.by_email} name={c.by_name} />}
+          {` · ${formatInZone(c.at, zone, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${c.reason ? ` · ${c.reason}` : ''}`}
+        </>
+      }
       change={NEW_FLOW_OPS.has(c.op) ? null : beforeAfter(c)}
       thumb={NEW_FLOW_OPS.has(c.op)}
       inlineActions

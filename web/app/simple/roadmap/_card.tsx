@@ -30,6 +30,7 @@ import { flagKey } from '@/components/simple/chat/ChatCard';
 import { ItemTalk } from '@/components/simple/chat/ItemTalk';
 import { askThread, itemTalkPage, sendCardChanged, type ChatCard } from '@/lib/api/simple-chat';
 import { DecidedWho } from '@/components/simple/DecidedWho';
+import { PersonLabel } from '@/components/PersonLabel';
 import { FeatureComments } from '@/components/simple/FeatureComments';
 import { useMe } from '@/lib/me';
 import { useScreenSubject } from '@/lib/screen-subject';
@@ -1638,7 +1639,8 @@ export function FloatingCard({
                       />
                     )}
                     <span className="min-w-0 flex-1">
-                      {opWords(c.op)} · <span className="text-text2">{c.by_name}</span>
+                      {opWords(c.op)} ·{' '}
+                      <PersonLabel className="text-text2" email={c.by_email} name={c.by_name} />
                       {c.from_meeting && (
                         <span
                           className="block text-sm text-text2"

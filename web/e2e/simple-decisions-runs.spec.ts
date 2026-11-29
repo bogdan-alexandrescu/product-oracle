@@ -63,7 +63,9 @@ for (const phone of [false, true]) {
         "Quiet hours now follow each workspace's time zone. · Priya Raman (approver@example.com) (approver) · Thu Oct 22",
       );
       await expect(rows.nth(2)).toContainText('Order: approved');
-      await expect(rows.nth(2)).toContainText('Avery Stone (admin@example.com) (owner) · Thu Oct 22');
+      await expect(rows.nth(2)).toContainText(
+        'Avery Stone (admin@example.com) (owner) · Thu Oct 22',
+      );
       await expect(rows.nth(3)).toContainText('PRD review: approved');
       await expect(rows.nth(3)).toContainText(
         'Good to build from version 3. · Priya Raman (approver@example.com) (approver) · Mon Oct 26',
@@ -80,11 +82,15 @@ for (const phone of [false, true]) {
         .getByRole('button', { name: 'Sent back once, then approved. Show what happened' })
         .click();
       const steps = check.getByRole('list', { name: 'What happened' });
-      await expect(steps).toContainText('Sent back by Priya Raman · Wed Oct 21');
+      await expect(steps).toContainText(
+        'Sent back by Priya Raman (approver@example.com) · Wed Oct 21',
+      );
       await expect(steps).toContainText(
         '“Quiet hours need a time zone per workspace, not one for the company.”',
       );
-      await expect(steps).toContainText('Approved by Priya Raman · Thu Oct 22');
+      await expect(steps).toContainText(
+        'Approved by Priya Raman (approver@example.com) · Thu Oct 22',
+      );
       await expect(steps.getByRole('link', { name: 'Open Usage alerts PRD' })).toHaveAttribute(
         'href',
         '/simple/one-pagers/usage-alerts',
