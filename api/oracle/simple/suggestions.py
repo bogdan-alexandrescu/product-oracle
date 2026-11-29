@@ -424,10 +424,15 @@ def roadmap_bases(read: Any, suggestions: list[tuple[Any, Any]]) -> None:
     codes (``read``: service.build)."""
     from oracle.simple.one_pager_text import roadmap_codes_of
 
+    todo = [(s, p) for s, p in suggestions if s is not None and p and _PLACED.match(s.basis or "")]
+    if not todo:
+        return
     held = {m.roadmap_code for m in [*read.goal_milestones, *read.milestones] if m.roadmap_code}
-    for s, prd_id in suggestions:
-        if s is not None and s.basis and prd_id is not None:
-            s.basis = placed_basis(s.basis, roadmap_codes_of(read, prd_id), held)
+    code_of: dict[Any, Callable[..., str | None]] = {}
+    for s, prd_id in todo:
+        if prd_id not in code_of:
+            code_of[prd_id] = roadmap_codes_of(read, prd_id)
+        s.basis = placed_basis(s.basis, code_of[prd_id], held)
 
 
 def plan_label(start: Any, end: Any) -> str:
