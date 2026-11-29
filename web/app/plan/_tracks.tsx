@@ -117,19 +117,37 @@ export function sortedMilestones(t: Track): Milestone[] {
   );
 }
 
-/** "M1 · Oct 19 – Nov 13" (#306): from the previous dated milestone (or the track's start) to this one's date. */
-export function milestoneTitle(t: Track, id: string): string {
+/**
+ * #1960: each track milestone's roadmap-wide code (the one numbering a person reads, as the
+ * Roadmap read gives it), by id; a milestone with none is shown without a number.
+ */
+export function useMilestoneCodes(): Map<string, string> {
+  const q = useQuery('plan|milestone-codes', () => unwrap(api.GET('/v1/simple/roadmap', {})));
+  const out = new Map<string, string>();
+  for (const m of q.data?.milestones ?? []) if (m.roadmap_code) out.set(m.id, m.roadmap_code);
+  return out;
+}
+
+/**
+ * "M1 · Oct 19 – Nov 13" (#306): from the previous dated milestone (or the track's start) to this
+ * one's date, after the milestone's roadmap code (``codes``: useMilestoneCodes), never its place in
+ * the track (#1960): "Oct 19 – Nov 13" when the roadmap gives it no code.
+ */
+export function milestoneTitle(t: Track, id: string, codes?: Map<string, string>): string {
   const ms = sortedMilestones(t);
   const at = ms.findIndex((m) => m.id === id);
   const m = ms[at];
   if (!m) return 'New milestone';
-  const n = `M${at + 1}`;
-  if (!m.target_date) return `${n} · no date`;
-  const prev = ms
-    .slice(0, at)
-    .filter((x) => x.target_date)
-    .pop()?.target_date;
-  return `${n} · ${prev ? day(prev) : day(t.created_at)} – ${day(m.target_date)}`;
+  const code = codes?.get(m.id);
+  const span = (() => {
+    if (!m.target_date) return 'no date';
+    const prev = ms
+      .slice(0, at)
+      .filter((x) => x.target_date)
+      .pop()?.target_date;
+    return `${prev ? day(prev) : day(t.created_at)} – ${day(m.target_date)}`;
+  })();
+  return code ? `${code} · ${span}` : span;
 }
 
 /** What the viewer's role may do to a track, one flag per operation (#370: `can()`). */
@@ -158,6 +176,7 @@ export function TrackPanel({
   onPick: (pick: MilestonePick) => void;
   onChange: (t: Track) => void;
 }) {
+  const codes = useMilestoneCodes();
   const [renaming, setRenaming] = useState(false);
   const [title, setTitle] = useState(track.title);
   // qa-plan-30: Escape cancels the rename and goes no further. React listens on the document
@@ -387,7 +406,7 @@ export function TrackPanel({
                   className={`flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-left hover:bg-surface2 max-[600px]:px-3 ${on ? 'bg-accent-soft' : ''}`}
                 >
                   <span data-testid="milestone-title" className="tnum flex-none font-semibold">
-                    {milestoneTitle(track, m.id)}
+                    {milestoneTitle(track, m.id, codes)}
                   </span>
                   {/* qa-plan-8: the whole name, wrapping (under the dates on a phone), never "F…". */}
                   <span
@@ -530,11 +549,12 @@ export function MilestoneEditor({
 
 /** A milestone read only: its name, date and state as text. */
 function MilestoneView({ track, m }: { track: Track; m: Milestone }) {
+  const codes = useMilestoneCodes();
   const st = MILESTONE_STATUS[m.status];
   return (
     <Inspector
       eyebrow="Milestone"
-      title={milestoneTitle(track, m.id)}
+      title={milestoneTitle(track, m.id, codes)}
       label={`Milestone ${m.name}`}
       testId="plan-milestone"
       chips={<Chip hero>{track.title}</Chip>}
@@ -573,6 +593,7 @@ function MilestoneForm({
   onSaved: (m: Milestone) => void;
   onCancel?: () => void;
 }) {
+  const codes = useMilestoneCodes();
   const [name, setName] = useState(m?.name ?? '');
   const [horizon, setHorizon] = useState<Horizon>(m?.horizon ?? 'now');
   const [date, setDate] = useState(m?.target_date ?? '');
@@ -647,7 +668,7 @@ function MilestoneForm({
   return (
     <Inspector
       eyebrow={m ? 'Milestone' : 'New milestone'}
-      title={m ? milestoneTitle(track, m.id) : undefined}
+      title={m ? milestoneTitle(track, m.id, codes) : undefined}
       label={m ? `Milestone ${m.name}` : 'New milestone'}
       testId="plan-milestone"
       chips={<Chip hero>{track.title}</Chip>}

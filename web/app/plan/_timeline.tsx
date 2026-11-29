@@ -49,8 +49,10 @@ function draftDates(r: PlanItem, it: Item): { item: Item; approved: boolean } {
 }
 
 /**
- * The Plan's track milestones as the chart's milestone marks ("M1 First release" on its date), for
+ * The Plan's track milestones as the chart's milestone marks ("First release" on its date), for
  * the tracks of the rows drawn; one the roadmap already marks (the same id) is not drawn twice.
+ * #1960: one the roadmap does not mark has no roadmap code, so it reads its name alone, never its
+ * place in the track.
  */
 function trackMarks(
   tracks: Track[] | undefined,
@@ -61,12 +63,12 @@ function trackMarks(
   const out: Milestone[] = [];
   for (const t of tracks ?? []) {
     if (!trackIds.has(t.id)) continue;
-    sortedMilestones(t).forEach((m, n) => {
+    sortedMilestones(t).forEach((m) => {
       if (!m.target_date || m.status === 'dropped' || seen.has(m.id)) return;
       out.push({
         id: m.id,
         track_id: t.id,
-        name: `M${n + 1} ${m.name}`,
+        name: m.name,
         date: m.target_date,
         horizon: m.horizon,
         status: m.status,
