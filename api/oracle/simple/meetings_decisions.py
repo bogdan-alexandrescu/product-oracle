@@ -13,6 +13,7 @@ from oracle.baseline.goal_order import sort_goals
 from oracle.decisions.models import Decision
 from oracle.docs.models import Document
 from oracle.docs.prd_order import sort_prds
+from oracle.members.names import emails_of
 from oracle.roadmap.models import RoadmapItem
 from oracle.simple import note_codes
 from oracle.simple.meetings_common import (
@@ -380,7 +381,9 @@ async def decided_refs(db: AsyncSession, ds: list[Decision]) -> dict[uuid.UUID, 
             )
         ).all()
     }
-    names = await meetings._names(db, {i for d in ds if (i := d.decided_by or d.approver_id)})
+    who_ids = {i for d in ds if (i := d.decided_by or d.approver_id)}
+    names = await meetings._names(db, who_ids)
+    emails = await emails_of(db, who_ids)  # #1763: the email beside who decided
     out: dict[uuid.UUID, SimpleDecidedRef] = {}
     for d in ds:
         row, m = links.get(d.id, (None, None))
@@ -389,7 +392,7 @@ async def decided_refs(db: AsyncSession, ds: list[Decision]) -> dict[uuid.UUID, 
             id=d.id,
             number=d.number,
             title=d.title,
-            decided_by=_ref(who, names) if who else None,
+            decided_by=_ref(who, names, emails) if who else None,
             decided_at=d.decided_at or (row.at if row else None),
             meeting=SimpleMeetingRef(id=m.id, title=m.title) if m else None,
             minutes_url=f"/simple/meetings/{m.id}" if m else None,
