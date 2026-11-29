@@ -2098,6 +2098,13 @@ async def _build(
         gm = live.get(it.milestone.id) if it.milestone is not None and it.milestone.id else None
         if gm is not None:
             it.milestone.name = " ".join(f"{gm.roadmap_code or gm.code} {gm.name}".split())
+    # #1960: a plan suggestion's basis reads its milestone by the one rule (roadmap_codes).
+    from oracle.simple import suggestions as date_suggestions
+
+    date_suggestions.roadmap_bases(
+        SimpleNamespace(goal_milestones=all_goal_milestones, milestones=track_outs),
+        [(it.suggestion, it.prd.id if it.prd else None) for it in items],
+    )
     shown_prds = {e.prd.id for e in shown if e.prd}
     span = plans.current_span([v for p, v in views.items() if p in shown_prds], read.today)
     return SimpleRoadmapOut(
