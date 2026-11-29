@@ -32,6 +32,7 @@ from tests.test_simple_chat_api import (
     World,
     _meeting,
     card_as,
+    clock,  # noqa: F401 - the autouse clock (#1958: "March 3" reads as the next March 3)
     make_people,
     meetings,  # noqa: F401
     say,
