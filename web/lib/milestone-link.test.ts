@@ -89,8 +89,9 @@ describe('prdMilestoneCode', () => {
 });
 
 describe('codeHeld', () => {
-  it('says whether another milestone holds a number', () => {
-    expect(codeHeld('M3', goals, tracks)).toBe(true);
-    expect(codeHeld('M2', goals, tracks)).toBe(false);
+  it("says whether one of the PRD's own milestones holds a number", () => {
+    expect(codeHeld('M3', goals, ONE)).toBe(true);
+    expect(codeHeld('M2', goals, ONE)).toBe(false);
+    expect(codeHeld('M3', goals, TWO)).toBe(false);
   });
 });

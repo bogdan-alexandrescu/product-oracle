@@ -81,13 +81,21 @@ export function namedCode(
   );
 }
 
-/** Whether a roadmap milestone holds this code (so a PRD's own number would name two milestones). */
+/**
+ * Whether a milestone of the same PRD (one of its key dates) holds this roadmap code, so the PRD's own number would
+ * name two of its milestones ("M3 Delta" beside its key date "M3 Alpha").
+ */
 export const codeHeld = (
   code: string,
   goals: readonly GoalMs[],
-  tracks: readonly TrackMs[],
+  prd: { id: string; slug: string } | null | undefined,
 ): boolean =>
-  [...goals, ...tracks].some((m) => m.roadmap_code?.toUpperCase() === code.toUpperCase());
+  !!prd &&
+  goals.some(
+    (m) =>
+      (m.prd?.id === prd.id || m.prd?.slug === prd.slug) &&
+      m.roadmap_code?.toUpperCase() === code.toUpperCase(),
+  );
 
 /**
  * The code to show for a PRD's milestone: its roadmap code by its items' link when they all sit in one roadmap

@@ -144,8 +144,7 @@ for (const size of SIZES) {
       await page.getByRole('menuitem', { name: 'Archive goal' }).click();
       const dialog = page.getByRole('dialog', { name: 'Archive Revenue' });
       await expect(dialog).toContainText(
-        // #1894: the PRD's own M1, M2, M3 are other milestones' roadmap codes here (Beta's, the goal targets'): names alone.
-        'It holds 5 features with work in Prove it, Scale volume and Open to all.',
+        'It holds 5 features with work in M1 Prove it, M2 Scale volume and M3 Open to all.',
       );
       await expect(dialog).toContainText(
         '1 serves another goal too and goes there: Plan limits → Growth',
@@ -297,11 +296,10 @@ for (const size of SIZES) {
       await expect(page.getByTestId('item-panel').getByTestId('floating-card')).toContainText(
         'Plan limits',
       );
-      // #1894: never a number another milestone holds (the PRD's M1 to M3 are Beta's and the goal targets' here).
       for (const t of await page.getByTestId('plan-chip').allInnerTexts())
-        expect(t.replace(/\s+/g, ' ').trim()).toMatch(/^(Prove it|Scale volume|Open to all)$/);
+        expect(t.replace(/\s+/g, ' ')).toMatch(/^M\d (Prove it|Scale volume|Open to all)$/);
       for (const t of await page.getByTestId('goal-bar-label').allInnerTexts())
-        expect(t).toMatch(/^(Prove it|Scale volume|Open to all) · [\d.]+ weeks?$/);
+        expect(t).toMatch(/^M\d (Prove it|Scale volume|Open to all) · [\d.]+ weeks?$/);
     });
   });
 }
