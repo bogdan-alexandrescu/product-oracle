@@ -240,85 +240,24 @@ for (const size of ['desktop', 'phone'] as const) {
       await expect(band).toBeHidden();
     });
 
-    test('Priorities: a word pill on every row, the Show filter counts each kind and narrows the list', async ({
+    test('Priorities: no word pill on a row and no New / In progress / Exists counts (#1909)', async ({
       page,
     }) => {
       await open(page, '/simple/priorities');
       const rows = page.getByTestId('prio-row');
       await expect(rows.first()).toBeVisible();
       const total = await rows.count();
-      await expect(rows.getByTestId('cs-mark')).toHaveCount(total);
+      await expect(rows.getByTestId('cs-mark')).toHaveCount(0);
       const legend = page.getByTestId('cs-legend');
       await expect(legend.getByRole('button', { name: `All ${total}` })).toHaveAttribute(
         'aria-pressed',
         'true',
       );
-      await expect(legend.getByRole('button', { name: 'In progress 4' })).toBeVisible();
-      await expect(legend.getByRole('button', { name: 'Exists 3' })).toBeVisible();
-      const fresh = total - 7;
-      await expect(legend.getByRole('button', { name: `New ${fresh}` })).toBeVisible();
-      // qa-nov17 G3: a ranked row's old proof reads the day it was checked, never "proof old".
-      await expect(rows.locator('[data-mark="exists_old"]')).toHaveText('Exists · checked Sep 11');
-      // The pill follows the title, so every title starts at one x.
-      for (const row of (await rows.all()).slice(0, 3))
-        await pillAfter(row.getByTestId('prio-title'), row.getByTestId('cs-mark'));
-      // cs2-b: right next to the name, not pushed to the far right of the row. Nov 12 QA PR3 (the
-      // owner's pick, simple-priorities-qa-nov12): the name, its code and its pill stay on one line,
-      // the name wrapping on its own, so the pill never drops under the name: it sits a small gap
-      // after the name's box, within the name's height. A feature's own code (prio-own-key) is
-      // part of its name, shown with it (docs/ground-truth.md): the pill follows the code.
-      for (const row of (await rows.all()).slice(0, 5)) {
-        const named = (await row.getByTestId('prio-own-key').count())
-          ? row.getByTestId('prio-own-key')
-          : row.getByTestId('prio-title');
-        const end = (await named.boundingBox())!;
-        const title = (await row.getByTestId('prio-title').boundingBox())!;
-        const p = (await row.getByTestId('cs-mark').boundingBox())!;
-        if (size === 'phone') {
-          // qa-nov17 G9: at 390 the title keeps its width and the pill drops right under it, starting
-          // the next line, or right after the code when the code dropped too.
-          const below = end.y >= title.y + title.height - 1;
-          const from = below ? end.x + end.width : title.x;
-          expect(p.y, 'the pill drops right under the name').toBeGreaterThanOrEqual(
-            title.y + title.height - 1,
-          );
-          expect(p.y, 'the pill drops right under the name').toBeLessThanOrEqual(
-            title.y + title.height + 8,
-          );
-          expect(p.x - from, 'the pill starts the line under the name').toBeGreaterThanOrEqual(0);
-          expect(p.x - from, 'the pill starts the line under the name').toBeLessThanOrEqual(16);
-          continue;
-        }
-        const gap = p.x - (end.x + end.width);
-        expect(gap, 'the pill is right after the name').toBeGreaterThanOrEqual(0);
-        expect(gap, 'the pill is right after the name').toBeLessThanOrEqual(16);
-        const mid = p.y + p.height / 2;
-        expect(mid, "the pill stays on the name's line, never under it").toBeGreaterThanOrEqual(
-          title.y - 1,
-        );
-        expect(mid, "the pill stays on the name's line, never under it").toBeLessThanOrEqual(
-          title.y + title.height + 1,
-        );
-      }
-      // A pill says what it means and its proof; its card names the feature, then its pill.
-      await rows.first().getByRole('button', { name: 'What In progress means' }).click();
-      const card = page.getByTestId('cs-mark-card');
-      await pillAfter(card.locator('span.font-semibold').first(), card.getByTestId('cs-mark'));
-      await expect(card).toContainText('Being built');
-      await expect(card).toContainText('4 merged pull requests');
-      await expect(card).toContainText('7 of 7 tracker tasks done');
-      await page.keyboard.press('Escape');
-      await expect(card).toBeHidden();
-      await legend.getByRole('button', { name: `New ${fresh}` }).click();
-      await expect(rows).toHaveCount(fresh);
-      await expect(rows.locator('[data-mark="new"]')).toHaveCount(fresh);
-      await expect(
-        page.getByText(`${fresh} new features: nothing built for these yet.`),
-      ).toBeVisible();
-      await legend.getByRole('button', { name: `All ${total}` }).click();
-      await expect(rows).toHaveCount(total);
+      await expect(legend.getByRole('button')).toHaveCount(1);
+      await expect(legend.getByRole('button', { name: /^(New|In progress|Exists)/ })).toHaveCount(
+        0,
+      );
     });
-
     test("the same pill on the Simple roadmap's Gantt rows (Home's tasks: walkc-roadmap-tasks.spec.ts)", async ({
       page,
     }) => {

@@ -88,30 +88,12 @@ test.describe('1440 light', () => {
     await expect(page.getByRole('tooltip').filter({ hasText: 'no engineer-weeks' })).toBeVisible();
   });
 
-  test("PR3: the NEW pill stays on the title's line", async ({ page }) => {
-    // protects: on the ranked list at 1440, every row's current-state pill sits beside its title, never wrapped under it
-    // fails_when: a pill's middle is below its title's box (it wrapped to a line of its own)
-    // no_claim: the pill's colour or words
+  test('PR3 (#1909): a ranked row carries no status pill', async ({ page }) => {
+    // protects: the owner's pick (Nov 29): no NEW / In progress / Exists pill on a ranked row until features have a real status
+    // fails_when: any ranked row's name carries a current-state pill
     await open(page, 'light');
     await expect(page.getByTestId('prio-row').first()).toBeVisible();
-    const pills = page.getByTestId('prio-row').getByTestId('prio-name').getByTestId('cs-mark');
-    await expect(pills.first()).toBeVisible();
-    const rows = page
-      .getByTestId('prio-row')
-      .filter({ has: page.getByTestId('prio-name').getByTestId('cs-mark') });
-    const n = await rows.count();
-    expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) {
-      const r = rows.nth(i);
-      const title = (await r.getByTestId('prio-title').boundingBox())!;
-      const pill = (await r.getByTestId('prio-name').getByTestId('cs-mark').first().boundingBox())!;
-      const mid = pill.y + pill.height / 2;
-      expect(mid, `row ${i}: the pill wraps under its title`).toBeGreaterThanOrEqual(title.y - 1);
-      expect(mid, `row ${i}: the pill wraps under its title`).toBeLessThanOrEqual(
-        title.y + title.height + 1,
-      );
-      expect(pill.x).toBeGreaterThan(title.x);
-    }
+    await expect(page.getByTestId('prio-row').getByTestId('cs-mark')).toHaveCount(0);
   });
 
   test('PR5: the quadrant names have a background, so a middle line never runs through them', async ({

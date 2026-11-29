@@ -183,19 +183,9 @@ function MarkCard({ f }: { f: FeatureState }) {
   );
 }
 
-/** Priorities' Show filter: All and each kind, with how many there are. */
-export function ShowFilter({
-  counts,
-  total,
-  pick,
-  onPick,
-}: {
-  counts: Record<'new' | 'in_progress' | 'exists', number>;
-  total: number;
-  pick: 'new' | 'in_progress' | 'exists' | null;
-  onPick: (k: 'new' | 'in_progress' | 'exists' | null) => void;
-}) {
-  // qa-prio-twins: All counts every feature listed, a feature with no mark yet too.
+/** Priorities' Show filter: All, with how many features are listed (#1909: no status kinds until features have a real status). */
+export function ShowFilter({ total }: { total: number }) {
+  // qa-prio-twins: All counts every feature listed.
   return (
     <div
       className="flex flex-wrap items-center gap-1.5 text-[length:var(--simple-small)]"
@@ -206,25 +196,11 @@ export function ShowFilter({
       <span className="mr-1 text-text2">Show</span>
       <button
         type="button"
-        aria-pressed={!pick}
-        onClick={() => onPick(null)}
-        className={`rounded-full border px-3 py-1 ${!pick ? 'border-accent bg-accent-soft font-semibold text-accent-ink' : 'border-line bg-surface'}`}
+        aria-pressed
+        className="rounded-full border border-accent bg-accent-soft px-3 py-1 font-semibold text-accent-ink"
       >
         All {total}
       </button>
-      {(['new', 'in_progress', 'exists'] as const).map((s) => (
-        <button
-          key={s}
-          type="button"
-          aria-pressed={pick === s}
-          aria-label={`${MARK_WORD[s]} ${counts[s]}`}
-          onClick={() => onPick(pick === s ? null : s)}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${pick === s ? 'border-accent bg-accent-soft font-semibold text-accent-ink' : 'border-line bg-surface'}`}
-        >
-          <FeaturePill mark={s} />
-          <span className="tabular-nums text-text2">{counts[s]}</span>
-        </button>
-      ))}
     </div>
   );
 }
@@ -932,9 +908,6 @@ export function MarkFor({
   const f = featureId ? marks?.get(featureId) : itemId ? marks?.get(`item:${itemId}`) : undefined;
   return f ? <PillButton f={f} compact={compact} checked={checked} /> : null;
 }
-
-export type ShowKind = 'new' | 'in_progress' | 'exists';
-export const showsAs = (m: Mark): ShowKind => (m === 'exists_old' ? 'exists' : m);
 
 /** Gives the page's features their pills (by feature id and by roadmap item id). */
 export function WithFeatureMarks({ children }: { children: ReactNode }) {

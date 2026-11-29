@@ -1,3 +1,54 @@
+# prio-new-tag (#1909): drop the NEW tag and the New / In progress / Exists counts on Priorities: handoff
+
+Commits: 64a18d5 red spec; b70ab49 the change (base 7dcd2c4).
+
+## Where they were drawn (before)
+- The tag: web/app/simple/priorities/priorities.tsx, Ranked row, `<MarkFor featureId={r.feature_id} checked />`
+  after `<OwnKey r={r} />` (was about line 1137): the current-state pill (New / In progress / Exists · checked …).
+- The counts: the same file's Ranked bar `cs-prio-bar` (about 564-575) drew `ShowFilter` (web/components/current-state/
+  CurrentState.tsx, about 186-230): Show · All N · New N · In progress N · Exists N, each chip filtering the list, with
+  the SHOW_NOTE line (about 725-730) and its (i) "Ranks stay as in the full list." once a chip was picked.
+- Value / effort and Goal buckets never drew the pill or the counts (their marks are goal shapes); the new spec asserts
+  that too. Priorities has no export.
+- Fed by GET /v1/feature-states, `features[].mark` (api/oracle/currentstate/router.py; mock lib/api/mock/currentstate.ts).
+
+## What changed
+- The row's pill is gone; the FeatureMarks provider and useFeatureMarks read on the page went with it.
+- ShowFilter keeps Show · All N only (prop `total`); the kind chips, `show` state, the filtered list, SHOW_NOTE and
+  the unused `ShowKind`/`showsAs` exports are gone. Nothing new drawn. The All chip was kept (smallest change;
+  #1895's specs count on it; Jev's pick 0.88): asked as a non-blocking owner question in questions.json.
+- eslint-suppressions.json: CurrentState.tsx design-system/no-raw-button 5 -> 4 (pruned, two raw buttons removed).
+- API field LEFT: `mark` is read by Ground Truth's Running today, Simple roadmap / PRD timeline / Plan by month pills,
+  Ask answers (AskAnswer.tsx), ShareForm and the API's simple/ask_action_routes.py. No API change in this lane.
+- Other lane ('Person label'): I did not touch any person's name. Files I edited that it might edit: priorities.tsx
+  (only the import line, the Ranked bar block, SHOW_NOTE and the pill's three lines), CurrentState.tsx (ShowFilter only).
+
+## Heights (default mock data, Owner; desktop 1512x756, phone 390x844)
+- 1512: Show bar 38 -> 38 px; 22 rows, every row the same height before and after (total 2070 px). No change.
+- 390: Show bar 82 -> 38 px (44 shorter: the four chips wrapped to two lines, All alone fits one). Rows: those whose
+  pill dropped onto its own line under the title are 24 px shorter (142->118, 134->110 x4, 198->174, 144->120);
+  rows whose details line already sat there keep their height. List total 3354 -> 3162 px (192 shorter).
+  Raw numbers: $SWARM_ARTIFACTS_DIR/measure-before.txt and handoff below.
+
+## Specs
+- New: web/e2e/prio-new-tag.spec.ts (desktop + phone): no cs-mark / data-mark, no status pill or count text, legend has
+  only the All chip equal to the rows, on Ranked, Value / effort and Goal buckets. Red before the change (legend had 4
+  buttons). mutate.mjs: pill put back on a row, a "New 3" chip put back: MUTATE: OK 2/2.
+- Changed to assert absence: current-state.spec.ts (Priorities test), prio-2.spec.ts (#1739 one-feature),
+  simple-priorities-qa-nov12.spec.ts (PR3), qa-nov17-goals-priorities.spec.ts (G3 absent; G9 now checks every row's title).
+
+## Gates
+- tsc 0; full npm run lint EXIT 0; format:check ok.
+- Playwright --retries=0, 2 workers, prebuilt mock: 30 Priorities / current-state specs, 102 + 157 passed, 0 failed.
+- Prose guard: /simple/priorities counts 8 before and after (the removed words were chips under 8 words and a note shown
+  only after a pick), so its ceiling cannot go down; not lowered. The guard's two merge-base tests fail here only
+  because origin/main is not fetched in this clone; the ratchet also lowered other pages (/plan/reports/[id],
+  /simple/meetings) not touched by this lane: reverted, left for their owners.
+- Not run: API suite, pyright, frozen migrations (no API change).
+
+## Follow-up
+- `features[].mark` stays (read elsewhere). When #1889 gives features a real status, Priorities can show it again.
+
 # waiting-words fix round (review NOT_YET, one major) — handoff
 
 - Fixed the one major: web/lib/api/mock/waiting-list.ts's routed-only branch (a proposal the Inbox
