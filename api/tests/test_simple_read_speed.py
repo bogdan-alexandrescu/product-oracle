@@ -80,15 +80,19 @@ VIEWS = {
 # names-wording (#1763), owners too: the two roadmap views name each owner and decider from their
 # email ("approver@example.com" -> "Approver": owner.name, decided_in[].decided_by.name) and
 # nothing else (JSON diff against main dcf1e64ce); the six others are unchanged.
+# person-label (#1763): the two roadmap views gain owner.email, decider_emails and
+# decided_in[].decided_by.email; the four decisions views gain the email of each meeting's
+# presenter and attendees, and an email key (null) on each delivery person and approver;
+# nothing else (JSON diff against main ebeae18f); priorities is unchanged.
 DIGESTS = {
-    "roadmap": "48db9e766d991bbbdb6e163a6af85f1d4ab2ddf27256431f4621d9079f95c6bd",
-    "roadmap-viewer": "ab651758c14dbf7608d7717e9d59f091fe697a72e4d772d4e6b2652128371187",
+    "roadmap": "77d1af7846a0fbccae6b621ea3d9fa1a4d387cf7b28e03c6e7e4e02917835fe0",
+    "roadmap-viewer": "c06404dc7e5615506ddb7d511f0a55cef45cd35baee21ff3151c42c122b15825",
     "priorities": "b21526e73c21066f6027f67d6f1e116774a913778868391696c541a197bf6b45",
     "priorities-viewer": "2dca1614aa912c759813d3851df35897be11e298a3a9f9cf4eb6c4eb08b937c0",
-    "decisions": "722c78e64c088b5e1d673cd2af25e57a0c82aa6bb6c36566895b500b9b75094a",
-    "decisions-viewer": "e352f31f57f7d54ea85c4ea135d713e6d7c528c9f56c058e421b846a22606523",
-    "decisions-goal": "facffa20c8022ab061d849276a3106d7bb50a9de2f89329d98dcfb33ea85f925",
-    "decisions-prd": "973197f57d51a796df0e2d259a9b971ca447d8ee3b5ff557c577d5a6d0b32629",
+    "decisions": "f9fb371325c029fccfd05e6d5f9cc7728422656c9281819bfe4b587606008960",
+    "decisions-viewer": "dc22ff5d26c45f0395f3a858eea52c11d181c07f81c54d7f93a0cc37c738f683",
+    "decisions-goal": "34ef8e80e771841ff473d94584fc9d0b1c0541366084a8336b4bb9fa59f69b3a",
+    "decisions-prd": "82ef9e18935b9ec7a4f7eb44278f24400aa3f205c058123ae44dae37c1687398",
 }
 
 
