@@ -66,6 +66,7 @@ import pytest
 from sqlalchemy import func, select, update
 
 from oracle import company_time
+from oracle.decisions import service as decision_service
 from oracle.decisions.models import Decision
 from oracle.docs.models import Document
 from oracle.simple import questions
@@ -83,6 +84,8 @@ ALL = {INCLUDE_TRASHED: True}
 @pytest.fixture(autouse=True)
 def clock(monkeypatch):
     monkeypatch.setattr(company_time, "now", lambda: NOW)
+    # #1958: review days are checked against the decision service's own _now; held too.
+    monkeypatch.setattr(decision_service, "_now", lambda: NOW)
 
 
 async def _page(client, ctx, role="owner"):

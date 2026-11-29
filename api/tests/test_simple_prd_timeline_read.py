@@ -22,12 +22,17 @@ Test cards (protects / fails_when / no_claim):
   measures its current value with its unit and on track / behind against the target of the
   milestone running today, else the next; fails_when=every slice says "No flow yet" or
   every goal "Not counted yet"; no_claim=how a flow is drawn.
+- test_plan_goals_follow_the_milestone_running_today: protects=on a day inside M2 the
+  goals read on track / behind against M2's targets (#1958: the read follows the day, so
+  the day is pinned in both tests); fails_when=the read keeps M1's targets after M1 ends;
+  no_claim=the web.
 """
 
-from datetime import date
+from datetime import UTC, date, datetime
 
 from sqlalchemy import select
 
+from oracle.baseline import goals as goal_days
 from oracle.baseline.models import Entity
 from oracle.jobs import prompting
 from oracle.roadmap.models import RoadmapItem
@@ -127,8 +132,16 @@ def test_prompt_asks_for_the_part():
         assert word in text
 
 
-async def test_plan_reads_flows_and_measured_goals(client):
-    """A feature's flow steps and each goal's measured progress show on the plan."""
+# #1958: the plan read takes today from oracle.baseline.goals.company_today (goals.now),
+# not company_time.now that the autouse clock holds; each test pins that day too.
+OCT_28 = datetime(2026, 10, 28, 19, 0, tzinfo=UTC)  # before M1 (Nov 2 - Nov 27): M1 is next
+DEC_1 = datetime(2026, 12, 1, 19, 0, tzinfo=UTC)  # inside M2 (Nov 30 - Dec 25)
+
+
+async def read_plan(client, monkeypatch, at: datetime) -> dict:
+    """The guided-setup plan read on the company's day ``at``, with a drawn flow on F-01
+    and the goals Growth (30 weekly active teams) and Activation (31%) measured."""
+    monkeypatch.setattr(goal_days, "now", lambda: at)
     ctx = await make_ctx()
     ids = await seed(ctx, FIXTURE, items=("f-01", "f-03"))
     async with tenant_session(ctx.tenant_id) as s:
@@ -149,7 +162,12 @@ async def test_plan_reads_flows_and_measured_goals(client):
             s.add(Entity(type="goal", key=key, title=title, status="confirmed", origin="user",
                          attrs=attrs))  # fmt: skip
         await s.commit()
-    body = (await client.get(url("guided-setup"), headers=ctx.as_("viewer"))).json()
+    return (await client.get(url("guided-setup"), headers=ctx.as_("viewer"))).json()
+
+
+async def test_plan_reads_flows_and_measured_goals(client, monkeypatch):
+    """A feature's flow steps and each goal's measured progress show on the plan."""
+    body = await read_plan(client, monkeypatch, OCT_28)
     sl = {x["code"]: x for x in body["slices"]}
     assert sl["F-01"]["flow_steps"] == ["Open setup", "Tick a step"]
     assert sl["F-02"]["flow_steps"] == []
@@ -158,5 +176,17 @@ async def test_plan_reads_flows_and_measured_goals(client):
     assert (goals["Growth"]["measured"], goals["Growth"]["on_track"]) == (
         "30 weekly active teams",
         True,
+    )
+    assert (goals["Activation"]["measured"], goals["Activation"]["on_track"]) == ("31%", False)
+
+
+async def test_plan_goals_follow_the_milestone_running_today(client, monkeypatch):
+    """On a day inside M2 each goal is measured against M2's target, not M1's."""
+    body = await read_plan(client, monkeypatch, DEC_1)
+    goals = {g["name"]: g for g in body["goals"]}
+    # Today (1 Dec) M2 runs: Growth's M2 target is 100, Activation's 55%.
+    assert (goals["Growth"]["measured"], goals["Growth"]["on_track"]) == (
+        "30 weekly active teams",
+        False,
     )
     assert (goals["Activation"]["measured"], goals["Activation"]["on_track"]) == ("31%", False)
