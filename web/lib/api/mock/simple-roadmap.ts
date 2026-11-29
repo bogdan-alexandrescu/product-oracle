@@ -29,7 +29,7 @@ import {
 import { unitOk } from './goal-units';
 import { newCompany, seeded, stableUuid } from './ids';
 import { codedTitle, inheritedCode, prdCode, shownCode } from './item-code';
-import { oneNumberRoadmap, placedBases, placedBasis } from './milestone-one-number';
+import { oneNumberRoadmap, placedWords } from './milestone-one-number';
 import { COMPANY_SLUG, COMPANY_TITLE } from './one-roadmap';
 import { byPrdRank, prdRanker } from './prd-rank';
 import { withRoadmapCodes } from './roadmap-codes';
@@ -2695,6 +2695,9 @@ function regenerate(db: SimpleDb, today: string): number {
     durations.set(k, [...(durations.get(k) ?? []), span(r.start.date, r.end.date)]);
   }
   let open = 0;
+  // #1960 round 5 (suggestions._words_of): a plan basis names its milestone by the one rule, with the roadmap read's
+  // codes (they run across every roadmap, so the API's read of the item's own roadmap gives the same ones).
+  let read: Schemas['SimpleRoadmapOut'] | null | undefined;
   for (const { s, r } of resolved.values()) {
     const id = db.ids[s.key];
     const current = db.suggestions.find((x) => x.item_id === id && x.status === 'open');
@@ -2717,7 +2720,16 @@ function regenerate(db: SimpleDb, today: string): number {
       );
       for (const sl of planned) {
         const [start, end] = [sl.start_date!, sl.end_date!];
-        const basis = `Placed inside ${sl.milestone} ${sl.milestone_name} by the PRD's order (${word(sl.milestone_start!)} – ${word(sl.milestone_end!)}).`;
+        if (read === undefined) read = roadmapOut(db, 'owner', new URLSearchParams());
+        const words = read
+          ? placedWords(
+              sl.milestone,
+              sl.milestone_name,
+              read,
+              read.items.find((i) => i.id === id)?.prd,
+            )
+          : `${sl.milestone} ${sl.milestone_name}`;
+        const basis = `Placed inside ${words} by the PRD's order (${word(sl.milestone_start!)} – ${word(sl.milestone_end!)}).`;
         open += 1;
         const mine = db.suggestions.find(
           (x) => x.item_id === id && x.status === 'open' && x.slice_code === sl.code,
@@ -3012,7 +3024,7 @@ export function roadmapOut(
   me?: Who,
 ): Schemas['SimpleRoadmapOut'] | null {
   const out = roadmapRead(db, role, q, me);
-  return out && placedBases(oneNumberRoadmap(liveShapeRoadmap(out)));
+  return out && oneNumberRoadmap(liveShapeRoadmap(out));
 }
 
 function roadmapRead(
@@ -4125,12 +4137,6 @@ export function dateSuggestionInboxRows(
   afterDependencies(all);
   const out: Schemas['InboxSimpleDateSuggestion'][] = [];
   const done = new Set<string>();
-  // #1960 (suggestions.inbox_rows): a plan basis reads its milestone by the one rule, with the roadmap read's codes.
-  const read = db.suggestions.some(
-    (x) => x.status === 'open' && x.basis.startsWith('Placed inside '),
-  )
-    ? roadmapOut(db, me.role, new URLSearchParams(), me)
-    : null;
   for (const x of [...db.suggestions]
     .filter((y) => y.status === 'open')
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))) {
@@ -4151,9 +4157,7 @@ export function dateSuggestionInboxRows(
       document_id: roadmapId(s.roadmap),
       start_date: span.start_date,
       end_date: span.end_date,
-      basis: read
-        ? placedBasis(span.basis, read, read.items.find((i) => i.id === x.item_id)?.prd)
-        : span.basis,
+      basis: span.basis,
       at: x.created_at,
       state: !seen || x.created_at > seen ? 'new' : 'open',
     });
