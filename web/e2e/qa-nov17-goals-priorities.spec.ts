@@ -22,18 +22,13 @@ const rankedRow = (page: Page, name: string) =>
 test.describe('Priorities, desktop', () => {
   test.use({ viewport: DESKTOP });
 
-  test("G3: a ranked row's old proof reads the day it was checked, never 'proof old'", async ({
-    page,
-  }) => {
-    // protects: the Ranked list's pill on a feature with an old proof says "Exists · checked <month day>"
-    // fails_when: the pill reads "Exists · proof old"
+  test('G3 (#1909): a ranked row with an old proof carries no status pill', async ({ page }) => {
+    // protects: the owner's pick (Nov 29): no Exists / In progress / New pill on the Ranked list until features have a real status
+    // fails_when: the row shows a pill ("Exists · checked <month day>" or any other)
     await openPriorities(page);
-    const pill = rankedRow(page, 'Alert routing by team')
-      .first()
-      .getByTestId('prio-name')
-      .getByTestId('cs-mark')
-      .first();
-    await expect(pill).toHaveText(/^Exists · checked [A-Z][a-z]{2} \d{1,2}(, \d{4})?$/);
+    const row = rankedRow(page, 'Alert routing by team').first();
+    await expect(row).toBeVisible();
+    await expect(row.getByTestId('cs-mark')).toHaveCount(0);
   });
 
   test('G8: the Beta milestone reads by its code and name on the Ranked list and its Line picker', async ({
@@ -197,13 +192,11 @@ test.describe('Priorities, phone', () => {
     expect(mid).toBeLessThanOrEqual(name.y + name.height + 4);
   });
 
-  test("G9: a ranked row's title keeps its width; the pill drops under it", async ({ page }) => {
-    // protects: at 390 a ranked row's name wraps as words do, never one word per line beside its pill and ⋯
+  test("G9: a ranked row's title keeps its width", async ({ page }) => {
+    // protects: at 390 a ranked row's name wraps as words do, never one word per line beside its ⋯
     // fails_when: a title of three or more words takes more than two lines
     await openPriorities(page);
-    const rows = page
-      .getByTestId('prio-row')
-      .filter({ has: page.getByTestId('prio-name').getByTestId('cs-mark') });
+    const rows = page.getByTestId('prio-row');
     await expect(rows.first()).toBeVisible();
     let checked = 0;
     for (const r of await rows.all()) {

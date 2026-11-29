@@ -10,7 +10,8 @@ import type { Page } from '@playwright/test';
  * have each kind of status, so a tag or a count drawn anywhere on the page fails this spec.
  */
 
-const STATUS_WORDS = /^(New|In progress|Exists)\b/;
+// A pill reads its word alone ("New", "Exists · checked Sep 11"), a count chip its word and number ("New 15").
+const STATUS_WORDS = /^(New|In progress|Exists)( \d+| · .*)?$/;
 
 async function noStatus(page: Page) {
   const panel = page.locator('#prio-panel');
@@ -46,6 +47,6 @@ for (const [label, viewport] of [
     await noStatus(page);
 
     await page.getByRole('tab', { name: 'Goal buckets' }).click();
-    await expect(page.getByTestId('plan-goal').first()).toBeVisible();
+    await expect(page.locator('section[aria-label="Goal buckets"]')).toBeVisible();
     await noStatus(page);
   });
