@@ -15,6 +15,7 @@ import { calendarDay } from '@/lib/dates';
 import { goalFigure } from '@/lib/format';
 import { goalTree } from '@/lib/goal-tree';
 import { useMe } from '@/lib/me';
+import { codeHeld, linkedCodes, namedCode, oneCode } from '@/lib/milestone-link';
 import { byPrdOrderOf, usePrdOrder } from '@/lib/prd-order';
 import { byTrackOrder } from '@/lib/track-order';
 import { dataChanged, errorMessage, useQuery } from '@/lib/use-query';
@@ -383,12 +384,23 @@ function milestoneShown(
     ? milestones.find((m) => m.id === item.milestone!.id)
     : undefined;
   if (picked) return goalMilestoneWords(picked, milestones);
-  if (!item.milestone?.id && item.slices.length)
+  if (!item.milestone?.id && item.slices.length) {
+    // #1894: the roadmap's one code of that milestone (the one the item is in, else by name), never the PRD's number.
+    const linked = oneCode(linkedCodes(item, milestones, planned));
+    const plans = new Set(item.slices.map((x) => x.milestone));
+    const codeOf = (x: Item['slices'][number]) =>
+      (plans.size === 1 ? linked : null) ??
+      namedCode(x.milestone_name, milestones, planned, item.prd) ??
+      (codeHeld(x.milestone, milestones, planned) ? null : x.milestone);
     return [
       ...new Map(
-        item.slices.map((x) => [x.milestone, `${x.milestone} ${x.milestone_name}`]),
+        item.slices.map((x) => [
+          x.milestone,
+          [codeOf(x), x.milestone_name].filter(Boolean).join(' '),
+        ]),
       ).values(),
     ].join(', ');
+  }
   const name = item.milestone?.name;
   if (name) {
     const own =

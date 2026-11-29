@@ -1,4 +1,5 @@
 import { api, type Schemas } from '@/lib/api/client';
+import { codeHeld, linkedCodes, oneCode, prdMilestoneCode } from '@/lib/milestone-link';
 import { useQuery } from '@/lib/use-query';
 
 type Read = Schemas['SimpleRoadmapOut'];
@@ -61,12 +62,29 @@ function matching(all: Known[], name: string, own: RegExpExecArray | null, by: B
   if (byId) return [byId];
   const prd = by.prd;
   if (own && prd) {
+    // #1894: the PRD's own number and its name, never the number alone (a PRD's M1 is not its plan's M1 by position).
     const byPrd = all.filter(
-      (m) => (m.prd?.id === prd.id || m.prd?.slug === prd.slug) && m.own === own[1].toUpperCase(),
+      (m) =>
+        (m.prd?.id === prd.id || m.prd?.slug === prd.slug) &&
+        m.own === own[1].toUpperCase() &&
+        bare(m.name) === bare(name),
     );
     if (byPrd.length) return byPrd;
   }
   return all.filter((m) => (own ? bare(m.name) === bare(name) : m.name === name));
+}
+
+/**
+ * #1894: the roadmap code of the milestone a name with a PRD's own number means, by its real link: the roadmap
+ * milestone the row's item is in, else (the PRD plan's milestone of that number and name) the one its features are in.
+ */
+function linkedCode(read: Read, name: string, own: RegExpExecArray, by: By): string | null {
+  const item = by.itemId ? read.items.find((i) => i.id === by.itemId) : undefined;
+  const mine = oneCode(linkedCodes(item, read.goal_milestones ?? [], read.milestones));
+  if (mine) return mine;
+  const planned = by.plan?.find((m) => m.code.toUpperCase() === own[1].toUpperCase());
+  if (!by.prd || !planned || bare(planned.name) !== bare(own[2] || name)) return null;
+  return prdMilestoneCode(read, by.prd, own[1], planned.name);
 }
 
 /**
@@ -105,6 +123,8 @@ export function codedMilestone(
   const own = OWN.exec(name.trim());
   if (!own && CODED.test(name)) return name;
   if (!read) return name;
+  const linked = own ? linkedCode(read, name, own, by) : null;
+  if (linked) return `${linked} ${own![2].trim() || own![1].toUpperCase()}`;
   const named = matching(known(read), name, own, by);
   const held = by.itemId ? named.filter((m) => m.item_ids.includes(by.itemId!)) : [];
   const codes = [
@@ -114,7 +134,11 @@ export function codedMilestone(
     return own ? `${codes[0]} ${own[2].trim() || own[1].toUpperCase()}` : `${codes[0]} ${name}`;
   if (!own) return name;
   // The roadmap shows it by the number its own name carries ("M1 · Prove it", no roadmap-wide code): as it is.
-  if (named.some((m) => OWN.exec(m.name.trim())?.[1]?.toUpperCase() === own[1].toUpperCase()))
+  // #1894: never a number the roadmap gives another milestone.
+  if (
+    named.some((m) => OWN.exec(m.name.trim())?.[1]?.toUpperCase() === own[1].toUpperCase()) &&
+    !codeHeld(own[1], read.goal_milestones ?? [], read.milestones)
+  )
     return name;
   return withoutOwnNumber(read, name, own, by);
 }
@@ -167,7 +191,7 @@ export function planMilestone(
   code: string,
 ): { code: string | null; name: string } {
   const m = plan.milestones.find((x) => x.code === code);
-  const words = coded(`${code} · ${m?.name || code}`, { prd: plan.prd });
+  const words = coded(`${code} · ${m?.name || code}`, { prd: plan.prd, plan: plan.milestones });
   const own = OWN.exec(words);
   return own
     ? { code: own[1].toUpperCase(), name: own[2] || m?.name || '' }

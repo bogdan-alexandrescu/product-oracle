@@ -4,6 +4,7 @@
  */
 import { api, type Schemas } from '@/lib/api/client';
 import { calendarDay, displayZone, todayIn, utcDay } from '@/lib/dates';
+import { bareName, codeHeld, namedCode, OWN_NUMBER } from '@/lib/milestone-link';
 
 export type Roadmap = Schemas['SimpleRoadmapOut'];
 export type Item = Schemas['SimpleRoadmapItem'];
@@ -738,14 +739,28 @@ export function drawnKeyDates(data: Roadmap): KeyDate[] {
         .flatMap((d) => [`${code(m.name)}|${d}`, `~${words(m.name)}|${d}`]),
     ),
   );
-  return (data.key_dates ?? []).filter(
-    (k) =>
-      !k.prd ||
-      !(
-        drawn.has(`${code(k.name)}|${k.date}`) ||
-        (!!words(k.name) && drawn.has(`~${words(k.name)}|${k.date}`))
-      ),
-  );
+  return (data.key_dates ?? [])
+    .filter(
+      (k) =>
+        !k.prd ||
+        !(
+          drawn.has(`${code(k.name)}|${k.date}`) ||
+          (!!words(k.name) && drawn.has(`~${words(k.name)}|${k.date}`))
+        ),
+    )
+    .map((k) => (k.prd ? { ...k, name: prdKeyDateName(data, k) } : k));
+}
+
+/** #1894: a PRD's key date by the roadmap's one code of that milestone ("M17 · Gamma"), never the PRD's own number
+ * when the roadmap gives that number to another milestone. */
+function prdKeyDateName(data: Roadmap, k: KeyDate): string {
+  const own = OWN_NUMBER.exec(k.name.trim());
+  if (!own || !k.prd) return k.name;
+  const goals = data.goal_milestones ?? [];
+  const code = namedCode(k.name, goals, data.milestones, k.prd);
+  const rest = bareName(k.name);
+  if (code) return `${code} · ${rest}`;
+  return codeHeld(own[1], goals, data.milestones) ? rest : k.name;
 }
 
 /** The milestone a person is in now: the one running today, else the next one, else the last. */
