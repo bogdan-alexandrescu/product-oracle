@@ -205,6 +205,29 @@ const everyWord = (page: Page) =>
     return out.filter(Boolean).join(' | ');
   });
 
+/**
+ * #1960 round 4: the words behind every (i) tip and tooltip in `scope` (Oracle's dates, the date fields' hints): each is
+ * opened as a person opens it (a click pins it), read, and closed again (a click, the pointer moved off); a lazy tip renders its words only while open.
+ */
+async function tipWords(page: Page, scope: ReturnType<Page['locator']>): Promise<string> {
+  const tips = scope.locator('button[aria-describedby][aria-expanded]');
+  const out: string[] = [];
+  const n = await tips.count();
+  for (let i = 0; i < n; i++) {
+    const b = tips.nth(i);
+    if (!(await b.isVisible())) continue;
+    await b.scrollIntoViewIfNeeded();
+    await b.click();
+    const tip = page.locator(`[id="${await b.getAttribute('aria-describedby')}"]`);
+    await expect(tip).toBeVisible();
+    out.push(`${await b.getAttribute('aria-label')} ${await tip.innerText()}`);
+    await b.click();
+    await page.mouse.move(1, 1);
+    await expect(tip).toBeHidden();
+  }
+  return out.join(' | ');
+}
+
 /** The words of the plan milestones of each scenario beside a number another milestone holds. */
 const SWEEP = [
   {
@@ -242,8 +265,11 @@ for (const s of SWEEP)
     await login(page, ADMIN.email);
     // Every view is read before the one assertion, so a failure lists each view and each wrong word at once.
     const bad: string[] = [];
-    const check = async (where: string) => {
-      const words = await everyWord(page);
+    let tipsRead = 0;
+    const check = async (where: string, tips?: ReturnType<Page['locator']>) => {
+      const tipText = tips ? await tipWords(page, tips) : '';
+      if (tipText) tipsRead++;
+      const words = `${await everyWord(page)} | ${tipText}`;
       for (const m of words.matchAll(new RegExp(s.wrong.source, 'g')))
         bad.push(`${where}: "${words.slice(Math.max(0, m.index - 30), m.index + 40)}"`);
       for (const [code, names] of namesByNumber(words))
@@ -297,13 +323,32 @@ for (const s of SWEEP)
     for (let i = 0; i < n; i++) {
       await rows.nth(i).getByTestId('prio-title').first().click();
       await expect(page.getByTestId('floating-card')).toBeVisible();
-      await check(`the panel of Priorities row ${i + 1}`);
+      await check(`the panel of Priorities row ${i + 1}`, page.getByTestId('floating-card'));
       await page.keyboard.press('Escape');
       await expect(page.getByTestId('floating-card')).toHaveCount(0);
     }
 
+    // Oracle's dates (Placed inside ...) behind the panels' tips were read.
+    expect(tipsRead).toBeGreaterThan(0);
+
     await page.goto('/simple/goals');
     await expect(page.getByTestId('gm-grid')).toBeVisible();
     await check('Goal map');
+
+    // #1960 round 4: the Inbox (each date suggestion's basis, as text and title), Home and Decisions, tips opened.
+    for (const [where, path, ready] of [
+      ['Inbox', '/simple/inbox', 'main'],
+      ['Home', '/simple', 'home-plan'],
+      ['Decisions', '/simple/decisions', 'main'],
+    ] as const) {
+      await page.goto(path);
+      await expect(ready === 'main' ? page.locator('main') : page.getByTestId(ready)).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      if (where === 'Inbox' && s.scenario === 'simple-plan')
+        await expect(
+          page.getByTestId('date-suggestion-basis').filter({ hasText: 'Placed inside' }).first(),
+        ).toBeVisible();
+      await check(where, page.locator('main'));
+    }
     expect([...new Set(bad)]).toEqual([]);
   });
