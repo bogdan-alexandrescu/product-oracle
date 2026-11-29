@@ -165,8 +165,9 @@ async def test_readers_see_the_changes_in_review(client):
     assert view["draft"] is None and view["changes_in_review"] == 3
     rows = sorted(view["in_review"], key=lambda x: x["line_id"])
     assert len(rows) == view["changes_in_review"]
-    # #1763: a person ref carries an email key; this read does not fill it yet.
-    approver = [{"id": uid(ctx, "approver"), "name": "Abe Approver", "email": None}]
+    # #1763: who it waits on reads with their email beside the name.
+    approver = [{"id": uid(ctx, "approver"), "name": "Abe Approver",
+                 "email": ctx.users["approver"].email}]  # fmt: skip
     assert rows == [
         {"line_id": "bets-2", "kind": "change", "before": old2,
          "after": "Invite suggestions from shared contacts", "by_name": "Olive Owner",
@@ -176,7 +177,8 @@ async def test_readers_see_the_changes_in_review(client):
          "waiting_on": approver},
         {"line_id": "risks-1", "kind": "proposal", "before": old_risk,
          "after": "Calendar access may worry admins", "by_name": "Cora Commenter",
-         "waiting_on": [{"id": uid(ctx, "decider"), "name": "Dee Cider", "email": None}]},
+         "waiting_on": [{"id": uid(ctx, "decider"), "name": "Dee Cider",
+                         "email": ctx.users["decider"].email}]},
     ]  # fmt: skip
     # The commenter sees their own proposal as a note: only the draft's changes are listed.
     mine = await get(client, ctx, "commenter")
