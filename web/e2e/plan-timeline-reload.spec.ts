@@ -87,9 +87,11 @@ test("the Timeline draws the Plan's track milestones and a draft's own dates, or
       .filter({ hasText: 'First release' })
       .getByTestId('milestone-title'),
   ).toHaveText(/^M1 · /);
-  await expect(
-    timeline.getByTestId('track-milestone').filter({ hasText: 'M1 First release' }),
-  ).toHaveCount(1);
+  // #1894, #1960: on the Timeline the roadmap's M1 is Beta; First release, which the plan dates (no roadmap code),
+  // reads its name alone, never M1 beside Beta's.
+  const labels = timeline.getByTestId('track-milestone').getByTestId('track-milestone-label');
+  await expect(labels.filter({ hasText: 'First release' })).toHaveText(['First release']);
+  await expect(labels.filter({ hasText: 'M1' })).toHaveText(['M1 Beta']);
 
   // These rows are the roadmap draft's: one with a delivery date of its own is drawn to that date.
   await expect(
