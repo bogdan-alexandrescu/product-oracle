@@ -966,6 +966,10 @@ async def _upcoming(
     deleted: dict[str, datetime | None] = {}
     for kind in {REVIEWS[r.kind] for _, r in rows if r.kind in REVIEWS}:
         deleted[kind] = await trash_service.deleted_for_good(db, kind)
+    # #1763: each attendee's email beside the name.
+    emails = await emails_of(
+        db, {i for _, r in rows for i in [r.owner_id, *(r.attendee_ids or []), *held.get(r.id, [])]}
+    )
     out = []
     for o, r in rows:
         due = o.due_at if o is not None else r.next_due_at
@@ -977,7 +981,7 @@ async def _upcoming(
             ends_at=o.ends_at if o is not None else due + timedelta(minutes=r.duration_min),
             length_min=min(max(r.duration_min, 5), 240),
             attendees=[
-                SimplePersonRef(id=i, name=names.get(i, "someone"))
+                SimplePersonRef(id=i, name=names.get(i, "someone"), email=emails.get(i))
                 for i in dict.fromkeys([r.owner_id, *(r.attendee_ids or []), *held.get(r.id, [])])
             ],
             meeting_id=started.get(o.id) if o is not None else None,
