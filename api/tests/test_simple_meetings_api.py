@@ -71,6 +71,7 @@ from sqlalchemy import select
 
 from oracle import company_time
 from oracle.auth.models import User
+from oracle.decisions import service as decision_service
 from oracle.decisions.models import Decision
 from oracle.jobs.models import LlmJob
 from oracle.review.models import DocumentReviewPolicy
@@ -655,11 +656,14 @@ async def test_decisions_page_reads_comment_authors_once(client, monkeypatch):
     assert three == one, (one, three)
 
 
-async def test_decided_in_says_who_when_and_where_the_minutes_are(client):
+async def test_decided_in_says_who_when_and_where_the_minutes_are(client, monkeypatch):
     """protects=a meeting decision about an item carries who decided, when and the link to
     the meeting's minutes, on the Simple roadmap's item (``decided_in``) and on Detailed's
     Plan item (``decisions``); fails_when=either read drops who, when or the minutes, or
     the Plan item lists none; no_claim=decisions made outside a meeting (no minutes)."""
+    # #1958: the decision service stamps decided_at by its own _now; held on the test's
+    # clock, its year is company_time.now's on any real day (it flipped on Jan 1, 2027).
+    monkeypatch.setattr(decision_service, "_now", company_time.now)
     w = await world()
     m = await start(client, w)
     assert (await edit_title(client, w, "decider", m["session_id"])).status_code == 201

@@ -200,8 +200,11 @@ def test_target_words():
 
 # protects=criterion 1: the full typed set saves and reads measurable; fails_when=a valid
 # goal is refused or goal_check is absent; no_claim=the UI.
-async def test_patch_full_typed_set_is_measurable(client, ctx):
+async def test_patch_full_typed_set_is_measurable(client, ctx, monkeypatch):
     """Setting every typed field makes a goal measurable, but not other entity types."""
+    # #1958: the goal check reads the company's day (goals.now); held on TODAY, the "short"
+    # horizon still holds the 2026-12-31 due day.
+    monkeypatch.setattr(goals, "now", lambda: datetime(2026, 10, 20, 19, tzinfo=UTC))
     goal = await _goal(client, ctx)
     assert goal["goal_check"]["measurable"] is False
     resp = await client.patch(
