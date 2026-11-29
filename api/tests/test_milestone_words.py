@@ -1,8 +1,8 @@
 """#1894, #1960 round 4: text the API builds with a PRD plan milestone's own number ("M1") reads
 the milestone by one rule (``oracle.simple.roadmap_codes.milestone_words``): its roadmap-wide
 code when it has one, else its own number only when no other milestone holds it, else its name
-alone. The suggestion basis ("Placed inside M1 Prove it by the PRD's order ...") is read
-through it when the roadmap and the Inbox serve it (``suggestions.placed_basis``).
+alone. The suggestion basis ("Placed inside M1 Prove it by the PRD's order ...") is written
+through it where it is generated (``suggestions.regenerate``), with its own roadmap's codes.
 
 Test cards (protects / fails_when / no_claim):
 
@@ -11,7 +11,8 @@ Test cards (protects / fails_when / no_claim):
 - test_words_keep_a_free_own_number: protects=an own number no milestone holds is kept.
 - test_words_drop_a_held_own_number: protects=a plan milestone whose own number is another
   milestone's roadmap code reads its name alone; fails_when=M1 names two milestones.
-- test_basis_reads_the_rule: protects=the basis sentence carries those words, the rest kept;
+- test_basis_is_written_with_its_own_roadmaps_codes: protects=the generator writes the basis
+  with the item's own roadmap's codes, and every route serves the stored sentence (round 5);
   no_claim=the web (the mock spec ms-one-number.spec.ts covers it).
 - test_roadmap_and_inbox_read_the_basis_by_the_rule: protects=with the roadmap's "Beta" (Oct 30)
   holding M1, the PRD's "M1 Prove it" reads its roadmap code M2 in the Roadmap read's
@@ -24,7 +25,6 @@ from datetime import date
 from oracle.roadmap.models import TrackMilestone
 from oracle.simple import suggestions
 from oracle.simple.roadmap_codes import milestone_words
-from oracle.simple.suggestions import placed_basis
 from oracle.tenancy import tenant_session
 from tests.baseline_helpers import make_ctx
 from tests.test_simple_plan_api import clock, seed  # noqa: F401  (clock: the plan's fixed day)
@@ -46,19 +46,6 @@ def test_words_drop_a_held_own_number():
     """An own number another milestone holds is dropped: the name alone."""
     assert milestone_words("M1", "Prove it", None, {"M1", "M2"}) == "Prove it"
     assert milestone_words("m1", "M1 · Prove it", None, {"M1"}) == "Prove it"
-
-
-def test_basis_reads_the_rule():
-    """The basis sentence carries those words, the rest of it kept."""
-    none = lambda *_: None  # noqa: E731
-    assert placed_basis(BASIS, none, {"M1"}) == (
-        "Placed inside Prove it by the PRD's order (Nov 2 – Nov 27)."  # noqa: RUF001
-    )
-    assert placed_basis(BASIS, lambda *_: "M4", {"M1", "M4"}).startswith(
-        "Placed inside M4 Prove it by"
-    )
-    assert placed_basis(BASIS, none, {"M2"}) == BASIS
-    assert placed_basis("From the plan's span.", none, {"M1"}) == "From the plan's span."
 
 
 async def test_roadmap_and_inbox_read_the_basis_by_the_rule(client):
@@ -83,9 +70,10 @@ async def test_roadmap_and_inbox_read_the_basis_by_the_rule(client):
 async def test_basis_is_written_with_its_own_roadmaps_codes(client):
     """#1960 round 5: the generator writes the basis with the codes of the item's own roadmap,
     so the stored row, GET /v1/simple/roadmap/date-suggestions and the Inbox all read it; on the
-    roadmap where "Beta" (Oct 30) holds M1 the PRD's "M1 Prove it" reads M2, on the other
-    roadmap it keeps M1. fails_when: the stored basis says "M1 Prove it" on the first roadmap,
-    or the Inbox reads one roadmap's codes for the other's item."""
+    roadmap where "Beta" (Oct 30) holds M1 the PRD's "M1 Prove it" reads M2, and each item's basis
+    carries the code its own roadmap's read gives its PRD's milestone (codes run across every
+    roadmap, so the other PRD's "M1 Prove it" reads M3). fails_when: a stored basis says
+    "M1 Prove it", or a route serves anything but the stored sentence."""
     from sqlalchemy import select
 
     from oracle.docs.models import Document
@@ -111,18 +99,30 @@ async def test_basis_is_written_with_its_own_roadmaps_codes(client):
         await s.flush()
         s.add(RoadmapItem(roadmap_document_id=rm.id, roadmap_version_id=rv.id, item_key="f-03",
                           prd_document_id=prd.id, prd_version_id=pv.id, prd_section_key="f-03",
-                          title="F-03 TWO", horizon="now", position=0, track_id=track.id))  # fmt: skip
+                          title="F-03 TWO", horizon="now", position=0,
+                          track_id=track.id))  # fmt: skip
         s.add(TrackMilestone(track_id=track.id, name="M1 Prove it", item_keys=["f-03"]))
         s.add(TrackMilestone(track_id=ids["track"], name="Beta", target_date=date(2026, 10, 30),
                              basis_ids=[uuid.uuid4()], item_keys=[]))  # fmt: skip
         await s.flush()
+        two = prd.id
         await suggestions.regenerate(s)
         await s.commit()
         stored: dict[str, set[str]] = {}
         titles = {i.id: i.title for i in await s.scalars(select(RoadmapItem))}
         for r in await s.scalars(select(RoadmapDateSuggestion)):
             stored.setdefault(titles[r.item_id], set()).add(r.basis)
-    want = {"F-03": "Placed inside M2 Prove it by", "F-03 TWO": "Placed inside M1 Prove it by"}
+    want = {}
+    for title, rm_slug, prd_id in (("F-03", "setup-roadmap", ids["prd"]),
+                                   ("F-03 TWO", "setup-roadmap-two", two)):  # fmt: skip
+        read = (
+            await client.get(f"/v1/simple/roadmap?roadmap={rm_slug}", headers=ctx.as_("owner"))
+        ).json()
+        (code,) = [m["roadmap_code"] for m in read["goal_milestones"]
+                   if m["name"] == "Prove it" and m["prd"]["id"] == str(prd_id)]  # fmt: skip
+        want[title] = f"Placed inside {code} Prove it by"
+    # Beta (Oct 30) holds M1, so neither PRD's own "M1 Prove it" may say M1.
+    assert want["F-03"] == "Placed inside M2 Prove it by" and "M1" not in want["F-03 TWO"]
     proves = {t: {b[:28] for b in bs if "Prove it" in b} for t, bs in stored.items()}
     assert proves == {t: {w} for t, w in want.items()}
     listed = (

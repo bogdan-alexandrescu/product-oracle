@@ -84,9 +84,12 @@ VIEWS = {
 # decided_in[].decided_by.email; the four decisions views gain the email of each meeting's
 # presenter and attendees, and an email key (null) on each delivery person and approver;
 # nothing else (JSON diff against main ebeae18f); priorities is unchanged.
+# ms-one-number (#1960 round 5): each plan suggestion's basis names its milestone by its
+# roadmap code ("Placed inside M71 Rollout ..." for the PRD's own "M2 Rollout"), and nothing
+# else (JSON diff against main 33b0ef9e: 64 basis lines in each of the views below, no other).
 DIGESTS = {
-    "roadmap": "77d1af7846a0fbccae6b621ea3d9fa1a4d387cf7b28e03c6e7e4e02917835fe0",
-    "roadmap-viewer": "c06404dc7e5615506ddb7d511f0a55cef45cd35baee21ff3151c42c122b15825",
+    "roadmap": "671df5954fad3299ba1e05bee169fa07ec646598e2fbcadfb4d3dec964f04f3d",
+    "roadmap-viewer": "3069dddb86cd5dad06ae504f182ff59cf8862ef5434f7bb40da04e747ca725fb",
     "priorities": "b21526e73c21066f6027f67d6f1e116774a913778868391696c541a197bf6b45",
     "priorities-viewer": "2dca1614aa912c759813d3851df35897be11e298a3a9f9cf4eb6c4eb08b937c0",
     "decisions": "f9fb371325c029fccfd05e6d5f9cc7728422656c9281819bfe4b587606008960",

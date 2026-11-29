@@ -16,12 +16,10 @@ model call (oracle.simple.dates.suggest has the rule).
 - :func:`decide`: dismiss. Who may: oracle.simple.service.can_decide.
 """
 
-import re
 import uuid
 from collections import defaultdict
 from collections.abc import Callable
 from datetime import datetime, timedelta
-from types import SimpleNamespace
 from typing import Any
 
 from sqlalchemy import select, text
@@ -92,6 +90,12 @@ async def regenerate(db: AsyncSession) -> int:
 
     await service.item_codes(db, entries)
     views = await plan.views(db, {e.prd.id for e in entries if e.prd})
+    # #1960: a plan basis names its milestone by the one rule, with its own roadmap's codes.
+    words: dict[uuid.UUID, Callable[[Any, str, str], str]] = {}
+    for e in entries:
+        view = views.get(e.prd.id) if e.prd else None
+        if view is not None and e.roadmap.id not in words and view.slices_of(e.code):
+            words[e.roadmap.id] = await _words_of(db, principal, e.roadmap.id)
     count = 0
     for e in entries:
         rows = existing.get(e.row.id, [])
@@ -101,7 +105,7 @@ async def regenerate(db: AsyncSession) -> int:
                     await db.delete(r)
             continue
         view = views.get(e.prd.id) if e.prd else None
-        wanted = _planned(e, view)
+        wanted = _planned(e, view, words.get(e.roadmap.id))
         if wanted is None:
             deps = [(by_id[d].row.title, by_id[d].resolved.end.date) for d in e.depends_on]
             # roadmap-dates: inside the quarter the item was added to (from today on), else
@@ -228,10 +232,6 @@ async def inbox_rows(
     per_item: dict[uuid.UUID, list[RoadmapDateSuggestion]] = defaultdict(list)
     for s in rows:
         per_item[s.item_id].append(s)
-    # #1960: a plan basis reads its milestone by the one rule, with the roadmap read's codes.
-    coded = None
-    if any(_PLACED.match(s.basis or "") for s in rows):
-        coded = await service.build(db, principal)
     out = []
     for item_id, ss in per_item.items():
         e = by_id.get(item_id)
@@ -247,7 +247,7 @@ async def inbox_rows(
                 document_id=e.roadmap.id,
                 start_date=min(s.start_date for s in ss),
                 end_date=max(s.end_date for s in ss),
-                basis=_basis_of(first.basis, coded, e.prd.id if e.prd else None),
+                basis=first.basis,
                 at=first.created_at,
                 state="new" if seen is None or first.created_at > seen else "open",
             )
@@ -376,63 +376,57 @@ async def reopen(
     return s, entry.row, True
 
 
-def _planned(e: service.Entry, view: Any) -> list[tuple[str, dates.Suggestion]] | None:
+async def _words_of(
+    db: AsyncSession, principal: Any, roadmap_id: uuid.UUID
+) -> Callable[[Any, str, str], str]:
+    """#1960: (PRD id, plan milestone number, its name) -> the milestone's words by the one
+    rule (roadmap_codes.milestone_words), with the codes of this roadmap's own read."""
+    from oracle.auth.deps import Principal
+    from oracle.simple import roadmap_codes
+    from oracle.simple.one_pager_text import roadmap_codes_of
+
+    # The daily run has no caller: the read every reader's codes come from (no visibility).
+    who = principal or Principal(
+        tenant_id=current_tenant(db), kind="token", role="owner", read_only=True
+    )
+    visibility.bind(db, None)
+    try:
+        read = await service.build(db, who, roadmap=str(roadmap_id))
+    finally:
+        visibility.bind(db, principal)
+    held = {m.roadmap_code for m in [*read.goal_milestones, *read.milestones] if m.roadmap_code}
+    code_of: dict[Any, Callable[..., str | None]] = {}
+
+    def words(prd_id: Any, own: str, name: str) -> str:
+        if prd_id not in code_of:
+            code_of[prd_id] = roadmap_codes_of(read, prd_id)
+        return roadmap_codes.milestone_words(own, name, code_of[prd_id](f"{own} · {name}"), held)
+
+    return words
+
+
+def _planned(
+    e: service.Entry, view: Any, words: Callable[[Any, str, str], str] | None = None
+) -> list[tuple[str, dates.Suggestion]] | None:
     """One suggestion per dated slice of the item's feature in its PRD's plan; None when
-    the plan does not place the item."""
+    the plan does not place the item. ``words``: :func:`_words_of`, the milestone's words."""
     if view is None:
         return None
     out = []
     for sl in view.slices_of(e.code):
         if sl.start_date is None or sl.end_date is None:
             continue
+        milestone = (
+            words(e.prd.id if e.prd else None, sl.milestone, sl.milestone_name)
+            if words is not None
+            else f"{sl.milestone} {sl.milestone_name}"
+        )
         basis = (
-            f"Placed inside {sl.milestone} {sl.milestone_name} by the PRD's order "
+            f"Placed inside {milestone} by the PRD's order "
             f"({plan_label(sl.milestone_start, sl.milestone_end)})."
         )
         out.append((sl.code, dates.Suggestion(sl.start_date, sl.end_date, basis)))
     return out or None
-
-
-_PLACED = re.compile(r"^Placed inside (M\d{1,2}) (.*?) by the PRD's order")
-
-
-def placed_basis(
-    basis: str | None, code_of: Callable[..., str | None], held: set[str]
-) -> str | None:
-    """#1960: a plan basis ("Placed inside M1 Prove it by the PRD's order ...") read with its
-    milestone's words by the one rule (roadmap_codes.milestone_words); ``code_of``: the
-    milestone's roadmap code from its own number and name (one_pager_text.roadmap_codes_of),
-    ``held``: every roadmap code of the read. Any other basis is kept."""
-    from oracle.simple import roadmap_codes
-
-    m = _PLACED.match(basis or "")
-    if m is None:
-        return basis
-    words = roadmap_codes.milestone_words(m[1], m[2], code_of(f"{m[1]} · {m[2]}"), held)
-    return f"Placed inside {words} by the PRD's order{basis[m.end() :]}"  # type: ignore[index]
-
-
-def _basis_of(basis: str, read: Any, prd_id: Any) -> str:
-    one = SimpleNamespace(basis=basis)
-    if read is not None:
-        roadmap_bases(read, [(one, prd_id)])
-    return one.basis
-
-
-def roadmap_bases(read: Any, suggestions: list[tuple[Any, Any]]) -> None:
-    """#1960: each (suggestion, its PRD id) basis read by placed_basis with the roadmap read's
-    codes (``read``: service.build)."""
-    from oracle.simple.one_pager_text import roadmap_codes_of
-
-    todo = [(s, p) for s, p in suggestions if s is not None and p and _PLACED.match(s.basis or "")]
-    if not todo:
-        return
-    held = {m.roadmap_code for m in [*read.goal_milestones, *read.milestones] if m.roadmap_code}
-    code_of: dict[Any, Callable[..., str | None]] = {}
-    for s, prd_id in todo:
-        if prd_id not in code_of:
-            code_of[prd_id] = roadmap_codes_of(read, prd_id)
-        s.basis = placed_basis(s.basis, code_of[prd_id], held)
 
 
 def plan_label(start: Any, end: Any) -> str:
