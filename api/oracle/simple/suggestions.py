@@ -412,7 +412,7 @@ def placed_basis(
     return f"Placed inside {words} by the PRD's order{basis[m.end() :]}"  # type: ignore[index]
 
 
-def _basis_of(basis: str | None, read: Any, prd_id: Any) -> str | None:
+def _basis_of(basis: str, read: Any, prd_id: Any) -> str:
     one = SimpleNamespace(basis=basis)
     if read is not None:
         roadmap_bases(read, [(one, prd_id)])
