@@ -1,5 +1,6 @@
 'use client';
 
+import { sliceWords } from '@/lib/milestone-code';
 import { Link } from '@/lib/nav';
 import {
   createContext,
@@ -1452,7 +1453,10 @@ export function FloatingCard({
                         <span>
                           <b className="font-semibold">{x.name}</b>
                           <span className="block text-sm text-text2">
-                            {x.milestone} {x.milestone_name}
+                            {sliceWords(item, x, {
+                              goals: milestones ?? [],
+                              tracks: planned ?? [],
+                            })}
                             {x.start_date && x.end_date
                               ? ` · ${shortDay(x.start_date)} – ${shortDay(x.end_date)}`
                               : ' · not dated yet'}

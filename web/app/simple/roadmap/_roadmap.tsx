@@ -51,6 +51,7 @@ import { formatDate, formatShortDate } from '@/lib/format';
 import { goalNumbers } from '@/lib/goal-tree';
 import { keyResults, topGoalSuggestions, type KeyResults } from '@/lib/key-results';
 import { useMe } from '@/lib/me';
+import { planFlag, planWords, sliceWords } from '@/lib/milestone-code';
 import { Link, useSearchParams } from '@/lib/nav';
 import { byPrdOrderOf, usePrdOrder } from '@/lib/prd-order';
 import { draftNext } from '@/lib/simple-home';
@@ -110,6 +111,8 @@ import {
   deciderWords,
   lanes,
   nearWords,
+  planLinks,
+  planMilestones,
   nextQuarter,
   propose,
   quarterOf,
@@ -1324,7 +1327,7 @@ function DecisionTray({
               code: sl.code,
               start: x.start_date,
               end: x.end_date,
-              milestone: `${sl.milestone} ${sl.milestone_name}`,
+              milestone: sliceWords(i, sl, { goals: milestones ?? [], tracks: planned ?? [] }),
             },
           ]
         : [];
@@ -3485,11 +3488,11 @@ export function SimpleRoadmap() {
                   </span>
                   {offscreen &&
                     (() => {
-                      // #20: the hint named only the milestone's code ("M2"); write its name too.
-                      const full = (
-                        data.milestones.find((m) => m.name.split(/[\s·]/)[0] === offscreen)?.name ??
-                        offscreen
-                      ).replace(' · ', ' ');
+                      // #20: the hint named only the milestone's code ("M2"); write its name too (#1960: planFlag, planWords).
+                      const ms = planMilestones(data).find(
+                        (m) => planFlag(m, planLinks(data)) === offscreen,
+                      );
+                      const full = ms ? planWords(ms, planLinks(data)) : offscreen;
                       return (
                         <span data-testid="swipe-hint" className="whitespace-normal break-words">
                           Swipe sideways for {full}
@@ -3701,7 +3704,7 @@ export function SimpleRoadmap() {
                             canChange={canChange}
                             onDecide={(c, how) => void onDecide(c, how)}
                             onClose={onClose}
-                            near={nearWords(it, data.key_dates ?? [])}
+                            near={nearWords(it, data)}
                             onOpen={(id) => setCard({ id, left: 0, top: 0 })}
                             onSuggestion={(how, d) => void onSuggestion(it, how, d)}
                             focus={it.id === linkedItem}
@@ -3775,7 +3778,7 @@ export function SimpleRoadmap() {
                         canChange={canChange}
                         onDecide={(c, how) => void onDecide(c, how)}
                         onClose={() => setCard(null)}
-                        near={nearWords(cardItem, data.key_dates ?? [])}
+                        near={nearWords(cardItem, data)}
                         onOpen={(id) => setCard({ id, ...anchorOf(id) })}
                         onSuggestion={(how, d) => void onSuggestion(cardItem, how, d)}
                         focus={cardItem.id === linkedItem}
@@ -3848,7 +3851,7 @@ export function SimpleRoadmap() {
                       canChange={canChange}
                       onDecide={(c, how) => void onDecide(c, how)}
                       onClose={() => setCard(null)}
-                      near={nearWords(cardItem, data.key_dates ?? [])}
+                      near={nearWords(cardItem, data)}
                       onOpen={(id) => setCard({ id, ...anchorOf(id) })}
                       onSuggestion={(how, d) => void onSuggestion(cardItem, how, d)}
                       focus={cardItem.id === linkedItem}

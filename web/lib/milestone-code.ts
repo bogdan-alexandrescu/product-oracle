@@ -1,4 +1,11 @@
-import { bareName } from '@/lib/milestone-link';
+import {
+  bareName,
+  codeHeld,
+  linkedCodes,
+  namedCode,
+  oneCode,
+  OWN_NUMBER,
+} from '@/lib/milestone-link';
 
 /**
  * roadmap-milestone-codes (the owner, Nov 9): a milestone's one code across the roadmap (M1, M2
@@ -79,3 +86,63 @@ export function joinedWords(
   const own = m.roadmap_code ? undefined : CODE.exec(m.name.trim())?.[1].toUpperCase();
   return own && joined.has(own) ? bareName(m.name) : trackWords(m);
 }
+
+type Links = {
+  goals: readonly Parameters<typeof namedCode>[1][number][];
+  tracks: readonly Parameters<typeof namedCode>[2][number][];
+  prd?: { id: string; slug: string } | null;
+  /** The roadmap code its items' link gives (as Home places them), when they sit in one roadmap milestone. */
+  linked?: string | null;
+};
+type PlanMs = { name: string; code?: string | null; roadmap_code?: string | null };
+
+/**
+ * #1894, #1960: the code to show for a PRD plan's milestone (a plan milestone, a slice's, a PRD key date): the roadmap's
+ * code of that very milestone (its own, its items' link, else its exact name); else its own number unless another
+ * milestone holds it; null: its name alone ("Prove it" beside the roadmap's M1 Beta). Every page reads it here.
+ */
+export function planCode(m: PlanMs, links: Links): string | null {
+  const code =
+    m.roadmap_code ??
+    links.linked ??
+    namedCode(m.name, links.goals, links.tracks, links.prd ?? undefined);
+  if (code) return code;
+  const own = (m.code || OWN_NUMBER.exec(m.name.trim())?.[1])?.toUpperCase();
+  return own && !codeHeld(own, links.goals, links.tracks) ? own : null;
+}
+
+/** A PRD plan milestone's long label: its code (planCode) and its name ("M25 Zeta", "Prove it"), joined by `sep`. */
+export function planWords(m: PlanMs, links: Links, sep = ' '): string {
+  const code = planCode(m, links);
+  const name = bareName(m.name);
+  return code ? (name ? `${code}${sep}${name}` : code) : name;
+}
+
+/** A PRD plan milestone's short flag word: its code (planCode), else its name ("M25", "Prove it"). */
+export const planFlag = (m: PlanMs, links: Links): string => planCode(m, links) ?? bareName(m.name);
+
+/** A slice's milestone: its plan milestone ("M1", "Prove it") read with planWords, by its item's link when one. */
+export function sliceWords(
+  item: Parameters<typeof linkedCodes>[0] & {
+    prd?: { id: string; slug: string } | null;
+    slices: readonly { milestone: string }[];
+  },
+  slice: { milestone: string; milestone_name: string },
+  links: Omit<Links, 'prd' | 'linked'>,
+  sep = ' ',
+): string {
+  const one = new Set(item.slices.map((x) => x.milestone)).size === 1;
+  const linked = one ? oneCode(linkedCodes(item, links.goals, links.tracks)) : null;
+  return planWords(
+    { name: slice.milestone_name, code: slice.milestone },
+    { ...links, prd: item.prd, linked },
+    sep,
+  );
+}
+
+/** The phrase "<code> in <milestone>" a slice's bar reads ("F-01 in Prove it"). */
+export const inMilestone = (
+  item: Parameters<typeof sliceWords>[0],
+  slice: Parameters<typeof sliceWords>[1] & { code: string },
+  links: Parameters<typeof sliceWords>[2],
+): string => `${slice.code} in ${sliceWords(item, slice, links)}`;

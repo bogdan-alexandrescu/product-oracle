@@ -15,6 +15,7 @@ import {
 } from 'react';
 
 import { calendarDay, utcDay } from '@/lib/dates';
+import { inMilestone, planFlag, planWords, sliceWords, trackWords } from '@/lib/milestone-code';
 
 import {
   addDays,
@@ -30,6 +31,7 @@ import {
   type Lifted,
   milestonePrd,
   ms,
+  planLinks,
   planMilestones,
   planPrds,
   quarters,
@@ -804,7 +806,8 @@ function useMarks(data: Roadmap, sc: Scale, width: number, compact: boolean, fon
     const list: Omit<Mark, 'row' | 'w' | 'box'>[] = [];
     for (const m of planMilestones(data)) {
       const prd = many ? milestonePrd(data, m) : null;
-      const code = `${m.name.split(/[\s·]/)[0]}${prd ? ` ${prd.title}` : ''}`;
+      // #1960: a plan milestone's flag reads its roadmap code, else its name where its own number is another's.
+      const code = `${planFlag(m, planLinks(data))}${prd ? ` ${prd.title}` : ''}`;
       list.push({
         key: `end-${m.id}`,
         kind: 'end',
@@ -818,7 +821,7 @@ function useMarks(data: Roadmap, sc: Scale, width: number, compact: boolean, fon
         key: `track-${m.id}`,
         kind: 'track',
         x: sc.x(m.date!) + sc.px / 2,
-        words: m.name,
+        words: trackWords(m),
         side: 'after',
       });
     for (const k of drawnKeyDates(data))
@@ -869,7 +872,7 @@ function Marks({
         const code = m.name.split(/[\s·]/)[0];
         const prd = many ? milestonePrd(data, m) : null;
         const x = clampX(sc.x(m.end_date!) + sc.px);
-        const name = `${m.name.replace(/\s*·\s*/, ' ')}${prd ? ` (${prd.title})` : ''} ends ${dm(m.end_date!)}`;
+        const name = `${planWords(m, planLinks(data))}${prd ? ` (${prd.title})` : ''} ends ${dm(m.end_date!)}`;
         const cy = rowY(mk?.row ?? 0);
         const after = mk?.side === 'after';
         const tw = mk ? mk.w - 23 : 0;
@@ -950,7 +953,7 @@ function Marks({
                 fill="var(--text2)"
                 textAnchor={mk.side === 'after' ? 'start' : 'end'}
               >
-                {m.name}
+                {trackWords(m)}
               </text>
             </g>
           );
@@ -1765,7 +1768,7 @@ const Pill = memo(function Pill({
           .map((f) => codedFlag(item, f, milestones, roadmapMs).reason)
           .join('; ')}`
       : ''
-  }${sliced ? `, ${item.slices.map((x) => `${x.code} in ${x.milestone} ${x.milestone_name}`).join(', ')}` : ''}${canDrag && sliced && !closedItem(item) ? ". Its dates follow the PRD's plan: change them in the PRD" : ''}${canDrag && !fixed ? '. Arrows move it, Shift+arrows its end, sent when you pause; Escape cancels' : ''}`;
+  }${sliced ? `, ${item.slices.map((x) => inMilestone(item, x, { goals: milestones ?? [], tracks: roadmapMs ?? [] })).join(', ')}` : ''}${canDrag && sliced && !closedItem(item) ? ". Its dates follow the PRD's plan: change them in the PRD" : ''}${canDrag && !fixed ? '. Arrows move it, Shift+arrows its end, sent when you pause; Escape cancels' : ''}`;
   const strokeOf = (base: string) => (red ? 'var(--crit)' : amber ? 'var(--warn)' : base);
   const strokeW = red || amber || open ? 2.5 : 1.5;
   // fix4 qa-simple-roadmap-31: the suggestion's outline is drawn under the pill (its fill hides
@@ -1898,7 +1901,7 @@ const Pill = memo(function Pill({
                   data-estimated={p.slice?.estimated ? 'true' : 'false'}
                   data-pm-owned={p.pm ? 'true' : undefined}
                 >
-                  <title>{`${p.name}${p.slice ? ` · ${p.slice.milestone} ${p.slice.milestone_name}` : ''} · ${dm(p.start)} – ${dm(p.end)}${p.pm ? ' · PM-owned' : p.slice ? ` · ${p.slice.effort_weeks} engineer-weeks` : ''}${p.slice?.estimated ? ' · placed by Oracle' : ''}`}</title>
+                  <title>{`${p.name}${p.slice ? ` · ${sliceWords(item, p.slice, { goals: milestones ?? [], tracks: roadmapMs ?? [] })}` : ''} · ${dm(p.start)} – ${dm(p.end)}${p.pm ? ' · PM-owned' : p.slice ? ` · ${p.slice.effort_weeks} engineer-weeks` : ''}${p.slice?.estimated ? ' · placed by Oracle' : ''}`}</title>
                   <rect
                     data-slice-body
                     x={b.x + 0.75}

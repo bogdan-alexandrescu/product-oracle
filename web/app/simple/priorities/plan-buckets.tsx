@@ -325,7 +325,7 @@ export function PlanBucketsHead<G extends { name: string }>({
   plan: Plan;
   codeOf: (goal: string) => string | null;
   /** milestone-rename: the roadmap's own milestone a plan milestone is (its name and rights), if the reader sees it. */
-  milestoneOf?: (code: string, name: string) => G | null;
+  milestoneOf?: (code: string, name: string, end?: string | null) => G | null;
   onMilestone?: (m: G) => void;
   /** #1739: a goal's engineer-weeks this quarter (the priorities read's buckets). */
   quarterWeeks?: (goal: string) => number | undefined;
@@ -361,7 +361,7 @@ export function PlanBucketsHead<G extends { name: string }>({
               .reduce((n, x) => n + (x.effort_weeks ?? 0), 0),
           );
           // milestone-rename: its code opens the milestone's card, its name in place (the code stays).
-          const own = milestoneOf?.(m.code, m.name) ?? null;
+          const own = milestoneOf?.(m.code, m.name, m.end_date) ?? null;
           const name = own?.name ?? m.name;
           // #1894: the roadmap's one code, else the name alone (the PRD's own number never shows).
           // By its name as the roadmap reads it now (a rename lands there before the plan is read again).
