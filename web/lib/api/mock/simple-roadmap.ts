@@ -4212,7 +4212,10 @@ export async function routeSimpleRoadmap(
   if (p[1] !== 'simple' || p[2] !== 'roadmap') return null;
   const m = req.method;
   const today = companyToday();
-  if (!db.suggestions.length && !Object.keys(db.own).length) regenerate(db, today);
+  // The mock makes suggestions at the first read from a Simple page (the API's daily tick); the Plan page's read of
+  // the milestone codes (#1960 useMilestoneCodes) is not that read, so the Inbox reads as before it.
+  const onPlan = typeof location !== 'undefined' && location.pathname.startsWith('/plan');
+  if (!db.suggestions.length && !Object.keys(db.own).length && !onPlan) regenerate(db, today);
   settleDrafting(db);
   if (!p[3] && m === 'GET') {
     if (q.get('roadmap') && !readableRoadmap(q.get('roadmap'), me.role))
