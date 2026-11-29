@@ -103,3 +103,14 @@ test("Home names a proposal's author with their email", async ({ page }) => {
     'Theo Brandt (commenter@example.com)',
   );
 });
+
+test("the feature panel's Decided in names who decided with their email", async ({ page }) => {
+  await login(page);
+  // Simple's Decisions page first: the meetings and their decisions are read there.
+  await page.goto('/simple/decisions');
+  await expect(page.getByText('Moved Weekly alert digest').first()).toBeVisible();
+  await page.goto('/simple/roadmap');
+  await openRoadmapItem(page, 'alert-digest');
+  const who = page.getByTestId('card-decided-in').getByTestId('decided-who').first();
+  await expect(who.locator('[data-person-label]')).toHaveText('Avery Stone (admin@example.com)');
+});
