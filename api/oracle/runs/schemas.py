@@ -997,6 +997,9 @@ class RunDecision(BaseModel):
     # its member, so names them; a service token, which acts for nobody, by its own name);
     # None for a skipped checkpoint or one nobody is recorded for.
     decided_by_name: str | None = None
+    # #1763: the member's email, for Simple's Decisions page to show beside the name; never
+    # sent by the runs API (a run's own token reads it).
+    decided_by_email: str | None = Field(default=None, exclude=True)
     # oracle: the Inbox, the web app or MCP; swarmcloud_console: SwarmCloud's console.
     via: Literal["oracle", "swarmcloud_console"] = "oracle"
     note: str | None = None

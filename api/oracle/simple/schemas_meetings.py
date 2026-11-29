@@ -32,6 +32,8 @@ MinutesJobState = Literal["drafting", "slow", "failed"]
 class SimpleAttendee(BaseModel):
     id: uuid.UUID
     name: str
+    # #1763: shown beside the name ("Ana Example (ana@example.com)").
+    email: str | None = None
     # What the person is to the PRD: decider, required reviewer, owner (its tracks').
     roles: list[Literal["decider", "reviewer", "owner", "presenter"]] = []
     # The presenter's roll call: false once marked away.
@@ -600,6 +602,8 @@ class SimpleRunStepOut(BaseModel):
 
     what: str
     who: str | None = None
+    # #1763: the email beside the name.
+    who_email: str | None = None
     day: dt.date | None = None
     note: str | None = None
     # #1866: the codes the note writes that name something, in the note's order.
@@ -619,6 +623,8 @@ class SimpleRunStopOut(BaseModel):
     outcome: str
     dates_changed: int = 0
     who: str | None = None
+    # #1763: the email beside the name.
+    who_email: str | None = None
     role: str | None = None
     day: dt.date | None = None
     note: str | None = None

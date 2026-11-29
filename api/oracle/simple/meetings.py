@@ -57,7 +57,7 @@ from oracle.docs.models import Document
 from oracle.docs.parser import DraftError as ImportRejected
 from oracle.docs.prd_order import sort_prds
 from oracle.errors import exception_text
-from oracle.members.names import display_name
+from oracle.members.names import display_name, emails_of
 from oracle.roadmap.models import RoadmapItem
 from oracle.simple import drafts, minutes
 from oracle.simple.meetings_agenda import (
@@ -572,7 +572,9 @@ async def briefs(db: AsyncSession, ms: list[SimpleMeeting]) -> list[SimpleMeetin
             )
         ).all()
     ) if ms else {}  # fmt: skip
-    names = await _names(db, {i for m in ms for i in [m.presenter_id, *m.attendee_ids]})
+    people = {i for m in ms for i in [m.presenter_id, *m.attendee_ids]}
+    names = await _names(db, people)
+    emails = await emails_of(db, people)
     # read-speed: every meeting's PRD's decider, reviewers and owners in two reads.
     whos = await prd_whos(db, list(docs.values()))
     out = []
@@ -586,8 +588,8 @@ async def briefs(db: AsyncSession, ms: list[SimpleMeeting]) -> list[SimpleMeetin
                 prd=SimpleDocRef(id=doc.id, slug=doc.slug, title=doc.title),
                 origin=m.origin,  # type: ignore[arg-type]
                 status=m.status,  # type: ignore[arg-type]
-                presenter=_ref(m.presenter_id, names),
-                attendees=_attendees(m, w, names),
+                presenter=_ref(m.presenter_id, names, emails),
+                attendees=_attendees(m, w, names, emails),
                 length_min=m.length_min,
                 started_at=m.started_at,
                 ended_at=m.ended_at,

@@ -183,8 +183,8 @@ def may_start(principal: Any, w: PrdWho) -> bool:
     )
 
 
-def _ref(i: uuid.UUID, names: dict[uuid.UUID, str]) -> SimplePersonRef:
-    return SimplePersonRef(id=i, name=names.get(i, "someone"))
+def _ref(i: uuid.UUID, names: dict[uuid.UUID, str], emails: dict | None = None) -> SimplePersonRef:
+    return SimplePersonRef(id=i, name=names.get(i, "someone"), email=(emails or {}).get(i))
 
 
 async def _members(db: AsyncSession) -> list[User]:
@@ -266,7 +266,9 @@ async def _decisions(db: AsyncSession, ids: list[uuid.UUID]) -> dict[uuid.UUID, 
     return out
 
 
-def _attendees(m: SimpleMeeting, w: PrdWho, names: dict) -> list[SimpleAttendee]:
+def _attendees(
+    m: SimpleMeeting, w: PrdWho, names: dict, emails: dict | None = None
+) -> list[SimpleAttendee]:
     out = []
     for i in m.attendee_ids:
         roles = []
@@ -279,6 +281,7 @@ def _attendees(m: SimpleMeeting, w: PrdWho, names: dict) -> list[SimpleAttendee]
         if i in w.owners:
             roles.append("owner")
         out.append(SimpleAttendee(id=i, name=names.get(i, "someone"), roles=roles,  # type: ignore[arg-type]
+                                  email=(emails or {}).get(i),
                                   present=i not in m.absent_ids,
                                   joined=i in [m.presenter_id, *(m.joined_ids or [])]))  # fmt: skip
     return out

@@ -27,7 +27,7 @@ from oracle.members.leads import (
     lead_stop,
     may_decide,
 )
-from oracle.members.names import display_name
+from oracle.members.names import display_name, emails_of
 from oracle.priorities.schemas import PriorityCheck
 from oracle.runs import (
     apply_edits,
@@ -999,6 +999,7 @@ async def decisions_of_runs(
             )
     by = {cp.id: _decider_of(cp) for cp in decided}
     people = await _people_named(db, {i for i in by.values() if i})
+    emails = await emails_of(db, {i for i in by.values() if i})
     answered = await stop_answers.of_checkpoints(db, {r.id: r for r in runs}, decided)
     out: dict[uuid.UUID, list[RunDecision]] = {i: [] for i in flows_of}
     for cp in decided:
@@ -1029,6 +1030,7 @@ async def decisions_of_runs(
                 decided_at=cp.decided_at,
                 decided_by_role=role,
                 decided_by_name=who,
+                decided_by_email=emails.get(by[cp.id]) if by[cp.id] else None,
                 via=via,
                 note=cp.note,
                 edits=extra.get("edits"),

@@ -16,3 +16,13 @@ export function displayName(email: string, name?: string | null): string {
   if (!words.some((w) => w.length > 1)) return email;
   return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
+
+/**
+ * A person as one line of text (#1763): "Ana Example (ana@example.com)"; the email alone when
+ * it is also the name. For text-only places: picker options, titles and exports.
+ */
+export function personLabel(email: string | null | undefined, name?: string | null): string {
+  if (!email) return name?.trim() || '';
+  const shown = displayName(email, name);
+  return shown === email ? email : `${shown} (${email})`;
+}

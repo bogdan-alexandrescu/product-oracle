@@ -45,8 +45,11 @@ async def test_each_attendee_carries_their_email_beside_the_name(client):
     [row] = [x for x in listed if x["id"] == m["id"]]
     emails = {a["id"]: a["email"] for a in row["attendees"]}
     assert emails[uid(w, "approver")] == who.email
-    assert row["presenter"]["email"] == w.ctx.users[
-        next(k for k, u in w.ctx.users.items() if str(u.id) == row["presenter"]["id"])
-    ].email
+    assert (
+        row["presenter"]["email"]
+        == w.ctx.users[
+            next(k for k, u in w.ctx.users.items() if str(u.id) == row["presenter"]["id"])
+        ].email
+    )
     async with tenant_session(w.ctx.tenant_id) as s:
         assert (await s.get(User, who.id)).name is None

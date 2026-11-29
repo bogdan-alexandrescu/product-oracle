@@ -253,6 +253,10 @@ async def _run_groups(
             return _approved_words(changed.get(d.checkpoint_id, 0))
         return _STEP_WORDS.get(d.status, d.status)
 
+    def email(d: Any) -> str | None:
+        # #1763: a person's email beside their name, never to a run's own token.
+        return None if getattr(principal, "run_id", None) else d.decided_by_email
+
     def on(at: datetime | None) -> date | None:
         return company_time.day(at, zone) if at else None
 
@@ -276,12 +280,13 @@ async def _run_groups(
                 checkpoint_id=last.checkpoint_id, kind=kind,
                 stop=_STOP_WORDS.get(kind, kind.replace("_", " ").capitalize()),
                 outcome=outcome, dates_changed=changed.get(last.checkpoint_id, 0),
-                who=last.decided_by_name,
+                who=last.decided_by_name, who_email=email(last),
                 role=(last.decided_by_role or "").replace("_", " ") or None,
                 day=on(last.decided_at), note=last.note,
                 codes=note_codes.of(last.note, named),
                 trail=[SimpleRunStepOut(what=what(s),
-                                        who=s.decided_by_name, day=on(s.decided_at), note=s.note,
+                                        who=s.decided_by_name, who_email=email(s),
+                                        day=on(s.decided_at), note=s.note,
                                         codes=note_codes.of(s.note, named))
                        for s in steps] if len(steps) > 1 else [],
             ))  # fmt: skip

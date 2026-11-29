@@ -41910,6 +41910,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
             /**
              * Roles
              * @default []
@@ -44021,6 +44023,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
         };
         /** SimplePhase */
         SimplePhase: {
@@ -45233,6 +45237,8 @@ export interface components {
             what: string;
             /** Who */
             who?: string | null;
+            /** Who Email */
+            who_email?: string | null;
             /** Day */
             day?: string | null;
             /** Note */
@@ -45270,6 +45276,8 @@ export interface components {
             dates_changed: number;
             /** Who */
             who?: string | null;
+            /** Who Email */
+            who_email?: string | null;
             /** Role */
             role?: string | null;
             /** Day */
@@ -45401,6 +45409,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Email */
+            email?: string | null;
             /** Can Change */
             can_change: boolean;
         };

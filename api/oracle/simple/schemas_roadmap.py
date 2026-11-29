@@ -918,6 +918,8 @@ class SimpleDecisionIn(BaseModel):
 class SimplePersonRef(BaseModel):
     id: uuid.UUID
     name: str
+    # #1763: shown beside the name where the read sends it (a meeting's presenter).
+    email: str | None = None
 
 
 class SimpleMeetingRef(BaseModel):

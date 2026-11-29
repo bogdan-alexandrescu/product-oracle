@@ -25,6 +25,18 @@ def display_name(email: str, name: str | None = None) -> str:
     return " ".join(w[:1].upper() + w[1:] for w in words)
 
 
+async def emails_of(db, ids) -> dict:
+    """Each member of ``ids`` by their email, in one read, to show beside the name (#1763);
+    the read is the caller's tenant session, so only the company's own members."""
+    from sqlalchemy import select
+
+    from oracle.auth.models import User
+
+    if not ids:
+        return {}
+    return dict((await db.execute(select(User.id, User.email).where(User.id.in_(ids)))).all())
+
+
 async def names_of(db, ids) -> dict:
     """Each member of ``ids`` named by :func:`display_name`, in one read; none for no ids."""
     from sqlalchemy import select

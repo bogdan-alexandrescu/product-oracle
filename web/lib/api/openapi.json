@@ -125262,6 +125262,17 @@
             "type": "string",
             "title": "Name"
           },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
           "roles": {
             "items": {
               "type": "string",
@@ -130697,6 +130708,17 @@
           "name": {
             "type": "string",
             "title": "Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
           }
         },
         "type": "object",
@@ -133694,6 +133716,17 @@
             ],
             "title": "Who"
           },
+          "who_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Who Email"
+          },
           "day": {
             "anyOf": [
               {
@@ -133767,6 +133800,17 @@
               }
             ],
             "title": "Who"
+          },
+          "who_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Who Email"
           },
           "role": {
             "anyOf": [
@@ -134099,6 +134143,17 @@
           "name": {
             "type": "string",
             "title": "Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
           },
           "can_change": {
             "type": "boolean",
