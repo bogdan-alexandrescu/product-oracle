@@ -35,9 +35,9 @@ import {
   ladderMap,
 } from './goal-ladder';
 import { GM_TRACKS_HARD_SCENARIO, isTracksScenario, tracksMap } from './goal-map-tracks';
-import { oneNumberGoalMap } from './milestone-one-number';
 import { stableUuid } from './ids';
 import { codedTitle, shownCode, shownTitle } from './item-code';
+import { oneNumberGoalMap } from './milestone-one-number';
 import { COMPANY_SLUG } from './one-roadmap';
 import { canEditRoadmap, type SimpleDb } from './simple-roadmap';
 import { reply } from './typed';
