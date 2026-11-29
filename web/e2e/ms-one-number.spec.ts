@@ -211,6 +211,11 @@ const SWEEP = [
     scenario: 'simple-plan',
     wrong: /\bM[123] (· )?(Prove it|Scale volume|Open to all)|\bM[123] ends\b/,
   },
+  // Two planned PRDs: Usage alerts' Weekly alert digest sits in the roadmap's M1 Beta, its slice in the plan's Prove it.
+  {
+    scenario: 'simple-plan-two',
+    wrong: /\bM[123] (· )?(Prove it|Scale volume|Open to all)|\bM[123] ends\b/,
+  },
   {
     scenario: 'milestone-one-number',
     wrong: new RegExp(`${WRONG.source}|${NUMBERED_THETA.source}`),
