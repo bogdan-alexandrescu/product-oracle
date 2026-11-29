@@ -125,9 +125,8 @@ test('#1739 a count of one reads "1 feature", never "1 features"', async ({ page
   await open(page, PRIORITIES_ONE_FEATURE_SCENARIO);
   const legend = page.getByTestId('cs-legend');
   await expect(legend.getByRole('button', { name: /^All / })).toHaveText('All 1');
-  // The Show note, picked to the one feature being built.
-  await legend.getByRole('button', { name: 'In progress 1' }).click();
-  await expect(page.getByTestId('cs-prio-bar')).toContainText('1 feature being built.');
+  // #1909: no status chip to pick (the owner's pick, Nov 29).
+  await expect(legend.getByRole('button')).toHaveCount(1);
   // The goal filter line, opened from Home's goal card.
   await page.goto('/simple');
   await page.getByTestId('home-goal-link').filter({ hasText: 'Grow retention' }).click();

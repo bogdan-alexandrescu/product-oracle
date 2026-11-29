@@ -29,20 +29,14 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { sendCardChanged, ITEM_CHANGED_EVENT } from '@/lib/api/simple-chat';
 import { calendarDay } from '@/lib/dates';
 import { useMe } from '@/lib/me';
-import {
-  FeatureMarks,
-  MarkFor,
-  ShowFilter,
-  showsAs,
-  useFeatureMarks,
-  type ShowKind,
-} from '@/components/current-state/CurrentState';
+import { ShowFilter } from '@/components/current-state/CurrentState';
 import { useSetParams } from '@/lib/use-set-params';
 import { topGoalSuggestions } from '@/lib/key-results';
 import { LoadError, Loading } from '@/components/ui';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { FeaturePanel, useItemChanged } from '../roadmap/_panel';
+import { targetWords } from '../roadmap/_panel-words';
 import { FeatureMenu, useFeatureDelete } from '@/components/simple/FeatureDelete';
 import { Named, NotInGt } from '@/components/simple/FeatureName';
 import {
@@ -315,31 +309,11 @@ export function Priorities() {
   // kr-in-priorities: a key result's features read, count and draw as its goal's.
   const kr = usePriorityKeyResults();
   const data = useMemo(() => placed(topGoalPriorities(q.data, kr.krs)), [q.data, kr.krs]);
-  // Running today: each feature's word pill, and the Show filter that counts each kind.
-  const marks = useFeatureMarks();
-  const [show, setShow] = useState<ShowKind | null>(null);
-  const showCounts = useMemo(() => {
-    const c = { new: 0, in_progress: 0, exists: 0 };
-    for (const r of data?.rows ?? []) {
-      const f = marks?.get(r.feature_id);
-      if (f) c[showsAs(f.mark)] += 1;
-    }
-    return c;
-  }, [data, marks]);
+  // prio-new-tag (#1909, the owner's pick Nov 29): no status tag on a row and no New / In progress / Exists counts
+  // until features have a real status (#1889); the Show filter keeps its All chip.
   // prio-2 (#1895): the All chip counts the ranked features, as the kind chips and the list's parts do (Makes + Misses
   // + Needs triage); a feature's same-name lines are on its row and items with no ranked feature have their own list.
   const allCount = data?.rows.length ?? 0;
-  const shownData =
-    data && show && marks
-      ? {
-          ...data,
-          rows: data.rows.filter((r) => {
-            const f = marks.get(r.feature_id);
-            return !!f && showsAs(f.mark) === show;
-          }),
-          unranked: [],
-        }
-      : null;
   // Roles through can() and the rows' own fields: the API says who applies and who proposes.
   const mayChange = capsReady && can('create_simple_change') && !!data?.can_change;
   // S7: Oracle's suggested features under each goal bucket (an accept adds a draft here).
@@ -560,33 +534,25 @@ export function Priorities() {
             )}
           </p>
         )}
-        {data && !blank && tab === 'ranked' && marks && (
+        {data && !blank && tab === 'ranked' && (
           <div className="mb-3" data-testid="cs-prio-bar">
             <div className="flex items-center gap-2">
-              <ShowFilter counts={showCounts} total={allCount} pick={show} onPick={setShow} />
+              <ShowFilter total={allCount} />
             </div>
-            {show && (
-              <p className="mt-2 text-[length:var(--simple-small)] text-text2">
-                {SHOW_NOTE[show](showCounts[show])}{' '}
-                <InfoTip label="ranks shown">Ranks stay as in the full list.</InfoTip>
-              </p>
-            )}
           </div>
         )}
         {data && !blank && tab === 'ranked' && (
-          <FeatureMarks.Provider value={marks}>
-            <OpenRow.Provider value={setRowOpen}>
-              <Ranked
-                data={shownData ?? data}
-                phone={phone}
-                compare={compare}
-                mayChange={mayChange}
-                changed={changed}
-                moved={moved}
-                onDelete={removeFeature}
-              />
-            </OpenRow.Provider>
-          </FeatureMarks.Provider>
+          <OpenRow.Provider value={setRowOpen}>
+            <Ranked
+              data={data}
+              phone={phone}
+              compare={compare}
+              mayChange={mayChange}
+              changed={changed}
+              moved={moved}
+              onDelete={removeFeature}
+            />
+          </OpenRow.Provider>
         )}
         {rowOpen && (
           <FeaturePanel
@@ -720,13 +686,6 @@ function landsUnder(rows: Row[], row: Row, position: number): string {
 
 /** prio-2 (#1739): "1 feature", never "1 features". */
 const featureWord = (n: number) => `${n} ${n === 1 ? 'feature' : 'features'}`;
-
-const SHOW_NOTE: Record<ShowKind, (n: number) => string> = {
-  new: (n) =>
-    `${n} new ${n === 1 ? 'feature' : 'features'}: nothing built for ${n === 1 ? 'it' : 'these'} yet.`,
-  in_progress: (n) => `${featureWord(n)} being built.`,
-  exists: (n) => `${featureWord(n)} that ${n === 1 ? 'runs' : 'run'} today.`,
-};
 
 function Ranked({
   data,
@@ -1132,9 +1091,6 @@ function YourList({
                       </span>
                     )}
                     <OwnKey r={r} />
-                    <span className="flex flex-none items-center">
-                      <MarkFor featureId={r.feature_id} checked />
-                    </span>
                   </span>
                   {/* PR1: a feature with no Ground Truth code is flagged, never given made-up letters. */}
                   {!r.own_key && <NotInGt />}
@@ -4591,7 +4547,8 @@ function PlanBuckets({
                         </span>
                       ) : (
                         <>
-                          {rec.measure}: <b className="font-[650] text-text">{rec.target}</b> by{' '}
+                          {rec.measure}:{' '}
+                          <b className="font-[650] text-text">{targetWords(rec.target ?? '')}</b> by{' '}
                           {dayOf(rec.due, year)}
                         </>
                       )}

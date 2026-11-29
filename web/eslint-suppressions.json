@@ -2979,7 +2979,7 @@
   },
   "components/current-state/CurrentState.tsx": {
     "design-system/no-raw-button": {
-      "count": 5
+      "count": 4
     },
     "import-x/no-cycle": {
       "count": 1
@@ -5240,11 +5240,6 @@
     }
   },
   "e2e/goal-buckets-delete-two-goals.spec.ts": {
-    "import-x/order": {
-      "count": 1
-    }
-  },
-  "e2e/goal-buckets-editing.spec.ts": {
     "import-x/order": {
       "count": 1
     }
@@ -9754,9 +9749,6 @@
     }
   },
   "lib/api/mock/waiting-list.ts": {
-    "import-x/order": {
-      "count": 2
-    },
     "sonarjs/cognitive-complexity": {
       "count": 1
     }
