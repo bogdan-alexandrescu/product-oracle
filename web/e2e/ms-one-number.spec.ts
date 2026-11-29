@@ -81,17 +81,19 @@ const WRONG = /\bM(1|2|3|16|17) (· )?(Zeta|\(Epsilon|\(Delta)/;
 const bare = (f: { name: string }) => f.name.replace('(', '');
 
 /** A date or a span of dates as a page prints it ("Oct 19", "Oct 19 – Nov 30", "Oct 30, 2026", "no date"). */
-const DAY = String.raw`(?:[A-Z][a-z]{2} \d{1,2}(?:, \d{4})?|no date)`;
+const MONTH = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
+const DAY = String.raw`(?:${MONTH} \d{1,2}(?:, \d{4})?|no date)`;
 const SPAN = String.raw`(?:${DAY}(?: [–-] ${DAY})?)`;
 /**
  * Every "M<n> <name>" a page shows: one number names one milestone (its name's first word). #1960 round 5: a number
  * followed by the '·' separator and a date ("M1 · Oct 19 – Nov 30  First release", the Plan's track milestone card)
- * names the milestone whose name follows the date, so it beside "M1 Beta" names two.
+ * names the milestone whose name follows the date, so it beside "M1 Beta" names two. A month is never a name ("M25
+ * Nov 2 – Nov 27 · 3 weeks", Goal buckets' legend, names its milestone in its title).
  */
 function namesByNumber(words: string): Map<string, Set<string>> {
   const named = new Map<string, Set<string>>();
   const re = new RegExp(
-    String.raw`\bM(\d{1,2})\b(?:\s*·)?(?:\s*${SPAN})?(?:\s*·)?\s+\(?([A-Z][\w-]*)`,
+    String.raw`\bM(\d{1,2})\b(?:\s*·)?(?:\s*${SPAN})?(?:\s*·)?\s+\(?(?!${MONTH}\b)([A-Z][\w-]*)`,
     'g',
   );
   for (const m of words.matchAll(re)) named.set(m[1], (named.get(m[1]) ?? new Set()).add(m[2]));
