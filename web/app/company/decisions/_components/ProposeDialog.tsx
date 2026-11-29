@@ -9,6 +9,8 @@ import {
   type SetStateAction,
 } from 'react';
 
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
+import { displayName, personLabel } from '@/lib/names';
 import { Button, useFocusTrap } from '@/components/ds';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
@@ -17,8 +19,6 @@ import { errorMessage } from '@/lib/use-query';
 
 import {
   optionKey,
-  personName,
-  personOption,
   type Decision,
   type DecisionOption,
   type Person,
@@ -232,7 +232,7 @@ export function ProposeDialog({
                   <option value="">Choose the approver</option>
                   {approvers.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {personOption(p)}
+                      {personLabel(p.email, p.name)}
                     </option>
                   ))}
                 </select>
@@ -445,8 +445,7 @@ export function People({
               checked={chosen.includes(p.id)}
               onChange={() => onToggle(p.id)}
             />
-            <span>{personName(p)}</span>
-            {personName(p) !== p.email && <span className="text-text2">{p.email}</span>}
+            <PersonLabel email={p.email} name={p.name} />
           </label>
         ))}
       </div>

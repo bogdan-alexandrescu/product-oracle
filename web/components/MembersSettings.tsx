@@ -5,7 +5,8 @@ import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type FormE
 
 import { ActedCell, SETTLING, Unavailable, useActed } from '@/components/account/acted';
 import { AccessRequests } from '@/components/members/AccessRequests';
-import { personName, RemoveDialog, RoleDialog } from '@/components/members/ChangePreview';
+import { RemoveDialog, RoleDialog } from '@/components/members/ChangePreview';
+import { displayName } from '@/lib/names';
 import { MemberInspector } from '@/components/members/MemberInspector';
 import {
   loadRevokeFailures,
@@ -671,7 +672,7 @@ function OwnerView({ selfId, manage = true }: { selfId: string | null; manage?: 
       // qa-nov17: the change says so, with Undo (as Inbox's access approval does).
       if (updated.role !== m.role) {
         toast({
-          message: `${personName(m)} is now ${aRole(updated.role)}`,
+          message: `${displayName(m.email, m.name)} is now ${aRole(updated.role)}`,
           action: { label: 'Undo', onClick: () => void undoRole(m) },
         });
       }
@@ -687,7 +688,7 @@ function OwnerView({ selfId, manage = true }: { selfId: string | null; manage?: 
   async function undoRole(m: Member) {
     try {
       replace(await membersApi.patch(m.id, { role: m.role }));
-      toast({ message: `${personName(m)} is ${aRole(m.role)} again` });
+      toast({ message: `${displayName(m.email, m.name)} is ${aRole(m.role)} again` });
     } catch (e) {
       setError(errorMessage(e));
     }
@@ -707,7 +708,7 @@ function OwnerView({ selfId, manage = true }: { selfId: string | null; manage?: 
           }),
         ),
       );
-      setLeadSaved(personName(m));
+      setLeadSaved(displayName(m.email, m.name));
       if (leadSavedTimer.current) clearTimeout(leadSavedTimer.current);
       leadSavedTimer.current = setTimeout(() => setLeadSaved(null), 4000);
     } catch (e) {
@@ -1022,7 +1023,7 @@ function OwnerView({ selfId, manage = true }: { selfId: string | null; manage?: 
       cell: (m) => (
         <span className="flex min-w-0 items-start gap-2.5">
           <span className="flex-none">
-            <Avatar name={personName(m)} size={28} tone={m.id === selfId ? 'me' : 'default'} />
+            <Avatar name={displayName(m.email, m.name)} size={28} tone={m.id === selfId ? 'me' : 'default'} />
           </span>
           <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
             {/* A5: the name in bold (the one name rule, as everyone's People list), the email under it;
@@ -1036,9 +1037,9 @@ function OwnerView({ selfId, manage = true }: { selfId: string | null; manage?: 
               className={`flex max-w-full min-w-0 flex-col text-left leading-tight break-words hover:underline max-[600px]:min-h-11 max-[600px]:justify-center ${removed(m) ? 'text-text2' : ''}`}
             >
               <span data-testid="member-name" className="font-semibold">
-                {personName(m)}
+                {displayName(m.email, m.name)}
               </span>
-              {personName(m) !== m.email && (
+              {displayName(m.email, m.name) !== m.email && (
                 // Not `truncate`: on a phone the table undoes that class and wraps anywhere.
                 // pass-f F-52: the whole address, breaking only after its @.
                 <span

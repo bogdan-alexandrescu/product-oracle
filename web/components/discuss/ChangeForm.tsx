@@ -7,7 +7,7 @@ import { FIELD_LABEL, InlineError, SELECT, TEXTAREA } from '@/components/review/
 import { api, unwrap } from '@/lib/api/client';
 import { kindLabel } from '@/lib/api/discussion-changes';
 import { hasRole } from '@/lib/me';
-import { displayName } from '@/lib/names';
+import { personLabel } from '@/lib/names';
 import { useQuery } from '@/lib/use-query';
 
 type Payload = Record<string, unknown>;
@@ -457,7 +457,7 @@ export function ChangeForm({
               <option value="">Choose someone</option>
               {people.map((x) => (
                 <option key={x.id} value={x.id}>
-                  {displayName(x.email)}
+                  {personLabel(x.email)}
                 </option>
               ))}
             </select>
@@ -615,7 +615,7 @@ export function ChangeForm({
               <option value="">Choose who decides</option>
               {approvers.map((x) => (
                 <option key={x.id} value={x.id}>
-                  {displayName(x.email)}
+                  {personLabel(x.email)}
                 </option>
               ))}
             </select>

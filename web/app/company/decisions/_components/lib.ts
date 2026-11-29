@@ -1,7 +1,6 @@
 import type { ChipKind } from '@/components/ds';
 import type { Schemas } from '@/lib/api/client';
 import { formatDate } from '@/lib/format';
-import { displayName } from '@/lib/names';
 
 export type Decision = Schemas['DecisionOut'];
 export type DecisionSummary = Schemas['DecisionSummary'];
@@ -9,15 +8,6 @@ export type DecisionOption = Schemas['DecisionOption'];
 /** A member for the pickers, with the name the company knows them by (GET /v1/people). */
 export type Person = Schemas['DecisionPerson'] & { name?: string };
 
-/** A person's name; without a member record, the name their email gives ("first.last@" reads "First Last"). */
-export const personName = (p: Pick<Person, 'email'> & { name?: string }) =>
-  p.name?.trim() || displayName(p.email);
-
-/** A picker option's words: the name first, the email after it. */
-export const personOption = (p: Person) => {
-  const name = personName(p);
-  return name === p.email ? name : `${name} · ${p.email}`;
-};
 export type DecisionState = DecisionSummary['state'];
 
 export const STATE_LABEL: Record<DecisionState, string> = {

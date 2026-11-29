@@ -3,6 +3,7 @@
 import { Link, usePathname, useSearchParams } from '@/lib/nav';
 import {
   createContext,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -13,6 +14,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
 import { Icon } from '@/components/ds/Icon';
 import { InfoTip } from '@/components/ds/InfoTip';
 import { setToastPlace, toast } from '@/components/ds/Toast';
@@ -840,7 +842,9 @@ function MeetingGroup({
           .
         </p>
       )}
-      <p className="simple-meta">Attendees: {m.attendees.map((a) => a.name).join(', ')}</p>
+      <p className="simple-meta">
+        Attendees: <PersonList people={m.attendees} />
+      </p>
       {/* dod-delivery: how the sent minutes went out (email, Slack), with Retry when one failed. */}
       {g.delivery && (g.delivery.email || g.delivery.slack) && (
         <p className="simple-meta flex flex-col gap-0.5" data-testid="meeting-group-delivery">
@@ -1018,7 +1022,12 @@ function StopRow({ run, s }: { run: RunGroup; s: RunGroup['stops'][number] }) {
   const [shown, setShown] = useState(false);
   const trail = s.trail ?? [];
   const sentBack = trail.filter((t) => t.what === 'Sent back').length;
-  const who = s.who ? (s.role ? `${s.who} (${s.role})` : s.who) : null;
+  const who = s.who ? (
+    <>
+      <PersonLabel email={s.who_email} name={s.who} />
+      {s.role ? ` (${s.role})` : ''}
+    </>
+  ) : null;
   return (
     <li
       className="flex !items-start gap-[14px] border-t border-line py-[14px] first:border-t-0 first:pt-0 last:pb-0"
@@ -1038,7 +1047,12 @@ function StopRow({ run, s }: { run: RunGroup; s: RunGroup['stops'][number] }) {
           {s.note && <RunNote note={s.note} codes={s.codes} />}
           {[s.note ? '' : null, who, s.day ? stopDay(s.day) : null]
             .filter((x) => x !== null)
-            .join(' · ')}
+            .map((x, i) => (
+              <Fragment key={i}>
+                {i > 0 && ' · '}
+                {x}
+              </Fragment>
+            ))}
         </span>
         {trail.length > 1 && !shown && (
           <button
@@ -1057,7 +1071,12 @@ function StopRow({ run, s }: { run: RunGroup; s: RunGroup['stops'][number] }) {
             {trail.map((t, i) => (
               <li key={i} className="simple-small">
                 <b className="font-[650]">{t.what}</b>
-                {t.who ? ` by ${t.who}` : ''}
+                {t.who && (
+                  <>
+                    {' by '}
+                    <PersonLabel email={t.who_email} name={t.who} />
+                  </>
+                )}
                 {t.day ? ` · ${stopDay(t.day)}` : ''}
                 {t.note && (
                   <span className="block text-text2">

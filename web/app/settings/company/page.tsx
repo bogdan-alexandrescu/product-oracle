@@ -16,7 +16,7 @@ import {
 import { BRANDING_OPS } from '@/lib/api/branding';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { zoneName } from '@/lib/format';
-import { displayName } from '@/lib/names';
+import { displayName, personLabel } from '@/lib/names';
 import { useMe } from '@/lib/me';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { ZONE_NOT_SET } from '@/lib/zone';
@@ -847,7 +847,7 @@ function PricingOwnerPanel() {
               >
                 {owners.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {displayName(m.email, m.name)}
+                    {personLabel(m.email, m.name)}
                   </option>
                 ))}
               </select>

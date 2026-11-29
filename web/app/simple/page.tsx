@@ -20,6 +20,7 @@ import { runStopsOf, StopCard } from '@/app/simple/_home/run-stops';
 import { LEAD } from '@/app/simple/_home/skeleton';
 import { SimpleWelcome } from '@/app/simple/_home/welcome';
 import { GtWaitingLine, useGtCheck } from '@/app/simple/_home/gt-flags';
+import { PersonList } from '@/components/PersonLabel';
 import { MarkForItem, WithFeatureMarks } from '@/components/current-state/CurrentState';
 import { Icon } from '@/components/ds/Icon';
 import { Button } from '@/components/ds/Button';
@@ -1867,11 +1868,11 @@ function SimpleHome() {
                                 <br />
                                 {next.attendees.length}{' '}
                                 {next.attendees.length === 1 ? 'attendee' : 'attendees'}
-                                {next.attendees.length > 0 &&
-                                  `: ${next.attendees
-                                    .slice(0, 4)
-                                    .map((a) => a.name)
-                                    .join(', ')}`}
+                                {next.attendees.length > 0 && (
+                                  <>
+                                    : <PersonList people={next.attendees.slice(0, 4)} />
+                                  </>
+                                )}
                                 {/* home-honest-loading: a review of roadmaps that are all in Trash says so. */}
                                 {next.reviews_in_trash === 'roadmap' && (
                                   <>

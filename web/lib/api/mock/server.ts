@@ -12681,6 +12681,7 @@ function simplePlanReply(
     roles: Object.fromEntries(live.map((x) => [x.id, x.role])),
     owners: live.filter((x) => x.role === 'owner').map((x) => x.id),
     names: Object.fromEntries(db.members.map((x) => [x.id, displayName(x.email, x.name)])),
+    emails: Object.fromEntries(db.members.map((x) => [x.id, x.email])),
   };
   const answer = planAnswer((db.simple_roadmap ??= seedSimpleRoadmap()), ctx, question);
   return answer ? { pieces: [answer.text], citations: answer.citations } : null;
@@ -15399,6 +15400,7 @@ async function route(db: Db, req: Request): Promise<Response> {
         db.members.filter((x) => x.status !== 'disabled').map((x) => [x.id, x.role]),
       ),
       names: Object.fromEntries(db.members.map((x) => [x.id, displayName(x.email, x.name)])),
+      emails: Object.fromEntries(db.members.map((x) => [x.id, x.email])),
       companyGoals: db.baseline.entities
         .filter((e) => e.type === 'goal' && e.status === 'confirmed')
         .map((e) => ({ id: e.id, key: e.key, title: e.title })),

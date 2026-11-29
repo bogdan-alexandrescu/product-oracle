@@ -13,7 +13,8 @@ import {
   InspectorSection,
   Notice,
 } from '@/components/ds';
-import { HandOverSelect, personName } from '@/components/members/ChangePreview';
+import { HandOverSelect } from '@/components/members/ChangePreview';
+import { displayName, personLabel } from '@/lib/names';
 import { MemberApprovals } from '@/components/members/MemberApprovals';
 import type { Member } from '@/lib/api/client';
 import {
@@ -240,7 +241,7 @@ export function MemberInspector({
   return (
     <Inspector
       eyebrow="Members"
-      title={personName(member)}
+      title={personLabel(member.email, member.name)}
       label={`Member ${member.email}`}
       testId="member-inspector"
       action={
@@ -323,7 +324,7 @@ export function MemberInspector({
       {holdsNothing ? (
         <InspectorSection label={removed ? 'Still assigned' : 'Holds'} testId="member-holds">
           <p data-testid="member-holds-nothing" className="text-base text-text2">
-            {personName(member)} holds nothing: no approvals and no responsibilities.
+            {displayName(member.email, member.name)} holds nothing: no approvals and no responsibilities.
           </p>
         </InspectorSection>
       ) : (

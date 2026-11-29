@@ -5,6 +5,7 @@ import { Link, notFound, useSearchParams } from '@/lib/nav';
 import { Suspense, useState } from 'react';
 
 import { Button, PageSkeleton } from '@/components/ds';
+import { PersonList } from '@/components/PersonLabel';
 import { PreRead } from '@/components/simple/meetings/PreRead';
 import { StartSheet } from '@/components/simple/meetings/StartSheet';
 import { SimpleEmpty, SimplePage, SimpleSection } from '@/components/simple/SimplePage';
@@ -151,7 +152,7 @@ function Meetings() {
                     {/* qa4-simple-decide-34: a time and "Pre-read" never break across lines on a phone. */}
                     <strong>{o.ritual_title}</strong> ·{' '}
                     <span className="inline-block whitespace-nowrap">{when(o.due_at)}</span> ·{' '}
-                    {o.length_min} min · {o.attendees.map((a) => a.name).join(', ')}
+                    {o.length_min} min · <PersonList people={o.attendees} />
                     {/* qa-simple-decide-37: its pre-read and agenda before it starts. #1914: none
                         is due before its occurrence is made (the ritual's lead time), so no note. */}
                     {o.occurrence_id && (

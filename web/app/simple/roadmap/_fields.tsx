@@ -5,6 +5,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
+import { PersonLabel } from '@/components/PersonLabel';
 import { Button, toast } from '@/components/ds';
 import { Icon } from '@/components/ds/Icon';
 import { InfoTip } from '@/components/ds/InfoTip';
@@ -817,7 +818,13 @@ export function PanelFields({
         label="Owner"
         testId="card-owner"
         canChange={canChange}
-        value={item.owner?.name ?? <span className="text-text2">No owner yet</span>}
+        value={
+          item.owner ? (
+            <PersonLabel email={item.owner.email} name={item.owner.name} />
+          ) : (
+            <span className="text-text2">No owner yet</span>
+          )
+        }
         editor={(done) =>
           peopleRead ?? (
             <Pick

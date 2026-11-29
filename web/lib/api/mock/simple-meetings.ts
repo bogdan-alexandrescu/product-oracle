@@ -347,6 +347,13 @@ const approversOf = (ctx: MeetingsCtx, p: Prd) => (p.decider ? [p.decider] : own
 const nameOf = (ctx: MeetingsCtx, id: string) =>
   ctx.members.find((m) => m.id === id)?.name ?? 'someone';
 const ref = (ctx: MeetingsCtx, id: string): Ref => ({ id, name: nameOf(ctx, id) });
+/** #1763, as the API's briefs and upcoming rows: the person with their email beside the name. */
+const emailOf = (ctx: MeetingsCtx, id: string) =>
+  ctx.members.find((m) => m.id === id)?.email ?? null;
+const refWithEmail = (ctx: MeetingsCtx, id: string): Ref => ({
+  ...ref(ctx, id),
+  email: emailOf(ctx, id),
+});
 const docRef = (p: Prd) => ({ id: p.id, slug: p.slug, title: p.title });
 /** walkc-roadmap-tasks: a decided decision as an item reads it (meetings.decided_refs): who, when, the meeting's minutes. */
 function decidedRef(ctx: MeetingsCtx, db: MeetingsDb, d: Decision): Schemas['SimpleDecidedRef'] {
@@ -744,6 +751,7 @@ function attendees(ctx: MeetingsCtx, m: Meeting, p: Prd): Schemas['SimpleAttende
     return {
       id: i,
       name: nameOf(ctx, i),
+      email: emailOf(ctx, i),
       roles,
       present: !m.absent_ids.includes(i),
       joined: i === m.presenter_id || (m.joined_ids ?? m.attendee_ids).includes(i),
@@ -759,7 +767,7 @@ function brief(ctx: MeetingsCtx, db: MeetingsDb, m: Meeting): Schemas['SimpleMee
     prd: docRef(p),
     origin: m.origin,
     status: m.status,
-    presenter: ref(ctx, m.presenter_id),
+    presenter: refWithEmail(ctx, m.presenter_id),
     attendees: attendees(ctx, m, p),
     length_min: m.length_min,
     started_at: m.started_at,
@@ -1231,7 +1239,7 @@ function upcoming(
           : o.attendee_ids),
         ...held(o.ritual_id),
       ]),
-    ].map((i) => ref(ctx, i)),
+    ].map((i) => refWithEmail(ctx, i)),
     meeting_id: db.meetings.find((m) => m.occurrence_id === o.id)?.id ?? null,
     pre_read_ready: !!o.ready,
     can_start: mayStartRitual(ctx, o.ritual_id),
@@ -1247,7 +1255,7 @@ function upcoming(
       ends_at: iso(Date.parse(r.next_due_at) + r.duration_min * 60_000),
       length_min: Math.min(Math.max(r.duration_min, 5), 240),
       attendees: [...new Set([r.owner_id, ...r.attendee_ids, ...held(r.id)])].map((i) =>
-        ref(ctx, i),
+        refWithEmail(ctx, i),
       ),
       meeting_id: null,
       pre_read_ready: false,

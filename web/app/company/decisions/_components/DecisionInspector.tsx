@@ -1,5 +1,7 @@
 'use client';
 
+import { PersonLabel, PersonList } from '@/components/PersonLabel';
+import { displayName, personLabel } from '@/lib/names';
 import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
@@ -27,8 +29,6 @@ import {
   entityTypeLabel,
   isCheckpoint,
   isoDay,
-  personName,
-  personOption,
   shortDate,
   type Decision,
   type DecisionOption,
@@ -67,10 +67,15 @@ export function DecisionInspector({
   // People by name (qa-company-28); the email only where no member record names them.
   const name = (id: string | null | undefined) => {
     const p = people.find((x) => x.id === id);
-    return p ? personName(p) : null;
+    return p ? displayName(p.email, p.name) : null;
   };
   const named = (id: string | null | undefined, email?: string | null) =>
-    name(id) ?? (email ? personName({ email }) : null);
+    name(id) ?? (email ? displayName(email) : null);
+  // #1763: a person shown as one (PersonLabel): the name, the email beside it.
+  const label = (id: string | null | undefined, email?: string | null) => {
+    const p = people.find((x) => x.id === id);
+    return p || email ? <PersonLabel email={p?.email ?? email} name={p?.name} /> : null;
+  };
   // prod-3: a decision recorded from where a person took it (a review meeting, an approval)
   // is driven by that person, though Oracle wrote the record; Oracle drives only its own.
   const driver =
@@ -170,7 +175,7 @@ export function DecisionInspector({
       {d.status === 'withdrawn' && (
         <InspectorSection label="Withdrawn">
           <p data-testid="decision-withdrawn" className="text-base">
-            Withdrawn by {named(d.withdrawn_by, d.withdrawn_by_email) ?? 'a member'},{' '}
+            Withdrawn by {label(d.withdrawn_by, d.withdrawn_by_email) ?? 'a member'},{' '}
             {shortDate(d.withdrawn_at)}
             {d.withdrawn_reason ? `: ${d.withdrawn_reason}` : ''}
           </p>
@@ -193,8 +198,8 @@ export function DecisionInspector({
           {stop && (
             <p className="mt-1 text-sm text-text2">
               Decided {shortDate(d.decided_at)} by{' '}
-              {named(d.decided_by, d.decided_by_email) ??
-                named(d.approver_id, d.approver_email) ??
+              {label(d.decided_by, d.decided_by_email) ??
+                label(d.approver_id, d.approver_email) ??
                 'the approver'}
             </p>
           )}
@@ -335,15 +340,27 @@ export function DecisionInspector({
         </>
       )}
       <InspectorSection label="People">
-        <InspectorRow value={named(d.approver_id, d.approver_email) ?? '—'}>Approver</InspectorRow>
+        <InspectorRow value={label(d.approver_id, d.approver_email) ?? '—'}>Approver</InspectorRow>
         <InspectorRow value={driver}>Driver</InspectorRow>
         {d.contributor_ids.length > 0 && (
-          <InspectorRow value={d.contributor_ids.map((i) => name(i) ?? 'a member').join(', ')}>
+          <InspectorRow value={
+              <PersonList
+                people={d.contributor_ids.map(
+                  (i) => people.find((x) => x.id === i) ?? { name: 'a member' },
+                )}
+              />
+            }>
             Contributors
           </InspectorRow>
         )}
         {d.informed_ids.length > 0 && (
-          <InspectorRow value={d.informed_ids.map((i) => name(i) ?? 'a member').join(', ')}>
+          <InspectorRow value={
+              <PersonList
+                people={d.informed_ids.map(
+                  (i) => people.find((x) => x.id === i) ?? { name: 'a member' },
+                )}
+              />
+            }>
             Informed
           </InspectorRow>
         )}
@@ -1067,7 +1084,7 @@ function ReassignForm({
   return (
     <FormShell
       name="Reassign"
-      submit={`Reassign to ${chosen ? personName(chosen) : 'the new approver'}`}
+      submit={`Reassign to ${chosen ? displayName(chosen.email, chosen.name) : 'the new approver'}`}
       ready={!!approver}
       busy={busy}
       error={error}
@@ -1095,7 +1112,7 @@ function ReassignForm({
           <option value="">Choose the new approver</option>
           {approvers.map((p) => (
             <option key={p.id} value={p.id}>
-              {personOption(p)}
+              {personLabel(p.email, p.name)}
             </option>
           ))}
         </select>

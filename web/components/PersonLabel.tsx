@@ -40,3 +40,21 @@ export function PersonLabel({
     </span>
   );
 }
+
+/** People one after another, each a PersonLabel, with a comma between them. */
+export function PersonList({
+  people,
+}: {
+  people: readonly { email?: string | null; name?: string | null }[];
+}) {
+  return (
+    <>
+      {people.map((p, i) => (
+        <span key={`${p.email ?? p.name}-${i}`}>
+          {i > 0 && ', '}
+          <PersonLabel email={p.email} name={p.name} />
+        </span>
+      ))}
+    </>
+  );
+}

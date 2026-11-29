@@ -1,5 +1,6 @@
 'use client';
 
+import { PersonLabel } from '@/components/PersonLabel';
 import { Link, useRouter } from '@/lib/nav';
 import { useMemo, useState, type ReactNode } from 'react';
 
@@ -26,8 +27,7 @@ import {
   localDate,
   localTime,
   memberName,
-  personEmail,
-  personName,
+  personOf,
   presetOf,
   ruleOf,
   scheduleOf,
@@ -276,9 +276,7 @@ export function RitualInspector({
         <InspectorSection label="People">
           <InspectorRow
             value={
-              <span title={personEmail(people, ritual.owner_id)}>
-                {personName(people, ritual.owner_id)}
-              </span>
+              <PersonLabel {...personOf(people, ritual.owner_id)} />
             }
           >
             Owner

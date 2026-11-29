@@ -5,7 +5,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Button, InfoTip, useFocusTrap } from '@/components/ds';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { displayName } from '@/lib/names';
+import { personLabel } from '@/lib/names';
 import { errorMessage } from '@/lib/use-query';
 
 import { SOURCE_LABEL, UNITS, valueText, weekText, type Metric } from './lib';
@@ -414,7 +414,7 @@ export function MetricForm({
               <option value="">Pick who explains its changes</option>
               {people.map((p) => (
                 <option key={p.user_id} value={p.user_id}>
-                  {displayName(p.email, p.name)}
+                  {personLabel(p.email, p.name)}
                 </option>
               ))}
             </select>

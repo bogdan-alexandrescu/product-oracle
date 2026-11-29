@@ -1,6 +1,7 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
+import { PersonLabel } from '@/components/PersonLabel';
 import { Link, useSearchParams } from '@/lib/nav';
 import { Suspense, useState } from 'react';
 
@@ -36,8 +37,7 @@ import {
   localTime,
   monthlyText,
   perMonthText,
-  personEmail,
-  personName,
+  personOf,
   scheduleOf,
   whenText,
   zoneText,
@@ -170,9 +170,7 @@ function Rituals() {
       narrow: 'laptop',
       wrap: true,
       cell: (r) => (
-        <span className="text-sm" title={personEmail(peopleQ.data, r.owner_id)}>
-          {personName(peopleQ.data, r.owner_id)}
-        </span>
+        <PersonLabel compact className="text-sm" {...personOf(peopleQ.data, r.owner_id)} />
       ),
     },
     {
