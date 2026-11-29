@@ -42,7 +42,7 @@ test('a role refusal says who can act, not a status', async ({ page, context }) 
   const dialog = owner.getByTestId('role-dialog');
   await dialog
     .getByLabel('Hand over Decides document reviews')
-    .selectOption({ label: 'Avery Stone' });
+    .selectOption({ label: 'Avery Stone (admin@example.com)' });
   await dialog.getByRole('button', { name: 'Change role' }).click();
   await expect(owner.getByLabel('Role for approver@example.com')).toHaveValue('commenter');
   await owner.close();

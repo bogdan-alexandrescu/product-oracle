@@ -166,7 +166,7 @@ test.describe('desktop', () => {
     await expect(pick.locator('option', { hasText: APPROVER })).toHaveCount(0);
     // qa4-company-12: the submit names who it goes to.
     await expect(form.getByRole('button', { name: 'Reassign to the new approver' })).toBeDisabled();
-    await pick.selectOption({ label: 'Avery Stone · admin@example.com' });
+    await pick.selectOption({ label: 'Avery Stone (admin@example.com)' });
     const submit = form.getByRole('button', { name: 'Reassign to Avery Stone' });
     await expect(submit).toBeEnabled();
     await form.getByLabel('Reason').fill('Approver is away this week');

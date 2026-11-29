@@ -30,7 +30,7 @@ test('pricing owner: with none chosen, the hint names who decides instead of ask
   // Once chosen, the hint asks for another owner.
   await pricing
     .getByRole('combobox', { name: 'Decides prices' })
-    .selectOption({ label: 'Riley Park' });
+    .selectOption({ label: 'Riley Park (riley@example.com)' });
   await pricing.getByRole('button', { name: 'Save' }).click();
   await expect(pricing.getByRole('status')).toHaveText('Saved');
   await page.reload();

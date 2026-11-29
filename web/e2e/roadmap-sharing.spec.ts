@@ -302,7 +302,7 @@ test("owners' Inbox: links revoked when their creator left, with Re-share and Di
     .getByTestId('inbox-needs')
     .getByRole('row')
     .filter({ hasText: 'Links revoked' });
-  await expect(need).toContainText('Links revoked: former.pm left · 2 links');
+  await expect(need).toContainText('Links revoked: Former Pm left · 2 links');
   await expect(need.getByRole('link', { name: 'Re-share' })).toHaveAttribute(
     'href',
     '/documents/example-labs-roadmap?share=board',

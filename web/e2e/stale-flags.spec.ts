@@ -33,7 +33,11 @@ test.describe('stale flags', () => {
     const name = (await pick.locator('option').nth(1).textContent())!;
     // roadmap-add: choosing an owner saves it at once, with no Save.
     await pick.selectOption({ index: 1 });
-    await expect(card(page).getByTestId('card-owner')).toHaveText(name);
+    // #1763: the Owner field shows the picked name with its email beside it.
+    expect(name).toBe('Avery Stone');
+    await expect(card(page).getByTestId('card-owner')).toHaveText(
+      'Avery Stone (admin@example.com)',
+    );
     await page.keyboard.press('Escape');
     await page.getByTestId('needs-decision').click();
     await expect(tray(page)).toBeVisible();

@@ -153,7 +153,7 @@ test('13b: an approver adds an output metric linked to a goal, tests its query a
   // Growth already has a metric; Activation is free and in %.
   await expect(sheet.getByLabel('Goal').locator('option')).toHaveText(['No goal', 'Activation']);
   await sheet.getByLabel('Goal').selectOption({ label: 'Activation' });
-  await sheet.getByLabel('Owner').selectOption({ label: 'Priya Raman' });
+  await sheet.getByLabel('Owner').selectOption({ label: 'Priya Raman (approver@example.com)' });
   await sheet.getByLabel('Source').selectOption('posthog');
   await sheet
     .getByLabel('Query')
@@ -326,7 +326,7 @@ test('the Goal select and what Save sends agree: a goal of another unit is dropp
   await sheet.getByLabel('Unit', { exact: true }).selectOption({ label: 'Count of…' });
   await sheet.getByLabel('Count of what', { exact: true }).fill('accounts');
   await expect(sheet.getByLabel('Goal')).toHaveValue('');
-  await sheet.getByLabel('Owner').selectOption({ label: 'Priya Raman' });
+  await sheet.getByLabel('Owner').selectOption({ label: 'Priya Raman (approver@example.com)' });
   await sheet.getByLabel('Source').selectOption('manual');
   await sheet.getByRole('button', { name: 'Add metric' }).click();
   await expect(sheet).toBeHidden();
