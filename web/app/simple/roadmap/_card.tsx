@@ -22,6 +22,7 @@ import {
 import { useFeatureDelete } from '@/components/simple/FeatureDelete';
 import { FeatureName } from '@/components/simple/FeatureName';
 import { InfoTip } from '@/components/ds/InfoTip';
+import { PersonLabel } from '@/components/PersonLabel';
 import { LoadError, Loading } from '@/components/ui';
 import { useFitViewport } from '@/lib/fit-viewport';
 import { FlowPanel, subjectOf, type FlowSubject } from '@/components/simple/FlowVisual';
@@ -30,7 +31,6 @@ import { flagKey } from '@/components/simple/chat/ChatCard';
 import { ItemTalk } from '@/components/simple/chat/ItemTalk';
 import { askThread, itemTalkPage, sendCardChanged, type ChatCard } from '@/lib/api/simple-chat';
 import { DecidedWho } from '@/components/simple/DecidedWho';
-import { PersonLabel } from '@/components/PersonLabel';
 import { FeatureComments } from '@/components/simple/FeatureComments';
 import { useMe } from '@/lib/me';
 import { useScreenSubject } from '@/lib/screen-subject';

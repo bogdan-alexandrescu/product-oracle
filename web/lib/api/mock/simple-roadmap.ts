@@ -3028,7 +3028,7 @@ function roadmapRead(
     const ids = deciderIds(db, s, me?.roles);
     return (ids.length ? ids : (me?.owners ?? [])).filter((id) => !!me?.names?.[id]);
   };
-  const deciders = (s: SeedItem) => deciderIdsOf(s).map((id) => me!.names![id]!);
+  const deciders = (s: SeedItem) => deciderIdsOf(s).map((id) => me!.names![id]);
   // #1763: each decider's email, in the order of deciders.
   const deciderEmails = (s: SeedItem) => deciderIdsOf(s).map((id) => me?.emails?.[id] ?? null);
   const reader = {
