@@ -17,7 +17,8 @@ import { expect, test, type Page } from './test';
  * opening with its own id. Invented data.
  */
 
-const M1 = 'M1 · Prove it · Nov 27, 2026';
+// #1894: the PRD's own M1 is another milestone's roadmap code here (Beta's): its name alone.
+const M1 = 'Prove it · Nov 27, 2026';
 // The plan's own milestone M1 (the mock's id for it): a pick saved before it was left out.
 const PLAN_M1 = `milestone:${stableUuid('simple-plan-milestone/M1')}`;
 

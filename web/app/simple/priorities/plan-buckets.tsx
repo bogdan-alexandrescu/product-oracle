@@ -364,7 +364,12 @@ export function PlanBucketsHead<G extends { name: string }>({
           const own = milestoneOf?.(m.code, m.name) ?? null;
           const name = own?.name ?? m.name;
           // #1894: the roadmap's one code, else the name alone (the PRD's own number never shows).
-          const head = planMilestone(coded, plan, m.code).code;
+          // By its name as the roadmap reads it now (a rename lands there before the plan is read again).
+          const head = planMilestone(
+            coded,
+            { ...plan, milestones: plan.milestones.map((x) => (x === m ? { ...x, name } : x)) },
+            m.code,
+          ).code;
           const label = head ? `${head} ${name}` : name;
           return (
             <li
