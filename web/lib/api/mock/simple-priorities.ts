@@ -16,6 +16,7 @@ import { MOCK_SCENARIO_KEY, stableUuid } from './ids';
 import { madeOrder } from './made-order';
 import { COMPANY_SLUG, COMPANY_TITLE, OLD_ITEM, OLD_ROADMAP } from './one-roadmap';
 import { PLAN_PRD_SLUG, planOut, planSlices } from './simple-plan';
+import { oneNumberPriorities } from './milestone-one-number';
 import { PRIORITIES_LIVE_SHAPE_SCENARIO, liveShape } from './simple-priorities-live';
 import {
   canDecideItem,
@@ -1338,7 +1339,7 @@ export function prioritiesOut(
     // plan-charts: the plan this quarter is, when the reader sees its PRD's items.
     plan,
   };
-  return liveShape(out);
+  return oneNumberPriorities(liveShape(out));
 }
 
 /** priorities.plan_in_play: the plan PRD's plan as the API's priorities carry it (no version, no re-read). */

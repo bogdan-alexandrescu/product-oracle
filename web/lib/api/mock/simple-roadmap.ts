@@ -50,6 +50,7 @@ import {
   type PlanDb,
 } from './simple-plan';
 import { featureKeyOf, startEffort, withOrder } from './simple-priorities';
+import { oneNumberRoadmap } from './milestone-one-number';
 import { liveShapeRoadmap } from './simple-priorities-live';
 import { plainFlow, bundleFlow, flowFor, flowsOfBets, type VisualsDb } from './simple-visuals';
 import { reply } from './typed';
@@ -3003,7 +3004,7 @@ export function roadmapOut(
   me?: Who,
 ): Schemas['SimpleRoadmapOut'] | null {
   const out = roadmapRead(db, role, q, me);
-  return out && liveShapeRoadmap(out);
+  return out && oneNumberRoadmap(liveShapeRoadmap(out));
 }
 
 function roadmapRead(
