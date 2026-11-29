@@ -160,3 +160,32 @@ test('the Goal map reads the same codes, and its panel too', async ({ page }) =>
   expect(words).not.toMatch(WRONG);
   oneNamePerNumber(words, 'Goal map');
 });
+
+/*
+ * #1960 re-review: the "simple-plan" PRD plan's dated milestones (M1 Prove it, M2 Scale volume, M3 Open to all) hold no
+ * roadmap code, and the roadmap's M1 is Beta. fails_when = the Roadmap's milestone marks read "M1 · Prove it" (a number
+ * another milestone holds) where Priorities and Home read the plan milestone by its name alone.
+ */
+test('the Roadmap reads a PRD plan milestone by its name alone where its number is another milestone’s', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1512, height: 900 });
+  await page
+    .context()
+    .addInitScript(([k, v]) => localStorage.setItem(k, v), [
+      MOCK_SCENARIO_KEY,
+      'simple-plan',
+    ] as const);
+  await login(page, ADMIN.email);
+  await page.goto('/simple/roadmap');
+  await expect(page.getByTestId('simple-roadmap')).toBeVisible();
+  const marks = page.getByTestId('timeline-milestone');
+  await expect(marks.filter({ hasText: 'Prove it' }).first()).toBeAttached();
+  const labels = await marks.evaluateAll((els) =>
+    els.map((e) => `${e.textContent ?? ''} ${e.getAttribute('aria-label') ?? ''}`),
+  );
+  const words = `${await page.locator('main').innerText()} | ${labels.join(' | ')}`;
+  expect(words).not.toMatch(/\bM[123] (· )?(Prove it|Scale volume|Open to all)/);
+  expect(labels.join(' | ')).toMatch(/◆ Prove it/);
+  oneNamePerNumber(words, 'Roadmap (simple-plan)');
+});
