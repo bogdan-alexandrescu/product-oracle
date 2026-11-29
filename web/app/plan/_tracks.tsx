@@ -19,6 +19,7 @@ import {
 import { INPUT, LoadError, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatShortDate, plural } from '@/lib/format';
+import { milestoneName } from '@/lib/milestone-code';
 import { errorMessage, useQuery, type Query } from '@/lib/use-query';
 
 import { HORIZON_LABEL, HORIZONS, trackHealth, type Horizon } from './_lib';
@@ -84,7 +85,7 @@ export function checkResult(changed: string[], o: Track): string {
     else if (c === 'next_milestone')
       parts.push(
         o.next_milestone
-          ? `next milestone ${o.next_milestone.name}${o.next_milestone.target_date ? `, ${day(o.next_milestone.target_date)}` : ''}`
+          ? `next milestone ${milestoneName(o.next_milestone.name)}${o.next_milestone.target_date ? `, ${day(o.next_milestone.target_date)}` : ''}`
           : 'no next milestone',
       );
     else if (c === 'prd_moved')
@@ -413,7 +414,7 @@ export function TrackPanel({
                     data-testid="milestone-name-line"
                     className="min-w-0 flex-1 break-words max-[600px]:basis-full"
                   >
-                    {m.name}
+                    {milestoneName(m.name)}
                   </span>
                   <span className="flex-none text-sm text-text2">
                     {HORIZON_LABEL[m.horizon]} · {plural(m.item_keys.length, 'item')}
@@ -555,14 +556,14 @@ function MilestoneView({ track, m }: { track: Track; m: Milestone }) {
     <Inspector
       eyebrow="Milestone"
       title={milestoneTitle(track, m.id, codes)}
-      label={`Milestone ${m.name}`}
+      label={`Milestone ${milestoneName(m.name)}`}
       testId="plan-milestone"
       chips={<Chip hero>{track.title}</Chip>}
     >
       <InspectorSection>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-base">
           <dt className="text-text2">Name</dt>
-          <dd data-testid="milestone-name">{m.name}</dd>
+          <dd data-testid="milestone-name">{milestoneName(m.name)}</dd>
           <dt className="text-text2">Horizon</dt>
           <dd>{HORIZON_LABEL[m.horizon]}</dd>
           <dt className="text-text2">Date</dt>
@@ -669,7 +670,7 @@ function MilestoneForm({
     <Inspector
       eyebrow={m ? 'Milestone' : 'New milestone'}
       title={m ? milestoneTitle(track, m.id, codes) : undefined}
-      label={m ? `Milestone ${m.name}` : 'New milestone'}
+      label={m ? `Milestone ${milestoneName(m.name)}` : 'New milestone'}
       testId="plan-milestone"
       chips={<Chip hero>{track.title}</Chip>}
     >

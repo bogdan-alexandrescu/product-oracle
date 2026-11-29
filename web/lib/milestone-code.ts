@@ -14,6 +14,15 @@ import {
  */
 const CODE = /^(M\d{1,2})(?![\w.])\s*[·:\-–—]?\s*(.*)$/i;
 
+/** roadmap_codes.split's twin: a stored milestone name's own code ("M1") and the rest of it. */
+export function splitName(name: string): [string | null, string] {
+  const m = CODE.exec(name.trim());
+  return m ? [m[1].toUpperCase(), m[2].trim()] : [null, name.trim()];
+}
+
+/** A stored milestone name as a person reads it beside (or without) its roadmap code: without its own ("M1 Prove it" -> "Prove it"). */
+export const milestoneName = (name: string): string => splitName(name)[1] || name.trim();
+
 /** A track milestone's name with its roadmap code in place of its own ("M1 Measured" -> "M3 Measured"). */
 export function trackWords(m: { name: string; roadmap_code?: string | null }): string {
   if (!m.roadmap_code) return m.name;

@@ -14871,7 +14871,7 @@ async function route(db: Db, req: Request): Promise<Response> {
     if (goalMapRes) return goalMapRes;
     // #1960 round 6 ("plan-own-number"): the one roadmap read lists the Plan's dated track milestones by their ids.
     if (db.simple_roadmap && localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO)
-      db.simple_roadmap.plan_milestones = db.roadmap.milestones.flatMap((x) =>
+      db.simple_roadmap.plan_milestones = (db.roadmap?.milestones ?? []).flatMap((x) =>
         x.target_date && x.status !== 'dropped'
           ? [{ id: x.id, track: 'alerts', name: x.name, date: x.target_date }]
           : [],

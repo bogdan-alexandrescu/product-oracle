@@ -14,10 +14,10 @@ const SCENARIO = 'plan-own-number';
 const CODED = /^M(\d+) · Oct 19 – Nov 30$/;
 
 async function openPlan(page: Page) {
-  await page.addInitScript(
-    ([key, v]) => localStorage.setItem(key, v),
-    [MOCK_SCENARIO_KEY, SCENARIO] as const,
-  );
+  await page.addInitScript(([key, v]) => localStorage.setItem(key, v), [
+    MOCK_SCENARIO_KEY,
+    SCENARIO,
+  ] as const);
   await login(page);
   await page.goto('/plan');
   await expect(page.getByTestId('plan-table').or(page.getByTestId('plan-timeline'))).toBeVisible();
@@ -39,10 +39,10 @@ test('/plan reads a stored "M1 First release" by its roadmap code, with no secon
   await expect(card.getByTestId('milestone-name-line')).toHaveText('First release');
   await expect(card).not.toContainText(/M\d+ First release/);
 
-  await card.getByRole('button').first().click();
+  await card.click();
   const inspector = page.getByTestId('plan-milestone').filter({ visible: true });
-  await expect(inspector.getByTestId('milestone-name')).toHaveText('First release');
-  await expect(inspector).not.toContainText(/M\d+ First release/);
+  // An owner gets the milestone's form (its Name field edits the stored name as it is); its label reads the name.
+  await expect(inspector).toHaveAttribute('aria-label', 'Milestone First release');
   await page.keyboard.press('Escape');
 
   await page

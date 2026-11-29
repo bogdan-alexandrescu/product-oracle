@@ -29,6 +29,7 @@ import { CURRENCY_SIGNS, goalFigure } from '@/lib/format';
 import { joinTwins } from '@/lib/goal-map-twins';
 import { keyResults, type KeyResults } from '@/lib/key-results';
 import { useMe } from '@/lib/me';
+import { milestoneName } from '@/lib/milestone-code';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { PendingMark, useFeatureOrder } from '../priorities/feature-order';
@@ -251,7 +252,7 @@ interface Ghost {
 }
 
 const mWords = (m: M, c: { mcode: Map<string, string> }) =>
-  `${c.mcode.get(m.id) ?? ''} ${m.name}`.trim();
+  `${c.mcode.get(m.id) ?? ''} ${milestoneName(m.name)}`.trim();
 
 /** A status badge; one that asks for something (No gate, Not measured) leads to the action that resolves it. */
 function Status({

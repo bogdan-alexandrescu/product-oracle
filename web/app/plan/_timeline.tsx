@@ -6,6 +6,7 @@ import { InfoTip, Notice } from '@/components/ds';
 import { usePhone } from '@/components/simple/PrdTimeline';
 import { Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
+import { milestoneName } from '@/lib/milestone-code';
 import { useQuery } from '@/lib/use-query';
 
 import { setRoadmapToday, type Item, type Milestone, type Roadmap } from '../simple/roadmap/_lib';
@@ -68,7 +69,7 @@ function trackMarks(
       out.push({
         id: m.id,
         track_id: t.id,
-        name: m.name,
+        name: milestoneName(m.name),
         date: m.target_date,
         horizon: m.horizon,
         status: m.status,

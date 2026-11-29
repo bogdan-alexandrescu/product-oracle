@@ -34,6 +34,17 @@ import { expect, test, type Page } from './test';
  * - web/app/plan/_timeline.tsx:69 trackMarks: /plan Timeline marks of track milestones the roadmap does not mark. Was
  *   `M${n + 1} name`, (c); now the name alone (the roadmap gives it no code). The roadmap's own marks carry (a).
  * - /plan Table rows and the Plan inspector, /company, /documents: no milestone number (grep: none); visited anyway.
+ * - Stored names (#1960 round 6): a track or goal milestone's stored name may carry a number of its own ("M1 Prove
+ *   it", "M3 · Prices live"); web/lib/milestone-code.ts splitName/milestoneName (roadmap_codes.split's twin) drop it
+ *   wherever the name is printed beside or without a code: web/app/plan/_tracks.tsx:88 (next milestone), :417 (card
+ *   name line), :559, :673 (inspector labels), :566 (inspector Name); web/app/plan/_timeline.tsx:72 (trackMarks);
+ *   web/app/simple/page.tsx:2136 (Home's next milestone, a track milestone by its roadmap code); web/app/simple/goals/
+ *   _map.tsx:254 (mWords); web/app/simple/roadmap/_milestones.tsx:84 (words), :2402 (PRD milestone heading). Proven by
+ *   e2e/plan-own-number.spec.ts ("plan-own-number": the mock's roadmap read lists the Plan's track milestones by id).
+ *   Left as they are: an item's milestone name (`item.milestone.name`: _card.tsx:864, _lanes.tsx:1965,
+ *   priorities/task-edit.tsx:769), which the API already writes with its roadmap code (service.py:2100); Priorities'
+ *   planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already read through the one rule; and the
+ *   rename fields (_map.tsx:1314, _tracks.tsx:597), which edit the stored name as it is.
  *
  * API:
  * - api/oracle/simple/roadmap_codes.py:245 assign `f"M{n}"`: the source of (a), every roadmap_code.
