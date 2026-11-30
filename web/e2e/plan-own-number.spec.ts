@@ -1,4 +1,5 @@
 import { LADDER_SCENARIO } from '../lib/api/mock/goal-ladder';
+import { GM_TRACKS_SCENARIO } from '../lib/api/mock/goal-map-tracks';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
@@ -114,4 +115,29 @@ test('the Goal map reads a goal milestone stored as "M1 ..." without its own num
   const pick = page.getByTestId('gm-mover').getByRole('button', { name: new RegExp(NAME) });
   await expect(pick).toContainText(`${code}${NAME}`);
   await expect(page.getByTestId('gm-mover')).not.toContainText(`M1 ${NAME}`);
+});
+
+/*
+ * #1960 round 7: the gate drawer of a goal milestone stored as "M1 Self-serve setup" names it, and lists it among
+ * the milestones it can wait for, without its own number. fails_when = "The gate of M1 Self-serve setup" or an
+ * "after" option "M1 Self-serve setup".
+ */
+test('the Goal map gate drawer reads a stored "M1 ..." name without its own number', async ({
+  page,
+}) => {
+  await seed(page, GM_TRACKS_SCENARIO);
+  await login(page);
+  await page.goto('/simple/goals');
+  await expect(page.getByTestId('gm-grid')).toBeVisible();
+  const NAME = 'Self-serve setup';
+  const strip = page.getByTestId('gm-strip-milestone').filter({ hasText: NAME });
+  await strip.getByTestId('gm-strip-name').dblclick();
+  await page.getByTestId('gm-rename').fill(`M1 ${NAME}`);
+  await page.getByTestId('gm-rename').press('Enter');
+  await expect(strip.getByTestId('gm-strip-name')).toHaveAttribute('title', `M1 ${NAME}`);
+  await strip.getByRole('button', { name: '+ Target' }).click();
+  await expect(page.getByText(`The gate of ${NAME}`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`The gate of M1 ${NAME}`)).toHaveCount(0);
+  const after = page.getByTestId('gm-after');
+  await expect(after.locator('option', { hasText: NAME })).toHaveText([NAME]);
 });
