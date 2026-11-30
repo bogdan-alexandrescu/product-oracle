@@ -122,8 +122,13 @@ export function sortedMilestones(t: Track): Milestone[] {
  * #1960: each track milestone's roadmap-wide code (the one numbering a person reads, as the
  * Roadmap read gives it), by id; a milestone with none is shown without a number.
  */
+// `codes`: a read of the codes alone; the API ignores it, the mock makes no suggestions on it (its daily tick).
+const CODES_READ = { group: 'goal' as const, codes: '1' };
+
 export function useMilestoneCodes(): Map<string, string> {
-  const q = useQuery('plan|milestone-codes', () => unwrap(api.GET('/v1/simple/roadmap', {})));
+  const q = useQuery('plan|milestone-codes', () =>
+    unwrap(api.GET('/v1/simple/roadmap', { params: { query: CODES_READ } })),
+  );
   const out = new Map<string, string>();
   for (const m of q.data?.milestones ?? []) if (m.roadmap_code) out.set(m.id, m.roadmap_code);
   return out;

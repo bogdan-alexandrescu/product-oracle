@@ -308,9 +308,9 @@ interface SimpleDb {
   record_dates?: Record<string, string>;
   /** home-milestones-current: track milestone records that were dropped (record names). */
   record_dropped?: string[];
-  /** #1960 round 6 ("plan-own-number"): the Plan's own track milestones (GET /v1/tracks), read here by the same ids
-   * as the API's one roadmap read gives them (server.ts sets them before each read). */
-  plan_milestones?: { id: string; track: string; name: string; date: string }[];
+  /** #1960: the Plan's own dated track milestones (GET /v1/tracks), read here by the same ids as the API's one
+   * roadmap read gives them, each on the Simple track of its PRD (server.ts sets them before each read). */
+  plan_milestones?: { id: string; prd: string; name: string; date: string; item_keys: string[] }[];
   /** approved-roadmap-to-simple: roadmaps Simple knows besides ROADMAPS (slug -> its title,
    * PRD, track key and track title), known while their items are the roadmap's. */
   extra_roadmaps?: Record<
@@ -3428,17 +3428,28 @@ function roadmapRead(
         ...UNDATED,
       };
     }),
-    // #1960 round 6: the Plan's track milestones, as stored ("M1 First release"), by their own ids.
-    ...(db.plan_milestones ?? []).map((m) => ({
-      id: m.id,
-      track_id: stableUuid(`simple-track/${m.track}`),
-      name: m.name,
-      date: m.date,
-      horizon: 'now' as const,
-      status: 'planned' as const,
-      item_ids: [],
-      ...UNDATED,
-    })),
+    // #1960: the Plan's track milestones, as stored ("M1 First release"), by their own ids, on their PRD's track
+    // with the items they hold; one whose PRD has no track here is on none of the read's tracks, so not listed.
+    ...(db.plan_milestones ?? []).flatMap((m) => {
+      const track = seeds.find(
+        (s) => ROADMAPS[s.roadmap].prd.toLowerCase().replace(/ /g, '-') === m.prd,
+      )?.track;
+      if (!track) return [];
+      return [
+        {
+          id: m.id,
+          track_id: stableUuid(`simple-track/${track}`),
+          name: m.name,
+          date: m.date,
+          horizon: 'now' as const,
+          status: 'planned' as const,
+          item_ids: m.item_keys.flatMap((k) =>
+            seeds.some((s) => s.key === k) && db.ids[k] ? [db.ids[k]] : [],
+          ),
+          ...UNDATED,
+        },
+      ];
+    }),
     // approved-roadmap-to-simple: each shown roadmap's applied version's milestones.
     ...slugs.flatMap((slug) => appliedMilestones(db, slug)),
     // The plan's dated milestones (M1-M3), each naming the items with a slice in it.
@@ -4226,10 +4237,10 @@ export async function routeSimpleRoadmap(
   if (p[1] !== 'simple' || p[2] !== 'roadmap') return null;
   const m = req.method;
   const today = companyToday();
-  // The mock makes suggestions at the first read from a Simple page (the API's daily tick); the Plan page's read of
-  // the milestone codes (#1960 useMilestoneCodes) is not that read, so the Inbox reads as before it.
-  const onPlan = typeof location !== 'undefined' && location.pathname.startsWith('/plan');
-  if (!db.suggestions.length && !Object.keys(db.own).length && !onPlan) regenerate(db, today);
+  // The mock makes suggestions at the first read (the API's daily tick), whichever page reads; a read of the
+  // milestone codes alone (#1960 useMilestoneCodes, `codes=1`, which the API ignores) is not that read.
+  const codesOnly = q.get('codes') === '1';
+  if (!db.suggestions.length && !Object.keys(db.own).length && !codesOnly) regenerate(db, today);
   settleDrafting(db);
   if (!p[3] && m === 'GET') {
     if (q.get('roadmap') && !readableRoadmap(q.get('roadmap'), me.role))

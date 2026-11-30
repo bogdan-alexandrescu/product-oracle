@@ -14869,13 +14869,18 @@ async function route(db: Db, req: Request): Promise<Response> {
         db.baseline.entities.filter((e) => e.type === 'goal'),
       );
     if (goalMapRes) return goalMapRes;
-    // #1960 round 6 ("plan-own-number"): the one roadmap read lists the Plan's dated track milestones by their ids.
+    // #1960: the one roadmap read lists the Plan's dated track milestones by their ids, as the API's read lists every
+    // track's milestones (simple-roadmap.ts places each on its PRD's track). Only in "plan-own-number" for now: in the
+    // other scenarios the Simple roadmap's seed was set without the Plan's First release, and listing it moves their
+    // codes and groups (handoff.md: 42 tests in 16 of 103 spec files sampled).
     if (db.simple_roadmap && localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO)
-      db.simple_roadmap.plan_milestones = (db.roadmap?.milestones ?? []).flatMap((x) =>
-        x.target_date && x.status !== 'dropped'
-          ? [{ id: x.id, track: 'alerts', name: x.name, date: x.target_date }]
-          : [],
-      );
+      db.simple_roadmap.plan_milestones = (db.roadmap?.milestones ?? []).flatMap((x) => {
+        const track = db.roadmap!.tracks.find((t) => t.id === x.track_id);
+        const prd = track?.prd_id && db.documents.find((d) => d.id === track.prd_id)?.slug;
+        return x.target_date && x.status !== 'dropped' && prd
+          ? [{ id: x.id, prd, name: x.name, date: x.target_date, item_keys: x.item_keys }]
+          : [];
+      });
     const simpleRes = await routeSimpleRoadmap(
       db.simple_roadmap!,
       {
