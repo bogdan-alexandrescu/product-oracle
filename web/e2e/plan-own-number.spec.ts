@@ -1,7 +1,8 @@
+import { LADDER_SCENARIO } from '../lib/api/mock/goal-ladder';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
-import { expect, test, type Page } from './test';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * #1960 round 6: a track milestone stored with a number of its own ("M1 First release", as a PRD's import keeps it)
@@ -14,11 +15,15 @@ import { expect, test, type Page } from './test';
 const SCENARIO = 'plan-own-number';
 const CODED = /^M(\d+) · Oct 19 – Nov 30$/;
 
-async function openPlan(page: Page) {
+async function seed(page: Page, scenario: string) {
   await page.addInitScript(([key, v]) => localStorage.setItem(key, v), [
     MOCK_SCENARIO_KEY,
-    SCENARIO,
+    scenario,
   ] as const);
+}
+
+async function openPlan(page: Page) {
+  await seed(page, SCENARIO);
   await login(page);
   await page.goto('/plan');
   await expect(page.getByTestId('plan-table').or(page.getByTestId('plan-timeline'))).toBeVisible();
@@ -56,4 +61,57 @@ test('/plan reads a stored "M1 First release" by its roadmap code, with no secon
   await expect(labels.filter({ hasText: 'First release' })).toHaveText([`${code} First release`]);
   await expect(labels.filter({ hasText: /^M1 / })).toHaveText(['M1 Beta']);
   await expect(page.getByTestId('plan-timeline')).not.toContainText('M1 First release');
+});
+
+/*
+ * #1960 round 7: Home's next milestone names a track milestone by its roadmap code and its name without the stored
+ * number ("<code> · First release"). fails_when = Home's rows read "M1 First release", no code, or M1 for it.
+ */
+test('Home names a stored "M1 First release" by its roadmap code alone', async ({ page }) => {
+  await seed(page, SCENARIO);
+  await login(page);
+  await page.goto('/simple');
+  const rows = page.getByTestId('home-next-milestone').getByTestId('home-milestone-row');
+  await expect(rows.first()).toContainText(/M\d+ · First release · /);
+  const meta = (await rows.first().textContent())!;
+  expect(meta).not.toMatch(/M1 · First release|M1 First release/);
+  await expect(page.getByTestId('home-next-milestone')).not.toContainText('M1 First release');
+});
+
+/*
+ * #1960 round 7: a goal milestone renamed with a number of its own ("M1 Imports finish without help") reads on the
+ * Goal map strip and in the move picker by its roadmap code and the name alone, as its toasts do. fails_when = the
+ * strip or the picker prints "M1 Imports finish without help" beside its code.
+ */
+test('the Goal map reads a goal milestone stored as "M1 ..." without its own number', async ({
+  page,
+}) => {
+  await seed(page, LADDER_SCENARIO);
+  await login(page);
+  await page.goto('/simple/goals');
+  await expect(page.getByTestId('gm-goal').first()).toBeVisible();
+  const NAME = 'Imports finish without help';
+  const strip = page.getByTestId('gm-strip-milestone').filter({ hasText: NAME });
+  await strip.getByTestId('gm-strip-name').dblclick();
+  await page.getByTestId('gm-rename').fill(`M1 ${NAME}`);
+  await page.getByTestId('gm-rename').press('Enter');
+  await expect(page.getByTestId('gm-rename')).toHaveCount(0);
+  // The stored name is kept as it is (its title); the strip reads it without its own number.
+  await expect(strip.getByTestId('gm-strip-name')).toHaveAttribute('title', `M1 ${NAME}`);
+  await expect(strip.getByTestId('gm-strip-name')).toHaveText(NAME);
+  const code = (await strip.locator('b').first().textContent())!.trim();
+  expect(code).toMatch(/^M\d+$/);
+  expect(code).not.toBe('M1');
+  await expect(strip).not.toContainText(`M1 ${NAME}`);
+
+  const chip: Locator = page
+    .getByTestId('gm-chip')
+    .filter({ hasText: /F-03(?!\d)/ })
+    .first();
+  await chip.hover();
+  await chip.getByRole('button', { name: /^More for / }).click();
+  await page.getByRole('menuitem', { name: 'Move to…', exact: true }).click();
+  const pick = page.getByTestId('gm-mover').getByRole('button', { name: new RegExp(NAME) });
+  await expect(pick).toContainText(`${code}${NAME}`);
+  await expect(page.getByTestId('gm-mover')).not.toContainText(`M1 ${NAME}`);
 });
