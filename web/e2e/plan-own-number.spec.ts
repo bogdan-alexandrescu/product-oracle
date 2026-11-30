@@ -70,13 +70,20 @@ test('/plan reads a stored "M1 First release" by its roadmap code, with no secon
  */
 test('Home names a stored "M1 First release" by its roadmap code alone', async ({ page }) => {
   await seed(page, SCENARIO);
-  await login(page);
+  // In mid-September the quarter's Beta (M1, Aug 30) is behind, so First release (Nov 30) is the next milestone.
+  await page.clock.setSystemTime(new Date('2026-09-15T12:00:00Z'));
+  // A reader's Home has the card.
+  await login(page, 'viewer@example.com');
   await page.goto('/simple');
   const rows = page.getByTestId('home-next-milestone').getByTestId('home-milestone-row');
   await expect(rows.first()).toContainText(/M\d+ · First release · /);
   const meta = (await rows.first().textContent())!;
   expect(meta).not.toMatch(/M1 · First release|M1 First release/);
   await expect(page.getByTestId('home-next-milestone')).not.toContainText('M1 First release');
+  // M1 is Beta's alone, on the roadmap.
+  await page.goto('/simple/roadmap');
+  await expect(page.locator('main')).toContainText('M1 Beta');
+  await expect(page.locator('main')).not.toContainText('M1 First release');
 });
 
 /*
@@ -118,9 +125,9 @@ test('the Goal map reads a goal milestone stored as "M1 ..." without its own num
 });
 
 /*
- * #1960 round 7: the gate drawer of a goal milestone stored as "M1 Self-serve setup" names it, and lists it among
- * the milestones it can wait for, without its own number. fails_when = "The gate of M1 Self-serve setup" or an
- * "after" option "M1 Self-serve setup".
+ * #1960 round 7: the gate drawer of a goal milestone stored as "M1 Self-serve setup" names it, and lists another
+ * stored as "M1 Annual plans live" among those it can come after, without their own numbers. fails_when = "The gate
+ * of M1 Self-serve setup" or an "after" option "M1 Annual plans live".
  */
 test('the Goal map gate drawer reads a stored "M1 ..." name without its own number', async ({
   page,
@@ -130,14 +137,23 @@ test('the Goal map gate drawer reads a stored "M1 ..." name without its own numb
   await page.goto('/simple/goals');
   await expect(page.getByTestId('gm-grid')).toBeVisible();
   const NAME = 'Self-serve setup';
-  const strip = page.getByTestId('gm-strip-milestone').filter({ hasText: NAME });
-  await strip.getByTestId('gm-strip-name').dblclick();
-  await page.getByTestId('gm-rename').fill(`M1 ${NAME}`);
-  await page.getByTestId('gm-rename').press('Enter');
-  await expect(strip.getByTestId('gm-strip-name')).toHaveAttribute('title', `M1 ${NAME}`);
-  await strip.getByRole('button', { name: '+ Target' }).click();
+  const OTHER = 'Annual plans live';
+  const strip = (name: string) => page.getByTestId('gm-strip-milestone').filter({ hasText: name });
+  for (const name of [NAME, OTHER]) {
+    await strip(name).getByTestId('gm-strip-name').dblclick();
+    await page.getByTestId('gm-rename').fill(`M1 ${name}`);
+    await page.getByTestId('gm-rename').press('Enter');
+    await expect(strip(name).getByTestId('gm-strip-name')).toHaveAttribute('title', `M1 ${name}`);
+  }
+  await strip(NAME).getByTestId('gm-strip-date').click();
+  await expect(page.getByTestId('gm-strip-date-input')).toHaveAttribute(
+    'aria-label',
+    `Date of ${NAME}`,
+  );
+  await page.getByTestId('gm-strip-date-input').press('Escape');
+  await strip(NAME).getByRole('button', { name: '+ Target' }).click();
   await expect(page.getByText(`The gate of ${NAME}`, { exact: true })).toBeVisible();
   await expect(page.getByText(`The gate of M1 ${NAME}`)).toHaveCount(0);
   const after = page.getByTestId('gm-after');
-  await expect(after.locator('option', { hasText: NAME })).toHaveText([NAME]);
+  await expect(after.locator('option', { hasText: OTHER })).toHaveText([OTHER]);
 });
