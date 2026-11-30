@@ -39,12 +39,30 @@ import { expect, test, type Page } from './test';
  *   wherever the name is printed beside or without a code: web/app/plan/_tracks.tsx:88 (next milestone), :417 (card
  *   name line), :559, :673 (inspector labels), :566 (inspector Name); web/app/plan/_timeline.tsx:72 (trackMarks);
  *   web/app/simple/page.tsx:2136 (Home's next milestone, a track milestone by its roadmap code); web/app/simple/goals/
- *   _map.tsx:254 (mWords); web/app/simple/roadmap/_milestones.tsx:84 (words), :2402 (PRD milestone heading). Proven by
- *   e2e/plan-own-number.spec.ts ("plan-own-number": the mock's roadmap read lists the Plan's track milestones by id).
+ *   _map.tsx:254 (mWords); web/app/simple/roadmap/_milestones.tsx:84 (words), :2402 (PRD milestone heading). Round 7:
+ *   web/app/simple/goals/_map.tsx:515 (the strip's date field label), :1125 (the move picker), :1323 (the strip's
+ *   name, gm-strip-name); web/app/simple/goals/_editors.tsx:179 (the gate drawer's title), :205 (its "Comes after"
+ *   list). Proven by e2e/plan-own-number.spec.ts ("plan-own-number":
+ *   the mock's roadmap read lists the Plan's track milestones by id, on their PRD's track, with their items; the Goal
+ *   map tests rename a goal milestone "M1 ..." in the UI).
  *   Left as they are: an item's milestone name (`item.milestone.name`: _card.tsx:864, _lanes.tsx:1965,
- *   priorities/task-edit.tsx:769), which the API already writes with its roadmap code (service.py:2100); Priorities'
- *   planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already read through the one rule; and the
- *   rename fields (_map.tsx:1314, _tracks.tsx:597), which edit the stored name as it is.
+ *   _timeline.tsx:2215, priorities/task-edit.tsx:356-377, 690, 769), which the API already writes with its roadmap
+ *   code (service.py:2100); Priorities' planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already
+ *   read through the one rule; the rename fields (_map.tsx:1315 `was`, _tracks.tsx:597), which edit the stored name as
+ *   it is, and the title attributes beside them (_map.tsx:1124, :1319), which show it whole; React keys
+ *   (task-edit.tsx:165 key/value, the stored name as the API takes it); and a PRD's own plan milestones
+ *   (components/simple/PrdTimeline.tsx:657, 1306, 1476, 1563, 1572; components/review/ItemsTable.tsx:81,
+ *   ItemInspector.tsx:108, 146: a PRD version's milestone, numbered (b) by the PRD itself).
+ *   Left for a later pass (other pages or drawers, no spec reaches them yet): web/app/simple/roadmap/_zoom.tsx:2107
+ *   (ms-quarter-row's fallback when no joined name, phone only); web/app/simple/goals/_editors.tsx:298 (the "Comes after" list
+ *   of the drawer that proposes a milestone, a proposer's only), :349 (the feature editor's Milestone list); web/app/simple/goals/_map.tsx:2056 (a proposed goal milestone's problem text, "Reach
+ *   <name> ..."). The rename toast ("Renamed <was> to <name>") echoes the name as typed, as it is stored.
+ *   Mock scenarios: the Simple roadmap read lists the Plan's track milestones only in "plan-own-number"; every other
+ *   scenario's Simple seed was set without the Plan's dated First release, and listing it moves their codes, groups
+ *   and joins (42 tests in 16 of 103 spec files sampled: home-milestone-labels, home-2, ms-one-number,
+ *   simple-roadmap-goal-milestones, simple-roadmap-lanes, simple-roadmap-milestone-labels, simple-roadmap-zoom-3m,
+ *   simple-walk-plan, roadmap-milestone-codes, prio-milestone-rename, prio-milestone-one-read, plan-tracks,
+ *   plan-timeline-reload). The owner's question in the PR: re-seed them in one pass.
  *
  * API:
  * - api/oracle/simple/roadmap_codes.py:245 assign `f"M{n}"`: the source of (a), every roadmap_code.
