@@ -1122,7 +1122,7 @@ function MovePicker({ f, c, onClose }: { f: Chip; c: Ctx; onClose: () => void })
                         <>
                           <span className="font-semibold text-accent-ink">{c.mcode.get(m.id)}</span>
                           <span className="flex-1 truncate" title={m.name}>
-                            {m.name}
+                            {milestoneName(m.name)}
                           </span>
                           <span className="text-xs text-text2">{day(m.due_on)}</span>
                         </>
@@ -1320,7 +1320,7 @@ function TracksGrid({ chips, lines, c }: { chips: Chip[]; lines: Map<string, KrL
                           data-testid="gm-strip-name"
                           onDoubleClick={() => m.can_change && c.setRenaming(m.id)}
                         >
-                          {m.name}
+                          {milestoneName(m.name)}
                         </span>
                       )}
                       <MilestoneDay m={m} c={c} />
