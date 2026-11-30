@@ -20,10 +20,7 @@ test('a framed Oracle tells each hub origin it is ready, once per load', () => {
   const win = frameIn({ postMessage });
   tellHubReady(win);
   tellHubReady(win);
-  expect(postMessage.mock.calls).toEqual([
-    [{ type: 'oracle:ready' }, 'https://hub.saga.xyz'],
-    [{ type: 'oracle:ready' }, 'https://hub.galatia.saga.xyz'],
-  ]);
+  expect(postMessage.mock.calls).toEqual([[{ type: 'oracle:ready' }, 'https://hub.saga.xyz']]);
   expect(HUB_READY_MESSAGE).toEqual({ type: 'oracle:ready' });
 });
 

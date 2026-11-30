@@ -346,9 +346,7 @@ test("CSP: every page allows exactly Google's picker hosts (and Notion's icon ho
       "frame-src 'self' https://docs.google.com https://accounts.google.com/gsi/",
     );
     expect(directive('connect-src')).toBe("connect-src 'self' https://accounts.google.com/gsi/");
-    expect(directive('frame-ancestors')).toBe(
-      "frame-ancestors 'self' https://hub.saga.xyz https://hub.galatia.saga.xyz",
-    );
+    expect(directive('frame-ancestors')).toBe("frame-ancestors 'self' https://hub.saga.xyz");
   }
 });
 

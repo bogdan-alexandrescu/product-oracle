@@ -26,10 +26,10 @@ const NOTION_ICONS = [
 ].join(' ');
 
 /**
- * The Saga apps hub shows Oracle in a frame, so its two hosts may embed the app; no other
- * site may. They are also the only origins Oracle tells it is ready (lib/app-hub.ts).
+ * The Saga apps hub shows Oracle in a frame, so its host may embed the app; no other
+ * site may. It is also the only origin Oracle tells it is ready (lib/app-hub.ts).
  */
-export const APP_HUB_ORIGINS = ['https://hub.saga.xyz', 'https://hub.galatia.saga.xyz'] as const;
+export const APP_HUB_ORIGINS = ['https://hub.saga.xyz'] as const;
 
 export function appCsp(dev: boolean): string {
   return [
