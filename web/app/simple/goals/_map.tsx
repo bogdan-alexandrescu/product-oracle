@@ -512,7 +512,7 @@ function MilestoneDay({ m, c }: { m: M; c: Ctx }) {
       <input
         type="date"
         autoFocus
-        aria-label={`Date of ${m.name}`}
+        aria-label={`Date of ${milestoneName(m.name)}`}
         data-testid="gm-strip-date-input"
         defaultValue={m.due_on ?? ''}
         onKeyDown={(e) => {

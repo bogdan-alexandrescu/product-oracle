@@ -202,7 +202,7 @@ function GateDrawer({
             .filter((x) => x.id !== m.id)
             .map((x) => (
               <option key={x.id} value={x.id}>
-                {x.name}
+                {milestoneName(x.name)}
               </option>
             ))}
         </select>
@@ -295,7 +295,7 @@ function ProposeDrawer({
           <option value="">Nothing: it can start now</option>
           {map.milestones.map((m) => (
             <option key={m.id} value={m.id}>
-              {milestoneName(m.name)}
+              {m.name}
             </option>
           ))}
         </select>
