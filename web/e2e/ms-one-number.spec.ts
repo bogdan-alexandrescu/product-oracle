@@ -56,7 +56,9 @@ import { expect, test, type Page } from './test';
  *   Left for a later pass (other pages or drawers, no spec reaches them yet): web/app/simple/roadmap/_zoom.tsx:2107
  *   (ms-quarter-row's fallback when no joined name, phone only); web/app/simple/goals/_editors.tsx:298 (the "Comes after" list
  *   of the drawer that proposes a milestone, a proposer's only), :349 (the feature editor's Milestone list); web/app/simple/goals/_map.tsx:2056 (a proposed goal milestone's problem text, "Reach
- *   <name> ..."). The rename toast ("Renamed <was> to <name>") echoes the name as typed, as it is stored.
+ *   <name> ...");
+ *   components/simple/questions/Questions.tsx:392-397 plainBlocks (a question's milestone, "the first milestone" from
+ *   its own M number, else its stored name). The rename toast ("Renamed <was> to <name>") echoes the name as typed, as it is stored.
  *   Mock scenarios: the Simple roadmap read lists the Plan's track milestones only in "plan-own-number"; every other
  *   scenario's Simple seed was set without the Plan's dated First release, and listing it moves their codes, groups
  *   and joins (42 tests in 16 of 103 spec files sampled: home-milestone-labels, home-2, ms-one-number,
