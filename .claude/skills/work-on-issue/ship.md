@@ -26,10 +26,10 @@ moved it:
 N=<pr>
 B=$(gh pr view "$N" --json headRefName -q .headRefName)
 H=$(gh pr view "$N" --json headRefOid -q .headRefOid)
-git fetch origin
+{ git fetch origin && git fetch origin "refs/pull/$N/head"; } || { echo '== fetch failed: stop'; exit 1; }
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo '== uncommitted changes: stop'; exit 1; }
 L=$(git rev-parse -q --verify "refs/heads/$B")
-[ -z "$L" ] || [ "$L" = "$H" ] || { echo "== $B has commits the PR did not merge: stop"; exit 1; }
+[ -z "$L" ] || git merge-base --is-ancestor "$L" "$H" || { echo "== $B has commits the PR did not merge: stop"; exit 1; }
 if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
   git switch main && git pull --ff-only
 else
@@ -39,9 +39,9 @@ fi
 git log --oneline -1   # main's tip: the merge commit, or a commit after it
 ```
 
-The check that nothing is lost is the local branch's tip against the PR's head
-(`headRefOid`, what the merge took), not against the merge commit, which also
-holds whatever reached `main` meanwhile. `-D` because git does not always see
+The check that nothing is lost: the local branch's tip is the PR's head
+(`headRefOid`, what the merge took) or behind it, never the merge commit, which
+also holds whatever reached `main` meanwhile. `-D` because git does not always see
 the branch as merged (a squash never is). A linked worktree detaches at
 `origin/main`: a branch can be checked out in one place only.
 
