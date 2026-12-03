@@ -27,8 +27,8 @@ with nothing in between:
 ```sh
 # before gh pr merge: the local branch holds nothing the PR lacks
 N=<pr>
-B=$(gh pr view "$N" --json headRefName -q .headRefName)
-H=$(gh pr view "$N" --json headRefOid -q .headRefOid)
+B=$(gh pr view "$N" --json headRefName -q .headRefName) && [ -n "$B" ] || { echo '== no PR branch name: stop'; exit 1; }
+H=$(gh pr view "$N" --json headRefOid -q .headRefOid) && [ -n "$H" ] || { echo '== no PR head: stop'; exit 1; }
 { git fetch origin && git fetch origin "refs/pull/$N/head"; } || { echo '== fetch failed: stop'; exit 1; }
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo '== uncommitted changes: stop'; exit 1; }
 L=$(git rev-parse -q --verify "refs/heads/$B")
@@ -38,14 +38,14 @@ L=$(git rev-parse -q --verify "refs/heads/$B")
 ```sh
 # after gh pr merge: onto the latest main, then drop the local branch
 N=<pr>
-B=$(gh pr view "$N" --json headRefName -q .headRefName)
+B=$(gh pr view "$N" --json headRefName -q .headRefName) && [ -n "$B" ] || { echo '== no PR branch name: stop'; exit 1; }
 git fetch origin || { echo '== fetch failed: stop'; exit 1; }
 if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
   { git switch main && git merge --ff-only origin/main; } || { echo '== main did not fast-forward: stop'; exit 1; }
 else
   git switch --detach origin/main || { echo '== detach failed: stop'; exit 1; }
 fi
-if git rev-parse -q --verify "refs/heads/$B" >/dev/null; then git branch -D "$B"; fi
+if git rev-parse -q --verify "refs/heads/$B" >/dev/null; then git branch -D "$B" || { echo "== $B not deleted: stop"; exit 1; }; fi
 git log --oneline -1   # main's tip: the merge commit, or a commit after it
 ```
 
