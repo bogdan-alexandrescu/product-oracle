@@ -16,6 +16,35 @@
 - Wait for CI on the PR; a red check is fixed, never bypassed or rerun until it passes.
 - Merge with a merge commit, never squash or rebase: `gh pr merge <pr> --merge`.
 
+**Back to `main` after every merge**, docs-only included. `gh pr merge` moves the local
+checkout off the merged branch only when it runs inside that checkout with
+`--delete-branch`; otherwise the session stays on a branch that is merged. Run
+this in the checkout the work was done in; it also works when `gh` already
+moved it:
+
+```sh
+N=<pr>
+B=$(gh pr view "$N" --json headRefName -q .headRefName)
+H=$(gh pr view "$N" --json headRefOid -q .headRefOid)
+git fetch origin
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo '== uncommitted changes: stop'; exit 1; }
+L=$(git rev-parse -q --verify "refs/heads/$B")
+[ -z "$L" ] || [ "$L" = "$H" ] || { echo "== $B has commits the PR did not merge: stop"; exit 1; }
+if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
+  git switch main && git pull --ff-only
+else
+  git switch --detach origin/main   # a linked worktree: main stays free for the primary checkout
+fi
+[ -z "$L" ] || git branch -D "$B"
+git log --oneline -1   # main's tip: the merge commit, or a commit after it
+```
+
+The check that nothing is lost is the local branch's tip against the PR's head
+(`headRefOid`, what the merge took), not against the merge commit, which also
+holds whatever reached `main` meanwhile. `-D` because git does not always see
+the branch as merged (a squash never is). A linked worktree detaches at
+`origin/main`: a branch can be checked out in one place only.
+
 ## The serving check
 
 - The work is done when the merge commit is serving, not when it is merged. Find the merge
