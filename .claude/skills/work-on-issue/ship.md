@@ -33,6 +33,7 @@ H=$(gh pr view "$N" --json headRefOid -q .headRefOid) && [ -n "$H" ] || { echo '
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo '== uncommitted changes: stop'; exit 1; }
 L=$(git rev-parse -q --verify "refs/heads/$B")
 [ -z "$L" ] || git merge-base --is-ancestor "$L" "$H" || { echo "== $B has commits the PR lacks: stop"; exit 1; }
+echo "== checked head: $H"   # merge exactly this: gh pr merge … --match-head-commit <it>
 ```
 
 ```sh
@@ -42,6 +43,7 @@ B=$(gh pr view "$N" --json headRefName -q .headRefName) && [ -n "$B" ] || { echo
 git fetch origin || { echo '== fetch failed: stop'; exit 1; }
 if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
   { git switch main && git merge --ff-only origin/main; } || { echo '== main did not fast-forward: stop'; exit 1; }
+  [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo '== local main holds commits origin lacks: stop'; exit 1; }
 else
   git switch --detach origin/main || { echo '== detach failed: stop'; exit 1; }
 fi
@@ -51,7 +53,10 @@ git log --oneline -1   # main's tip: the merge commit, or a commit after it
 
 The first block compares the local branch's tip with the PR's head
 (`headRefOid`, what the merge takes): the same commit or behind it, never the
-merge commit, which also holds whatever reached `main` meanwhile. `-D` because
+merge commit, which also holds whatever reached `main` meanwhile. Pass the head
+it printed to the merge, `gh pr merge <pr> … --match-head-commit <head>`: a
+commit pushed after the check then fails the merge instead of landing
+unchecked, and the checks start again. `-D` because
 git does not always see the branch as merged (a squash never is). A linked
 worktree detaches at `origin/main`: a branch can be checked out in one place
 only, and the primary checkout must stay free to switch to `main`.
