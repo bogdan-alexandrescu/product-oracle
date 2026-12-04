@@ -10,8 +10,8 @@
  */
 import type { Schemas } from '@/lib/api/client';
 import { goalFigure } from '@/lib/goal-figure';
-import { codedName } from '@/lib/milestone-code';
 import { goalPosition, sortGoals, type OrderedGoal } from '@/lib/goal-order';
+import { codedName } from '@/lib/milestone-code';
 
 import {
   appliedMilestones,
