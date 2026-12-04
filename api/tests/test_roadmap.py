@@ -93,6 +93,8 @@ def month_day(d: date) -> str:
 
 def free_day(start: date) -> date:
     """``start``, or the first day after it that no sharing test spells as a fixed date."""
+    while month_day(start) in RESERVED_DAYS:
+        start += timedelta(days=1)
     return start
 
 
