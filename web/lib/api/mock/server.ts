@@ -1331,7 +1331,8 @@ function tabId(): string {
  * #1936: a tab keeps its sign-in, or its sign-out, in its sessionStorage too, with the data's
  * `sign_ins` id. Another tab that read the data before this tab signed in or out and saves it
  * after (its localStorage lags under load) writes back the old sign-in; the kept copy still holds
- * while the id is the same (new data, or every tab signed out, voids it).
+ * while the id is the same. A sign-out keeps the id; only new data, or ending every tab's sign-in
+ * (sign out everywhere, a changed password: `endSession`), clears it.
  */
 const TAB_SIGN_IN_KEY = 'po-mock-tab-sign-in';
 
