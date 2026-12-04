@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass A on Requests (RQ-1 … RQ-3): a tapped request under 1100 px opens in a sheet,

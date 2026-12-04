@@ -2,6 +2,7 @@ import { stableUuid } from '../lib/api/mock/ids';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { PRIORITIES_PLAN_KEY_RESULTS_SCENARIO } from '../lib/api/mock/simple-priorities';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

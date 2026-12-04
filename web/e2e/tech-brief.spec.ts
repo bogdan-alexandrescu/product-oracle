@@ -1,6 +1,5 @@
-import { expect, type Page, test } from './test';
-
 import { login } from './helpers';
+import { expect, type Page, test } from './test';
 
 /**
  * F5-1 tech briefs on the mock layer: the PRD's Tech briefs panel lists one brief per

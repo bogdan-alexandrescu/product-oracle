@@ -1,7 +1,7 @@
-import { expect, type Locator, type Page, test } from './test';
-
 import { SOURCES_STORAGE_KEY } from '../lib/api/mock/sources';
+
 import { login } from './helpers';
+import { expect, type Locator, type Page, test } from './test';
 
 /*
  * Cards for the A4 named-picks cases (issue #143), each test below that names an AC:

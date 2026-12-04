@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA findings on /plan's Roadmap table, its PRD cards and its item inspector (group

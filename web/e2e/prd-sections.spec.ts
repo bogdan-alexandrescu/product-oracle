@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection, outlineRow, section, showAll } from './helpers';
+import { expect, test, type Page } from './test';
 
 // PT1 a "Calm document" (2026-10-2x): a PRD shows every section at once in one column, with a
 // contents rail that picks the current one. The URL hash keeps it; a contents row's own

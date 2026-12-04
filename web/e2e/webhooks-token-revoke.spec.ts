@@ -1,7 +1,7 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
-import { expect, test, type Page } from './test';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * I1 (owner decision 2026-10-26): revoking a user-less API token on Settings › API tokens

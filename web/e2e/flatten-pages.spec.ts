@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * #1580: every page a client view, ready for the move off Next.

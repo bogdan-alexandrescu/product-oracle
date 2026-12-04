@@ -1,7 +1,7 @@
-import { expect, test } from './test';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { expect, test } from './test';
 
 /*
  * Visual QA of the picked Detailed screens as merged (train AH), each check driven as a person

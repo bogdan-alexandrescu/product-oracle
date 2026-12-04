@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { ALERTS_APPROVED_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Fix round 2 for the Plan's PRD cards and track panel (qa-plan-1, -7, -30, -32, -34, -35, -53),

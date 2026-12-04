@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 
-import { FlowPanel } from '@/components/simple/FlowVisual';
 import { WithFeatureMarks } from '@/components/current-state/CurrentState';
+import { FlowPanel } from '@/components/simple/FlowVisual';
 import { PlanByMonth } from '@/components/simple/PlanByMonth';
 import { looseItems, PrdPlan } from '@/components/simple/PrdTimeline';
 import type { Schemas } from '@/lib/api/client';

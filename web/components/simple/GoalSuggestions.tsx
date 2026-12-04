@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState } from 'react';
 
 import { Button, Sheet, toast } from '@/components/ds';
@@ -9,6 +8,7 @@ import { takeWarm } from '@/lib/api/warm';
 import { useCompanyZone, zoneDateTime } from '@/lib/dates';
 import { servedName } from '@/lib/key-results';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { reloadWaiting } from '@/lib/waiting';
 
@@ -44,8 +44,7 @@ function usePhone(): boolean {
 function detailOf(error: unknown): string {
   const d = (error as { detail?: unknown } | undefined)?.detail;
   if (typeof d === 'string') return d;
-  if (d && typeof d === 'object' && 'message' in d)
-    return String((d as { message: unknown }).message);
+  if (d && typeof d === 'object' && 'message' in d) return String(d.message);
   return 'Oracle could not do that';
 }
 

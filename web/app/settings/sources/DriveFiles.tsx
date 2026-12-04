@@ -36,7 +36,7 @@ export function driveFiles(config: Record<string, unknown>): DriveFile[] {
     string,
     unknown
   >;
-  const name = (id: string) => (typeof names[id] === 'string' ? (names[id] as string) : id);
+  const name = (id: string) => (typeof names[id] === 'string' ? names[id] : id);
   return [
     ...ids(config.folders).map((id) => ({ id, name: name(id), kind: 'folder' as const })),
     ...ids(config.docs).map((id) => ({ id, name: name(id), kind: 'doc' as const })),

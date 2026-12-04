@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, section } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Named codes in agent-written text (#305), through the UI on the mock layer. The

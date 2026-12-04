@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Fourth QA pass on Company › Decisions (Detailed), driven through the UI on the default mock

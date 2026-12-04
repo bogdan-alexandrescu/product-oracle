@@ -1,5 +1,3 @@
-import { expect, test, type Page } from './test';
-
 import {
   PLAN_SECTION_CODE_SCENARIO,
   PLAN_SECTION_FEATURE_SCENARIO,
@@ -7,7 +5,9 @@ import {
   PLAN_TWO_ROADMAPS_SCENARIO,
 } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #346 Edit the approved plan as a change set and propose it as a new roadmap version, driven

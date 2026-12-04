@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useRouter } from '@/lib/nav';
 import { useState } from 'react';
 
 import {
@@ -25,6 +24,7 @@ import { api, unwrap } from '@/lib/api/client';
 import { formatDateTime, formatShortDate, plural } from '@/lib/format';
 import { docLabel } from '@/lib/labels';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import {

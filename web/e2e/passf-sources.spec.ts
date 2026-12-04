@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Visual-QA fix pass on /sources (F-17, F-55, F-56, F-62), driven through the UI on the mock.

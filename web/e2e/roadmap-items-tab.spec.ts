@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // E2 Items tab: every roadmap version gets a Document and an Items tab; Items shows the
 // version's items as rows grouped by horizon, with an inspector. Oracle's own links to a

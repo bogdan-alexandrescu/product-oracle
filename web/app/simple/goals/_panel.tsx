@@ -13,7 +13,6 @@ import { useMe } from '@/lib/me';
 import { useQuery } from '@/lib/use-query';
 
 import { FloatingCard, type Act } from '../roadmap/_card';
-import { usePanelItem } from '../roadmap/_panel';
 import {
   ChangeFailed,
   changedWords,
@@ -23,6 +22,7 @@ import {
   undo,
   type Change,
 } from '../roadmap/_lib';
+import { usePanelItem } from '../roadmap/_panel';
 
 const toast = (ask: ToastAsk) => dsToast({ place: 'corner', ...ask });
 
@@ -99,7 +99,7 @@ export function FeaturePanel({
   const item = useMemo(
     () =>
       found && own && !found.goal
-        ? { ...found, goal: { ...placed!.goal, key: placed!.goal.id, due: null } }
+        ? { ...found, goal: { ...placed.goal, key: placed.goal.id, due: null } }
         : found,
     [found, own, placed],
   );
@@ -194,7 +194,7 @@ export function FeaturePanel({
           milestones={roadmap.data.goal_milestones}
           planned={roadmap.data.milestones}
           // GM2: the milestone the map shows the chip under, and its Serves line inside the card's scroll.
-          served={own ? placed!.milestone : null}
+          served={own ? placed.milestone : null}
           after={
             own && (
               <p
@@ -202,20 +202,18 @@ export function FeaturePanel({
                 className="simple-small mt-3 w-fit rounded-xl border border-line bg-surface px-3 py-1"
               >
                 Serves{' '}
-                {(placed!.served ?? [{ milestone: placed!.milestone, expected: '' }]).map(
-                  (x, i) => (
-                    <span key={x.milestone}>
-                      {i > 0 && ' · '}
-                      {x.milestone}
-                      {x.expected && (
-                        <>
-                          {' '}
-                          (<span data-user-content>{x.expected}</span>)
-                        </>
-                      )}
-                    </span>
-                  ),
-                )}
+                {(placed.served ?? [{ milestone: placed.milestone, expected: '' }]).map((x, i) => (
+                  <span key={x.milestone}>
+                    {i > 0 && ' · '}
+                    {x.milestone}
+                    {x.expected && (
+                      <>
+                        {' '}
+                        (<span data-user-content>{x.expected}</span>)
+                      </>
+                    )}
+                  </span>
+                ))}
               </p>
             )
           }

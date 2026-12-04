@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA plan findings on Launches and Changelog (qa-plan-17/18, 51, 52, 53), on the mock API.

@@ -1,4 +1,5 @@
 import { MOCK_VISUAL_JOB_MS_KEY } from '../lib/api/mock/simple-visuals';
+
 import { login, openRoadmapItem } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

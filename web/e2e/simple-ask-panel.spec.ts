@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * The Ask panel as the owner's pick C "Always a clean slate" draws it (ask-panel fidelity,

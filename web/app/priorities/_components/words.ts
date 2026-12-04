@@ -90,19 +90,19 @@ export function stepWords(step: string, method?: string): string {
   const moscow = step.match(/^(must|should|could|won't|wont) = (\d+); tie-break goal value (.+)$/);
   if (moscow) {
     return fmtNums(
-      `${MOSCOW_LABEL[moscow[1]!]} = ${moscow[2]}; ties broken by goal value ${moscow[3]}`,
+      `${MOSCOW_LABEL[moscow[1]]} = ${moscow[2]}; ties broken by goal value ${moscow[3]}`,
     );
   }
   const named = step.match(/^(score|goal value|cost of delay|confidence) = /);
   if (named) {
-    const words = named[1]!.charAt(0).toUpperCase() + step.slice(1);
+    const words = named[1].charAt(0).toUpperCase() + step.slice(1);
     // The score a step arrives at reads as the Score column shows it: two decimals (qa-plan-18).
     const sum = named[1] === 'score' ? words.match(/^(.*) = (\d+(?:\.\d+)?)$/) : null;
-    if (sum) return `${fmtNums(sum[1]!)} = ${scoreText(Number(sum[2]), method)}`;
+    if (sum) return `${fmtNums(sum[1])} = ${scoreText(Number(sum[2]), method)}`;
     return fmtNums(words);
   }
   const missing = step.match(/^not scored: missing (.+)$/);
-  if (missing) return `Not scored: no ${missing[1]!.split(/,\s*/).map(inputLabel).join(', ')}`;
+  if (missing) return `Not scored: no ${missing[1].split(/,\s*/).map(inputLabel).join(', ')}`;
   return fmtNums(step);
 }
 
@@ -152,7 +152,7 @@ const MORE_SOURCES: Record<string, string> = {
 /** A kind of source by name: "github:issue" → "GitHub". */
 export function sourceName(kind: string | null | undefined): string | null {
   if (!kind) return null;
-  const base = kind.split(':')[0]!;
+  const base = kind.split(':')[0];
   return (
     (SOURCE_LABEL as Record<string, string>)[base] ?? MORE_SOURCES[base] ?? base.replace(/_/g, ' ')
   );
@@ -183,11 +183,11 @@ export function refWords(ref: string, kind?: string | null): string {
   }
   const lines = s.match(/^([^\s:]+\.[\w]+):(\d+)(?:-(\d+))?$/);
   if (lines) {
-    const file = lines[1]!.split('/').pop();
+    const file = lines[1].split('/').pop();
     return lines[3] ? `Lines ${lines[2]}–${lines[3]} of ${file}` : `Line ${lines[2]} of ${file}`;
   }
   const url = s.match(/^https?:\/\/([^/\s?#]+)/i);
-  if (url) return `Link on ${url[1]!.replace(/^www\./, '')}`;
+  if (url) return `Link on ${url[1].replace(/^www\./, '')}`;
   return s;
 }
 

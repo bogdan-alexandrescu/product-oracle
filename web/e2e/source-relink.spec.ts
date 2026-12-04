@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * source-relink (owner Nov 3): a source whose connection was deleted (Disconnect) says so on

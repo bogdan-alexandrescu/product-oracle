@@ -1,10 +1,10 @@
 'use client';
 
-import { Link, usePathname, useSearchParams } from '@/lib/nav';
 import { useMemo, useSyncExternalStore } from 'react';
 
 import { ScrollStrip } from '@/components/ds';
 import { MOCK_MODE } from '@/lib/api/client';
+import { Link, usePathname, useSearchParams } from '@/lib/nav';
 
 import { isOpen, MOCK_PLAN_TABS_KEY, PLAN_TABS, type PlanTab } from './_tabs';
 

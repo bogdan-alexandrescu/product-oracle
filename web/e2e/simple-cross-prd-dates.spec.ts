@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * A feature may depend on a feature of another area PRD (the owner, Nov 4). In Simple, an item

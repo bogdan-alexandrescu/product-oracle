@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { feedbackState, login, openTab, outlineRow, section, showAll } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // I3 PRD navigation (owner, 2026-10-20): an outline rail left of the section (>= 1280 px),
 // a section switcher below 1280 px, Sections / Review sheets on a phone, and a review panel

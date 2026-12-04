@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING, QUESTIONS_OBSERVE } from '../lib/api/mock/intake';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * C2 Questions to people under H11 Autonomy (#151): at Observe, Oracle asks no one. An owner

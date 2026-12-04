@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // QA pass 3, docs lane: the PRDs list (/documents) and a PRD's overview (/documents/<doc>),
 // driven as a person, on a desktop and a phone, light and dark.

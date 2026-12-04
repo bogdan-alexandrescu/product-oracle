@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 const LEGACY = 'Legacy all-hands chat';
 const MESSAGE = 'Pick 100 channels or fewer, then it syncs again';

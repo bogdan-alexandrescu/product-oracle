@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass on Company's own tabs (Strategy, Updates, Metrics, Market) and the shared header,

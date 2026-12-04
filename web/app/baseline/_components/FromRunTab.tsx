@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
 import { Button, Chip, FilterChips, InspectorSection } from '@/components/ds';
 import { INPUT } from '@/components/ui';
 import { api, unwrap, type EntityOut, type Schemas } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 import { ACCEPT_LOCKS } from './common';
 

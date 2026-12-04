@@ -1,9 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * #482 lane B: the ⋮ menu (Edit, Regenerate…, Delete…) by role, the delete dialog with what

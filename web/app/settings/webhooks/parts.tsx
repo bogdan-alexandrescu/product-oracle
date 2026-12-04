@@ -3,8 +3,8 @@
 import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Button, Chip, type ChipKind } from '@/components/ds';
 import { TEXTAREA } from '@/app/settings/_components/fields';
+import { Button, Chip, type ChipKind } from '@/components/ds';
 import type { Schemas } from '@/lib/api/client';
 
 export type Webhook = Schemas['WebhookOut'];

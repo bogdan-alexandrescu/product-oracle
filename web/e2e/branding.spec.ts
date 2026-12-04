@@ -1,9 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { deflateSync } from 'node:zlib';
 
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * O5 lane 4 (spec-O5 section 4, acceptance criterion 20; owner answer O5-Q8): Settings ›
@@ -113,7 +112,7 @@ test('branding: an owner uploads a logo and sets an accent, and the HTML export 
   await page.getByRole('button', { name: 'Export', exact: true }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export HTML' }).click();
-  const html = await readFile((await (await download).path())!, 'utf8');
+  const html = await readFile(await (await download).path(), 'utf8');
   expect(html).toMatch(/<img class="brand-logo"[^>]*src="data:image\/png;base64,/);
   expect(html).toContain('#0369a1');
   expect(html).not.toContain('Made with Product Oracle');

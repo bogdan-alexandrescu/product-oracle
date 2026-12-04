@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA fixes on Simple's Home, its decision rows and its "Walk me through it" (mock-backed):
@@ -130,7 +130,7 @@ test("qa-simple-home-5: the walk's agenda step agrees with Home's Next review me
   if (/next/i.test(words)) {
     // Named as the next meeting: Home's, by name, with its date.
     expect(nextTitle).not.toBe('');
-    expect(nextTitle).toContain(words.split('next review meeting, ')[1]!.split(',')[0]!);
+    expect(nextTitle).toContain(words.split('next review meeting, ')[1].split(',')[0]);
     expect(words).toMatch(/[A-Z][a-z]{2} \d{1,2}$/);
   } else {
     await expect(kind).toHaveText("On a meeting's agenda");
@@ -246,5 +246,5 @@ test('qa-simple-home-7: skipping every step ends by saying what is left, and sta
   await expect(left).toContainText(/still waits?\.$/);
   await tap(finished.getByRole('button', { name: 'Start again from the first skipped' }));
   await expect(page.getByTestId('walk-progress')).toHaveText(`1 of ${total}`);
-  await expect(step(page)).toHaveAttribute('data-kind', kinds[0]!);
+  await expect(step(page)).toHaveAttribute('data-kind', kinds[0]);
 });

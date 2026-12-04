@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { MOCK_CHAT_TEXT_MAX_KEY } from '../lib/api/mock/simple-chat';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * ask-length-limit: Ask Oracle on a PRD's one-pager takes a long change request (up to 4,000

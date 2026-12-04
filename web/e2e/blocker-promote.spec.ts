@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { SUGGESTED_BLOCKER } from '../lib/api/mock/baseline';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * B4 (owner, 2026-10-20): an intake answer's constraint, accepted into the Ground Truth, is a

@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 
+import { Field, INPUT } from '@/app/settings/_components/fields';
 import { ConfirmDialog } from '@/components/account/ConfirmDialog';
 import { Button, InfoTip, Inspector, InspectorRow, InspectorSection, Sheet } from '@/components/ds';
 import { ErrorNote } from '@/components/ui';
-import { Field, INPUT } from '@/app/settings/_components/fields';
 import { api, unwrap } from '@/lib/api/client';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';

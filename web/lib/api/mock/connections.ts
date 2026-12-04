@@ -725,7 +725,7 @@ async function handle(
       let value = given;
       if (key === 'alignment_report' && value && typeof value === 'object') {
         // As the API: a partial value takes the defaults for the rest.
-        value = { ...(SETTING_DEFAULTS.alignment_report as object), ...(value as object) };
+        value = { ...(SETTING_DEFAULTS.alignment_report as object), ...value };
         const v = value as { weekday: string; time: string };
         if (!['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].includes(v.weekday))
           return json(422, {

@@ -1,6 +1,5 @@
 'use client';
 
-import { GoalNum, GoalNumbers } from '@/components/simple/GoalOrder';
 import {
   memo,
   useContext,
@@ -14,6 +13,7 @@ import {
   type RefObject,
 } from 'react';
 
+import { GoalNum, GoalNumbers } from '@/components/simple/GoalOrder';
 import { calendarDay, utcDay } from '@/lib/dates';
 import { inMilestone, planFlag, planWords, sliceWords, trackWords } from '@/lib/milestone-code';
 

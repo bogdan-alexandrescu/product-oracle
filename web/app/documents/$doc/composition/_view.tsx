@@ -1,7 +1,5 @@
 'use client';
 
-import { RoleBadge } from '@/components/RoleBadge';
-import { usePathname, useSearchParams } from '@/lib/nav';
 import { useState, useSyncExternalStore } from 'react';
 
 import { DocCrumb } from '@/components/DocToolbar';
@@ -20,10 +18,12 @@ import {
   Split,
   type Column,
 } from '@/components/ds';
+import { RoleBadge } from '@/components/RoleBadge';
 import { Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { formatDate, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { usePathname, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CatalogTab } from './_catalog';
@@ -92,7 +92,7 @@ export function CompositionView({ doc }: { doc: string }) {
   const phone = useIsPhone();
   const pathname = usePathname();
   const params = useSearchParams();
-  const tab = (TABS.find((t) => t.value === params.get('tab'))?.value ?? 'modules') as Tab;
+  const tab = TABS.find((t) => t.value === params.get('tab'))?.value ?? 'modules';
   const docQ = useQuery(`doc:${doc}`, () =>
     unwrap(api.GET('/v1/documents/{doc}', { params: { path: { doc } } })),
   );

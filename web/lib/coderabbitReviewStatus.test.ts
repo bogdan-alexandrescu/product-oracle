@@ -1,6 +1,8 @@
 // #1560: npm run test:unit (Vitest, #1583).
 import assert from 'node:assert/strict';
+
 import { test } from 'vitest';
+
 import { reviewStatus, type PrView } from './coderabbitReviewStatus.ts';
 
 const HEAD = '1111111111111111111111111111111111111111';

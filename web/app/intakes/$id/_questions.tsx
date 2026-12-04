@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState } from 'react';
 
 import { AnswerQuestion, type InboxQuestion } from '@/components/AnswerQuestion';
@@ -20,6 +19,7 @@ import { FIELD_LABEL, InlineError, SELECT, TEXTAREA } from '@/components/review/
 import { ApiError, SOMETHING_WENT_WRONG, api, unwrap, type Schemas } from '@/lib/api/client';
 import { plural } from '@/lib/format';
 import { useMe, type Role } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 import { DecideForm, mayReview } from './_inspector';

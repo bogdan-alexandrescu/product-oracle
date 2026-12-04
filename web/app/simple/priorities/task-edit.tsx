@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/ds';
-import { LoadError } from '@/components/ui';
 import { useFeatureDelete } from '@/components/simple/FeatureDelete';
 import { NotInGt } from '@/components/simple/FeatureName';
+import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
@@ -272,7 +272,7 @@ async function send(body: ChangeIn): Promise<Change> {
     typeof detail === 'string'
       ? detail
       : detail && typeof detail === 'object' && 'message' in detail
-        ? String((detail as { message: unknown }).message)
+        ? String(detail.message)
         : response.statusText,
   );
 }

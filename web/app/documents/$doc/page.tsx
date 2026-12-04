@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
 import { DocumentOverview } from '@/components/DocumentOverview';
 import { PageSkeleton } from '@/components/ds';
+import { useParams } from '@/lib/nav';
 
 function Overview() {
   const { doc } = useParams<{ doc: string }>();

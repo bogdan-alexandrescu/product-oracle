@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #344 Launches and changelog made by hand, driven through the UI as a person would, on the

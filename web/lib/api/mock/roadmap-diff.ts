@@ -43,7 +43,7 @@ type Snap = {
 
 /** An item with its milestone as it stands now (the mock's liveItem). */
 export function snapshot(i: Item): Snap {
-  const m = (i.milestone ?? null) as Record<string, unknown> | null;
+  const m = i.milestone ?? null;
   const date = typeof m?.date === 'string' ? m.date : null;
   const refused = typeof m?.refused_date === 'string' ? m.refused_date : null;
   const rank = (i.priority as Record<string, unknown> | null)?.rank;

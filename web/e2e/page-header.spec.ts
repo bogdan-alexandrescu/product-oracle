@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { CONSOLE_HELD_RUN, CONSOLE_HELD_RUN_ID } from '../lib/api/mock/runs';
+
 import { login, openSeeded, seedConsoleHeld, seedRun } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * I3 rule 3: one primary action per page, top-right, drawn as primary (filled), even while

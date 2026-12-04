@@ -1,6 +1,5 @@
-import { expect, test, type Locator } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test, type Locator } from './test';
 
 // E1 'Added sections, visible' (owner, 2026-10-20): in the document view every section an
 // edit added carries 'Proposed · added in an edit', and Oracle's parts show their state.

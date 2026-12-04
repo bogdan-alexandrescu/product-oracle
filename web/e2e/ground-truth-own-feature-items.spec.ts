@@ -1,11 +1,11 @@
-import { expect, test, type Page } from './test';
-
 import {
   GROUND_TRUTH_SHARED_NAMED_SCENARIO,
   GROUND_TRUTH_SHARED_SCENARIO,
 } from '../lib/api/mock/ground-truth';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Its own feature, per item (PR 1524's re-review): a proposal two items share, named after one of them, is

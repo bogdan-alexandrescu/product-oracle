@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
-import { inTextField, useSplitPanel } from '@/components/ds/panel-close';
 import {
   Button,
   Chip,
@@ -13,6 +12,7 @@ import {
   ViewOnly,
   type ChipKind,
 } from '@/components/ds';
+import { inTextField, useSplitPanel } from '@/components/ds/panel-close';
 import { findPeople, type Person } from '@/components/PersonPicker';
 import { INPUT, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';

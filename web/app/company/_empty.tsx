@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-
 import { InfoTip } from '@/components/ds';
+
+import type { ReactNode } from 'react';
 
 /**
  * A Company tab's empty state that says what goes here, why, and what to do

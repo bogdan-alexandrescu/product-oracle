@@ -1,11 +1,10 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useEffect, useMemo, useState } from 'react';
 
 import { FindingCard } from '@/app/company/market/_components/FindingCard';
-import { MarkdownBody } from '@/components/MarkdownBody';
 import { Button, Chip, Icon, InfoTip, LinkButton, NotFoundPanel, Panel } from '@/components/ds';
+import { MarkdownBody } from '@/components/MarkdownBody';
 import { ErrorNote, INPUT, LoadError, Loading } from '@/components/ui';
 import { ApiError, api, unwrap, type Schemas } from '@/lib/api/client';
 import { forgetReads } from '@/lib/api/shared-reads';
@@ -13,10 +12,12 @@ import { useCompanyZone } from '@/lib/dates';
 import { formatMoney, zoneName } from '@/lib/format';
 import { parseBlocks } from '@/lib/markdown';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 import { CompanyHeader } from '../../_nav';
+
 import { STATE_KIND, STATE_LABEL, localTime, zoneTime, type Occurrence } from './lib';
 import {
   MetricsTable,

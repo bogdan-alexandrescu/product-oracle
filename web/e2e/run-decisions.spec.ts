@@ -1,7 +1,7 @@
-import { expect, test } from './test';
+import { CONSOLE_HELD_RUN_ID } from '../lib/api/mock/runs';
 
 import { login, openSeeded, seedConsoleHeld } from './helpers';
-import { CONSOLE_HELD_RUN_ID } from '../lib/api/mock/runs';
+import { expect, test } from './test';
 
 // D11 Checkpoint decisions over MCP: the run page's inspector lists each decision of the
 // run in the words the run's agents read through get_checkpoint_review.

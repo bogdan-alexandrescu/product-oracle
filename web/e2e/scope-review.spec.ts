@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { SCOPE_REVIEW_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * C7 Scope review: the feature-set stop reviewed row by row at /runs/<id>/review/<checkpoint>,

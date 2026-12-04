@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
+
 import { ADMIN, login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Simple S10 (#723): a meeting chat card's flow and a goal suggestion's flow open in the one

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Simple's Home (desktop 1440 x 900 unless a test says phone; mock-backed, through

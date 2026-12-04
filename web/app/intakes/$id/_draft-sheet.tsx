@@ -1,8 +1,8 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
+import { STOP_HELP, stopLabel } from '@/app/runs/_lib';
 import { Button, InfoTip, Notice, SegmentedControl, Sheet } from '@/components/ds';
 import {
   GoalPicker,
@@ -11,10 +11,10 @@ import {
   useDraftChoice,
 } from '@/components/NewDraft';
 import { ErrorNote, Loading } from '@/components/ui';
-import { STOP_HELP, stopLabel } from '@/app/runs/_lib';
 import { ApiError, api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatDay, formatMoney, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import type { Summary } from './_lib';
@@ -436,7 +436,7 @@ function DraftSheetBody({
             </Button>
           )}
           <Button variant="primary" onClick={start} disabled={busy || !estimate}>
-            {ownerApproves ? `Approve ${usd(estimate!.total_usd)} and start` : 'Start drafting'}
+            {ownerApproves ? `Approve ${usd(estimate.total_usd)} and start` : 'Start drafting'}
           </Button>
         </div>
       </div>

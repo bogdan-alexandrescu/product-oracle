@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 3 (docs lane), the Composition screen of a PRD (qa-docs-41 … 49). The mock leaves

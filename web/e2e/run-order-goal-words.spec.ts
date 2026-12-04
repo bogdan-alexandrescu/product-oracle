@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { PRIORITY_NO_GOAL_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * The run order's goal words, as the Ground Truth wording change set them: a goal an order names that the Ground

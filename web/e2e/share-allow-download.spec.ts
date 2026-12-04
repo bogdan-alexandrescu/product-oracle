@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * O5 owner decision (2026-10-26): the shared page /s/<token> shows Download PDF only when the

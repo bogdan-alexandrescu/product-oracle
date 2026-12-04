@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, pickZone } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * qa-onboarding-44: a new company's owner walks Home's whole Set up checklist, from "2 of 8"

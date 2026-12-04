@@ -1,9 +1,5 @@
 'use client';
 
-import { GoalNum, GoalNumbers } from '@/components/simple/GoalOrder';
-import { InfoTip } from '@/components/ds';
-import { MkLegend } from './_mk';
-import { TrackHead } from './_trackbands';
 import {
   memo,
   useContext,
@@ -21,8 +17,8 @@ import {
   markWords,
   type FeatureState,
 } from '@/components/current-state/CurrentState';
-import { useMsBand } from './_milestones';
-import { itemName, NOT_IN_GT_SHORT, NotInGt } from './_gtflag';
+import { InfoTip } from '@/components/ds';
+import { GoalNum, GoalNumbers } from '@/components/simple/GoalOrder';
 import {
   APPLIED_EVENT,
   lastPreview,
@@ -40,6 +36,7 @@ import {
   sliceWords,
 } from '@/lib/milestone-code';
 
+import { itemName, NOT_IN_GT_SHORT, NotInGt } from './_gtflag';
 import {
   addDays,
   barKind,
@@ -82,7 +79,10 @@ import {
   type GoalMilestone,
   type Milestone,
 } from './_lib';
+import { useMsBand } from './_milestones';
+import { MkLegend } from './_mk';
 import { inOrder } from './_order';
+import { TrackHead } from './_trackbands';
 
 /** One row of the chart: a group's heading (its metric line) or an item. */
 export type Row =
@@ -2383,7 +2383,7 @@ function Slices({
             : '';
         const beside = besideWords.length >= 4;
         const inside = !beside && !before && inner.length >= 4;
-        const words = before ? whole![0] : beside ? besideWords : inner;
+        const words = before ? whole[0] : beside ? besideWords : inner;
         return (
           <g
             key={x.code}

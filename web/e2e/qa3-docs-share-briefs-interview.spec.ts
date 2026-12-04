@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { MOCK_INTERVIEW_TOKEN } from '../lib/api/mock/interviews';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 3, docs lane: a feature's tech brief (/briefs/<id>), the brief before drafting

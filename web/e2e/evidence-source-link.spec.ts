@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * #589 review: a piece of evidence opens its source only when its ref is an http(s) URL.

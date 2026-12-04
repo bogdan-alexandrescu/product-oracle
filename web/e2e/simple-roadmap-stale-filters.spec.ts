@@ -1,4 +1,5 @@
 import { MOCK_SCENARIO_KEY, STALE_SIMPLE_FILTERS_SCENARIO } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

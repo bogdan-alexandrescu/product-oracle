@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * F7 Link tracker issues, driven through the Plan's UI on the mock layer (NEXT_PUBLIC_API_MOCKS=1).

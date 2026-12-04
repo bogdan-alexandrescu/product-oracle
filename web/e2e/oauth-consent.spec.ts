@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_CONSENT, MOCK_HANDLES } from '../app/oauth/consent/mock';
+
 import { ADMIN, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 const CALLBACK = new URL(MOCK_CONSENT.redirect_uri);
 

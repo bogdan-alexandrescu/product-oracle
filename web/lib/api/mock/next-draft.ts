@@ -19,10 +19,11 @@ import { wordDiff } from '@/lib/diff';
 import { turnedOff } from '@/lib/format';
 import { plainText } from '@/lib/markdown';
 
-import type { LlmContext } from './llm-jobs';
 import { prdRanker } from './prd-rank';
 import { jobOut } from './refusal';
 import { reply } from './typed';
+
+import type { LlmContext } from './llm-jobs';
 
 type Job = Schemas['LlmJobOut'];
 type Suggestion = Schemas['SuggestionOut'];
@@ -493,7 +494,7 @@ export function shownJob<J extends Job | null | undefined>(ctx: LlmContext, job:
   if (resolution && hit.length) resolution.summary = withheldNarrative(lines.length);
   for (const r of resolutionsOf(out))
     if (withheld.has(String(r.feedback_id)) && r.note) r.note = WITHHELD_REASON;
-  return { ...job, output: out } as J;
+  return { ...job, output: out };
 }
 
 /** The item's resolution note as outputs serve it (jobs.service.shown_note, oracle_notes): on a

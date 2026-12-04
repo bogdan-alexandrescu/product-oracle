@@ -17,10 +17,11 @@
  */
 import type { Schemas } from '@/lib/api/client';
 import { goalFigure } from '@/lib/goal-figure';
-import { bundleFlow, plainFlow } from './simple-visuals';
+
 import { mockNowMs } from './clock';
 import { companyDayIso } from './connections';
 import { newCompany, stableUuid } from './ids';
+import { liveReply } from './live';
 import { changePhrase } from './simple-change-words';
 import {
   CUT_ALL,
@@ -47,7 +48,7 @@ import {
   type SimpleDb,
 } from './simple-roadmap';
 import { fileSuggestion, unfileSuggestion } from './simple-suggestions';
-import { liveReply } from './live';
+import { bundleFlow, plainFlow } from './simple-visuals';
 import { reply } from './typed';
 
 type Values = Record<string, unknown>;
@@ -756,7 +757,7 @@ function parse(
   }
   if (/^move .+ to .+$/i.test(t)) {
     // The item's name may hold " to ": try each split, the shortest time first.
-    const cuts = [...t.matchAll(/ to /gi)].map((x) => x.index!).reverse();
+    const cuts = [...t.matchAll(/ to /gi)].map((x) => x.index).reverse();
     for (const at of cuts) {
       const x = t.slice(5, at);
       const when = t.slice(at + 4).replace(/\.$/, '');
@@ -3891,7 +3892,7 @@ async function applyOne(
   if (n != null)
     Object.assign(c, { op: use.op, target: use.target, before: use.before, after: use.after });
   const meeting = meetingOf(chat, c);
-  if (meeting && (c.status as StoredCard['status']) === 'applied') {
+  if (meeting && c.status === 'applied') {
     // In an S8 review meeting the applied card is one of its meeting decisions (meeting_decisions).
     c.decision_id =
       meeting.s8 && s8
@@ -4395,7 +4396,7 @@ export async function routeSimpleChat(
             typeof d === 'string'
               ? d
               : d && typeof d === 'object' && 'message' in d
-                ? String((d as { message: unknown }).message)
+                ? String(d.message)
                 : 'The change engine refused it';
           stopped = { card_id: c.id, summary: c.summary, reason };
           break;

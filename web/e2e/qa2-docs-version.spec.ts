@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openTab, showAll } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // QA pass 2, docs lane: a document version's page and its tabs (the roadmap's Items, a
 // technical brief on a phone, the review bar, Discuss, History's reports, suggestion cards,

@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * Before drafting's Goals and Archive (issue #278), driven through the UI of the mock build.

@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * Simple Definition of Done, item 4 (docs/simple-dod-actions-meet.md): change by chat in

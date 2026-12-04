@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * QA F-72 on Settings › Analytics, driven through the UI on the mock layer as an owner would:

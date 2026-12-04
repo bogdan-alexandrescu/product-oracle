@@ -1,8 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 
+import { LiveChip } from '@/components/discuss/cited';
 import {
   applyAll,
   applyCard,
@@ -18,9 +18,9 @@ import {
   type ChatMessage,
   type ChatThread as Thread,
 } from '@/lib/api/simple-chat';
-import { LiveChip } from '@/components/discuss/cited';
 import { useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 import { AnswerSources, Who } from './AskAnswer';

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, pickZone } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA findings on Home (Detailed): goal chips' keyboard behaviour, the confidence ring, the

@@ -1,7 +1,6 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
+import { missingFields } from '@/app/baseline/_components/goal-fields';
 import {
   Chip,
   CodeChip,
@@ -15,10 +14,9 @@ import {
   ToGo,
 } from '@/components/ds';
 import { namedText } from '@/lib/codes';
-import { missingFields } from '@/app/baseline/_components/goal-fields';
 import { percent } from '@/lib/goal-tree';
+import { Link } from '@/lib/nav';
 
-import { buildRun, type BaselineState } from './_setup';
 import {
   atRisk,
   cardProgress,
@@ -29,6 +27,7 @@ import {
   type GoalView,
   type Point,
 } from './_goals';
+import { buildRun, type BaselineState } from './_setup';
 
 /** One goal: id and title, current over target, confidence ring, trend when there is history, distance to go. */
 function GoalCard({

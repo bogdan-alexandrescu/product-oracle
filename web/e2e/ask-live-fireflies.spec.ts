@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { disconnectAll, login, openSection, sectionAction } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Live Ask (#710, lane 3) through the UI, on the mock layer: Oracle reads the asker's own

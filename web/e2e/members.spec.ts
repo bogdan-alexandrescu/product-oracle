@@ -1,5 +1,3 @@
-import { expect, test, type Page } from './test';
-
 import {
   feedbackState,
   login,
@@ -9,6 +7,7 @@ import {
   showAll,
   signOut,
 } from './helpers';
+import { expect, test, type Page } from './test';
 
 const memberRow = (page: Page, email: string) =>
   page.getByTestId('member-row').filter({ hasText: email });

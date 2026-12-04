@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 
-import { ConfirmDialog } from '@/components/account/ConfirmDialog';
 import { SELECT } from '@/app/settings/_components/fields';
+import { ConfirmDialog } from '@/components/account/ConfirmDialog';
 import { Chip } from '@/components/ds';
 import { MemberApprovals } from '@/components/members/MemberApprovals';
 import type { Member } from '@/lib/api/client';

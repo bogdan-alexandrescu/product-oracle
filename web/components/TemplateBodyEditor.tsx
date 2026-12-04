@@ -1,13 +1,13 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
-import { Button, Chip, InfoTip, Label } from '@/components/ds';
 import { INPUT, TEXTAREA } from '@/app/settings/_components/fields';
+import { Button, Chip, InfoTip, Label } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { problemText, type Problem } from '@/lib/api/problems';
 import { useLive, type Live } from '@/lib/use-live';
 import { useQuery } from '@/lib/use-query';
+
+import type { ReactNode } from 'react';
 
 export type TemplateCheck = Schemas['TemplateValidateOut'];
 

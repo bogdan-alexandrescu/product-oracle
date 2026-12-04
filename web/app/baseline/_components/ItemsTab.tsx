@@ -6,9 +6,10 @@ import { Button, DataTable, FilterChips, Panel, type Column } from '@/components
 import type { EntityOut, GraphOut } from '@/lib/api/client';
 import { formatDate } from '@/lib/format';
 
-import type { AddKind } from './AddItem';
 import { LockMark, NodeStatusBadge } from './common';
 import { byTitle } from './order';
+
+import type { AddKind } from './AddItem';
 
 const KINDS = [
   { value: 'risk', label: 'Risks', one: 'Risk' },

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // PR 1300 review round 3, owner decision (Nov 5): code stays out of decks. In Present mode a
 // code block is one line on its slide, "Code: 40 lines, in the full PRD", a link to that

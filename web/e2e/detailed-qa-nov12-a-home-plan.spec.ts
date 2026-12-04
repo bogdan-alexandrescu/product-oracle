@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Visual QA, Nov 12, 2026, Detailed Home and Plan (docs/qa/2026-11-12/detailed-a.md #12, #14,

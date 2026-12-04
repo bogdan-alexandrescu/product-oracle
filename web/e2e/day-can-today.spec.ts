@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #1588: "today" is the Company's day (America/Los_Angeles in the mock), not UTC's. At

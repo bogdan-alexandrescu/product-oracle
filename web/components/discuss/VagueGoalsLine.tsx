@@ -1,8 +1,7 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import { Icon, InfoTip } from '@/components/ds';
+import { Link } from '@/lib/nav';
 
 export const INTERVIEW_TIP =
   'Oracle asks one question at a time and proposes measurable versions. Nothing runs until you start.';

@@ -1,6 +1,6 @@
-import type { SelectHTMLAttributes } from 'react';
-
 import { Icon } from '@/components/ds/Icon';
+
+import type { SelectHTMLAttributes } from 'react';
 
 /** qa-simple-decide-39: a meeting's select as Decisions' filters draw it (the mock-up's box, the chevron over it). */
 export function SimpleSelect({

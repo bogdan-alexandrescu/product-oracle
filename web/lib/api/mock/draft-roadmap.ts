@@ -99,7 +99,7 @@ function item(ctx: DraftRoadmapContext, doc: Doc, v: Version, s: ItemSeed, posit
     title: s.title,
     outcome: s.outcome,
     horizon: s.horizon,
-    milestone: (s.milestone ?? null) as Item['milestone'],
+    milestone: s.milestone ?? null,
     freshness: 'fresh',
     stale_reasons: [],
     stale_since: null,
@@ -117,7 +117,7 @@ function item(ctx: DraftRoadmapContext, doc: Doc, v: Version, s: ItemSeed, posit
       link: `/documents/${doc.slug}/v/${v.number}#${s.section}`,
       reconciled_version: null,
       reconciled_section_hash: null,
-    } as Item['prd'],
+    },
     track_id: null,
     feature: s.feature
       ? {
@@ -135,11 +135,11 @@ function item(ctx: DraftRoadmapContext, doc: Doc, v: Version, s: ItemSeed, posit
     depends_titles: {},
     validation_gates: [],
     economics: {},
-    priority: { rank: s.rank, score: null, explanation: null } as Item['priority'],
+    priority: { rank: s.rank, score: null, explanation: null },
     confidence: s.confidence,
     engineering: [],
     note: null,
-  } as Item;
+  };
 }
 
 function checkOf(items: Item[], problems: DraftRoadmapCheck['problems'] = []): DraftRoadmapCheck {
@@ -305,9 +305,7 @@ export function seedApprovedPlanDraft(ctx: DraftRoadmapContext, db: DraftRoadmap
     outcome: null,
     priority: null,
     confidence: null,
-    milestone: (horizon === 'now' || key === 'behaviour'
-      ? { name: 'First release' }
-      : null) as Item['milestone'],
+    milestone: horizon === 'now' || key === 'behaviour' ? { name: 'First release' } : null,
   });
   const items = [
     plain('limits', 'now', 0),

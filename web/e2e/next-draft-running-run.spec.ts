@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection, sectionAction } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * #574's review (MAJOR 1): a change sent to a running agents run is not built twice. While the

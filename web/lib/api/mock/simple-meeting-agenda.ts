@@ -167,7 +167,7 @@ export function agendaRowsOut(
       title: rowName(x, titles, 'Untitled'),
       mins: x.mins || FEATURE_MINS,
       by_name: x.by ? ctx.nameOf(x.by) : null,
-      state: st[i]!,
+      state: st[i],
     })),
     addable: ctx.features.filter((f) => !on.has(f.id)).map((f) => ({ id: f.id, title: f.title })),
     batch: s.batch ?? null,
@@ -194,7 +194,7 @@ function applyOp(
   b: AgendaOp,
 ): AgendaClause {
   const titles = new Map(ctx.features.map((f) => [f.id, f.title]));
-  const st = new Map(rows.map((x, i) => [x.id, states(s, ctx, rows)[i]!]));
+  const st = new Map(rows.map((x, i) => [x.id, states(s, ctx, rows)[i]]));
   if (b.op === 'add') {
     if (b.feature_id) {
       const t = titles.get(b.feature_id);
@@ -280,7 +280,7 @@ export function editAgenda(
           clauses.push(applyOp(s, ctx, rows, p.by, o));
         } catch (e) {
           if (!(e instanceof AgendaError)) throw e;
-          if (p.said[k]) gone.push(p.said[k]!);
+          if (p.said[k]) gone.push(p.said[k]);
         }
       });
       Object.assign(s, {

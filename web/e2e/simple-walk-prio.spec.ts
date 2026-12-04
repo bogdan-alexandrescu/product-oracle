@@ -1,6 +1,3 @@
-import { login, signOut } from './helpers';
-import { expect, test, type Locator, type Page } from './test';
-
 import {
   MOCK_FAIL_ONCE_KEY,
   MOCK_SCENARIO_KEY,
@@ -8,6 +5,9 @@ import {
   MOCK_SLOW_KEY,
   MOCK_SLOW_MS_KEY,
 } from '../lib/api/mock/server';
+
+import { login, signOut } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * Simple production walk (#723): the line on Priorities marks each row that misses it (a
@@ -499,7 +499,7 @@ test("Value/effort's side caption names three that miss the line and counts the 
     await rows.evaluateAll((rs) =>
       rs
         .filter((r) => r.getAttribute('data-misses') === 'true')
-        .map((r) => r.querySelector('[data-testid="prio-title"]')!.textContent!.trim()),
+        .map((r) => r.querySelector('[data-testid="prio-title"]')!.textContent.trim()),
     );
   const all = await titles(page.getByTestId('prio-row'));
   expect(all.length).toBeGreaterThan(3);

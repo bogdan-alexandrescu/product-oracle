@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useSearchParams } from '@/lib/nav';
 import {
   Suspense,
   useEffect,
@@ -28,14 +27,14 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import type { paths } from '@/lib/api/schema';
 import { useMe } from '@/lib/me';
 import { displayName } from '@/lib/names';
+import { Link, useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 import { useSetParams } from '@/lib/use-set-params';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 import { CompanyHeader } from '../_nav';
+
 import { DecisionInspector } from './_components/DecisionInspector';
-import { useSubjectLabel } from './_components/LinksPicker';
-import { ProposeDialog } from './_components/ProposeDialog';
 import {
   CLASS_FILTERS,
   FROM,
@@ -51,6 +50,8 @@ import {
   type Person,
   type StateFilter,
 } from './_components/lib';
+import { useSubjectLabel } from './_components/LinksPicker';
+import { ProposeDialog } from './_components/ProposeDialog';
 
 /** A labelled row of filter chips: the group's name, then its chips. */
 function FilterRow({ label, children }: { label: string; children: ReactNode }) {

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA F-71 on Settings › Autonomy, driven through the UI on the mock layer as an owner would:

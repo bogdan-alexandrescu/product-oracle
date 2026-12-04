@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useMemo, useState } from 'react';
 
 import { DocStatusChip } from '@/app/documents/_components/DocStatusChip';
@@ -10,12 +9,12 @@ import { ErrorNote, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { formatDate } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../_empty';
 import { CompanyHeader } from '../_nav';
-import { NewUpdateDialog } from './_components/NewUpdateDialog';
-import { VisibilityDialog } from './_components/VisibilityDialog';
+
 import {
   byNewestPeriod,
   formatPeriod,
@@ -23,6 +22,8 @@ import {
   VISIBILITY_LABEL,
   type Update,
 } from './_components/lib';
+import { NewUpdateDialog } from './_components/NewUpdateDialog';
+import { VisibilityDialog } from './_components/VisibilityDialog';
 
 /**
  * Company › Updates (H8; owner 2026-10-21, "Update view" and "New pages"): the board and

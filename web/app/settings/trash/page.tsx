@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { entrySummary, entryText, itemKind, itemTitle } from '@/components/ArtifactMenu';
@@ -21,6 +20,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { artifactsChanged } from '@/lib/artifacts';
 import { formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { PRD_LIST } from '@/lib/prd-list-name';
 import { errorMessage, useQuery } from '@/lib/use-query';
 

@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useState, type ReactNode } from 'react';
 
 import {
@@ -20,6 +19,7 @@ import { ApiError, api, unwrap } from '@/lib/api/client';
 import { formatDay, zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
 import { milestoneName } from '@/lib/milestone-code';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
@@ -122,8 +122,8 @@ export function ReportDetail({ id }: { id: string }) {
             <Figures report={report} />
             {(report.unreadable_tracks ?? []).length > 0 && (
               <Notice tone="warn">
-                Oracle could not read {report.unreadable_tracks!.map((t) => t.title).join(', ')}{' '}
-                when it made this report.
+                Oracle could not read {report.unreadable_tracks.map((t) => t.title).join(', ')} when
+                it made this report.
               </Notice>
             )}
             {report.tracks.map((t) => (
@@ -235,7 +235,7 @@ function needsByItem(needs: Need[]): [Need, Need[]][] {
     const sorted = [...rs].sort(
       (a, b) => (REASON_ORDER[a.kind] ?? 9) - (REASON_ORDER[b.kind] ?? 9),
     );
-    return [rs[0]!, sorted];
+    return [rs[0], sorted];
   });
 }
 

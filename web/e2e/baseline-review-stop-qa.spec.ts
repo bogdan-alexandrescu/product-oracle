@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_FAIL_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * Visual QA pass B on the run's Ground Truth review stop (/ground-truth?run=…): a row shows its

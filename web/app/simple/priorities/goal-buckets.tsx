@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { NotInGt } from '@/components/simple/FeatureName';
-import { LoadError, Loading } from '@/components/ui';
 import { storeGoalOrder } from '@/components/simple/GoalOrder';
+import { LoadError, Loading } from '@/components/ui';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
 import { GOAL_CHANGED_EVENT } from '@/lib/api/simple-chat';
 import { calendarDay } from '@/lib/dates';
@@ -338,7 +338,7 @@ export function GoalForm({
         setBusy(true);
         setRefusal(null);
         try {
-          await onSave({ ...f, day: day! }, seen, (line) => {
+          await onSave({ ...f, day }, seen, (line) => {
             setRefusal(line);
             setStale(true);
           });

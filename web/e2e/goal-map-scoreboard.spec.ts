@@ -1,5 +1,6 @@
 import { SCOREBOARD_SCENARIO } from '../lib/api/mock/goal-map';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login } from './helpers';
 import { expect, test, type Page } from './test';
 

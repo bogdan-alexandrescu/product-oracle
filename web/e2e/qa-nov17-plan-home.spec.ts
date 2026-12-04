@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * QA pass of Nov 17 on Plan › Outcomes, Home and the Ground Truth's goal panel (detailed plan

@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { PRIORITY_BLOCKED_RUN, PRIORITY_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * walk-docs-priorities: the Priorities screen as a person reads it, live and in a run's order.
@@ -48,8 +48,8 @@ function brokenWords(root: Locator): Promise<string[]> {
       for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
         for (const m of n.data.matchAll(/\S+/g)) {
           const r = document.createRange();
-          r.setStart(n, m.index!);
-          r.setEnd(n, m.index! + m[0].length);
+          r.setStart(n, m.index);
+          r.setEnd(n, m.index + m[0].length);
           if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1)
             out.push(m[0]);
         }

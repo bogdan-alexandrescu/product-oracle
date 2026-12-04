@@ -1,9 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
 import { SETUP_TOKEN_PREFIX } from '../lib/api/mock/claude-accounts';
+import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
 
 import { login, standInClaudePage } from './helpers';
+import { expect, test, type Page } from './test';
 
 async function openAccounts(page: Page) {
   await standInClaudePage(page);

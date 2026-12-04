@@ -1,12 +1,12 @@
-import { expect, test, type Page } from './test';
-
 import {
   MOCK_CLOSING,
   MOCK_FOLLOW_UP,
   MOCK_GUIDE,
   MOCK_INTERVIEW_TOKEN,
 } from '../lib/api/mock/interviews';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #1586: a read that could not ask is never drawn as "none". Each case is checked both ways on

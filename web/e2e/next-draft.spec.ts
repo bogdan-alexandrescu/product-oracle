@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { feedbackState, login, openSection, openTab, showAll } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * C1e: accepting a suggestion stages it; "Build draft N+1" builds every staged change in

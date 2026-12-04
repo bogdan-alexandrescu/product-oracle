@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY, MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Recent chats closed and opened again before its first load comes back: only the second

@@ -1,8 +1,10 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useMemo, useState } from 'react';
 
+import { Field, INPUT, SELECT, SELECT_FIELD } from '@/app/settings/_components/fields';
+import { FormActions } from '@/app/settings/_components/FormActions';
+import { GrowingTextarea } from '@/app/settings/_components/GrowingTextarea';
 import {
   Button,
   Chip,
@@ -19,9 +21,6 @@ import {
   Panel,
   Split,
 } from '@/components/ds';
-import { GrowingTextarea } from '@/app/settings/_components/GrowingTextarea';
-import { Field, INPUT, SELECT, SELECT_FIELD } from '@/app/settings/_components/fields';
-import { FormActions } from '@/app/settings/_components/FormActions';
 import {
   CheckStatus,
   ProblemList,
@@ -42,6 +41,7 @@ import { ApiError, api, unwrap, type Schemas } from '@/lib/api/client';
 import { ProblemsError, unwrapProblems, type Problem } from '@/lib/api/problems';
 import { formatDate } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type TemplateOut = Schemas['TemplateOut'];

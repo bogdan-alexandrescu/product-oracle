@@ -1,5 +1,3 @@
-import { expect, test } from './test';
-
 import {
   ADMIN,
   feedbackState,
@@ -11,6 +9,7 @@ import {
   section,
   selectText,
 } from './helpers';
+import { expect, test } from './test';
 
 test('login: rejects a wrong password, then signs in', async ({ page }) => {
   await page.goto('/documents');

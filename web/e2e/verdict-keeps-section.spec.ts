@@ -1,8 +1,7 @@
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY } from '../lib/api/mock/server';
 
-import { expect, test } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test } from './test';
 
 /*
  * A verdict saves after its click, and the bar shows it at once ("Approved · Not saved yet").

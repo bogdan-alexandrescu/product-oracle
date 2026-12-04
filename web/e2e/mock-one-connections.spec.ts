@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Pass F F-60 (owner, Nov 5): the Sources page and the Connections page read one list of

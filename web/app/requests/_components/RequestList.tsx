@@ -1,11 +1,11 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
 import { Chip, type ChipKind } from '@/components/ds';
 import { free } from '@/components/RequestsBehind';
 import type { Schemas } from '@/lib/api/client';
 import { formatAge, formatDateTime } from '@/lib/format';
+
+import type { ReactNode } from 'react';
 
 type Request = Schemas['RequestOut'];
 
@@ -234,10 +234,10 @@ export function RequestList({
                     aria-label={`Select ${r.title}`}
                     title={free(r) ? 'Tick to start a PRD from it' : notFree(r)}
                     disabled={!free(r)}
-                    checked={chosen!.includes(r.id)}
+                    checked={chosen.includes(r.id)}
                     onChange={(e) =>
-                      onChoose!(
-                        e.target.checked ? [...chosen!, r.id] : chosen!.filter((id) => id !== r.id),
+                      onChoose(
+                        e.target.checked ? [...chosen, r.id] : chosen.filter((id) => id !== r.id),
                       )
                     }
                   />

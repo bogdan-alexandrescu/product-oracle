@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 3, docs lane: the Quality screen of Referral link v2 (no saved check, no model review
 // and no ratings in the mock until a test makes them through the screen), and its Publish page.

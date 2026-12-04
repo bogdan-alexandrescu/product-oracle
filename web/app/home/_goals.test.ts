@@ -282,7 +282,7 @@ describe('typed goals: comparison gives the direction, typed beats text', () => 
           warnings: [],
           problems: [],
         },
-      } as EntityOut,
+      },
     ]);
     const p = assess(g);
     expect(p.state).toBe('notarget');

@@ -2,8 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { peopleByIds, PersonPicker } from '@/components/PersonPicker';
-import { FIELD_LABEL, InlineError } from '@/components/review/parts';
 import {
   Button,
   Chip,
@@ -16,6 +14,8 @@ import {
   SegmentedControl,
   type ChipKind,
 } from '@/components/ds';
+import { peopleByIds, PersonPicker } from '@/components/PersonPicker';
+import { FIELD_LABEL, InlineError } from '@/components/review/parts';
 import { INPUT, LoadError, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatShortDate, plural } from '@/lib/format';

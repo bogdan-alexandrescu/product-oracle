@@ -1,8 +1,9 @@
-import type { Schemas } from '../client';
 import { mockNowMs } from './clock';
 import { companyDateInWords } from './connections';
 import { MOCK_SCENARIO_KEY, stableUuid } from './ids';
 import { reply } from './typed';
+
+import type { Schemas } from '../client';
 
 /**
  * prd-questions (mock): an invented PRD's open questions (Q1..Q16 of "Guided setup"), read

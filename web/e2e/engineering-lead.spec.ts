@@ -1,7 +1,7 @@
-import { expect, test, type Browser, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Browser, type Page } from './test';
 
 /**
  * A3 Engineering lead: an owner names who speaks for engineering in Settings › Members, and

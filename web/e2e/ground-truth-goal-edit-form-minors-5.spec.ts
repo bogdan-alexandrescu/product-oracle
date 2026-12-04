@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { GOAL_ATTRS_SCENARIO } from '../lib/api/mock/baseline';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * gt-goal-edit-minors-5, driven through the UI on the mock API as a person would, on the goal kr-1-1 of

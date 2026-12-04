@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * SW1 "A card per stop" (the owner's pick of Nov 1): each run stop that waits on me gets its own

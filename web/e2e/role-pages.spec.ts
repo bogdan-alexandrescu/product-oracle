@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #370, the main pages: a control a role can never use is not drawn (GET /v1/me/capabilities,

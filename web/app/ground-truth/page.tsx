@@ -1,46 +1,7 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useRouter, useSearchParams } from '@/lib/nav';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-
-import { setupReturn } from '@/app/settings/_nav';
-import {
-  Button,
-  InfoTip,
-  KpiStrip,
-  LinkButton,
-  Notice,
-  Page,
-  PageHeader,
-  Split,
-  ViewOnly,
-  type Kpi,
-} from '@/components/ds';
-import { VagueGoalsLine } from '@/components/discuss/VagueGoalsLine';
-import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
-import { usePhone } from '@/components/ds/page-info';
-import { LoadError, Loading } from '@/components/ui';
-import { startInterview, startInterviews, vagueGoals } from '@/lib/api/goal-interview';
-import { GOALS_OBSERVE, useGoalsLevel } from '@/lib/goals-autonomy';
-import {
-  api,
-  ApiError,
-  unwrap,
-  type ConflictOut,
-  type EntityOut,
-  type ProposalOut,
-} from '@/lib/api/client';
-import { useMe } from '@/lib/me';
-import {
-  CurrentStateView,
-  DesiredList,
-  ReadyBand,
-  StateTabs,
-  useFeatureStates,
-} from '@/components/current-state/CurrentState';
-import { shownTitle } from '@/lib/placeholders';
-import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 
 import { AddItemSheet, type AddKind } from '@/app/baseline/_components/AddItem';
 import { BlockerInspector } from '@/app/baseline/_components/BlockerInspector';
@@ -75,6 +36,44 @@ import {
   type FromFilter,
 } from '@/app/baseline/_components/ProposalsTab';
 import { Tabs, type TabItem } from '@/app/baseline/_components/Tabs';
+import { setupReturn } from '@/app/settings/_nav';
+import {
+  CurrentStateView,
+  DesiredList,
+  ReadyBand,
+  StateTabs,
+  useFeatureStates,
+} from '@/components/current-state/CurrentState';
+import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
+import { VagueGoalsLine } from '@/components/discuss/VagueGoalsLine';
+import {
+  Button,
+  InfoTip,
+  KpiStrip,
+  LinkButton,
+  Notice,
+  Page,
+  PageHeader,
+  Split,
+  ViewOnly,
+  type Kpi,
+} from '@/components/ds';
+import { usePhone } from '@/components/ds/page-info';
+import { LoadError, Loading } from '@/components/ui';
+import {
+  api,
+  ApiError,
+  unwrap,
+  type ConflictOut,
+  type EntityOut,
+  type ProposalOut,
+} from '@/lib/api/client';
+import { startInterview, startInterviews, vagueGoals } from '@/lib/api/goal-interview';
+import { GOALS_OBSERVE, useGoalsLevel } from '@/lib/goals-autonomy';
+import { useMe } from '@/lib/me';
+import { useRouter, useSearchParams } from '@/lib/nav';
+import { shownTitle } from '@/lib/placeholders';
+import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 
 /**
  * What a run wrote to the baseline (B2). A 404 is asked once more after a moment: a run just

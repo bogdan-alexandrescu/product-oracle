@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA findings on /priorities, round qa4, driven through the UI on the mock layer as a person
@@ -56,8 +55,8 @@ test.describe('desktop', () => {
         const out: string[] = [];
         for (const m of (text.textContent ?? '').matchAll(/\S+/g)) {
           const r = document.createRange();
-          r.setStart(text, m.index!);
-          r.setEnd(text, m.index! + m[0].length);
+          r.setStart(text, m.index);
+          r.setEnd(text, m.index + m[0].length);
           const lines = new Set([...r.getClientRects()].map((b) => Math.round(b.top)));
           if (lines.size > 1) out.push(m[0]);
         }

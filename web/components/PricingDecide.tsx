@@ -1,12 +1,12 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useState } from 'react';
 
 import { MEMOS_KEY } from '@/app/company/market/_components/lib';
 import { Button } from '@/components/ds';
 import { api, unwrap } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 /**

@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { SLACK_SCENARIO } from '../lib/api/mock/slack';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Slack pings through My account, on the mock layer: Slack itself is never called. The API's

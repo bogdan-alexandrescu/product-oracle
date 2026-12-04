@@ -200,10 +200,10 @@ const columns: Column<SampleFeature>[] = [
  */
 export function Gallery({ tid = 'design' }: { tid?: string }) {
   const id = (s: string) => `${tid}-${s}`;
-  const [selected, setSelected] = useState<string | null>(FEATURES[0]!.id);
+  const [selected, setSelected] = useState<string | null>(FEATURES[0].id);
   const [opened, setOpened] = useState<string | null>(null);
   const [seg, setSeg] = useState<'brief' | 'full' | 'diff'>('brief');
-  const sel = FEATURES.find((f) => f.id === selected) ?? FEATURES[0]!;
+  const sel = FEATURES.find((f) => f.id === selected) ?? FEATURES[0];
 
   return (
     <div
@@ -640,7 +640,7 @@ export function Gallery({ tid = 'design' }: { tid?: string }) {
               </>
             );
             return (
-              <State key={v} name={v[0]!.toUpperCase() + v.slice(1)} wide>
+              <State key={v} name={v[0].toUpperCase() + v.slice(1)} wide>
                 {v === 'hero' ? <HeroStrip>{row}</HeroStrip> : row}
               </State>
             );

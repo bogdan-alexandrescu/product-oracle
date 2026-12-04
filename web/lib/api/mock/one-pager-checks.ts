@@ -358,7 +358,7 @@ function glossary(secs: Sec[]): Record<string, string> {
   };
   const scan = (text: string) => {
     for (const c of text.matchAll(CODE)) {
-      const rest = text.slice(c.index! + c[0].length);
+      const rest = text.slice(c.index + c[0].length);
       const n = NAMED.exec(rest) ?? (c.index === 0 ? CAPITAL.exec(rest) : null);
       if (n && nameOf(n[1])) put(c[0], nameOf(n[1]));
       else {

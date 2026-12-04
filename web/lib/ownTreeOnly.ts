@@ -73,8 +73,7 @@ export function ownTreeOnly(census: string[] = []) {
       return original.call(this, file, ...rest);
     };
   };
-  for (const name of READS) guard(fs as unknown as Record<string, unknown>, name);
-  for (const name of PROMISE_READS)
-    guard(fs.promises as unknown as Record<string, unknown>, name, true);
+  for (const name of READS) guard(fs, name);
+  for (const name of PROMISE_READS) guard(fs.promises, name, true);
   syncBuiltinESMExports();
 }

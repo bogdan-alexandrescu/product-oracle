@@ -5,9 +5,9 @@
 // track, a filled tick hit, an amber warning at risk, a red warning missed), the reason in its
 // tooltip; the legend sits behind the Milestones band's (i).
 
-import type { ReactNode } from 'react';
-
 import type { Schemas } from '@/lib/api/client';
+
+import type { ReactNode } from 'react';
 
 type Gm = Schemas['SimpleGoalMilestone'];
 export type MkKind = Gm['kind'];

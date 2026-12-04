@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { RUN_DISCUSSION_OPEN } from '../lib/api/mock/discussions';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * ask-phone QA (Nov 14): Ask Oracle, linked discussions and Share as discussion in Simple, driven

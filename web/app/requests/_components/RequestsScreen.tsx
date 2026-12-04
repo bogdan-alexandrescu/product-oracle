@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter, useSearchParams } from '@/lib/nav';
 import { Suspense, useMemo, useState, useSyncExternalStore } from 'react';
 
 import { Button, Empty, Notice, Page, Panel, Sheet, Split } from '@/components/ds';
@@ -9,6 +8,7 @@ import { ErrorNote, INPUT_INLINE, LoadError, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { useRouter, useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { FoundInSources } from './FoundInSources';

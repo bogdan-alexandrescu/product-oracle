@@ -1,8 +1,8 @@
 'use client';
 
-import { Link, usePathname, useSearchParams } from '@/lib/nav';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { DocCrumb } from '@/components/DocToolbar';
 import {
   Chip,
   DataTable,
@@ -23,11 +23,11 @@ import {
   ViewOnly,
   type Column,
 } from '@/components/ds';
-import { DocCrumb } from '@/components/DocToolbar';
 import { api, unwrap } from '@/lib/api/client';
 import { shownDay } from '@/lib/dates';
 import { formatDate, formatPercent, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, usePathname, useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import {
@@ -1264,7 +1264,7 @@ function OutputSections({
       {(output.reasons ?? []).length > 0 && (
         <InspectorSection label="Why it's affected">
           <ul className="list-disc pl-5 text-sm">
-            {output.reasons!.map((r) => (
+            {output.reasons.map((r) => (
               <li key={r}>{names.words(r)}</li>
             ))}
           </ul>

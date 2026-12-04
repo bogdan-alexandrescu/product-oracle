@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test } from './test';
 
 /**
  * Nov 4 gap: a roadmap version page had no Build draft button, so changes staged on a

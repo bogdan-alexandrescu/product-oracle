@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, standInClaudePage } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Settings › Claude accounts, Autonomy, Webhooks, Trash and Analytics, driven through

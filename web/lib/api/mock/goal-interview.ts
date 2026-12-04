@@ -9,10 +9,11 @@
 import type { Schemas } from '@/lib/api/client';
 import { goalFigure } from '@/lib/goal-figure';
 
-import type { BaselineState } from './baseline';
-import type { ChangeRow, DiscussionRow, DiscussionsDb } from './discussions';
 import { goalCheck, refusedProblems } from './goals';
 import { reply } from './typed';
+
+import type { BaselineState } from './baseline';
+import type { ChangeRow, DiscussionRow, DiscussionsDb } from './discussions';
 
 type Role = Schemas['MemberOut']['role'];
 type Attrs = Record<string, unknown>;
@@ -447,8 +448,7 @@ export function proposeVersion(
     isNum(merged.target) &&
     ['start', 'current'].find(
       (k) =>
-        isNum(merged[k]) &&
-        meets(merged[k] as number, String(merged.comparison), merged.target as number),
+        isNum(merged[k]) && meets(merged[k], String(merged.comparison), merged.target as number),
     );
   if (met && !change.pushback) {
     const sentence = `The ${met} value ${merged[met]} already meets the target ${merged.target}; a target that is already met does not measure progress.`;

@@ -1,6 +1,5 @@
-import { expect, type Locator, type Page, test } from './test';
-
 import { hoverCard, login, openSection, openTab } from './helpers';
+import { expect, type Locator, type Page, test } from './test';
 
 /**
  * Change D (owner decision 2026-10-20): a citation keeps the confidence its writer computed.

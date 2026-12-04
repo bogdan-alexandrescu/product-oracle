@@ -1,14 +1,14 @@
 'use client';
 
 import { Outlet, createFileRoute } from '@tanstack/react-router';
-import { usePathname, useSearchParams } from '@/lib/nav';
 import { Suspense, lazy, useEffect, useRef, type ReactNode } from 'react';
 
 import { HomeSkeleton } from '@/app/simple/_home/skeleton';
 import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
 import { SimplePageSkeleton, useSimpleShown } from '@/components/simple/SimpleShell';
-import { useMe } from '@/lib/me';
 import { SIMPLE_HOME } from '@/lib/experience';
+import { useMe } from '@/lib/me';
+import { usePathname, useSearchParams } from '@/lib/nav';
 
 import { warmSimple } from './roadmap/_warm';
 

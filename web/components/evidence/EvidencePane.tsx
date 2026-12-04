@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import {
   useCallback,
   useEffect,
@@ -62,6 +61,7 @@ import {
 } from '@/lib/evidence';
 import { citationRefText, formatDate, formatDateTime, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 const PHONE = '(max-width: 600px)';

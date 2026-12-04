@@ -1,14 +1,13 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { MOCK_SYNC_SUPERSEDED_KEY } from '../lib/api/mock/sources';
 import {
   MOCK_FAIL_KEY,
   MOCK_ROLE_KEY,
   MOCK_SLOW_KEY,
   MOCK_SLOW_MS_KEY,
 } from '../lib/api/mock/server';
+import { MOCK_SYNC_SUPERSEDED_KEY } from '../lib/api/mock/sources';
 
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * fix-work review on /sources, driven through the UI on the mock: the read-only note waits

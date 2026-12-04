@@ -1,6 +1,7 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { changeWords } from '../lib/simple-home';
 import { THEME_KEY } from '../lib/theme';
+
 import { login, openRoadmapItem } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

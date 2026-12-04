@@ -1,5 +1,3 @@
-import { expect, test, type Page } from './test';
-
 import { CODE_MAP_APPROVAL_SCENARIO, CODE_MAP_OVERRUN_SCENARIO } from '../lib/api/mock/engineering';
 import {
   DRIVE_PICKER_UNSET_SCENARIO,
@@ -7,8 +5,10 @@ import {
   MOCK_SCENARIO_KEY,
   SOURCES_UNREADABLE_SCENARIO,
 } from '../lib/api/mock/server';
+
 import { fakeGoogle } from './google-fake';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass F, Settings › Sources and Connections (F-2, F-3, F-5, F-18, F-36, F-38,

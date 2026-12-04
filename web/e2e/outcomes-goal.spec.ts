@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Outcomes edits (owner, Nov 13), Change goal: an outcome's goal is picked from the company

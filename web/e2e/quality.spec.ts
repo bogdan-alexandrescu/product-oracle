@@ -1,12 +1,12 @@
-import { expect, test, type Page } from './test';
-
 import {
   MOCK_FAIL_KEY,
   MOCK_ROLE_KEY,
   MOCK_SCENARIO_KEY,
   MOCK_SLOW_KEY,
 } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // v2 screen 5, Quality evaluation (picks.md 5: A's criteria table + inspector, C's "hide
 // until you pick" in the rating form, B's report list as History). Team invites v2 in

@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // Visual QA pass E, review round 2 (PR 1300): in Present mode of Referral link v2 a date never
 // wraps between its parts ("Nov 15," on one line and "2026." on the next), at 1440 and at
@@ -22,8 +22,8 @@ async function lineBoxes(slide: Locator, date: string): Promise<number[]> {
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       for (const m of (n.textContent ?? '').matchAll(re)) {
         const range = document.createRange();
-        range.setStart(n, m.index!);
-        range.setEnd(n, m.index! + m[0].length);
+        range.setStart(n, m.index);
+        range.setEnd(n, m.index + m[0].length);
         const tops = new Set(
           [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)),
         );

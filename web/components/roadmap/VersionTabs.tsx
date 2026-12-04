@@ -1,8 +1,7 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import type { DraftRoadmapSummary } from '@/lib/api/draft-roadmap';
+import { Link } from '@/lib/nav';
 
 /**
  * A version's page tabs, directly under its header (E2): Document and Items on a roadmap

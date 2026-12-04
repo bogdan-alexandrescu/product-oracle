@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * qa-docs-33 "Merge into Discuss" (owner, 2026-10-29): the review panel has no "Comment on

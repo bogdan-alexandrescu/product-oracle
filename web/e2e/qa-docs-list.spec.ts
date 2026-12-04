@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_FAIL_KEY, MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 1, docs lane: the PRDs list (/documents), its side panel, row menu, delete dialog
 // and Ideas tab.

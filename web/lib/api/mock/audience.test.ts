@@ -1,6 +1,8 @@
-import { audienceSections, redact, type BoardItem } from './audience';
-import { contract } from '../../ownTreeOnly';
 import { expect, test } from 'vitest';
+
+import { contract } from '../../ownTreeOnly';
+
+import { audienceSections, redact, type BoardItem } from './audience';
 
 /**
  * The mock renders each audience as the API does. Team and Engineering keep the written

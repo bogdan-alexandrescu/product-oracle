@@ -1,7 +1,7 @@
-import { expect, test } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login } from './helpers';
+import { expect, test } from './test';
 
 const DESTINATIONS = [
   ['nav-home', 'Home', '/home'],

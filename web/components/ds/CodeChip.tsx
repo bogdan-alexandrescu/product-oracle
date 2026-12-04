@@ -1,13 +1,13 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 import { splitCodes, type CodeEntry, type CodeIndex } from '@/lib/code-index';
-import { goalFigure } from '@/lib/format';
 import { named, useCompanyCodes, useNames, type Named, type Names } from '@/lib/codes';
+import { goalFigure } from '@/lib/format';
 import { treeCodes } from '@/lib/goal-tree';
+import { Link } from '@/lib/nav';
 import { sectionHash } from '@/lib/section-link';
 import { fitWords, textWidth, wordsOf } from '@/lib/words';
 
@@ -213,7 +213,7 @@ export function HoverCard({
         // around the chip, which skips an Escape already taken, stays open.
         onKeyDown={(e) => open && e.key === 'Escape' && e.preventDefault()}
         onBlur={(e) => {
-          if (!card.current?.contains(e.relatedTarget as Node) && !pinned.current) setOpen(false);
+          if (!card.current?.contains(e.relatedTarget) && !pinned.current) setOpen(false);
         }}
         onClick={(e) => {
           e.stopPropagation();
@@ -274,7 +274,7 @@ export function HoverCard({
             }}
             onBlur={(e) => {
               if (
-                !card.current?.contains(e.relatedTarget as Node) &&
+                !card.current?.contains(e.relatedTarget) &&
                 e.relatedTarget !== button.current &&
                 !pinned.current
               )

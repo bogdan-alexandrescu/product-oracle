@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { RUN_DISCUSSION_OPEN, RUN_DISCUSSION_PRIVATE } from '../lib/api/mock/discussions';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * G5 Agents read discussions, on the mock layer ("run-discussions" scenario): the link a run's

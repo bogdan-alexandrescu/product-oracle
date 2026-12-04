@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Simple meetings say what happened to a meeting and to a question (the end-to-end pass of

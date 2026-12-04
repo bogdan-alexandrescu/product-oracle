@@ -1,8 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
-
+import { login } from './helpers';
 import { expect, test } from './test';
 
-import { login } from './helpers';
+import type { Locator, Page } from '@playwright/test';
 
 /*
  * Sub-tab strips (ds ScrollStrip: Settings, Plan, Company, Sources). Each test states its card:

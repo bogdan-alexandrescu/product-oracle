@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react';
 
-import { Button } from './Button';
 import { useScrollInside } from '@/lib/fit-viewport';
+
+import { Button } from './Button';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';

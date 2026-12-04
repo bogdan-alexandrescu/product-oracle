@@ -4,13 +4,12 @@
 // at a time, then the draft. It makes the same brief (POST /v1/intakes) and run Detailed's New
 // PRD makes, so a PRD started here opens in Detailed too.
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState } from 'react';
 
 import { Chip } from '@/components/ds';
 import { Icon } from '@/components/ds/Icon';
-import { findPeople, peopleByIds, type Person } from '@/components/PersonPicker';
 import { useConfirmedGoals } from '@/components/NewDraft';
+import { findPeople, peopleByIds, type Person } from '@/components/PersonPicker';
 import {
   CarriedList,
   NO_REPLACES,
@@ -24,6 +23,7 @@ import { LoadError, Loading } from '@/components/ui';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
 import { dayIn, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type Question = Schemas['StakeholderQuestionOut'];
@@ -93,7 +93,7 @@ function initials(name: string): string {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
+    .map((w) => w[0].toUpperCase())
     .join('');
 }
 
@@ -437,7 +437,7 @@ export function NewPrdSheet({
           )}
           <div className="flex flex-wrap gap-2">
             {[
-              ...goalList.map((g) => ({ id: g.id as string | null, name: g.title })),
+              ...goalList.map((g) => ({ id: g.id, name: g.title })),
               { id: null, name: 'Not sure yet' },
             ].map((g) => {
               const on = g.id === null ? picks === null : !!picks?.includes(g.id);
@@ -494,7 +494,7 @@ export function NewPrdSheet({
         {given.length > 0 && (
           <ul className="flex flex-col">
             {given.map((g, i) => (
-              <Answered key={questions[i]!.id} q={questions[i]!} given={g} />
+              <Answered key={questions[i].id} q={questions[i]} given={g} />
             ))}
           </ul>
         )}

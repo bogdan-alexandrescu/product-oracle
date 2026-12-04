@@ -1,7 +1,6 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { login, sectionStrip } from './helpers';
 import { contrast } from './contrast-helpers';
+import { login, sectionStrip } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // QA pass 3, docs lane: the Publish page (Referral link v2: a PRD with a brief, no section
 // reviewed; Visit reminders v1: ready to publish), the version page's review counts (Saved

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, seedRoadmapDepsChanged } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * An item keeps one dependency edit, so an approver's × in the item panel joins the one there.

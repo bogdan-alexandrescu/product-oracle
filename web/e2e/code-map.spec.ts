@@ -1,6 +1,5 @@
-import { expect, type Page, test } from './test';
-
 import { login } from './helpers';
+import { expect, type Page, test } from './test';
 
 /**
  * F5-2 code maps on the mock layer: Settings › Sources' GitHub row maps each repo's code

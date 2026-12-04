@@ -90,13 +90,7 @@ export function SharedRoadmap({ token }: { token: string }) {
       if (now?.state === 'ended') return setView({ kind: 'ended' });
       if (now?.state !== 'active') return setView({ kind: 'locked', note: null });
       const page = await api.GET('/v1/public/shares/{token}', { ...path(token), parseAs: 'text' });
-      if (alive)
-        await show(
-          page.response,
-          page.data as string | undefined,
-          now.allow_download === true,
-          now,
-        );
+      if (alive) await show(page.response, page.data, now.allow_download === true, now);
     })().catch(() => alive && setView({ kind: 'error', note: 'Try again in a moment.' }));
     return () => {
       alive = false;
@@ -127,12 +121,7 @@ export function SharedRoadmap({ token }: { token: string }) {
       });
       // The cookie now opens the link: its status says whether it allows downloads.
       const now = out.response.ok ? await status(token) : undefined;
-      await show(
-        out.response,
-        out.data as string | undefined,
-        now?.allow_download === true,
-        now ?? {},
-      );
+      await show(out.response, out.data, now?.allow_download === true, now ?? {});
       if (out.response.ok) setPasscode('');
     } catch {
       setView({ kind: 'error', note: 'Try again in a moment.' });

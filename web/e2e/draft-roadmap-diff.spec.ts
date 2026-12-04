@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // E3b Roadmap diffs for PRD drafts: a PRD draft's Roadmap tab compared with the previous
 // draft or the approved plan, item by item.

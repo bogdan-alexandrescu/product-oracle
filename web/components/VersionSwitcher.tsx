@@ -1,10 +1,9 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
-
 import { SegmentedControl } from '@/components/ds';
 import type { VersionSummary } from '@/lib/api/client';
 import { formatDate } from '@/lib/format';
+import { useRouter } from '@/lib/nav';
 
 /** Up to this many versions show as a segmented control; more as a select. */
 const MAX_SEGMENTS = 6;

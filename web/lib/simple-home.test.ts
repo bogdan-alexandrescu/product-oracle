@@ -1,6 +1,7 @@
+import { expect, test } from 'vitest';
+
 import { contract } from './ownTreeOnly';
 import { planByMonth, type PlanInput } from './simple-home';
-import { expect, test } from 'vitest';
 
 /*
  * Card plan-strip-rules (#723 polish review): protects = Home's strip (lib/simple-home.ts

@@ -8,6 +8,7 @@ import type { Schemas } from '@/lib/api/client';
 
 import { LOW_CONFIDENCE, type BaselineState } from './baseline';
 import { goalCheck } from './goals';
+
 import type { BaselineReviewOf, GateReason } from './runs';
 
 /** The API's goals.missing_words: a target is its value, unit and comparison (qa-plan-36). */

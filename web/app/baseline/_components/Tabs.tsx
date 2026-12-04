@@ -53,7 +53,7 @@ export function Tabs<V extends string>({
     else if (e.key === 'End') next = items.length - 1;
     else return;
     e.preventDefault();
-    onChange(items[next]!.id);
+    onChange(items[next].id);
     ref.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
   };
   // A wide screen: one line that scrolls sideways if it must. A phone: the tabs wrap onto a

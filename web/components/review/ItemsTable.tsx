@@ -1,11 +1,11 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useMemo, type ReactNode } from 'react';
 
 import { Chip, DataTable, Ring, type Column } from '@/components/ds';
 import { HORIZONS, horizonLabel, type ItemRow } from '@/components/roadmap/item-row';
 import { formatDate } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 /** Below this a 0-1 confidence shows in the warn tone (as the API flags low confidence). */
 export const LOW_CONFIDENCE = 0.4;

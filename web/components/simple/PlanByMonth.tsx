@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState } from 'react';
 
-import { Button, Icon, InfoTip } from '@/components/ds';
 import { MarkFor } from '@/components/current-state/CurrentState';
+import { Button, Icon, InfoTip } from '@/components/ds';
 import { useOpenFeature } from '@/components/simple/OpenFeature';
 import { calendarDay } from '@/lib/dates';
+import { Link } from '@/lib/nav';
 import { PLAN_ROWS, type PlanStrip } from '@/lib/simple-home';
 
 const DAY = 86_400_000;

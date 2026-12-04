@@ -1,7 +1,7 @@
-import { expect, test } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // #258: a running segment shows its agents (role, state, elapsed time, last heartbeat) and
 // the cost spent so far; "Refresh progress" says what it checked. In the "slow-agents"

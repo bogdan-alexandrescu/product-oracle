@@ -16,6 +16,7 @@
  */
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
+import { ClaudeOffNotice, limitWord } from '@/components/ClaudeOffNotice';
 import {
   Button,
   Chip,
@@ -34,7 +35,6 @@ import {
   type Column,
   type InspectorStat,
 } from '@/components/ds';
-import { ClaudeOffNotice, limitWord } from '@/components/ClaudeOffNotice';
 import { LoadError } from '@/components/ui';
 import { ZoneNotice } from '@/components/ZoneNotice';
 import { api, unwrap, type Schemas } from '@/lib/api/client';

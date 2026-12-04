@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 
+import { stableUuid } from './ids';
 import { routeSimpleChanges } from './simple-changes';
 import { seedSimpleRoadmap, settleDrafting } from './simple-roadmap';
-import { stableUuid } from './ids';
 
 /*
  * roadmap-edit-fixes (draft-race review minors): the mock's Oracle draft of a new item as the

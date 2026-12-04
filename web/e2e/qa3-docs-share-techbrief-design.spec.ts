@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 3, docs lane (fix4-docs-share): the tech brief page and a spec's design page

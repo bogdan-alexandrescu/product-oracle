@@ -1,12 +1,11 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useState } from 'react';
 
+import { Field, SELECT_FIELD } from '@/app/settings/_components/fields';
 import { ActedCell, SETTLING, useActed } from '@/components/account/acted';
 import { ConfirmDialog, type Consequence } from '@/components/account/ConfirmDialog';
 import { scopeChips } from '@/components/account/scopes';
-import { Field, SELECT_FIELD } from '@/app/settings/_components/fields';
 import {
   Button,
   Chip,
@@ -23,6 +22,7 @@ import { LoadError } from '@/components/ui';
 import { api, unwrap, type ApiToken, type TokenKind } from '@/lib/api/client';
 import { formatDate, formatDateTime, formatDay } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 export const KIND_LABEL: Record<TokenKind, string> = {

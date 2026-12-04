@@ -1,3 +1,12 @@
+import type {
+  CitationOut,
+  FeedbackStatus,
+  JobSettings,
+  LlmJob,
+  LlmJobKind,
+  Suggestion,
+  Verdict,
+} from '@/lib/api/client';
 import {
   calendarDay,
   dayIn,
@@ -8,15 +17,6 @@ import {
   zoneInstant,
   zoneTime,
 } from '@/lib/dates';
-import type {
-  CitationOut,
-  FeedbackStatus,
-  JobSettings,
-  LlmJob,
-  LlmJobKind,
-  Suggestion,
-  Verdict,
-} from '@/lib/api/client';
 
 // #447: display dates in the Company time zone (lib/dates.ts), not the browser's.
 

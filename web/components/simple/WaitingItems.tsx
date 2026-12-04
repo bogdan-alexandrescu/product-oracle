@@ -1,16 +1,16 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState } from 'react';
+
 import { InfoTip } from '@/components/ds/InfoTip';
-import { LoadError } from '@/components/ui';
 import { toast } from '@/components/ds/Toast';
 import { Named, NotInGt } from '@/components/simple/FeatureName';
 import { useOpenFeature } from '@/components/simple/OpenFeature';
+import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { fixChange, OP_WORDS, type BrokenLink, type FixOp } from '@/lib/simple-home';
-import { errorMessage } from '@/lib/use-query';
 import { onReadChanged } from '@/lib/api/shared-reads';
+import { Link } from '@/lib/nav';
+import { fixChange, OP_WORDS, type BrokenLink, type FixOp } from '@/lib/simple-home';
 import {
   invalidateWaiting,
   loadWaiting,
@@ -18,6 +18,7 @@ import {
   WAITING_URL,
   waitingChanged,
 } from '@/lib/simple-waiting';
+import { errorMessage } from '@/lib/use-query';
 
 export type WaitingItem = Schemas['SimpleWaitingItem'];
 type Waiting = Schemas['SimpleDecisionsWaitingOut'];
@@ -168,7 +169,7 @@ type Act = {
 /** A decision-log call's Decide: its proposed option, then each other option. */
 function decideActs(d: Schemas['DecisionOut']): Act[] {
   if (d.can_decide === false || d.options.length < 2) return [];
-  const proposed = d.options.find((o) => o.recommended) ?? d.options[0]!;
+  const proposed = d.options.find((o) => o.recommended) ?? d.options[0];
   return [proposed, ...d.options.filter((o) => o.key !== proposed.key)].map((o, n) => ({
     label: n === 0 ? `Decide: ${o.label}` : o.label,
     primary: n === 0,

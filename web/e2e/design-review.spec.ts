@@ -1,8 +1,7 @@
 import { MOCK_SLOW_KEY } from '../lib/api/mock/server';
 
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * v2 screen 4 (picks.md: A's canvas + review inspector, C's "no comments" annotation filter,

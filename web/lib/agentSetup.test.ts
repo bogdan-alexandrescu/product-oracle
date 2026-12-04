@@ -5,7 +5,9 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { test } from 'vitest';
+
 import {
   BINARIES,
   GIT_CONFIG,

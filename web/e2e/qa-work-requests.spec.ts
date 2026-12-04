@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA findings on Requests (qa-shell-33, qa-work-5 … qa-work-45): its tabs (All requests, To

@@ -3,10 +3,10 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
+import { PageSkeleton } from '@/components/ds';
 import { useParams, useSearchParams } from '@/lib/nav';
 
 import { ReviewShell } from './_shell';
-import { PageSkeleton } from '@/components/ds';
 
 function Shell() {
   const { id, checkpoint } = useParams<{ id: string; checkpoint: string }>();

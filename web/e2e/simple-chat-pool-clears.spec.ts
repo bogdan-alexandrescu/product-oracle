@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { SIMPLE_CHAT_POOL_SPENT_SCENARIO } from '../lib/api/mock/claude-accounts';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * spent-pool follow-ups: an open Ask Oracle thread whose line failed on a spent Claude pool

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Visual QA pass A (Settings, Company and failed loads), driven through the UI on the mock

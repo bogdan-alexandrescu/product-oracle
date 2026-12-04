@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { LONG_WORDS_SCENARIO } from '../lib/api/mock/baseline';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * priorities-words: no word in Detailed › Priorities' table breaks inside itself. Production

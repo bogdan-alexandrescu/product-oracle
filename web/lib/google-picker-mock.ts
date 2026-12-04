@@ -75,7 +75,7 @@ function showPicker(title: string, cb: Cb) {
   select.className = 'simple-button simple-button-primary';
   select.textContent = 'Select';
   select.onclick = () =>
-    done({ action: 'picked', docs: EXAMPLE_FILES.filter((_, n) => boxes[n]!.checked) });
+    done({ action: 'picked', docs: EXAMPLE_FILES.filter((_, n) => boxes[n].checked) });
   row.append(cancel, select);
   box.append(row);
   back.append(box);
@@ -144,7 +144,7 @@ export function installMockGoogle(): void {
     ViewId: { DOCS: 'all' },
     Feature: { MULTISELECT_ENABLED: 'multiselectEnabled' },
     Action: { PICKED: 'picked', CANCEL: 'cancel' },
-  } as unknown as NonNullable<typeof google.picker>;
+  };
   google.accounts = {
     oauth2: {
       initTokenClient: (config) => ({

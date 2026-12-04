@@ -1,5 +1,5 @@
-import { byGoalOrder } from '@/lib/goal-order';
 import { named, type Names } from '@/lib/codes';
+import { byGoalOrder } from '@/lib/goal-order';
 import { goalName } from '@/lib/placeholders';
 
 /** The fields the goal tree reads (an EntityOut is one). */

@@ -1,7 +1,6 @@
-import { expect, test, type Locator } from './test';
-
 import { fakeGoogle } from './google-fake';
 import { login } from './helpers';
+import { expect, test, type Locator } from './test';
 
 /*
  * QA pass of Nov 17 on Settings (detailed runs 1 and 7, and the Members missing feature),

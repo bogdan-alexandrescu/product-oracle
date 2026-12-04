@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Outcomes (owner, Nov 13), Change goal: the inspector's Metric line follows the goal picked

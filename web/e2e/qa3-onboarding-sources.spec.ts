@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * qa-onboarding-3, -43: a new company's owner picks a Slack source (not an upload) from Home's

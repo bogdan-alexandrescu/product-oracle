@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * F-75 (Settings › Templates): a template's body showed as raw Markdown — front matter lines

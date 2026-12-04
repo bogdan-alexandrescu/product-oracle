@@ -11,10 +11,12 @@ import { useQuery } from '@/lib/use-query';
 
 import { setRoadmapToday, type Item, type Milestone, type Roadmap } from '../simple/roadmap/_lib';
 import { Chart } from '../simple/roadmap/_timeline';
-import type { GoalView } from '../home/_goals';
-import type { PlanItem } from './_lib';
+
 import { grouped, type GroupBy } from './_table';
 import { sortedMilestones, type Track } from './_tracks';
+
+import type { PlanItem } from './_lib';
+import type { GoalView } from '../home/_goals';
 
 const none = () => {};
 

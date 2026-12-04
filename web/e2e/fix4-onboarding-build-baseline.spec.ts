@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 4: a new company's first Ground Truth build from Home's Set up (qa-onboarding-2, 17, 29),

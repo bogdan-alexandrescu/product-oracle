@@ -1,10 +1,9 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import { MeetingChat } from '@/components/simple/chat/MeetingChat';
 import { SimplePage } from '@/components/simple/SimplePage';
 import { api, unwrap } from '@/lib/api/client';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 /** qa-simple-decide-11: the chat's own page names its meeting and leads back to it; "Meeting chat" once. */

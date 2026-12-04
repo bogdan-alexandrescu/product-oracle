@@ -3,8 +3,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
-import { NotificationsSettings } from './NotificationsSettings';
 import { PageSkeleton } from '@/components/ds';
+
+import { NotificationsSettings } from './NotificationsSettings';
 
 function NotificationsPage() {
   return (

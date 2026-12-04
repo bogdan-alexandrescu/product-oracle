@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openTab, showAll } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 4, docs lane: the review panel on a PRD version page (suggestions, feedback, sources)
 // and the Build draft action, driven as a person. Team invites v2 has Oracle's suggestions

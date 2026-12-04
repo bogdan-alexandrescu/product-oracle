@@ -1,8 +1,7 @@
-import type { FrameLocator } from '@playwright/test';
-
+import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
-import { login } from './helpers';
+import type { FrameLocator } from '@playwright/test';
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };

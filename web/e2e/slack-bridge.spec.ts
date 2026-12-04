@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { MIRRORED_TITLE, SLACK_SCENARIO } from '../lib/api/mock/slack';
+
 import { login, openTab } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * G8 Slack bridge through the UI, on the mock layer (lib/api/mock/slack.ts): Slack itself is

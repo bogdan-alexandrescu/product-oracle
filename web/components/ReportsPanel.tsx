@@ -2,15 +2,15 @@
 
 import { useState } from 'react';
 
-import { keyWords, usePolling, type SectionName } from '@/components/JobsPanel';
 import { Button } from '@/components/ds';
+import { keyWords, usePolling, type SectionName } from '@/components/JobsPanel';
 import { FeedbackStatusChip, JobStatusChip, TabBar } from '@/components/review/parts';
 import { ErrorNote, Loading } from '@/components/ui';
 import { api, unwrap, type FeedbackStatus } from '@/lib/api/client';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
-import { useQuery } from '@/lib/use-query';
 import { sectionHref } from '@/lib/section-link';
+import { useQuery } from '@/lib/use-query';
 
 type Tab = 'resolution' | 'changes';
 

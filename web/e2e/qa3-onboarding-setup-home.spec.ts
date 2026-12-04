@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * qa-onboarding-13, -14, -15, -30: a new company's owner on Home. Set up's buttons are named

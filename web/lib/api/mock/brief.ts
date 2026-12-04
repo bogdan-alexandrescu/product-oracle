@@ -7,8 +7,8 @@
 import type { Schemas } from '@/lib/api/client';
 import { parseBlocks, type Block, type Inline } from '@/lib/markdown';
 
-import { companyZone } from './connections';
 import { codeLeftOut } from './code-left-out';
+import { companyZone } from './connections';
 
 export { codeLeftOut };
 

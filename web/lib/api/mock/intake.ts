@@ -23,13 +23,15 @@
  * Synthetic placeholders only.
  */
 import type { Schemas } from '@/lib/api/client';
-import { reply } from './typed';
-import { applyNudge, nudgeReason, type Nudge, type Nudges } from './learned';
-import { mockName as displayName } from './people';
+
 import { baselineReviewStatus } from './baseline';
 import { companyDayIso, mockSettingValue } from './connections';
 import { isDiscovery, requirementFor } from './discovery';
 import { DEFAULT_THEME, templateNameOf } from './lane-f';
+import { applyNudge, nudgeReason, type Nudge, type Nudges } from './learned';
+import { mockName as displayName } from './people';
+import { reply } from './typed';
+
 import type { V2Db } from './v2';
 
 type Role = 'viewer' | 'commenter' | 'approver' | 'owner';
@@ -417,7 +419,7 @@ function intakeOut(i: Intake, db?: V2Db): Schemas['IntakeOut'] {
     prd_answers: i.prd_answers ?? null,
     run_ids: run ? [run.run_id] : [],
     carried: i.carried ?? null,
-  } as Schemas['IntakeOut'];
+  };
 }
 
 /**

@@ -60,7 +60,7 @@ export function toItemRow(
   item: Schemas['RoadmapItemOut'],
   headings?: ReadonlyMap<string, string>,
 ): ItemRow {
-  const m = item.milestone as Record<string, unknown> | null;
+  const m = item.milestone;
   const key = item.prd.section_key;
   return {
     key: item.item_key,

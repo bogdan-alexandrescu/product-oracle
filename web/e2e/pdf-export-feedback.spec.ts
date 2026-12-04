@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -55,7 +56,7 @@ for (const [name, viewport] of [
         await page.getByRole('button', { name: 'Export', exact: true }).click();
         const download = page.waitForEvent('download');
         await page.getByRole('button', { name: 'Export HTML', exact: true }).click();
-        return readFile((await (await download).path())!, 'utf8');
+        return readFile(await (await download).path(), 'utf8');
       };
       expect(await exportHtml()).not.toContain('Example Co');
       await page.goto('/settings/company');
@@ -92,7 +93,7 @@ for (const [name, viewport] of [
       await page.getByRole('button', { name: 'Export', exact: true }).click();
       const download = page.waitForEvent('download');
       await page.getByRole('button', { name: 'Export HTML', exact: true }).click();
-      expect(await readFile((await (await download).path())!, 'utf8')).not.toContain('Example Co');
+      expect(await readFile(await (await download).path(), 'utf8')).not.toContain('Example Co');
       await page.goto('/settings/company');
       await field.fill('Northwind Labs');
       await card.getByRole('button', { name: 'Save branding' }).click();

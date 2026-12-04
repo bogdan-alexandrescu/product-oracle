@@ -1,13 +1,13 @@
 'use client';
 
-import { usePathname, useRouter } from '@/lib/nav';
 import { useEffect, type ReactNode } from 'react';
 
 import { Empty, InfoTip, LinkButton, PageHeader, PageSkeleton, Panel } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
-import { useQuery } from '@/lib/use-query';
+import { usePathname, useRouter } from '@/lib/nav';
 import { SETTINGS_WRITES, settingsTabOf, useSettingsTabs } from '@/lib/settings-tabs';
+import { useQuery } from '@/lib/use-query';
 
 /** Where a role turned away from a page finds what it can have instead (qa-settings-37). */
 const ELSEWHERE: Record<string, { text: string; href?: string; label?: string }> = {

@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { PersonPicker, type Person } from '@/components/PersonPicker';
 import { Button, Chip, SegmentedControl } from '@/components/ds';
+import { PersonPicker, type Person } from '@/components/PersonPicker';
 import { InlineError, TEXTAREA } from '@/components/review/parts';
 import { Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';

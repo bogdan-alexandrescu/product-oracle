@@ -1,11 +1,11 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useMemo, useState } from 'react';
 
 import { Button, Chip, CodeChip, Dialog, InfoTip, Notice } from '@/components/ds';
 import { api, unwrap, type GraphOut, type Schemas } from '@/lib/api/client';
 import { named, namedText } from '@/lib/codes';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { goalCodes, goalTags } from './common';
@@ -608,7 +608,7 @@ export function GroundTruthFlags({
                         <CodeChip
                           kind="feature"
                           entityId={keyed.id}
-                          entityKey={keyed.code!}
+                          entityKey={keyed.code}
                           title={keyed.name}
                         />
                         {line && <span className="text-sm text-text2">{line}</span>}

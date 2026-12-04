@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login, openTab } from './helpers';
+import { expect, test } from './test';
 
 /**
  * #556 item 2: Referral link v2's reports failed on Oct 18 with a refusal stored before #403's

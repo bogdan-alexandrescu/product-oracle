@@ -1,5 +1,6 @@
-import { GOALS, knowManyPlans, seedSimpleMany, seedSimpleRoadmap } from './simple-roadmap';
 import { expect, test } from 'vitest';
+
+import { GOALS, knowManyPlans, seedSimpleMany, seedSimpleRoadmap } from './simple-roadmap';
 
 /**
  * dod-perf review: the mock's 500-item scenario ("simple-500") adds its 12 roadmaps, 8 goals and

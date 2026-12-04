@@ -9,7 +9,6 @@ import { wordDiff } from '@/lib/diff';
 import { turnedOff } from '@/lib/format';
 import { plainText } from '@/lib/markdown';
 
-import { jobOut } from './refusal';
 import {
   KIND as BATCH,
   nextDraftRoute,
@@ -23,6 +22,7 @@ import {
   type NextDraftChangeRow,
   type StartRun,
 } from './next-draft';
+import { jobOut } from './refusal';
 import { reply, rawReply } from './typed';
 
 type Job = Schemas['LlmJobOut'];

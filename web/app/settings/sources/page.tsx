@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useRouter } from '@/lib/nav';
 import {
   type ComponentType,
   type FormEvent,
@@ -31,10 +30,11 @@ import {
   ViewOnly,
   type ChipKind,
 } from '@/components/ds';
-import { api, ApiError, type Schemas, unwrap } from '@/lib/api/client';
 import { LoadError } from '@/components/ui';
+import { api, ApiError, type Schemas, unwrap } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import {
   attentionMessage,
   attentionTip,
@@ -44,11 +44,12 @@ import {
 import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 
 import { Field, INPUT, SELECT_FIELD } from '../_components/fields';
+
 import { labelsOf, type PickerProps } from './_browse-list';
+import { CodeMapRefreshSetting } from './_code-map-refresh';
 import { CodeMaps } from './_code-maps';
 import { GithubPicker, githubReads } from './_github-picker';
 import { SlackPicker } from './_slack-picker';
-import { CodeMapRefreshSetting } from './_code-map-refresh';
 import { CompanyDriveSettings } from './CompanyDrive';
 import {
   driveConfig,

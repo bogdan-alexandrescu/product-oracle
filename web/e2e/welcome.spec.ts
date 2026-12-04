@@ -1,6 +1,5 @@
-import { expect, mockNow, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, mockNow, test, type Page } from './test';
 
 // A1 welcome (#140): a member who joined through an invite sees, on Home from their first
 // sign-in, what Oracle is for them in their role and the first three things to do, until

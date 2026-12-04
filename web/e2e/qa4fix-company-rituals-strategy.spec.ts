@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 4 fixes on Company › Rituals (and an occurrence page), Strategy (New vision and the

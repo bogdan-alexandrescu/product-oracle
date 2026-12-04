@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { LEGACY_OVERRIDE_SCENARIO } from '../lib/api/mock/lane-f';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Review minors on /impact and /priorities, driven through the UI as a person would:
@@ -204,7 +204,7 @@ async function stepsAddUp(page: Page) {
         const s = step.trim();
         const sum = s.match(/^Score = (.+) = (\S+)$/);
         if (sum) {
-          expect(scoreStyle(worked(sum[1]!), method), `${method} ${key}: "${s}"`).toBe(sum[2]);
+          expect(scoreStyle(worked(sum[1]), method), `${method} ${key}: "${s}"`).toBe(sum[2]);
           expect(sum[2], `${method} ${key}: the step states the Score column's score`).toBe(score);
         }
         const conf = s.match(/^Confidence = (\S+) × track record (\S+) = (\S+)$/);
@@ -213,7 +213,7 @@ async function stepsAddUp(page: Page) {
           expect(conf[3], `${method} ${key}: "${s}"`).toMatch(/^\d+(\.\d)?%$/);
           // The API rounds the product to three places: true to the shown tenth of a percent.
           expect(
-            Math.abs(worked(`${conf[1]} × ${conf[2]}`) - worked(conf[3]!)),
+            Math.abs(worked(`${conf[1]} × ${conf[2]}`) - worked(conf[3])),
             `${method} ${key}: "${s}"`,
           ).toBeLessThan(0.0006);
         }

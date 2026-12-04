@@ -3,12 +3,12 @@
 // one dark mark showing their count, drawn within half a mark of their values (or just clear of a corner's name);
 // a tap opens a sheet listing its features by rank, and a row opens the one feature panel. Phone and desktop alike.
 
-import type { ReactNode } from 'react';
-
 import { Sheet } from '@/components/ds';
 import { NotInGt } from '@/components/simple/FeatureName';
 
 import { weeksWords } from './plan-buckets';
+
+import type { ReactNode } from 'react';
 
 /** A rectangle on the plot, in pixels: left, top, right, bottom. */
 export type Box = [number, number, number, number];

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 4 fixes on Home's Set up checklist, Settings › Sources and the Ground Truth's way back

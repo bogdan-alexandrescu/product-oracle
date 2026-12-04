@@ -6,7 +6,6 @@
  * Detailed's Ground Truth / Running today tabs, the proof table with Check again, and the
  * Ready to move band whose moves the owner confirms.
  */
-import { Link, useRouter } from '@/lib/nav';
 import {
   createContext,
   useContext,
@@ -21,6 +20,7 @@ import { Button, InfoTip, PageHeader } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText } from '@/lib/codes';
 import { calendarDay, formatInZone, todayIn, useCompanyZone } from '@/lib/dates';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 export type FeatureState = Schemas['FeatureStateOut'];

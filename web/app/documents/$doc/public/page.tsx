@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { PublicCheck } from '@/components/share/PublicCheck';
 import { PageSkeleton } from '@/components/ds';
+import { PublicCheck } from '@/components/share/PublicCheck';
+import { useParams } from '@/lib/nav';
 
 function Check() {
   const { doc } = useParams<{ doc: string }>();

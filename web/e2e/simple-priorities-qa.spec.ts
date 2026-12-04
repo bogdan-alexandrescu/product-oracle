@@ -1,5 +1,6 @@
 import { MOCK_SCENARIO_KEY } from '@/lib/api/mock/ids';
 import { PRIORITIES_BUCKET_ONLY_SCENARIO } from '@/lib/api/mock/simple-priorities';
+
 import { login } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

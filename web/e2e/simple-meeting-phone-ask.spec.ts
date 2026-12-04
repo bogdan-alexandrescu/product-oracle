@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * meeting-phone-ask (#1016): on a phone the meeting screen covers the app's header, so its own

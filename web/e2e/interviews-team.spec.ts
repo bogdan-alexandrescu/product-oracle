@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { MOCK_TEAM_FOLLOW_UP } from '../lib/api/mock/interviews';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * C3 team follow-ups, lane 2 (#152, criterion 15), driven through the UI as a person would, on

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Fix round 2, the shell: sign-in, /access, the Settings shell and the intake's Start drafting.

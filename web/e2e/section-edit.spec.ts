@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, section } from './helpers';
+import { expect, test, type Page } from './test';
 
 // #347: people type into PRD sections by hand, and review the agent rewrites held because
 // their section was approved (Accept or Reject, with a reason).

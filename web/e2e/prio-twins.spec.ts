@@ -1,4 +1,3 @@
-import type { Locator, Page } from '@playwright/test';
 import { COMPANY_TITLE, OLD_ROADMAP } from '../lib/api/mock/one-roadmap';
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import {
@@ -10,8 +9,11 @@ import {
   TWINS,
 } from '../lib/api/mock/simple-priorities';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
 import { expect, test } from './test';
+
+import type { Locator, Page } from '@playwright/test';
 
 /*
  * qa-prio-twins (a visual QA of Simple › Priorities): each feature appears once, in one place. On the

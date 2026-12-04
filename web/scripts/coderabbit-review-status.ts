@@ -7,6 +7,7 @@
 // reviewed-nothing-applicable, 1 otherwise.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+
 import { exitCodeFor } from '../lib/coderabbitCliReview.ts';
 import { reviewStatus, type PrView } from '../lib/coderabbitReviewStatus.ts';
 

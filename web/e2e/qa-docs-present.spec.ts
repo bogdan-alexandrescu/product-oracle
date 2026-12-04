@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 1, docs lane: Present mode of Referral link v2 (a draft), opened from the version.
 

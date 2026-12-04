@@ -1,7 +1,7 @@
+import type { EntityOut, Schemas } from '@/lib/api/client';
 import { goalFigure } from '@/lib/goal-figure';
 import { goalTree, scoredConfidence } from '@/lib/goal-tree';
 import { goalName } from '@/lib/placeholders';
-import type { EntityOut, Schemas } from '@/lib/api/client';
 
 type RevisionOut = Schemas['RevisionOut'];
 

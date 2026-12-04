@@ -1,10 +1,8 @@
-import { expect, test, type Page } from './test';
-
+import { mockName } from '../lib/api/mock/people';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
-import { mockName } from '../lib/api/mock/people';
-
 import { ADMIN, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA walk of Company › Rituals (qa-company-6..8, 22..29, 31), on the mock layer

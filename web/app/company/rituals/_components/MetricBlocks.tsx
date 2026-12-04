@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { Button, Chip, Sparkline, ViewOnly } from '@/components/ds';
@@ -9,6 +8,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText } from '@/lib/codes';
 import { addDays, calendarDay, todayIn, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
@@ -117,9 +117,7 @@ export function VarianceCards({
   onChanged: () => Promise<void>;
 }) {
   const { me, can } = useMe();
-  const cards = rows.map(
-    (r) => live.get(r.variance_id) ?? ({ ...r, id: r.variance_id } as Variance),
-  );
+  const cards = rows.map((r) => live.get(r.variance_id) ?? { ...r, id: r.variance_id });
   const acts =
     cards.some(
       (v) =>

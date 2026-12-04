@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * H1's Company shell: the rail item and its tab strip, which H4, H2 and H8 add their tabs to.

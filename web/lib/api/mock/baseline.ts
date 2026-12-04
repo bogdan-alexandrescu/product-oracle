@@ -10,8 +10,8 @@ import { goalPosition, sortGoals } from '@/lib/goal-order';
 import { goalName, withoutPlaceholders } from '@/lib/placeholders';
 
 import { DEPOSITS_IDS } from './blockers';
-import { ANY_CODE, codeOnJoin, formerKeys, findByKey } from './feature-codes';
 import { describe, proposer } from './describe';
+import { ANY_CODE, codeOnJoin, formerKeys, findByKey } from './feature-codes';
 import { goalCheck, readText, refusedProblems, todayIso, unitOk, type GoalProblem } from './goals';
 import { MOCK_SCENARIO_KEY, PRODUCT_CHAT_ID, seededItemId } from './ids';
 import { seedPaletteGoals } from './palette';
@@ -1934,7 +1934,7 @@ function entitySnapshot(e: EntityRow): Record<string, unknown> {
 
 function changesFor(field: string, value: unknown): Changes {
   if (field.startsWith('attrs.')) return { attrs: { [field.slice('attrs.'.length)]: value } };
-  return { [field]: value } as Changes;
+  return { [field]: value };
 }
 
 // ---------------------------------------------------------------- routing
@@ -2052,7 +2052,7 @@ export async function routeBaseline(
           id: d.id,
           by,
           fields: (d.payload as Pay).fields ?? {},
-          same: agrees(p.payload as Pay, d.payload as Pay),
+          same: agrees(p.payload, d.payload),
         };
       }),
     };
@@ -2068,7 +2068,7 @@ export async function routeBaseline(
     if (ROLE_ORDER.indexOf(caller.role) < ROLE_ORDER.indexOf('commenter'))
       return fail(403, 'Requires the commenter role');
     const input = await body<Schemas['ProposalCreate']>();
-    const fields = (input.fields ?? {}) as Attrs;
+    const fields = input.fields ?? {};
     if (input.op === 'create' && input.kind === 'entity') {
       const key = String(fields.key ?? '');
       if (!String(fields.title ?? '').trim()) return fail(422, 'title must not be empty');
@@ -2225,13 +2225,12 @@ export async function routeBaseline(
       }
       if (!action && m === 'PATCH') {
         const input = await body<Schemas['EntityPatch']>();
-        const problems =
-          (input.origin ?? 'user') === 'user' ? goalRefusal(e, input.attrs as Attrs | null) : [];
+        const problems = (input.origin ?? 'user') === 'user' ? goalRefusal(e, input.attrs) : [];
         if (problems.length) return refuse(problems);
         const moved = 'parent_id' in input && (input.parent_id ?? null) !== (e.parent_id ?? null);
         const refusal = moved ? parentRefusal(s, e.type, input.parent_id, e) : null;
         if (refusal) return fail(422, refusal);
-        const proposal = updateEntity(s, e, input as Changes, {
+        const proposal = updateEntity(s, e, input, {
           origin: input.origin ?? 'user',
           seen: seen(),
           tied: caller.codesOf?.(e.id),

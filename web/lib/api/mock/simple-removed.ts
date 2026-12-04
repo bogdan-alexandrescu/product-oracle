@@ -11,7 +11,6 @@ import { milestoneName } from '@/lib/milestone-code';
 import { mockNowMs } from './clock';
 import { goalBucketsDb, seedGoalBuckets } from './goal-buckets';
 import { stableUuid } from './ids';
-import { reply } from './typed';
 import {
   canDecideItem,
   canEditRoadmap,
@@ -26,7 +25,8 @@ import {
   trackPlace,
   type SimpleDb,
 } from './simple-roadmap';
-import type { MockMilestone } from './simple-milestones';
+import { reply } from './typed';
+
 import type { TrashEntryRow } from './trash';
 
 type Role = 'owner' | 'approver' | 'commenter' | 'viewer';
@@ -227,7 +227,7 @@ function seed(db: Db, ctx: RemovedCtx): Log {
       archived: true,
     });
   log[`goal:${gid}`] = { at: daysAgo(17), by: other };
-  const ms = (db.goal_milestones ??= []) as MockMilestone[];
+  const ms = (db.goal_milestones ??= []);
   const mid = stableUuid(`simple-milestone/removed-beta`);
   if (!ms.some((m) => m.id === mid))
     ms.push({
@@ -241,7 +241,7 @@ function seed(db: Db, ctx: RemovedCtx): Log {
       counts_when: 'all',
       progress: { done: 0, total: 0 } as never,
       deleted: true,
-    } as MockMilestone);
+    });
   log[`milestone:${mid}`] = { at: daysAgo(16), by: owner };
   return (db.removed_log = log);
 }
@@ -305,7 +305,7 @@ function change(
   return {
     change: c as unknown as Schemas['SimpleChangeOut'],
     flags: [],
-  } as unknown as Schemas['SimpleChangeResult'];
+  };
 }
 
 /** replaced-prd-history (company.history_track_ids): a replaced PRD's own track and its roadmap's track are history, not in Tracks. */
@@ -402,7 +402,7 @@ export async function routeRemoved(
         roadmap_id: null,
       });
     }
-    for (const ms of ((db.goal_milestones ?? []) as MockMilestone[]).filter((x) => x.deleted)) {
+    for (const ms of (db.goal_milestones ?? []).filter((x) => x.deleted)) {
       const l = log[`milestone:${ms.id}`];
       // As drafts.can_edit: who changes the milestone's roadmap puts it back.
       const decides = canEditRoadmap(db, ms.roadmap, ctx);
@@ -656,9 +656,7 @@ export async function routeRemoved(
   };
   const keyOf = (id: string) => Object.keys(TRACKS).find((k) => trackId(k) === id);
   if (body.op === 'restore_goal_milestone') {
-    const ms = ((db.goal_milestones ?? []) as MockMilestone[]).find(
-      (x) => x.id === t.milestone_id && x.deleted,
-    );
+    const ms = (db.goal_milestones ?? []).find((x) => x.id === t.milestone_id && x.deleted);
     if (!ms) return json(404, { detail: 'No such removed milestone' });
     const edits = canEditRoadmap(db, ms.roadmap, ctx);
     if (edits) ms.deleted = false;

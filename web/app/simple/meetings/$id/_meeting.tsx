@@ -1,14 +1,17 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { Fragment, useEffect, useRef, useState } from 'react';
 
 import { Button, confirmInPage, Icon, InfoTip, toast } from '@/components/ds';
 import { usePhoneAsk } from '@/components/ds/AppShell';
 import { setToastPlace } from '@/components/ds/Toast';
 import { MeetingChat } from '@/components/simple/chat/MeetingChat';
+import { NotInGt } from '@/components/simple/FeatureName';
 import { MeetingClock } from '@/components/simple/FlowVisual';
+import { AgendaSheet } from '@/components/simple/meetings/AgendaSheet';
+import { CHECK, SimpleSelect } from '@/components/simple/meetings/SimpleSelect';
 import { OnePager } from '@/components/simple/OnePager';
+import { OpenFeatureContext } from '@/components/simple/OpenFeature';
 import {
   QuestionRow,
   sourceName,
@@ -19,21 +22,18 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import type { MeetingNote } from '@/lib/api/simple-chat';
 import { calendarDay, todayIn, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
+import { usePhone } from '../../priorities/priorities';
 import { opWords } from '../../roadmap/_card';
 import { estimateOnly, estimateWords } from '../../roadmap/_lib';
-import { usePhone } from '../../priorities/priorities';
+import { FeaturePanel, type PanelFeature } from '../../roadmap/_panel';
 import { DeliveryLine, emailWords, slackWords } from '../_delivery';
 import { DecidedItem, LINK, momentWords } from '../_flow';
-import { DraftDates } from './_draft';
-import { CHECK, SimpleSelect } from '@/components/simple/meetings/SimpleSelect';
-import { AgendaSheet } from '@/components/simple/meetings/AgendaSheet';
-import { NotInGt } from '@/components/simple/FeatureName';
-import { OpenFeatureContext } from '@/components/simple/OpenFeature';
-import { FeaturePanel, type PanelFeature } from '../../roadmap/_panel';
 
 import { SentActionItems } from './_action-items';
+import { DraftDates } from './_draft';
 
 // Chat actions (notes, open questions): optional until schema.d.ts carries them.
 type Meeting = Schemas['SimpleMeetingOut'] & { notes?: MeetingNote[] };
@@ -52,7 +52,7 @@ const PHONE_TAP = 'max-[600px]:min-h-11';
 /** QA Nov 12 (#12): a checkbox row as the Start sheet draws it. */
 const CHOICE =
   'flex min-h-8 cursor-pointer items-center gap-2.5 has-[:disabled]:cursor-not-allowed has-[:disabled]:text-text2';
-const cap = (h: string) => (h ? h[0]!.toUpperCase() + h.slice(1) : h);
+const cap = (h: string) => (h ? h[0].toUpperCase() + h.slice(1) : h);
 /** qa-simple-decide-17: a calendar day ("2026-11-05") as "Thu Nov 5"; qa-simple-decide-9: with its year when not this one ("Fri Jan 1, 2027"). */
 // fix4 review: "this year" is the company's (its zone, the mock's clock), not the browser's.
 const dayWords = (day: string, zone: string) =>
@@ -118,7 +118,7 @@ function useProposalWords(m: Meeting) {
     if (c.op === 'cut') return `cut ${t ?? 'an item'}`;
     if (c.op === 'restore') return `restore ${t ?? 'an item'}`;
     const w = opWords(c.op);
-    return `${w[0]!.toLowerCase()}${w.slice(1)}${t ? ` (${t})` : ''}${c.op === 'edit_line' ? ` “${String(c.after.line ?? '')}”` : ''}`;
+    return `${w[0].toLowerCase()}${w.slice(1)}${t ? ` (${t})` : ''}${c.op === 'edit_line' ? ` “${String(c.after.line ?? '')}”` : ''}`;
   };
 }
 
@@ -190,10 +190,7 @@ const PROBLEMS_SHOWN = 6;
 
 /** walkc-meeting: a refused Approve's problems ({detail: {code: "draft_problems", ...}}), else null. */
 function draftProblems(error: unknown): DraftProblems | null {
-  const detail =
-    error && typeof error === 'object' && 'detail' in error
-      ? (error as { detail: unknown }).detail
-      : null;
+  const detail = error && typeof error === 'object' && 'detail' in error ? error.detail : null;
   if (
     !detail ||
     typeof detail !== 'object' ||
@@ -827,7 +824,7 @@ function RoadmapSlice({
         return setSaid(`${title} is on another roadmap: sent to its owner to decide.`);
       setSaid(
         c.status === 'proposed'
-          ? `Proposed: ${words[0]!.toLowerCase()}${words.slice(1)}. It waits on its decider.`
+          ? `Proposed: ${words[0].toLowerCase()}${words.slice(1)}. It waits on its decider.`
           : `${words}.`,
       );
       // The rest of qa4-simple-decide-16: an applied move or cut is undone from its toast, like a decided question.
@@ -846,7 +843,7 @@ function RoadmapSlice({
                     params: { path: { change_id: c.id } },
                   }),
                 );
-                setSaid(`Undone: ${words[0]!.toLowerCase()}${words.slice(1)}.`);
+                setSaid(`Undone: ${words[0].toLowerCase()}${words.slice(1)}.`);
                 toast({ message: 'Undone' });
               }),
           },

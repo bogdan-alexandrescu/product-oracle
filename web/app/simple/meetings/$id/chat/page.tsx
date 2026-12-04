@@ -1,6 +1,7 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
+
 import { useParams, useSearchParams } from '@/lib/nav';
 
 import { MeetingChatPage } from './_chat';

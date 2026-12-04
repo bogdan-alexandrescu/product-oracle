@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * walk-brief: New PRD and its brief, as the end-to-end walk on production found them.

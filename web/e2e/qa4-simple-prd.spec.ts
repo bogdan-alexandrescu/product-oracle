@@ -367,7 +367,7 @@ for (const width of [1024, 1280, 390]) {
       await page.waitForTimeout(600);
       const gap = await page.evaluate((id) => {
         const el = document.getElementById(id)!;
-        const h = (el.querySelector('h1,h2,h3,h4') ?? el) as HTMLElement;
+        const h = el.querySelector('h1,h2,h3,h4') ?? el;
         const n = document.querySelector('nav[aria-label="Contents"]')!.getBoundingClientRect();
         return Math.round(h.getBoundingClientRect().top - n.bottom);
       }, target);

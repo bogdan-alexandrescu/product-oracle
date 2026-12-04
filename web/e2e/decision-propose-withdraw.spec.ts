@@ -1,7 +1,7 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /*
  * #404 Right after Propose the new decision's inspector opens without a reload, and a

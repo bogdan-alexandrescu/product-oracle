@@ -28,7 +28,7 @@ export function suggestedBlocker(e: {
 }): Suggestion | null {
   const mark = e.attrs?.proposed_blocker;
   if (e.type !== 'constraint' || e.attrs?.blocker || !mark || typeof mark !== 'object') return null;
-  return mark as Suggestion;
+  return mark;
 }
 
 const TYPES: [Create['type'], string][] = [

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 3, docs lane: the link holder's /s/<token> page (its passcode gate, header, frame and
 // footer) and the in-app Audience view of a roadmap. The "sharing" scenario seeds the published

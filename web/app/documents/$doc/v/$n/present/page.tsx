@@ -3,9 +3,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
+import { PageSkeleton } from '@/components/ds';
 import { PresentMode } from '@/components/PresentMode';
 import { useParams, useSearchParams } from '@/lib/nav';
-import { PageSkeleton } from '@/components/ds';
 
 function Present() {
   const { doc, n } = useParams<{ doc: string; n: string }>();

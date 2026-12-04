@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * qa-onboarding-40, -7: an owner invites a second Owner through Settings › Members; the new

@@ -7,14 +7,15 @@
 import type { Schemas } from '@/lib/api/client';
 import { goalPosition, sortGoals } from '@/lib/goal-order';
 import { plainText } from '@/lib/markdown';
+
 import { LONG_WORDS_SCENARIO, type NewOrderRow } from './baseline';
 import { presenterNotes, resolveBrief } from './brief';
 import { MOCK_SCENARIO_KEY, mockUuid, seeded } from './ids';
 import { calibration } from './quality';
 import { cannotApproveNow, refreshOrderGoals } from './runs';
+import { reply } from './typed';
 
 import type { Db, DocumentRow, VersionRow } from './server';
-import { reply } from './typed';
 
 type Method = Schemas['PriorityRanking']['method'];
 type Kind = 'prd' | 'roadmap';
@@ -2112,7 +2113,7 @@ export function slidePreviewHtml(
           ['Later', 'Public signup'],
         ];
   const builtin = !!variant && THEME_SEEDS.some((s) => s.key === variant);
-  const theme = builtin ? variant! : 'preview';
+  const theme = builtin ? variant : 'preview';
   const own = !builtin && slideCss && !checkCss(slideCss).length ? slideCss : '';
   const slide = (n: number, kindClass: string, inner: string) =>
     `<section class="slide slide--${kindClass}" data-slide="${n}"><div class="slide-inner">${inner}</div><footer class="slide-footer"><span class="slide-banner">${esc(title)} · Version 1</span><span class="slide-number">${n} / ${brief.length + 1}</span></footer></section>`;
@@ -3079,7 +3080,7 @@ export async function laneF(
       const slideCss =
         'slide_css' in input
           ? input.slide_css?.trim()
-            ? input.slide_css!
+            ? input.slide_css
             : null
           : (t.slide_css ?? null);
       const problems = checkTheme(nextTokens, css, slideCss);

@@ -23,6 +23,7 @@ import { useMe } from '@/lib/me';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../../_empty';
+
 import { FindingCard } from './FindingCard';
 import {
   KIND_LABEL,

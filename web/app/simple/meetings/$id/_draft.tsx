@@ -19,7 +19,7 @@ type Meeting = Schemas['SimpleMeetingOut'];
 type Bar = { key: string; title: string; start: string; end: string };
 
 const PHONE_TAP = 'max-[600px]:min-h-11';
-const cap = (h: string) => (h ? h[0]!.toUpperCase() + h.slice(1) : h);
+const cap = (h: string) => (h ? h[0].toUpperCase() + h.slice(1) : h);
 const DAY = 86_400_000;
 const at = (d: string) => Date.parse(`${d.slice(0, 10)}T00:00:00Z`);
 const span = (i: Bar) => `${calendarDay(i.start)} – ${calendarDay(i.end)}`;

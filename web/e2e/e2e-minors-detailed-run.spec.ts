@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { decisionSentence } from '../lib/labels';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * A Detailed run page reads true (production pass, 2026-10-30), on a desktop and on a phone:

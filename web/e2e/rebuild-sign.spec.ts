@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // The rebuild sign (owner's pick A, PR 1232's status chip): a live chip beside a PRD's or
 // roadmap's version while a run will make its next version (GET /v1/rebuilds), opening the

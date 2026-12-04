@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Fix round 2 for the Plan's shell, header, tab strip, Roadmap table, goals card and inspector

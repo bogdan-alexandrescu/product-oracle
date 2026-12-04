@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login, section, selectText } from './helpers';
+import { expect, test, type Page } from './test';
 
 // PT1 a "Calm document" (owner's pick, 2026-11-06): a PRD reads as one numbered document in a
 // 720 px column, with a contents rail that stays in view, lights the section being read and

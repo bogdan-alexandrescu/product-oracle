@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { disconnectAll, login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * Visual QA, Nov 12 (detailed-b #9), on the default mock company (invented data only).

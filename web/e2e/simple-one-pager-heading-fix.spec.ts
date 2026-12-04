@@ -1,6 +1,7 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
-import { THEME_KEY } from '../lib/theme';
 import { MOCK_MEETINGS_KEY } from '../lib/api/mock/simple-meetings';
+import { THEME_KEY } from '../lib/theme';
+
 import { login, signOut } from './helpers';
 import { expect, test, type Page } from './test';
 

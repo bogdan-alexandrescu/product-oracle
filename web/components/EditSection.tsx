@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useMemo, useState } from 'react';
 
 import { Button, InfoTip, Notice, SegmentedControl } from '@/components/ds';
@@ -8,6 +7,7 @@ import { MarkdownBody } from '@/components/MarkdownBody';
 import { InlineError, TEXTAREA } from '@/components/review/parts';
 import { api, type CitationOut, type Schemas, type SectionOut } from '@/lib/api/client';
 import { parseBlocks } from '@/lib/markdown';
+import { useRouter } from '@/lib/nav';
 import { sectionHref } from '@/lib/section-link';
 
 const NO_HIGHLIGHTS: never[] = [];
@@ -62,7 +62,7 @@ export function EditSection({
         },
       });
       if (response.status === 409 && err && typeof err === 'object' && 'code' in err) {
-        setConflict(err as Schemas['ConflictResponse']);
+        setConflict(err);
       } else if (!response.ok || !data) {
         const detail = err && typeof err === 'object' && 'detail' in err ? err.detail : null;
         setError(typeof detail === 'string' ? detail : 'Could not save the section.');

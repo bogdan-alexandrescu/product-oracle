@@ -232,7 +232,7 @@ function fetchShared(
   entry.next = res;
   entries.set(key, entry);
   // The URL as listeners know it (onReadChanged, onReadFailed): the key without its headers.
-  const url = key.split('\n')[0]!;
+  const url = key.split('\n')[0];
   // Only the last read of it begun gives its answer: one begun before it never replaces it.
   const superseded = () => entry.next !== res;
   const drop = () => {

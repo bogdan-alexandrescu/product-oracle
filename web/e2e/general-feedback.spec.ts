@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * D13 General feedback: a remark on the whole draft ("too long", "add a rollout section")

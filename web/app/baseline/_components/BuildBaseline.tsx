@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { usd, type EstimateOut } from '@/app/runs/_lib';
 import { Button, Chip, Icon, InfoTip, Notice, SegmentedControl } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type RunSummary = Schemas['RunSummary'];

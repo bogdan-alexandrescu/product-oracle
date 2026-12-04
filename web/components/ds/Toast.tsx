@@ -285,7 +285,7 @@ export function ToastHost() {
           onMouseLeave={() => setHeldId(null)}
           onFocus={() => setHeldId(shown.id)}
           onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeldId(null);
+            if (!e.currentTarget.contains(e.relatedTarget)) setHeldId(null);
           }}
           className="pointer-events-auto flex max-w-[min(560px,100%)] min-w-0 items-center gap-3 rounded-panel border border-line bg-hero px-4 py-2.5 text-base text-hero-text shadow-tip"
         >

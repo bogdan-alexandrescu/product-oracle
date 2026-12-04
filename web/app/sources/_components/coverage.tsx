@@ -1,8 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-import type { ReactNode } from 'react';
-
 import {
   Button,
   Chip,
@@ -27,8 +24,11 @@ import {
   formatPercent,
   plural,
 } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 import { itemKinds, KIND_LABEL } from './confidence';
+
+import type { ReactNode } from 'react';
 
 export type Coverage = Schemas['SourceCoverage'];
 export type CoverageDetail = Schemas['SourceCoverageDetail'];

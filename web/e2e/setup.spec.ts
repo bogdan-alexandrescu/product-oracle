@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login, pickZone } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * A1 First-run path: a new company's owner sets Oracle up from the Set up checklist on Home,

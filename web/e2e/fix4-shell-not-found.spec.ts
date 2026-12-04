@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * qa-shell-7, qa-shell-11: a stale link is the app's one not-found pattern everywhere: "<Thing>

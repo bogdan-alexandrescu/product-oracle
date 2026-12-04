@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /** The kit page (/design) is the fixture: its samples carry stable data-testids. */
 async function openKit(page: Page) {

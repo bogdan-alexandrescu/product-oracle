@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 async function rankedKeys(page: Page) {
   const rows = page.locator('tr[data-testid^="priority-row-"]');

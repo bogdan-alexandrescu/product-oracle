@@ -1,4 +1,5 @@
 import { MOCK_MEETINGS_KEY } from '../lib/api/mock/simple-meetings';
+
 import { login } from './helpers';
 import { expect, test, type BrowserContext, type Page } from './test';
 

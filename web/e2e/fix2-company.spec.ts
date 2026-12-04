@@ -1,10 +1,9 @@
 import { deflateSync } from 'node:zlib';
 
-import type { Page } from '@playwright/test';
-
+import { login, pickZone } from './helpers';
 import { expect, test } from './test';
 
-import { login, pickZone } from './helpers';
+import type { Page } from '@playwright/test';
 
 /**
  * QA round 2 on Settings › Company and Settings › Notifications, driven through the UI on the

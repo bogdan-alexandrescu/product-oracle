@@ -3,6 +3,7 @@
 import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react';
 
 import { useScrollInside } from '@/lib/fit-viewport';
+
 import { Icon } from './Icon';
 
 /*

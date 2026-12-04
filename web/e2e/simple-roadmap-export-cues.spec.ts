@@ -47,7 +47,7 @@ async function exportPdf(page: Page): Promise<{ svg: string; pdf: string }> {
   expect(file.suggestedFilename()).toBe('roadmap-timeline.pdf');
   const all = await page.evaluate(() => window.__cueSvgs ?? []);
   expect(all.length).toBeGreaterThan(0);
-  return { svg: all[all.length - 1], pdf: readFileSync((await file.path())!).toString('latin1') };
+  return { svg: all[all.length - 1], pdf: readFileSync(await file.path()).toString('latin1') };
 }
 
 test("the Timeline's PDF: Today's pill on its line, an arrow on each cut bar, its words as text", async ({

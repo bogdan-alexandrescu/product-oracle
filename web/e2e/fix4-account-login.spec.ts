@@ -1,7 +1,7 @@
-import { expect, test, type Locator } from './test';
-
 import { MOCK_CONSENT } from '../app/oauth/consent/mock';
+
 import { ADMIN, login } from './helpers';
+import { expect, test, type Locator } from './test';
 
 /*
  * Fix round 4: My account, sign-in and the MCP consent screen.

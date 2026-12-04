@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * QA fixes on Settings › Members (fix4): a half-written invite asks before it is dropped, a

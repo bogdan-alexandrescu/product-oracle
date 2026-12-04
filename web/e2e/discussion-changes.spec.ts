@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, openTab, sectionAction, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * G3 Outcome extraction through the UI, on the mock layer: Oracle's reply ends with changes

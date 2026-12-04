@@ -43,7 +43,28 @@
  * meeting (409 naming it).
  */
 import type { Schemas } from '@/lib/api/client';
+
 import { meetingActionItems, recordActionItems } from './action-items';
+import { mockNowMs } from './clock';
+import { companyDateInWords } from './connections';
+import { stableUuid } from './ids';
+import { madeOrder } from './made-order';
+import { APPROVED_KEY, draftAct, draftRoadmapOut } from './meeting-draft';
+import { byPrdRank, prdRanker } from './prd-rank';
+import { nextOccurrence, type RitualsDb } from './rituals';
+import { changeSentence } from './simple-change-words';
+import { proposeOffAgenda, seedSimpleProposal } from './simple-changes';
+import {
+  agendaRight,
+  agendaRowsOut,
+  editAgenda,
+  restoreAgendaRow,
+  TOPIC_MINS,
+  type AgendaCtx,
+  type AgendaRowDb,
+  type AgendaSheetDb,
+} from './simple-meeting-agenda';
+import { publishOnePager, type OnePagerDb } from './simple-one-pager';
 import {
   agendaOut,
   decidedOutsideRows,
@@ -58,18 +79,6 @@ import {
   waitingOut,
   type QuestionsDb,
 } from './simple-questions';
-import type { DecisionLogRow } from './decisions';
-import { entryOut, mayRestore, restoreFromTrash, type TrashDb, type TrashEntryRow } from './trash';
-import { bundleFlow, plainFlow } from './simple-visuals';
-import { proposeOffAgenda, seedSimpleProposal } from './simple-changes';
-import { changeSentence } from './simple-change-words';
-import { mockNowMs } from './clock';
-import { companyDateInWords } from './connections';
-import { stableUuid } from './ids';
-import { byPrdRank, prdRanker } from './prd-rank';
-import { nextOccurrence, type RitualsDb } from './rituals';
-import { publishOnePager, type OnePagerDb } from './simple-one-pager';
-import { APPROVED_KEY, draftAct, draftRoadmapOut } from './meeting-draft';
 import {
   goalRank,
   homeRoadmapOf,
@@ -78,19 +87,12 @@ import {
   tasksWaiting,
   type SimpleDb,
 } from './simple-roadmap';
-import type { ChatMeetings, MeetingAgenda, MeetingNote } from './simple-chat';
-import {
-  agendaRight,
-  agendaRowsOut,
-  editAgenda,
-  restoreAgendaRow,
-  TOPIC_MINS,
-  type AgendaCtx,
-  type AgendaRowDb,
-  type AgendaSheetDb,
-} from './simple-meeting-agenda';
-import { madeOrder } from './made-order';
+import { bundleFlow, plainFlow } from './simple-visuals';
+import { entryOut, mayRestore, restoreFromTrash, type TrashDb, type TrashEntryRow } from './trash';
 import { reply } from './typed';
+
+import type { DecisionLogRow } from './decisions';
+import type { ChatMeetings, MeetingAgenda, MeetingNote } from './simple-chat';
 
 export const MOCK_MEETINGS_KEY = 'po-mock-simple-meetings';
 /** "minutes-later": the minutes job ends this long after End (the production walk: 14 s). */
@@ -1543,7 +1545,7 @@ export async function withMeeting(
     const m = db.meetings.find(
       (x) =>
         x.status === 'live' &&
-        db.decisions.some((d) => d.meeting_id === x.id && d.change_ids.includes(p[3]!)),
+        db.decisions.some((d) => d.meeting_id === x.id && d.change_ids.includes(p[3])),
     );
     if (!m) return null;
     const res = await run(req);
@@ -1968,7 +1970,7 @@ function decisionsPage(ctx: MeetingsCtx, db: MeetingsDb, q: URLSearchParams): Re
     if (prd) prd.ids.forEach((i) => match!.add(i));
     if (goal) match.add(goal.id);
   }
-  const keep = (d: Decision) => !match || d.subjects.some((s) => match!.has(s.id));
+  const keep = (d: Decision) => !match || d.subjects.some((s) => match.has(s.id));
   const ms = [...db.meetings].sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
   let shown = ms.filter((m) => !meetingQ || m.id === meetingQ);
   const of = (m: Meeting) =>
@@ -2310,16 +2312,16 @@ export async function routeSimpleMeetings(
       p[5] === 'approve'
         ? ({ kind: 'approve' } as const)
         : p[6] === 'dates'
-          ? ({ kind: 'dates', id: p[5]!, start: b.start ?? '', end: b.end ?? '' } as const)
+          ? ({ kind: 'dates', id: p[5], start: b.start ?? '', end: b.end ?? '' } as const)
           : p[6] === 'leave-out'
-            ? ({ kind: 'leave', id: p[5]! } as const)
+            ? ({ kind: 'leave', id: p[5] } as const)
             : null;
     if (!act) return null;
     const r = draftAct(ctx.roadmap, prd.ids, act);
     if ('status' in r) return json(r.status, { detail: r.detail });
     if (act.kind === 'approve') {
       // The PRD by its slug (Company > Decisions links to it); the count in the chosen option, so the step says so after a reload (meeting_draft.approve_dates).
-      const subject = { kind: 'document', id: prd.ids[0]!, ref: prd.slug };
+      const subject = { kind: 'document', id: prd.ids[0], ref: prd.slug };
       record(
         db,
         ctx,
@@ -2789,7 +2791,7 @@ async function routeDecisionSheet(
     before = { status: 'proposed' };
     after = { status: 'withdrawn' };
   } else {
-    const clean = cleanDecision((b.after ?? {}) as Record<string, unknown>);
+    const clean = cleanDecision(b.after ?? {});
     if (typeof clean === 'string') return json(422, { detail: clean });
     const cur = sheetFields(d);
     before = Object.fromEntries(Object.keys(clean).map((k) => [k, cur[k]]));

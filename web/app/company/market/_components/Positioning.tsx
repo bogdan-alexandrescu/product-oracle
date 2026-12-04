@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { Button, Chip, InfoTip, Panel } from '@/components/ds';
@@ -8,6 +7,7 @@ import { ErrorNote, INPUT, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { FIELDS, day, type Positioning as PositioningOut, type Suggestion } from './lib';

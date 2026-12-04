@@ -1,9 +1,9 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { notFound } from '@/lib/nav';
 import { Suspense } from 'react';
 
+import { notFound } from '@/lib/nav';
 import { SIMPLE_MODE } from '@/lib/simple-mode';
 
 import { Priorities } from './priorities';

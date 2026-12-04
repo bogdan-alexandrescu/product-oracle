@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { disconnectAll, login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Simple Ask live (#710 in Simple): a question in Simple's Ask Oracle panel (General) reads

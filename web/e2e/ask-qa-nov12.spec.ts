@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Ask Oracle visual QA, Nov 12, 2026 (docs/qa/2026-11-12/ask-phone.md), on the mock layer.

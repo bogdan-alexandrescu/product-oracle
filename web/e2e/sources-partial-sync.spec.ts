@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // #249: a sync that stopped on the provider's rate limit kept what it stored; the row says
 // when it last ran and that it is incomplete, not "never synced".

@@ -1,7 +1,6 @@
-import { Link } from '@/lib/nav';
-
 import type { Schemas } from '@/lib/api/client';
 import { datesInWords } from '@/lib/dates';
+import { Link } from '@/lib/nav';
 
 /*
  * decisions-reversed-or-trashed banner: an open draft's notes about the decisions it cited

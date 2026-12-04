@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { GROUND_TRUTH_FLAGS_SCENARIO } from '../lib/api/mock/ground-truth';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Pre-demo visual QA of the Ground Truth page (P-2, D-2, D-5, D-6, D-12), against the mock, as

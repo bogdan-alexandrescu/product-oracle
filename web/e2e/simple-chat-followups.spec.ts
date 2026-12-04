@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Simple chat follow-ups (the owner's pick, 2026-10-27: "Approvers and owners record it at

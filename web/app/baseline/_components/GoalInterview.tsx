@@ -326,7 +326,7 @@ function VersionCard({
               variant="solid"
               disabled={busy || !proposal}
               title={ACCEPT_LOCKS}
-              onClick={() => void acceptNow(proposalId!)}
+              onClick={() => void acceptNow(proposalId)}
             >
               Accept now
             </Button>

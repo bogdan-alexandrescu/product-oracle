@@ -197,7 +197,7 @@ export function FlowDiagram({
         const link = !n
           ? null
           : n.dy === dy
-            ? `M${x + 21} ${cy} L${n.x + (next!.kind === 'decision' ? -1 : 0)} ${cy}`
+            ? `M${x + 21} ${cy} L${n.x + (next.kind === 'decision' ? -1 : 0)} ${cy}`
             : `M${cx} ${cy + 14} V${cy + 24} H${n.x + 10} V${n.dy + 16}`;
         return (
           <g key={s.id}>

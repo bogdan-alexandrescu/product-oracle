@@ -2,9 +2,9 @@ import { createHmac } from 'node:crypto';
 
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { WEBHOOK_RECEIVER, WEBHOOKS_SCENARIO, type ReceivedCall } from '../lib/api/mock/webhooks';
-import { expect, test, type Page } from './test';
 
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * I1 lane 3: Settings › Webhooks, driven as a person would. The stub receiver is this

@@ -1,12 +1,12 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import {
   BASELINE_REVIEW_RUN,
   PRIORITY_NO_GOAL_RUN,
   PRIORITY_STALE_GOAL_RUN,
 } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Follow-ups to PR 1244 (review minors), on the mock layer, driven as a person would. Test cards:

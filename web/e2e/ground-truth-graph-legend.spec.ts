@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // protects=the Ground Truth graph's legend prose sits behind the (i) beside "Feature × goal", not on the page;
 // fails_when=the Rings/Bars/dot sentences show on the page, or the (i) lacks them;

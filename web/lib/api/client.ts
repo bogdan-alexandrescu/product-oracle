@@ -2,6 +2,7 @@ import createClient from 'openapi-fetch';
 
 import { mockFetch } from './mock/server';
 import { sharedReads } from './shared-reads';
+
 import type { components, paths } from './schema';
 
 /**

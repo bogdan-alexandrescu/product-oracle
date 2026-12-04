@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 4, docs lane: the PRDs list (/documents) with its Regenerate and Delete dialogs and
 // its Ideas tab, a PRD's overview (/documents/annual-billing) and New PRD, driven as a person.

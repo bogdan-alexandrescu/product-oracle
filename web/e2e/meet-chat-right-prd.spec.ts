@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * meet-chat-right-prd: a review meeting's chat reads the meeting's own PRD. In the

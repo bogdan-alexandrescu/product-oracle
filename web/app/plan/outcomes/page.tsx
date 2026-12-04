@@ -1,9 +1,9 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useSearchParams } from '@/lib/nav';
 import { Suspense, useState, useSyncExternalStore } from 'react';
 
+import { CATEGORY_LABEL } from '@/app/intakes/$id/_lib';
 import { DeleteMenu } from '@/components/ArtifactMenu';
 import {
   Button,
@@ -29,9 +29,9 @@ import {
 import { Named, NOT_IN_GT, NotInGt } from '@/components/simple/FeatureName';
 import { Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { CATEGORY_LABEL } from '@/app/intakes/$id/_lib';
 import { formatDate, goalFigure } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 

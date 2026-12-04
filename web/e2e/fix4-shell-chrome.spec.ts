@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { ADMIN, login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on the Detailed shell's chrome, driven through the UI against the mock.

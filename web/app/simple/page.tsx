@@ -866,7 +866,7 @@ function SimpleHome() {
   /** What a keyed change moves, item by item: its dates before and after. */
   const moves = (c: Change) =>
     Object.entries(c.after as Record<string, unknown>)
-      .filter(([, v]) => !!v && typeof v === 'object' && 'start_date' in (v as object))
+      .filter(([, v]) => !!v && typeof v === 'object' && 'start_date' in v)
       .map(([id, v]) => {
         const a = v as Dates;
         const b = ((c.before as Record<string, unknown>)[id] ?? {}) as Dates;
@@ -2540,7 +2540,7 @@ function waitingByPrd(questions: Question[]): { prd: Question['prd']; questions:
     ...g,
     questions: [...g.questions].sort((a, b) => due(a).localeCompare(due(b)) || a.number - b.number),
   }));
-  return groups.sort((a, b) => due(a.questions[0]!).localeCompare(due(b.questions[0]!)));
+  return groups.sort((a, b) => due(a.questions[0]).localeCompare(due(b.questions[0])));
 }
 
 /** Home's decision rows: the late questions first, then the other judgement calls, then the rest of the questions (soonest first). */

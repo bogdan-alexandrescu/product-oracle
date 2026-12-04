@@ -11,8 +11,8 @@
  * change; a page on /blocked is blocked by robots.txt (Check now answers 409).
  */
 import type { Schemas } from '@/lib/api/client';
-
 import { isHttpsSite } from '@/lib/https-site';
+
 import { stableUuid } from './ids';
 import { reply } from './typed';
 

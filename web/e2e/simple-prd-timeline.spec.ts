@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -624,7 +625,7 @@ for (const phone of [false, true]) {
           page.waitForEvent('download'),
           page.getByRole('button', { name: 'Export PDF' }).click(),
         ]);
-        const text = readFileSync((await download.path())!, 'utf8');
+        const text = readFileSync(await download.path(), 'utf8');
         expect([...text.matchAll(/% page \d+: (.+)/g)].map((m) => m[1])).toEqual([
           'The timeline',
           'M1 Prove it',

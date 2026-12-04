@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_TICK_ERRORS_KEY, MOCK_TICK_REFUSED_KEY } from '../lib/api/mock/runs';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /** The run's status badge (Next keeps the list page mounted but hidden). */
 function status(page: Page) {
@@ -664,17 +664,17 @@ test('mock run ids and times are stable: every page load, the runs list, the inb
     dates.push(await inspector.innerText());
 
     // The Inbox and the run page name a run in words, never a short id (qa-company-11).
-    const short = (slug: string) => byRun[slug]!.split('/').pop()!.slice(0, 4);
+    const short = (slug: string) => byRun[slug].split('/').pop()!.slice(0, 4);
     await page.goto('/inbox');
     await expect(page.getByTestId('inbox-state-tabs')).toBeVisible();
     await expect(page.getByTestId('inbox-needs')).not.toContainText(` ${short('usage-alerts-v2')}`);
-    await page.goto(byRun['team-onboarding']!);
+    await page.goto(byRun['team-onboarding']);
     await expect(page).toHaveURL(new RegExp(`/runs/${short('team-onboarding')}`));
     await expect(page.getByTestId('run-name')).toContainText('Team onboarding');
     await expect(page.getByText(`Run ${short('team-onboarding')}`)).toHaveCount(0);
     await context.close();
   }
-  expect(Object.keys(ids[0]!).sort()).toEqual([
+  expect(Object.keys(ids[0]).sort()).toEqual([
     'annual-billing',
     'referral-link',
     'team-invites',

@@ -1,11 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
 import { AddEvidenceLink } from '@/components/AddEvidenceLink';
-import { peopleByIds } from '@/components/PersonPicker';
-import { inTextField, useSplitPanel } from '@/components/ds/panel-close';
 import {
   Button,
   Chip,
@@ -15,6 +12,8 @@ import {
   InspectorSection,
   Notice,
 } from '@/components/ds';
+import { inTextField, useSplitPanel } from '@/components/ds/panel-close';
+import { peopleByIds } from '@/components/PersonPicker';
 import { INPUT, LoadError, Loading } from '@/components/ui';
 import {
   api,
@@ -25,37 +24,13 @@ import {
   type GraphOut,
   type Schemas,
 } from '@/lib/api/client';
-import { formatDate, formatDateRange, formatDateTime } from '@/lib/format';
 import { named } from '@/lib/codes';
+import { formatDate, formatDateRange, formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { hasPlaceholder, shownBody, shownTitle, withoutPlaceholders } from '@/lib/placeholders';
 import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 
-import { EvidenceChip } from './EvidenceChip';
-import { GoalDiscuss, type Stepper } from './GoalInterview';
-import {
-  AddDependencyForm,
-  CiteSourceForm,
-  ConfirmRemove,
-  ContributionSelect,
-  endName,
-  LinkToGoalForm,
-  type NewLink,
-} from './LinkTools';
-import {
-  GoalFields,
-  goalDraft,
-  goalPatch,
-  gapLabel,
-  Measurements,
-  missingTip,
-  problemsOf,
-  type GoalDraft,
-  type GoalProblem,
-  type PlanningHorizons,
-} from './goal-fields';
-import { LIMIT_LABEL, PromoteForm, suggestedBlocker } from './PromoteBlocker';
-import { SubgoalActions } from './subgoal-actions';
 import {
   ConfidenceRing,
   contributionOf,
@@ -69,6 +44,31 @@ import {
   sortedGoals,
   titleOf,
 } from './common';
+import { EvidenceChip } from './EvidenceChip';
+import {
+  GoalFields,
+  goalDraft,
+  goalPatch,
+  gapLabel,
+  Measurements,
+  missingTip,
+  problemsOf,
+  type GoalDraft,
+  type GoalProblem,
+  type PlanningHorizons,
+} from './goal-fields';
+import { GoalDiscuss, type Stepper } from './GoalInterview';
+import {
+  AddDependencyForm,
+  CiteSourceForm,
+  ConfirmRemove,
+  ContributionSelect,
+  endName,
+  LinkToGoalForm,
+  type NewLink,
+} from './LinkTools';
+import { LIMIT_LABEL, PromoteForm, suggestedBlocker } from './PromoteBlocker';
+import { SubgoalActions } from './subgoal-actions';
 
 const TYPE_LABEL: Record<EntityOut['type'], string> = {
   goal: 'Goal',
@@ -1475,7 +1475,7 @@ function emptied(d: Draft, v: unknown): unknown {
 
 /** An object or a list holding no value but nulls and empty objects and lists. */
 function hollow(v: unknown): boolean {
-  return v === null || (typeof v === 'object' && Object.values(v as object).every(hollow));
+  return v === null || (typeof v === 'object' && Object.values(v).every(hollow));
 }
 
 /**

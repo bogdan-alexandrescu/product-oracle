@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * H4 Strategy and vision through the UI on the mock layer: the Inbox's strategy drift row

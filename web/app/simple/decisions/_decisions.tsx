@@ -1164,7 +1164,7 @@ function Rows({ rows }: { rows: Row[] }) {
                     type="button"
                     data-testid="decision-open"
                     className="text-left font-[650] underline decoration-1 underline-offset-4 hover:text-accent-ink"
-                    onClick={() => sheet!.open({ kind: 'decision', row: r })}
+                    onClick={() => sheet.open({ kind: 'decision', row: r })}
                     data-user-content
                   >
                     {title}

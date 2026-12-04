@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY, STORED_REFUSALS_SCENARIO } from '../lib/api/mock/server';
+
 import { login, openSection, openTab, sectionAction } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * #561 review (MAJOR 1): every surface that shows a stored Claude-pool refusal says when it

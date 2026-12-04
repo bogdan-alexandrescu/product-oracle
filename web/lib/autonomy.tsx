@@ -1,10 +1,10 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-import type { ReactNode } from 'react';
-
 import { api, unwrap, type Schemas } from '@/lib/api/client';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
+
+import type { ReactNode } from 'react';
 
 type Level = Schemas['AutonomyItem']['level'];
 

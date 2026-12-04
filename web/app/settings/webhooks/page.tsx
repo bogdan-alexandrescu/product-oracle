@@ -3,8 +3,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
-import { WebhooksSettings } from './WebhooksSettings';
 import { PageSkeleton } from '@/components/ds';
+
+import { WebhooksSettings } from './WebhooksSettings';
 
 function WebhooksPage() {
   return (

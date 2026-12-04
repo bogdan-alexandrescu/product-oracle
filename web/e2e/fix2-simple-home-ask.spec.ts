@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, signOut } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA fixes for Simple's Ask panel (qa-simple-home-6, 16-23), through the UI on desktop:

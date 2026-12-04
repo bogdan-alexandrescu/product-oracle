@@ -1,8 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * H6 Launches and changelog, driven through the UI as a person would, on the mock API
@@ -232,7 +231,7 @@ test("12e: the changelog shows the launch's entry under Added; Publish and Expor
   await page.getByTestId('export-md').click();
   const file = await download;
   expect(file.suggestedFilename()).toBe('changelog.md');
-  const md = await readFile((await file.path())!, 'utf8');
+  const md = await readFile(await file.path(), 'utf8');
   expect(md).toContain('## 2026-10-20');
   expect(md).toContain('### Added');
   expect(md).toContain('- **Hard budget caps**');

@@ -1,9 +1,9 @@
 'use client';
 
-import { usePathname } from '@/lib/nav';
 import { useSyncExternalStore } from 'react';
 
 import { LinkButton } from '@/components/ds';
+import { usePathname } from '@/lib/nav';
 import { PRD_LIST } from '@/lib/prd-list-name';
 
 /** The sections a wrong URL may sit under, and their lists. */

@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
+import { Field, INPUT, TEXTAREA } from '@/app/settings/_components/fields';
 import { Button, InfoTip, Sheet } from '@/components/ds';
 import { ErrorNote } from '@/components/ui';
-import { Field, INPUT, TEXTAREA } from '@/app/settings/_components/fields';
 import { api, unwrap } from '@/lib/api/client';
 import { errorMessage } from '@/lib/use-query';
 

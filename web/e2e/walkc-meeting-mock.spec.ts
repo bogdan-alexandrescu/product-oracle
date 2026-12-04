@@ -1,6 +1,7 @@
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
 import { MOCK_MEETINGS_KEY } from '../lib/api/mock/simple-meetings';
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login, signOut } from './helpers';
 import { expect, test, type BrowserContext, type Locator, type Page } from './test';
 

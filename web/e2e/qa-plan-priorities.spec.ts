@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA findings on /priorities (group "priorities"), driven through the UI on the mock layer:
@@ -111,7 +111,7 @@ test('qa-plan-20: every row out of score order says why in the row', async ({ pa
     await expect(rows(page).first()).toBeVisible();
     const list = await rows(page).evaluateAll((els) =>
       els.map((e) => {
-        const t = e.querySelector('[data-testid="score"]')!.textContent!.replace(/,/g, '');
+        const t = e.querySelector('[data-testid="score"]')!.textContent.replace(/,/g, '');
         return {
           key: e.getAttribute('data-testid')!,
           score: Number.isFinite(Number(t)) ? Number(t) : -Infinity,

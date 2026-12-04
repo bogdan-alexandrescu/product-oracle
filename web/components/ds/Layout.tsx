@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
-
 import { LinkButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import { PageInfo } from './page-info';
 import { PageTabs, SectionTitle } from './PageTabs';
 import { ClosableSplit, type PanelClose } from './panel-close';
+
+import type { ReactNode } from 'react';
 
 /**
  * The page under the shell's top bar. Every screen uses it, so the title, status and

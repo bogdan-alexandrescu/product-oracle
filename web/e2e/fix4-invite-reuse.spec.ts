@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Fix round 4, an invite used again after it was accepted (qa-onboarding-39), on the seeded

@@ -410,7 +410,7 @@ export function tracksMap(hard: boolean, scenario: string | null = null): GoalMa
     goals: goalsOf(scenario),
     areas: GM_TRACKS.map((t) => ({ id: t.area, name: t.title, lever: t.lever })),
     guardrail: { ...GM_TRACKS_GUARDRAIL, days: [...GM_TRACKS_GUARDRAIL.days] },
-    milestones: milestones as GmMilestone[],
+    milestones,
     features,
     gaps: [],
     unplaced: [],

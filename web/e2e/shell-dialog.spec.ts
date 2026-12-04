@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { DATE_BASES_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * The design system's one Dialog (qa-plan-29, qa-plan-55, qa-settings-12), driven as a person

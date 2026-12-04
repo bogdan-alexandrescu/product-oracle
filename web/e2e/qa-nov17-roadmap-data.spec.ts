@@ -136,7 +136,7 @@ test("2: a dependency that moves a feature's estimate leaves one estimate in its
     .locator('option', { hasText: 'Weekly alert digest' })
     .first()
     .getAttribute('value');
-  await pick.selectOption(value!);
+  await pick.selectOption(value);
   await tap(panel(page).getByRole('button', { name: 'Save' }));
   await expect(panel(page).getByTestId('card-depends')).toContainText('Weekly alert digest');
 
@@ -173,7 +173,7 @@ test('2b: a dependency that outdates a suggestion leaves no word of dates accept
     .locator('option', { hasText: 'Weekly alert digest' })
     .first()
     .getAttribute('value');
-  await pick.selectOption(value!);
+  await pick.selectOption(value);
   await tap(panel(page).getByRole('button', { name: 'Save' }));
   await expect(panel(page).getByTestId('card-depends')).toContainText('Weekly alert digest');
   await expect(panel(page).getByTestId('card-suggestion')).toHaveCount(0);

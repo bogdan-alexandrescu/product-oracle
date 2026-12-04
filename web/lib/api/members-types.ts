@@ -89,9 +89,7 @@ const loose = api as unknown as { GET: Loose; POST: Loose; PATCH: Loose };
 async function call<T>(p: ReturnType<Loose>): Promise<T> {
   const r = await p;
   const detail =
-    r.error && typeof r.error === 'object' && 'detail' in r.error
-      ? (r.error as { detail: unknown }).detail
-      : null;
+    r.error && typeof r.error === 'object' && 'detail' in r.error ? r.error.detail : null;
   if (!r.response.ok && Array.isArray(detail)) {
     const said = detail
       .map((d) => (d && typeof d === 'object' && 'message' in d ? String(d.message) : ''))

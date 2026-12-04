@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * B6 Goals interview under H11 Autonomy (Shape goals) through the UI, on the mock layer: an

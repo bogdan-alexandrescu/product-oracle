@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 2, docs lane, on the mock API: a spec's design review (/specs/<id>/design/<versionId>)

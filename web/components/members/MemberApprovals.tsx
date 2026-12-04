@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useState } from 'react';
 
 import { Notice } from '@/components/ds';
 import type { Schemas } from '@/lib/api/client';
 import { membersApi } from '@/lib/api/members-types';
 import { formatDay } from '@/lib/format';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 type Approval = Schemas['TokenApprovalOut'];

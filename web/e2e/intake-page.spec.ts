@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * C5 Pre-draft questions, lane 1: the "Before drafting" page (/intakes/<id>), where Oracle

@@ -1,9 +1,9 @@
-import { expect, test, type Page } from './test';
-
 import { LONG_GOAL_NAME, LONG_GOAL_SCENARIO } from '../lib/api/mock/baseline';
 import { REPORT_ITEM_MILESTONE_SCENARIO, REPORT_OFF_TRACK_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * qa5-plan-at-risk, driven through the UI on the mock API as a person would, on a desktop

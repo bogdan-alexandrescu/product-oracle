@@ -2,10 +2,10 @@
 // (api/oracle/simple/goal_milestones.py: rows of track_milestones with a roadmap and a goal).
 // Invented goals, items and people only.
 
-import type { components } from '../schema';
-
 import { stableUuid } from './ids';
 import { reply } from './typed';
+
+import type { components } from '../schema';
 
 type Schemas = components['schemas'];
 export type Progress = Schemas['SimpleGoalMilestone']['progress'];
@@ -881,7 +881,7 @@ export async function routeMilestones(
     if (b.goal_id !== undefined) m.goal = goalKey(b.goal_id, GOAL_KEYS);
     if (b.item_ids != null) m.gates = b.item_ids.map(keyOf).filter((k): k is string => !!k);
     if (b.counts_when != null) m.counts_when = b.counts_when;
-    writeKind(m, b as Record<string, unknown>, myName);
+    writeKind(m, b, myName);
     return reply(
       '/v1/simple/roadmap/milestones/{milestone_id}',
       'patch',

@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { SLACK_SCENARIO } from '../lib/api/mock/slack';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * ask-oracle-actions: Ask Oracle requests a decision as the person (POST /v1/decisions,

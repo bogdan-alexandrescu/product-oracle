@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY, TRASH_KEPT_LINKS_SCENARIO } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Detailed › PRDs › New PRD (new-prd-form): several approvers, a picked template stays

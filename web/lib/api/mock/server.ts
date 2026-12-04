@@ -4,24 +4,62 @@
  * will against the real API. State lives in localStorage, so it survives reloads.
  */
 import type { Schemas } from '@/lib/api/client';
+import type { HandOver } from '@/lib/api/members-types';
 import { addMonths, todayIn } from '@/lib/dates';
 import { sectionDiff } from '@/lib/diff';
-import { inboxCounts } from '@/lib/inbox-counts';
-import { sortGoals } from '@/lib/goal-order';
 import { citationHref, formatDate, formatDay, goalFigure } from '@/lib/format';
+import { sortGoals } from '@/lib/goal-order';
+import { inboxCounts } from '@/lib/inbox-counts';
 import { parseBlocks, plainText, type Inline } from '@/lib/markdown';
-import { actionItemRows } from './action-items';
-import { type FeatureCommentRow, routeFeatureComments } from './feature-comments';
-import { HOME_3_SCENARIO, withHome3 } from './home-3';
-import { INBOX_REPLACED_PROPOSAL_SCENARIO, seedReplacedProposal } from './inbox-proposal-scenario';
-import { routePalette } from './palette';
-import { isPanelWords, seedPanelWords } from './panel-words';
-import { mockName as displayName } from './people';
-import { retryTask, seedTrackedTask } from './task-push';
-import { reply, rawReply } from './typed';
+import { stripRawTokens } from '@/lib/raw-tokens';
 
-import { MOCK_SCENARIO_KEY, mockUuid, newCompany, seeded, stableUuid } from './ids';
-import { prdCode } from './item-code';
+import {
+  accountRoute,
+  liveCredentials,
+  openTokens,
+  passwordOk,
+  revokeMemberTokens,
+  seedAccount,
+  type AccountDb,
+} from './account';
+import { actionItemRows } from './action-items';
+import {
+  APPROVED_ROADMAP_SCENARIO,
+  applyApprovedRoadmap,
+  applyPlanChanges,
+  CROWDED_MILESTONES_SCENARIO,
+  PHOTO_PINS_FEATURE_SCENARIO,
+  seedTrails,
+  trailSections,
+  TRAILS_PRD_SECTIONS,
+  TRAILS_PRD_SLUG,
+  TRAILS_PRD_TITLE,
+  TRAILS_SLUG,
+  TRAILS_TITLE,
+} from './approved-roadmap';
+import {
+  AUDIENCES,
+  audienceLabel,
+  audienceRefusal,
+  audienceSections,
+  isAudience,
+  spansRow,
+  type BoardItem,
+} from './audience';
+import {
+  draftRefusal,
+  emptyAutonomy,
+  inboxActions,
+  levelFor,
+  limitsFor,
+  oracleDid,
+  routeAutonomy,
+  seedLaunchDid,
+  seedOracleDid,
+  seedRequestDid,
+  seedRitualDid,
+  type AutonomyDb,
+} from './autonomy';
 import {
   acceptNewFeatures,
   addDecisionEntity,
@@ -43,15 +81,6 @@ import {
   type BaselineState,
 } from './baseline';
 import {
-  BLOCKER_NARROWED_SCENARIO,
-  documentGate,
-  narrowResolvedBlocker,
-  routeBlockers,
-  seedBlockers,
-  type BlockersDb,
-} from './blockers';
-import { CODED_PRD } from './named-codes';
-import {
   BIG_PRD,
   BIG_PRD_COMMENTS,
   BIG_STRATEGY,
@@ -59,23 +88,13 @@ import {
   BIG_PRD_SUGGESTIONS,
 } from './big-prd';
 import {
-  applied,
-  handOver,
-  membersDetailRoute,
-  type MembersContext,
-  type MembersDb,
-} from './members';
-import type { HandOver } from '@/lib/api/members-types';
-import {
-  accountRoute,
-  liveCredentials,
-  openTokens,
-  passwordOk,
-  revokeMemberTokens,
-  seedAccount,
-  type AccountDb,
-} from './account';
-import { deckOut, LAYER_FORMATS, PPTX_TYPE, presenterNotes, resolveBrief } from './brief';
+  BLOCKER_NARROWED_SCENARIO,
+  documentGate,
+  narrowResolvedBlocker,
+  routeBlockers,
+  seedBlockers,
+  type BlockersDb,
+} from './blockers';
 import {
   brandHeaderHtml,
   brandStyleHtml,
@@ -83,9 +102,8 @@ import {
   routeBranding,
   type BrandingDb,
 } from './branding';
+import { deckOut, LAYER_FORMATS, PPTX_TYPE, presenterNotes, resolveBrief } from './brief';
 import { capabilitiesOut } from './capabilities';
-import { daysInWords } from './days';
-import { stripRawTokens } from '@/lib/raw-tokens';
 import {
   POOL_SPENT_SCENARIO,
   SIMPLE_CHAT_POOL_SPENT_SCENARIO,
@@ -93,8 +111,10 @@ import {
   poolRefusal,
   poolSpentUntil,
 } from './claude-accounts';
+import { mockNowMs } from './clock';
 import { connectionsRoute, mockSettingValue, mockZone, setupFacts } from './connections';
-import { carriedFor, REPLACED_PRD_SCENARIO, seedReplacedBases } from './replaced-prd';
+import { routeCurrentState, seedCurrentState, type CurrentStateDb } from './currentstate';
+import { daysInWords } from './days';
 import {
   decidePricing,
   decisionInbox,
@@ -110,17 +130,6 @@ import {
   type DecisionsContext,
   type DecisionsDb,
 } from './decisions';
-import { routeStaging } from './staging';
-import { FIT_COMPANY_SCENARIO, FIT_SCENARIOS, fitDateGoal, routeFitDate } from './fit-date';
-import { generalReply } from './general-chat';
-import {
-  afterAccept,
-  goalInterviewReply,
-  proposeVersion,
-  routeGoalInterview,
-  type GoalInterviewContext,
-} from './goal-interview';
-import { goalCheck } from './goals';
 import {
   discussionInboxRows,
   emptyDiscussions,
@@ -143,6 +152,19 @@ import {
   type SubjectInfo,
 } from './discussions';
 import {
+  draftRoadmapSummary,
+  queueDraftRoadmap,
+  reusableDraftItems,
+  routeDraftRoadmap,
+  seedApprovedPlanDraft,
+  seedDraftRoadmaps,
+  seedStoredRefusalDraft,
+  tickDraftRoadmaps,
+  type DraftRoadmapContext,
+  type DraftRoadmapDb,
+  draftItemsRunRetried,
+} from './draft-roadmap';
+import {
   CODE_MAP_EMPTY_SCENARIO,
   CODE_MAP_UNREADABLE_SCENARIO,
   routeEngineering,
@@ -150,6 +172,10 @@ import {
   techBriefOf,
   type CodeMapRow,
 } from './engineering';
+import { ANY_CODE, wholeCode } from './feature-codes';
+import { type FeatureCommentRow, routeFeatureComments } from './feature-comments';
+import { routeFirefliesBrowse } from './fireflies';
+import { FIT_COMPANY_SCENARIO, FIT_SCENARIOS, fitDateGoal, routeFitDate } from './fit-date';
 import {
   DOCUMENTS,
   FLEET_DOC,
@@ -162,91 +188,121 @@ import {
   roadmapFromPrd,
   UPDATE_DOCUMENTS,
   UPDATE_SEED_CITATIONS,
-  type DocumentSeed,
   type VersionSeed,
 } from './fixtures';
-import { addLiveFeature, laneF, nothingWritten, NOTHING_WRITTEN, type LaneFState } from './lane-f';
-import {
-  llmJobsRoute,
-  onFeedback,
-  queueJob,
-  queueQualityReview,
-  seedLlm,
-  seedStoredRefusals,
-  SPENT,
-  tick,
-  withSuggestion,
-  type LlmContext,
-  type LlmDb,
-} from './llm-jobs';
-import { inboxStates, isStaged } from './next-draft';
-import {
-  draftRefusal,
-  emptyAutonomy,
-  inboxActions,
-  levelFor,
-  limitsFor,
-  oracleDid,
-  routeAutonomy,
-  seedLaunchDid,
-  seedOracleDid,
-  seedRequestDid,
-  seedRitualDid,
-  type AutonomyDb,
-} from './autonomy';
-import { nudges } from './learned';
-import { routeModules, seedModules, type ModulesDb } from './modules';
 import { baselineReviewOf, fromRun, seedFromRun } from './from-run';
+import { generalReply } from './general-chat';
 import {
-  approveRunReview,
-  ENGINEERING_KINDS,
-  enlargeRuns,
-  FEATURE_SET_RUN,
-  fromRunCheckpoint,
-  BUILD_UNDER_WAY,
-  lastBaselineBuild,
-  lastBaselineRun,
-  seedFinishedBaselineBuild,
-  reviewedVersion,
-  ROADMAP_REVIEW_HELD_RUN,
-  asksAtStop,
-  putDiscussionAction,
-  routeRuns,
-  scopeStop,
-  seedEngCheckRun,
-  seedEngCheckAnsweredByIdRun,
-  seedEngCheckUnmappedRun,
-  shopBriefsCheck,
-  briefsCheckOf,
-  seedRunDecisions,
-  seedEngDatesRuns,
-  seedBaselineReviewRun,
-  seedEngReviewRun,
-  seedFeatureSetRun,
-  seedPriorityRuns,
-  seedRunReviewRun,
-  seedNoDocumentRuns,
-  proposalRun,
-  seedRuns,
-  seedScopeReviewRuns,
-  seedStoredRefusalRun,
-  seedKeyRenewedRun,
-  sendBackEntries,
-  type RunsContext,
-  type RunsDb,
-} from './runs';
-import { personRequirements, scopeJobRoute, type StoredScope } from './scope';
-import { routeFirefliesBrowse } from './fireflies';
-import { liveReply, routeLive } from './live';
-import { sourceBrowseRoute } from './source-browse';
+  bucketGoalsInOrder,
+  goalBucketsDb,
+  goalInTrashByKey,
+  placeBucketGoal,
+  placeBucketGoals,
+  routeGoalBuckets,
+  seedGoalBuckets,
+  seedGoalBucketsHard,
+  seedGoalBucketsWith,
+  withKeyResultBuckets,
+} from './goal-buckets';
 import {
-  DRAFT_NEW_ITEMS_SCENARIO,
-  itemsChangedSince,
-  routeSources,
-  sourceCount,
-  sourceItem,
-  SOURCES_STORAGE_KEY,
-} from './sources';
+  afterAccept,
+  goalInterviewReply,
+  proposeVersion,
+  routeGoalInterview,
+  type GoalInterviewContext,
+} from './goal-interview';
+import {
+  LADDER_KR_CODES_SCENARIO,
+  LADDER_KR_SCENARIO,
+  LADDER_SCENARIO,
+  LADDER_TRACK_OWNER_SCENARIO,
+  LADDER_TWINS_SCENARIO,
+  ladderGoals,
+  ladderItems,
+} from './goal-ladder';
+import {
+  goalMapGoals,
+  goalMapIdOf,
+  goalMapItems,
+  goalMapMilestones,
+  ladderMilestones,
+  milestoneGoalInTrash,
+  routeGoalMap,
+  routeLadderMilestone,
+  seedGoalMap,
+  SCOREBOARD,
+  SCOREBOARD_SCENARIO,
+  scoreboardGoals,
+  type GoalMap,
+} from './goal-map';
+import {
+  GM_TRACKS,
+  GM_TRACKS_HARD_SCENARIO,
+  isTracksScenario,
+  tracksGoals,
+  tracksItems,
+} from './goal-map-tracks';
+import { goalCheck } from './goals';
+import {
+  codesRead,
+  codesSeen,
+  confirmedFor,
+  DECLINED,
+  groundTruthCheck,
+  GROUND_TRUTH_CONFIRM_SCENARIO,
+  GROUND_TRUTH_FLAGS_SCENARIO,
+  GROUND_TRUTH_PROPOSED_SCENARIO,
+  GROUND_TRUTH_SHARED_NAMED_SCENARIO,
+  GROUND_TRUTH_SHARED_SCENARIO,
+  itemById,
+  mark,
+  marked as markedItem,
+  routeGroundTruthFixes,
+  seedGroundTruth,
+  seedGroundTruthConfirm,
+  seedGroundTruthProposed,
+  toConfirm,
+  seedGroundTruthShared,
+  tiedCodes,
+  UNCONFIRMED,
+} from './ground-truth';
+import { HOME_3_SCENARIO, withHome3 } from './home-3';
+import {
+  HOME_MILESTONE_BARE_TRACK_SCENARIO,
+  HOME_MILESTONE_FOLD_SCENARIO,
+  HOME_MILESTONE_GOAL_GROUPS_SCENARIO,
+  HOME_MILESTONE_GOAL_GROUPS_TRACK_SCENARIO,
+  HOME_MILESTONE_GOALS_FOLD_SCENARIO,
+  HOME_MILESTONE_LEAD_GOALS_SCENARIO,
+  HOME_MILESTONE_GOALS_SCENARIO,
+  HOME_MILESTONE_PRD_FOLD_SCENARIO,
+  HOME_MILESTONE_PLAIN_FOLD_SCENARIO,
+  HOME_MILESTONE_PRD_GOAL_FOLD_SCENARIO,
+  HOME_MILESTONE_PRDS_FOLD_SCENARIO,
+  HOME_MILESTONE_TRACKS_SCENARIO,
+  HOME_MILESTONE_TWIN_TRACKS_SCENARIO,
+  HOME_MILESTONE_TWO_ROADMAPS_SCENARIO,
+  HOME_MILESTONE_TWO_ROADMAPS_SWAPPED_SCENARIO,
+  HOME_MILESTONES_SCENARIO,
+  seedHomeMilestoneBareTrack,
+  seedHomeMilestoneFold,
+  seedHomeMilestoneGoalGroups,
+  seedHomeMilestoneGoalGroupsTrack,
+  seedHomeMilestoneGoals,
+  seedHomeMilestoneGoalsFold,
+  seedHomeMilestoneLeadGoals,
+  seedHomeMilestonePrdFold,
+  seedHomeMilestonePlainFold,
+  seedHomeMilestonePrdGoalFold,
+  seedHomeMilestonePrdsFold,
+  seedHomeMilestones,
+  seedHomeMilestoneTracks,
+  seedHomeMilestoneTwinTracks,
+  seedHomeMilestoneTwoRoadmaps,
+} from './home-milestones';
+import { MOCK_SCENARIO_KEY, mockUuid, newCompany, seeded, stableUuid } from './ids';
+import { seedImpact } from './impact';
+import { INBOX_REPLACED_PROPOSAL_SCENARIO, seedReplacedProposal } from './inbox-proposal-scenario';
 import {
   BEFORE_DRAFTING,
   gapCategoryLabel,
@@ -261,33 +317,58 @@ import {
   type SubjectLookup,
 } from './intake';
 import {
-  ensureReports,
-  inboxReports,
-  REPORT_DRAFT_ITEM,
-  REPORT_DRAFT_ITEM_SCENARIO,
-  REPORT_PRD_MOVED_SCENARIO,
-  reportsRoute,
-  type LiveTracks,
-  type ReportsDb,
-} from './reports';
+  MOCK_COMPANY,
+  routeInterviews,
+  routePublicInterviews,
+  routeTeamInterviews,
+  seedInterviews,
+  type InterviewsContext,
+  type InterviewsDb,
+} from './interviews';
+import { prdCode } from './item-code';
+import { addLiveFeature, laneF, nothingWritten, NOTHING_WRITTEN, type LaneFState } from './lane-f';
 import {
-  discussionSlackRoute,
-  failSlackMirror,
-  holdSlackMirror,
-  injectSlackReply,
-  seedSlackBridge,
-  SLACK_SCENARIO,
-  slackRoute,
-} from './slack';
+  launchInboxRows,
+  routeLaunches,
+  seedLaunches,
+  type LaunchesContext,
+  type LaunchesDb,
+} from './launches';
+import { nudges } from './learned';
+import { liveReply, routeLive } from './live';
 import {
-  addDigest,
-  addMetricsReview,
-  ritualInbox,
-  routeRituals,
-  seedRituals,
-  type RitualsContext,
-  type RitualsDb,
-} from './rituals';
+  llmJobsRoute,
+  onFeedback,
+  queueJob,
+  queueQualityReview,
+  seedLlm,
+  seedStoredRefusals,
+  SPENT,
+  tick,
+  withSuggestion,
+  type LlmContext,
+  type LlmDb,
+} from './llm-jobs';
+import { digestBlocks, emptyMarket, routeMarket, seedMarket, type MarketDb } from './market';
+import {
+  approvalItems,
+  CANCELLED_DRAFT,
+  draftAct,
+  draftPrdsOut,
+  REPLACED_DRAFT,
+  SAVED_CARTS,
+  seedDraftPrd,
+  seedMeetingDraftDates,
+  WORKSPACES,
+  WORKSPACES_DRAFT,
+} from './meeting-draft';
+import {
+  applied,
+  handOver,
+  membersDetailRoute,
+  type MembersContext,
+  type MembersDb,
+} from './members';
 import {
   emptyMetrics,
   metricInbox,
@@ -298,7 +379,78 @@ import {
   type MetricsContext,
   type MetricsDb,
 } from './metrics';
-import { digestBlocks, emptyMarket, routeMarket, seedMarket, type MarketDb } from './market';
+import { routeModules, seedModules, type ModulesDb } from './modules';
+import { CODED_PRD } from './named-codes';
+import { inboxStates, isStaged } from './next-draft';
+import {
+  AREA_PRDS,
+  COMPANY_SLUG,
+  COMPANY_TITLE,
+  SHARED_CODE_SCENARIO,
+  seedSharedCode,
+  ITEM_MILESTONE_SCENARIO,
+  OLD_MILESTONES_SCENARIO,
+  OLD_PRD,
+  OLD_ROADMAP,
+  ONE_ROADMAP_SCENARIO,
+  prdRef as oneRoadmapPrd,
+  REPLACED_PRD_TRASH_SCENARIO,
+  seedCompanyRoadmap,
+  seedItemMilestones,
+} from './one-roadmap';
+import { routePalette } from './palette';
+import { isPanelWords, seedPanelWords } from './panel-words';
+import { mockName as displayName } from './people';
+import {
+  emptyPlanEdits,
+  routeChangeSets,
+  supersededRefusal,
+  type PlanEditsContext,
+  type PlanEditsDb,
+} from './plan-edits';
+import { knowPrdOrder } from './prd-rank';
+import {
+  DRAFT_OPTIONS,
+  memoOptions,
+  PRICING_TEMPLATE,
+  pricingDraftSections,
+  pricingFrontMatter,
+  pricingTemplateSections,
+  routeDeals,
+  seedDeals,
+  type EvidenceWindow,
+  type PricingContext,
+  type PricingDb,
+} from './pricing';
+import {
+  calibration,
+  outcomeInboxRows,
+  outcomesPass,
+  publishRefusal,
+  routeQuality,
+  seedLearnings,
+  seedOracleRecorded,
+  seedLongOutcomes,
+  seedOutcomes,
+  seedQuality,
+  addDecisionOutcome,
+  seedQualityScenario,
+  storeModelReview,
+  type QualityContext,
+  type QualityDb,
+} from './quality';
+import { rebuildsOut } from './rebuilds';
+import { carriedFor, REPLACED_PRD_SCENARIO, seedReplacedBases } from './replaced-prd';
+import {
+  ensureReports,
+  inboxReports,
+  REPORT_DRAFT_ITEM,
+  REPORT_DRAFT_ITEM_SCENARIO,
+  REPORT_PRD_MOVED_SCENARIO,
+  reportsRoute,
+  type LiveTracks,
+  type ReportsDb,
+} from './reports';
 import {
   addFeatureAskRequest,
   addInterviewRequest,
@@ -318,60 +470,16 @@ import {
   type RequestsContext,
   type RequestsDb,
 } from './requests';
-import {
-  MOCK_COMPANY,
-  routeInterviews,
-  routePublicInterviews,
-  routeTeamInterviews,
-  seedInterviews,
-  type InterviewsContext,
-  type InterviewsDb,
-} from './interviews';
-import {
-  launchInboxRows,
-  routeLaunches,
-  seedLaunches,
-  type LaunchesContext,
-  type LaunchesDb,
-} from './launches';
-import {
-  calibration,
-  outcomeInboxRows,
-  outcomesPass,
-  publishRefusal,
-  routeQuality,
-  seedLearnings,
-  seedOracleRecorded,
-  seedLongOutcomes,
-  seedOutcomes,
-  seedQuality,
-  addDecisionOutcome,
-  seedQualityScenario,
-  storeModelReview,
-  type QualityContext,
-  type QualityDb,
-} from './quality';
 import { routeReviewV2, sectionRevision, seedReviewV2, type ReviewV2Db } from './review-v2';
 import {
-  emptyPlanEdits,
-  routeChangeSets,
-  supersededRefusal,
-  type PlanEditsContext,
-  type PlanEditsDb,
-} from './plan-edits';
-import {
-  draftRoadmapSummary,
-  queueDraftRoadmap,
-  reusableDraftItems,
-  routeDraftRoadmap,
-  seedApprovedPlanDraft,
-  seedDraftRoadmaps,
-  seedStoredRefusalDraft,
-  tickDraftRoadmaps,
-  type DraftRoadmapContext,
-  type DraftRoadmapDb,
-  draftItemsRunRetried,
-} from './draft-roadmap';
+  addDigest,
+  addMetricsReview,
+  ritualInbox,
+  routeRituals,
+  seedRituals,
+  type RitualsContext,
+  type RitualsDb,
+} from './rituals';
 import {
   ALERTS_APPROVED_SCENARIO,
   ALERTS_ROADMAP_SLUG,
@@ -413,52 +521,63 @@ import {
   type RoadmapContext,
   type RoadmapDb,
 } from './roadmap';
+import { roadmapRead } from './roadmap-read';
 import {
-  routeSpecs,
-  seedSpecs,
-  specStalenessAction,
-  specStates,
-  staleSpecRefusal,
-  type SpecPerson,
-  type SpecsDb,
-} from './specs';
+  approveRunReview,
+  ENGINEERING_KINDS,
+  enlargeRuns,
+  FEATURE_SET_RUN,
+  fromRunCheckpoint,
+  BUILD_UNDER_WAY,
+  lastBaselineBuild,
+  lastBaselineRun,
+  seedFinishedBaselineBuild,
+  reviewedVersion,
+  ROADMAP_REVIEW_HELD_RUN,
+  asksAtStop,
+  putDiscussionAction,
+  routeRuns,
+  scopeStop,
+  seedEngCheckRun,
+  seedEngCheckAnsweredByIdRun,
+  seedEngCheckUnmappedRun,
+  shopBriefsCheck,
+  briefsCheckOf,
+  seedRunDecisions,
+  seedEngDatesRuns,
+  seedBaselineReviewRun,
+  seedEngReviewRun,
+  seedFeatureSetRun,
+  seedPriorityRuns,
+  seedRunReviewRun,
+  seedNoDocumentRuns,
+  proposalRun,
+  seedRuns,
+  seedScopeReviewRuns,
+  seedStoredRefusalRun,
+  seedKeyRenewedRun,
+  sendBackEntries,
+  type RunsContext,
+  type RunsDb,
+} from './runs';
+import { personRequirements, scopeJobRoute, type StoredScope } from './scope';
 import {
-  inboxStrategy,
-  planDrift,
-  routeStrategy,
-  seedNoStrategy,
-  seedPlanDrift,
-  seedStrategy,
-  STRATEGY_DOCUMENTS,
-  type StrategyDb,
-} from './strategy';
-import { seedImpact } from './impact';
-import { routeTrace } from './trace';
-import {
-  DRAFT_OPTIONS,
-  memoOptions,
-  PRICING_TEMPLATE,
-  pricingDraftSections,
-  pricingFrontMatter,
-  pricingTemplateSections,
-  routeDeals,
-  seedDeals,
-  type EvidenceWindow,
-  type PricingContext,
-  type PricingDb,
-} from './pricing';
-import {
-  bucketGoalsInOrder,
-  goalBucketsDb,
-  goalInTrashByKey,
-  placeBucketGoal,
-  placeBucketGoals,
-  routeGoalBuckets,
-  seedGoalBuckets,
-  seedGoalBucketsHard,
-  seedGoalBucketsWith,
-  withKeyResultBuckets,
-} from './goal-buckets';
+  draftPublicTexts,
+  emptyShares,
+  readerSections,
+  codeNames,
+  routePublicShares,
+  routeShares,
+  seedShares,
+  shareInboxRows,
+  SHARING_PUBLIC_SCENARIO,
+  SHARING_ROADMAP_SLUG,
+  SHARING_ROADMAP_TITLE,
+  SHARING_SCENARIO,
+  SHARING_SECTIONS,
+  type SharesContext,
+  type SharesDb,
+} from './shares';
 import {
   changeWords,
   proposeGoalDelete,
@@ -469,35 +588,18 @@ import {
   simpleInboxRows,
   type SimpleChangesCtx,
 } from './simple-changes';
-import { routeCurrentState, seedCurrentState, type CurrentStateDb } from './currentstate';
 import {
-  featureKeyOf,
-  PRIORITIES_GOAL_NO_VALUE_SCENARIO,
-  PRIORITIES_TWINS_SCENARIO,
-  PRIORITIES_TWINS_TRACE_SCENARIO,
-  PRIORITIES_TWINS_OLD_SCENARIO,
-  PRIORITIES_TWINS_LOCKED_SCENARIO,
-  PRIORITIES_PLAN_GOAL_CODES_SCENARIO,
-  PRIORITIES_ONE_FEATURE_SCENARIO,
-  PRIORITIES_LIVE_SHAPE_SCENARIO,
-  PRIORITIES_PLAN_GOAL_NAMES_SCENARIO,
-  PRIORITIES_PLAN_GOAL_OUTSIDE_SCENARIO,
-  PRIORITIES_PLAN_GOAL_TWINS_SCENARIO,
-  PRIORITIES_PLAN_KEY_RESULTS_SCENARIO,
-  PRIORITIES_PLAN_ONE_WEEK_SCENARIO,
-  prioritiesOut,
-  seedGoalNoValue,
-  seedPrioritiesTwins,
-  seedPrioritiesTwinsTrace,
-  seedPrioritiesTwinsOld,
-  seedPrioritiesTwinsLocked,
-  seedPlanGoalCodes,
-  seedPlanGoalNames,
-  seedPlanGoalTwins,
-  seedPlanKeyResults,
-  seedPlanOneWeek,
-} from './simple-priorities';
-import { restoreTrack, routeRemoved, syncTracks, trackSuggestionRows } from './simple-removed';
+  planAnswer,
+  routeSimpleChat,
+  seedReaderItems,
+  seedSimpleChat,
+  seedStrayReply,
+  seedRightPrd,
+  seedTalkItems,
+  seedTwoDependencies,
+  takeReaderWrote,
+  type ChatDb,
+} from './simple-chat';
 import {
   chatMeetings,
   ensureMeetings,
@@ -513,16 +615,17 @@ import {
   type MeetingsDb,
 } from './simple-meetings';
 import {
-  goalSuggestionInboxRows,
-  readsGoalSuggestion,
-  seedGoalSuggestions,
-  seedHeldGoalSuggestion,
-  seedPersonGoalSuggestion,
-} from './simple-suggestions';
-import { noteCodeNames, runGroupsOut } from './simple-runs';
-import { roadmapRead } from './roadmap-read';
-import { questionInboxRows } from './simple-questions';
-import { rebuildsOut } from './rebuilds';
+  ONE_PAGER_MILESTONE_RENAME_SCENARIO,
+  PICKED_MILESTONE,
+  PRIORITIES_PLAN_MILESTONES_SCENARIO,
+  seedOldMilestones,
+  BAND_CROWD_SCENARIO,
+  seedCrowdedMilestones,
+  seedOwnMilestones,
+  seedPlanPrdMilestones,
+  seedPrdMilestones,
+  seedStuckPrdAsk,
+} from './simple-milestones';
 import {
   onePagerInboxRows,
   onePagerProposalsOut,
@@ -551,101 +654,40 @@ import {
   routeSimplePlan,
   seedPlan,
 } from './simple-plan';
-import { mockNowMs } from './clock';
-import { forgetBundles, routeSimpleVisuals, seedVisuals, type VisualsDb } from './simple-visuals';
 import {
-  approvalItems,
-  CANCELLED_DRAFT,
-  draftAct,
-  draftPrdsOut,
-  REPLACED_DRAFT,
-  SAVED_CARTS,
-  seedDraftPrd,
-  seedMeetingDraftDates,
-  WORKSPACES,
-  WORKSPACES_DRAFT,
-} from './meeting-draft';
+  featureKeyOf,
+  PRIORITIES_GOAL_NO_VALUE_SCENARIO,
+  PRIORITIES_TWINS_SCENARIO,
+  PRIORITIES_TWINS_TRACE_SCENARIO,
+  PRIORITIES_TWINS_OLD_SCENARIO,
+  PRIORITIES_TWINS_LOCKED_SCENARIO,
+  PRIORITIES_PLAN_GOAL_CODES_SCENARIO,
+  PRIORITIES_ONE_FEATURE_SCENARIO,
+  PRIORITIES_LIVE_SHAPE_SCENARIO,
+  PRIORITIES_PLAN_GOAL_NAMES_SCENARIO,
+  PRIORITIES_PLAN_GOAL_OUTSIDE_SCENARIO,
+  PRIORITIES_PLAN_GOAL_TWINS_SCENARIO,
+  PRIORITIES_PLAN_KEY_RESULTS_SCENARIO,
+  PRIORITIES_PLAN_ONE_WEEK_SCENARIO,
+  prioritiesOut,
+  seedGoalNoValue,
+  seedPrioritiesTwins,
+  seedPrioritiesTwinsTrace,
+  seedPrioritiesTwinsOld,
+  seedPrioritiesTwinsLocked,
+  seedPlanGoalCodes,
+  seedPlanGoalNames,
+  seedPlanGoalTwins,
+  seedPlanKeyResults,
+  seedPlanOneWeek,
+} from './simple-priorities';
+import { questionInboxRows } from './simple-questions';
+import { restoreTrack, routeRemoved, syncTracks, trackSuggestionRows } from './simple-removed';
 import {
-  planAnswer,
-  routeSimpleChat,
-  seedReaderItems,
-  seedSimpleChat,
-  seedStrayReply,
-  seedRightPrd,
-  seedTalkItems,
-  seedTwoDependencies,
-  takeReaderWrote,
-  type ChatDb,
-} from './simple-chat';
-import { ANY_CODE, wholeCode } from './feature-codes';
-import {
-  codesRead,
-  codesSeen,
-  confirmedFor,
-  DECLINED,
-  groundTruthCheck,
-  GROUND_TRUTH_CONFIRM_SCENARIO,
-  GROUND_TRUTH_FLAGS_SCENARIO,
-  GROUND_TRUTH_PROPOSED_SCENARIO,
-  GROUND_TRUTH_SHARED_NAMED_SCENARIO,
-  GROUND_TRUTH_SHARED_SCENARIO,
-  itemById,
-  mark,
-  marked as markedItem,
-  routeGroundTruthFixes,
-  seedGroundTruth,
-  seedGroundTruthConfirm,
-  seedGroundTruthProposed,
-  toConfirm,
-  seedGroundTruthShared,
-  tiedCodes,
-  UNCONFIRMED,
-} from './ground-truth';
-import {
-  AREA_PRDS,
-  COMPANY_SLUG,
-  COMPANY_TITLE,
-  SHARED_CODE_SCENARIO,
-  seedSharedCode,
-  ITEM_MILESTONE_SCENARIO,
-  OLD_MILESTONES_SCENARIO,
-  OLD_PRD,
-  OLD_ROADMAP,
-  ONE_ROADMAP_SCENARIO,
-  prdRef as oneRoadmapPrd,
-  REPLACED_PRD_TRASH_SCENARIO,
-  seedCompanyRoadmap,
-  seedItemMilestones,
-} from './one-roadmap';
-import {
-  APPROVED_ROADMAP_SCENARIO,
-  applyApprovedRoadmap,
-  applyPlanChanges,
-  CROWDED_MILESTONES_SCENARIO,
-  PHOTO_PINS_FEATURE_SCENARIO,
-  seedTrails,
-  trailSections,
-  TRAILS_PRD_SECTIONS,
-  TRAILS_PRD_SLUG,
-  TRAILS_PRD_TITLE,
-  TRAILS_SLUG,
-  TRAILS_TITLE,
-} from './approved-roadmap';
-import {
-  ONE_PAGER_MILESTONE_RENAME_SCENARIO,
-  PICKED_MILESTONE,
-  PRIORITIES_PLAN_MILESTONES_SCENARIO,
-  seedOldMilestones,
-  BAND_CROWD_SCENARIO,
-  seedCrowdedMilestones,
-  seedOwnMilestones,
-  seedPlanPrdMilestones,
-  seedPrdMilestones,
-  seedStuckPrdAsk,
-} from './simple-milestones';
-import { knowPrdOrder } from './prd-rank';
-import { codedTitle, openDraft, roadmapId, targetRead } from './simple-roadmap';
-import {
+  codedTitle,
+  openDraft,
+  roadmapId,
+  targetRead,
   appliedVersionOf,
   approvedPrdToDraft,
   dateSourceItem,
@@ -667,8 +709,6 @@ import {
   simpleWindows,
   type PrdMilestone,
   type SimpleDb,
-} from './simple-roadmap';
-import {
   applyFitDate,
   companyToday,
   forgetRoadmapReads,
@@ -676,8 +716,6 @@ import {
   ownPrdSlug,
   roadmapReadsAt,
   seedFitDateRoadmap,
-} from './simple-roadmap';
-import {
   closed,
   GOALS,
   MAP_GOALS,
@@ -689,37 +727,64 @@ import {
   shownDates,
   storedDates,
 } from './simple-roadmap';
+import { noteCodeNames, runGroupsOut } from './simple-runs';
 import {
-  goalMapGoals,
-  goalMapIdOf,
-  goalMapItems,
-  goalMapMilestones,
-  ladderMilestones,
-  milestoneGoalInTrash,
-  routeGoalMap,
-  routeLadderMilestone,
-  seedGoalMap,
-  SCOREBOARD,
-  SCOREBOARD_SCENARIO,
-  scoreboardGoals,
-  type GoalMap,
-} from './goal-map';
+  goalSuggestionInboxRows,
+  readsGoalSuggestion,
+  seedGoalSuggestions,
+  seedHeldGoalSuggestion,
+  seedPersonGoalSuggestion,
+} from './simple-suggestions';
+import { forgetBundles, routeSimpleVisuals, seedVisuals, type VisualsDb } from './simple-visuals';
 import {
-  LADDER_KR_CODES_SCENARIO,
-  LADDER_KR_SCENARIO,
-  LADDER_SCENARIO,
-  LADDER_TRACK_OWNER_SCENARIO,
-  LADDER_TWINS_SCENARIO,
-  ladderGoals,
-  ladderItems,
-} from './goal-ladder';
+  discussionSlackRoute,
+  failSlackMirror,
+  holdSlackMirror,
+  injectSlackReply,
+  seedSlackBridge,
+  SLACK_SCENARIO,
+  slackRoute,
+} from './slack';
+import { sourceBrowseRoute } from './source-browse';
 import {
-  GM_TRACKS,
-  GM_TRACKS_HARD_SCENARIO,
-  isTracksScenario,
-  tracksGoals,
-  tracksItems,
-} from './goal-map-tracks';
+  DRAFT_NEW_ITEMS_SCENARIO,
+  itemsChangedSince,
+  routeSources,
+  sourceCount,
+  sourceItem,
+  SOURCES_STORAGE_KEY,
+} from './sources';
+import {
+  routeSpecs,
+  seedSpecs,
+  specStalenessAction,
+  specStates,
+  staleSpecRefusal,
+  type SpecPerson,
+  type SpecsDb,
+} from './specs';
+import { routeStaging } from './staging';
+import {
+  inboxStrategy,
+  planDrift,
+  routeStrategy,
+  seedNoStrategy,
+  seedPlanDrift,
+  seedStrategy,
+  STRATEGY_DOCUMENTS,
+  type StrategyDb,
+} from './strategy';
+import { retryTask, seedTrackedTask } from './task-push';
+import { routeTrace } from './trace';
+import {
+  emptyTrash,
+  entryOut,
+  routeTrash,
+  trashName,
+  type TrashDb,
+  type TrashEntryRow,
+} from './trash';
+import { reply, rawReply } from './typed';
 import {
   canSee,
   draftSections,
@@ -730,14 +795,8 @@ import {
   updateFrontMatter,
   type UpdatePeriod,
 } from './updates';
-import {
-  emptyTrash,
-  entryOut,
-  routeTrash,
-  trashName,
-  type TrashDb,
-  type TrashEntryRow,
-} from './trash';
+import { emptyV2, routeV2, seedV2, type V2Db } from './v2';
+import { waitingItems } from './waiting-list';
 import {
   captureRunChanges,
   runMarks,
@@ -747,67 +806,6 @@ import {
   type WebhooksContext,
   type WebhooksDb,
 } from './webhooks';
-import { emptyV2, routeV2, seedV2, type V2Db } from './v2';
-import { waitingItems } from './waiting-list';
-import {
-  HOME_MILESTONE_BARE_TRACK_SCENARIO,
-  HOME_MILESTONE_FOLD_SCENARIO,
-  HOME_MILESTONE_GOAL_GROUPS_SCENARIO,
-  HOME_MILESTONE_GOAL_GROUPS_TRACK_SCENARIO,
-  HOME_MILESTONE_GOALS_FOLD_SCENARIO,
-  HOME_MILESTONE_LEAD_GOALS_SCENARIO,
-  HOME_MILESTONE_GOALS_SCENARIO,
-  HOME_MILESTONE_PRD_FOLD_SCENARIO,
-  HOME_MILESTONE_PLAIN_FOLD_SCENARIO,
-  HOME_MILESTONE_PRD_GOAL_FOLD_SCENARIO,
-  HOME_MILESTONE_PRDS_FOLD_SCENARIO,
-  HOME_MILESTONE_TRACKS_SCENARIO,
-  HOME_MILESTONE_TWIN_TRACKS_SCENARIO,
-  HOME_MILESTONE_TWO_ROADMAPS_SCENARIO,
-  HOME_MILESTONE_TWO_ROADMAPS_SWAPPED_SCENARIO,
-  HOME_MILESTONES_SCENARIO,
-  seedHomeMilestoneBareTrack,
-  seedHomeMilestoneFold,
-  seedHomeMilestoneGoalGroups,
-  seedHomeMilestoneGoalGroupsTrack,
-  seedHomeMilestoneGoals,
-  seedHomeMilestoneGoalsFold,
-  seedHomeMilestoneLeadGoals,
-  seedHomeMilestonePrdFold,
-  seedHomeMilestonePlainFold,
-  seedHomeMilestonePrdGoalFold,
-  seedHomeMilestonePrdsFold,
-  seedHomeMilestones,
-  seedHomeMilestoneTracks,
-  seedHomeMilestoneTwinTracks,
-  seedHomeMilestoneTwoRoadmaps,
-} from './home-milestones';
-import {
-  AUDIENCES,
-  audienceLabel,
-  audienceRefusal,
-  audienceSections,
-  isAudience,
-  spansRow,
-  type BoardItem,
-} from './audience';
-import {
-  draftPublicTexts,
-  emptyShares,
-  readerSections,
-  codeNames,
-  routePublicShares,
-  routeShares,
-  seedShares,
-  shareInboxRows,
-  SHARING_PUBLIC_SCENARIO,
-  SHARING_ROADMAP_SLUG,
-  SHARING_ROADMAP_TITLE,
-  SHARING_SCENARIO,
-  SHARING_SECTIONS,
-  type SharesContext,
-  type SharesDb,
-} from './shares';
 
 /**
  * latest_version, approved_version, source and an update's period are read off the versions;
@@ -1400,7 +1398,7 @@ function buildVersion(doc: DocumentRow, seed: VersionSeed): VersionRow {
     seed.sections.map((s) => ({ section_key: s.key, level: s.level })),
     seed.brief,
   );
-  const depth = (DOCUMENTS as DocumentSeed[]).find((d) => d.slug === doc.slug)?.depth ?? 'full';
+  const depth = DOCUMENTS.find((d) => d.slug === doc.slug)?.depth ?? 'full';
   const sections = seed.sections.map((s, ordinal) => ({
     id: uuid(),
     section_key: s.key,
@@ -5275,7 +5273,7 @@ function seed(): Db {
     resend_count: 0,
   }));
   const docs = new Map<string, DocumentRow>();
-  for (const d of DOCUMENTS as DocumentSeed[]) {
+  for (const d of DOCUMENTS) {
     const last = d.versions[d.versions.length - 1];
     const row: DocumentRow = {
       id: uuid(),
@@ -5520,7 +5518,7 @@ function seed(): Db {
   docs.get('usage-alerts')!.status = 'approved';
 
   // Provenance (O4b): roadmap versions record the approved PRD version they came from.
-  for (const d of DOCUMENTS as DocumentSeed[]) {
+  for (const d of DOCUMENTS) {
     for (const v of d.versions) {
       if (v.source)
         ver(d.slug, v.number).source = versionSource(
@@ -6521,7 +6519,7 @@ function ritualsContext(db: Db, me: MemberRow): RitualsContext {
         const done = await call(['v1', 'runs', id, step]);
         if (!done.ok) return { error: done.error };
         // The "rebuild-costly" and "rebuild-over-approval" scenarios price the build otherwise.
-        const run = db.runs!.runs.find((r) => r.id === id);
+        const run = db.runs.runs.find((r) => r.id === id);
         if (step === 'estimate' && run && db.baseline_build_usd != null)
           Object.assign(run, {
             estimate_usd: db.baseline_build_usd,
@@ -6885,7 +6883,7 @@ function runsContext(db: Db): Omit<RunsContext, 'db'> & { db?: RunsDb } {
         db.documents.push(doc);
       }
       const latest = docVersions(db, doc).pop();
-      const seed = (DOCUMENTS as DocumentSeed[])[0].versions[0];
+      const seed = DOCUMENTS[0].versions[0];
       const number = (latest?.number ?? 0) + 1;
       // H8: an update_draft run writes the update for the period in its front matter.
       const period = latest?.front_matter.period as UpdatePeriod | undefined;
@@ -9917,7 +9915,7 @@ function discussionSubject(
 
 /** As service.Labels.gone: a discussion whose subject's row is missing (deleted); its page opens no thread. */
 function discussionGone(db: Db, d: DiscussionRow): boolean {
-  const s = d.subject as Record<string, unknown>;
+  const s = d.subject;
   if (['document', 'section', 'roadmap_item'].includes(d.subject_kind))
     return !findDocument(db, String(s.document_id));
   if (d.subject_kind === 'checkpoint' || d.subject_kind === 'checkpoint_item')
@@ -11016,7 +11014,7 @@ function markdownFootnotes(markdown: string, citations: VersionRow['citations'])
   let last = 0;
   for (const m of markdown.matchAll(MD_FENCE)) {
     parts.push([markdown.slice(last, m.index), false], [m[0], true]);
-    last = m.index! + m[0].length;
+    last = m.index + m[0].length;
   }
   parts.push([markdown.slice(last), false]);
   const taken = new Set(
@@ -11064,7 +11062,7 @@ function inProse(text: string, rewrite: (s: string) => string): string {
         const out: string[] = [];
         for (const m of line.matchAll(MD_NOT_PROSE)) {
           out.push(rewrite(line.slice(at, m.index)), m[0]);
-          at = m.index! + m[0].length;
+          at = m.index + m[0].length;
         }
         return out.join('') + rewrite(line.slice(at));
       }
@@ -11424,7 +11422,7 @@ function setupOut(db: Db, me: MemberRow): Schemas['SetupOut'] {
   // The "setup-new-step" scenario: an API with a step this web build has no words for.
   if (localStorage.getItem(MOCK_SCENARIO_KEY) === 'setup-new-step') {
     owner.push({
-      key: 'calendar' as Schemas['SetupStep']['key'],
+      key: 'calendar',
       done: false,
       count: null,
       detail: null,
@@ -12464,7 +12462,7 @@ function ensureRequests(db: Db): RequestsDb {
         created_at: at,
         updated_at: at,
       };
-      db.baseline.entities.push(stop as (typeof db.baseline.entities)[number]);
+      db.baseline.entities.push(stop);
       if (feature) {
         db.baseline.edges.push({
           id: uuid(),
@@ -12481,7 +12479,7 @@ function ensureRequests(db: Db): RequestsDb {
           run_id: null,
           created_at: at,
           updated_at: at,
-        } as (typeof db.baseline.edges)[number]);
+        });
       }
       const commenter = db.members.find((x) => x.email === 'commenter@example.com')!;
       seedWhyNot(out, {
@@ -13545,7 +13543,7 @@ async function route(db: Db, req: Request): Promise<Response> {
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-+|-+$/g, '')
           .slice(0, 60) || 'feature';
-      let key = free ? code! : slug;
+      let key = free ? code : slug;
       for (let n = 2; ents.some((e) => e.key === key); n++) key = `${slug}-${n}`;
       const had = new Set(ents.map((e) => e.id));
       const res = await call('/v1/baseline/entities', {

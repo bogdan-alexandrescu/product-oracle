@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Named codes (#304), through the UI on the mock layer. The "named-codes" scenario's company

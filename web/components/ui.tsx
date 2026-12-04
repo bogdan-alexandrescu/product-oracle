@@ -1,11 +1,11 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
-
-import { Chip } from '@/components/ds/Chip';
 import { Button as DsButton } from '@/components/ds/Button';
+import { Chip } from '@/components/ds/Chip';
 import { InfoTip } from '@/components/ds/InfoTip';
 import { Notice, Page, PageHeader } from '@/components/ds/Layout';
 import type { FeedbackStatus, Verdict } from '@/lib/api/client';
 import { DOC_STATUS_LABEL, STATUS_LABEL, VERDICT_LABEL } from '@/lib/format';
+
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 type Tone = 'neutral' | 'green' | 'amber' | 'red' | 'blue';
 

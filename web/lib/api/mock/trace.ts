@@ -6,8 +6,10 @@
  * viewer; writes an approver, as in the API.
  */
 import type { Schemas } from '@/lib/api/client';
-import type { V2Db } from './v2';
+
 import { reply } from './typed';
+
+import type { V2Db } from './v2';
 
 type Role = 'viewer' | 'commenter' | 'approver' | 'owner';
 type Freshness = Schemas['ArtifactDependencyOut']['freshness'];
@@ -256,7 +258,7 @@ export function describe(
       views.set(key, view);
     }
     const reasons = withReasons ? reasonOf(ctx, dep) : [];
-    view.dependencies!.push({
+    view.dependencies.push({
       id: dep.id,
       freshness: dep.freshness,
       upstream: upstreamOf(ctx, dep),
@@ -267,7 +269,7 @@ export function describe(
       note: dep.note ?? null,
       reasons,
     });
-    for (const r of reasons) if (!view.reasons!.includes(r)) view.reasons!.push(r);
+    for (const r of reasons) if (!view.reasons.includes(r)) view.reasons.push(r);
   }
   return [...views.values()].sort(
     (a, b) => ORDER[b.freshness] - ORDER[a.freshness] || a.title.localeCompare(b.title),
@@ -801,7 +803,7 @@ export async function routeTrace(
       (x) => (x.artifact_version_id ?? x.document_version_id) === id,
     );
     if (!deps.length) return notFound('Output');
-    if (a.dependency_ids?.length) deps = deps.filter((x) => a.dependency_ids!.includes(x.id));
+    if (a.dependency_ids?.length) deps = deps.filter((x) => a.dependency_ids.includes(x.id));
     const from: Freshness[] =
       a.action === 'review' ? ['potentially_stale'] : ['potentially_stale', 'under_review'];
     const targets = deps.filter((x) => from.includes(x.freshness));

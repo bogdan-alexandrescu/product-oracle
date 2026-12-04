@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Follow-ups for #616 on the Composition screen: mockup A's "Company policy changed" notice

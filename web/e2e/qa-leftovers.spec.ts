@@ -1,4 +1,5 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openRoadmapItem } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 
@@ -96,7 +97,7 @@ test('phone: the action toast leaves room, so the last buttons scroll clear of i
         const last = [...document.querySelectorAll('#main button, #main a[href]')]
           .map((el) => el.getBoundingClientRect())
           .filter((r) => r.width > 1 && r.height > 1)
-          .sort((a, b) => b.bottom - a.bottom)[0]!;
+          .sort((a, b) => b.bottom - a.bottom)[0];
         return last.bottom <= t.top;
       }),
     )

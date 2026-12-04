@@ -1,11 +1,12 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { CompositionView } from './_view';
 import { PageSkeleton } from '@/components/ds';
+import { useParams } from '@/lib/nav';
+
+import { CompositionView } from './_view';
 
 function Composition() {
   const { doc } = useParams<{ doc: string }>();

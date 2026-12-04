@@ -7,14 +7,6 @@
 import type { Schemas } from '@/lib/api/client';
 
 import { MOCK_SCENARIO_KEY, stableUuid } from './ids';
-import {
-  entryOut,
-  mayRestore,
-  restoreFromTrash,
-  type TrashDb,
-  type TrashedSimple,
-  type TrashEntryRow,
-} from './trash';
 import { planGoalNames, planSlices } from './simple-plan';
 import {
   GOALS,
@@ -33,6 +25,14 @@ import {
   writeRoadmapGoal,
   type RoadmapGoalFields,
 } from './simple-roadmap';
+import {
+  entryOut,
+  mayRestore,
+  restoreFromTrash,
+  type TrashDb,
+  type TrashedSimple,
+  type TrashEntryRow,
+} from './trash';
 import { reply } from './typed';
 
 // trash-features-goals: `trashed` while in Settings › Trash (left out of every read, kept for Restore).
@@ -644,7 +644,7 @@ export async function placeBucketGoal(
   const at = body.attrs?.position;
   if (at != null && !(typeof at === 'number' && Number.isInteger(at) && at >= 1))
     return json(422, { detail: "A goal's position is a whole number of 1 or more" });
-  g.position = (at as number | null | undefined) ?? null;
+  g.position = at ?? null;
   // goal-map-editing: or the Ground Truth goal of the same id (goal-ladder's goals are both).
   const e = baseline.find((x) => x.type === 'goal' && (x.key === orderKey(g) || x.id === g.id));
   if (e) e.attrs = { ...e.attrs, position: g.position };

@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { ENG_CHECK_RUN, ENG_DATES_RUN, PRIORITY_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * Minor fixes on a Ground Truth to PRD run's stops (production, 2026-10-31), driven as a person on

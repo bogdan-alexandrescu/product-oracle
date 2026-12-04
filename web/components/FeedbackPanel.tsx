@@ -1,20 +1,18 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 
 import { QUESTIONS_CHANGED } from '@/components/AskTeammate';
+import { Button, Chip, Empty } from '@/components/ds';
 import { peopleByIds } from '@/components/PersonPicker';
-
+import { FeedbackStateChip } from '@/components/review/FeedbackState';
+import { FeedbackStatusChip, InlineError, Quote, VerdictChip } from '@/components/review/parts';
 import {
   SuggestionActions,
   SuggestionCard,
   SuggestionForm,
   useSuggestionDecision,
 } from '@/components/SuggestionCard';
-import { FeedbackStateChip } from '@/components/review/FeedbackState';
-import { Button, Chip, Empty } from '@/components/ds';
-import { FeedbackStatusChip, InlineError, Quote, VerdictChip } from '@/components/review/parts';
 import { ErrorNote, Loading } from '@/components/ui';
 import {
   api,
@@ -25,6 +23,7 @@ import {
   type Suggestion,
 } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { sectionHref } from '@/lib/section-link';
 import { useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';

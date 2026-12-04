@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { Button, Chip, InfoTip, type ChipKind } from '@/components/ds';
@@ -25,6 +24,7 @@ import {
   type PushbackItem,
 } from '@/lib/api/discussion-changes';
 import { useMe, type Operation } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 import { ChangeForm } from './ChangeForm';

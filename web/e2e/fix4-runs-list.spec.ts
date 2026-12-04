@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Fix pass 4 on the Runs list (qa-work-7, 10, 24, 25, 26; qa-onboarding-24), driven through the
@@ -92,7 +91,7 @@ test.describe('desktop', () => {
       const box = (await b.boundingBox())!;
       rights.push(box.x + box.width);
     }
-    for (const r of rights) expect(Math.abs(r - rights[0]!)).toBeLessThanOrEqual(1);
+    for (const r of rights) expect(Math.abs(r - rights[0])).toBeLessThanOrEqual(1);
     const paused = run(page, 'team-invites');
     const [status, cost] = [
       paused.getByTestId('run-status').locator('..'),

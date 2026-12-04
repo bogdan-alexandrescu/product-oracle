@@ -2,8 +2,8 @@
 
 import { useCallback, useState } from 'react';
 
-import { usePolling } from '@/components/JobsPanel';
 import { Button, Dialog, Notice, SegmentedControl } from '@/components/ds';
+import { usePolling } from '@/components/JobsPanel';
 import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import {
@@ -14,8 +14,8 @@ import {
   type InterviewOut,
   type InterviewPatch,
 } from '@/lib/api/interviews';
-import { errorMessage, useQuery } from '@/lib/use-query';
 import { failedAt, formatDay } from '@/lib/format';
+import { errorMessage, useQuery } from '@/lib/use-query';
 
 type About = 'intake' | 'theme' | 'topic';
 type Step = 'subject' | 'guide' | 'link';

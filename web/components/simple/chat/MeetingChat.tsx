@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { InfoTip } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { formatInZone, useCompanyZone } from '@/lib/dates';
 import {
   meetingSay,
   meetingThread,
@@ -13,6 +12,7 @@ import {
   type ChatRules,
   type ChatThread,
 } from '@/lib/api/simple-chat';
+import { formatInZone, useCompanyZone } from '@/lib/dates';
 import { errorMessage } from '@/lib/use-query';
 
 import { ChatMessages, ChatThreadView, usePendingPoll } from './ChatThread';

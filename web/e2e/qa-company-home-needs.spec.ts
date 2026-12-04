@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA findings on Home's Needs you (Detailed): only the actions a role can take (qa-company-3,

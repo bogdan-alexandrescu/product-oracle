@@ -1,6 +1,7 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { MOCK_VISUAL_JOB_MS_KEY } from '../lib/api/mock/simple-visuals';
 import { THEME_KEY } from '../lib/theme';
+
 import { clearName, login, openRoadmapItem } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

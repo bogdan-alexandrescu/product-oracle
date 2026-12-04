@@ -1,9 +1,9 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_PLAN_TABS_KEY } from '../app/plan/_tabs';
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * F1 Plan screen, driven through the UI on the mock layer (NEXT_PUBLIC_API_MOCKS=1).

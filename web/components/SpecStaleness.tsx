@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type FormEvent } from 'react';
 
 import { Button, Chip, InfoTip } from '@/components/ds';
@@ -8,6 +7,7 @@ import { FRESHNESS, reasonText, type PrdWords } from '@/components/tech-brief';
 import { ErrorNote } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type Spec = Schemas['SpecOut'];

@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useSearchParams } from '@/lib/nav';
 import { useEffect, useMemo, useState } from 'react';
 
 import {
@@ -27,6 +26,7 @@ import {
 import { peopleByIds } from '@/components/PersonPicker';
 import { api, unwrap } from '@/lib/api/client';
 import { formatDay } from '@/lib/format';
+import { Link, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type Filter = 'proposed' | 'verified' | 'withdrawn' | 'all';

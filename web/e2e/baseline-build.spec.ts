@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * B1 Build the Ground Truth: a person builds or refreshes the Ground Truth from the Ground Truth page,

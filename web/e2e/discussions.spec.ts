@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, openTab, section, sectionAction, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * G1 Discussion model through the UI, on the mock layer ("discussions" scenario): a thread

@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // Owner, 2026-10-25: accepting a Ground Truth proposal keeps locking the item, and the
 // product says so before and after the click: the item is then locked against Oracle's

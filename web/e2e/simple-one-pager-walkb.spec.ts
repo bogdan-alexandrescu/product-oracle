@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -80,7 +81,7 @@ for (const phone of [false, true]) {
       // Export PDF prints the same words (the mock's PDF prints the lines, not the measures).
       const download = page.waitForEvent('download');
       await page.getByRole('button', { name: 'Export PDF' }).click();
-      const pdf = await readFile((await (await download).path())!, 'utf8');
+      const pdf = await readFile(await (await download).path(), 'utf8');
       expect(pdf).toContain('F-01 Pacing plan gives every new account a pace to follow.');
       expect(pdf).toContain('by Mar 31, 2027');
       expect(pdf).not.toContain('2027-03-31');

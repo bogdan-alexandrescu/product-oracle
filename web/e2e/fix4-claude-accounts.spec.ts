@@ -1,9 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { POOL_SPENT_SCENARIO } from '../lib/api/mock/claude-accounts';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login, standInClaudePage } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Settings › Claude accounts (qa-settings-17 to -20, -44), driven through the UI

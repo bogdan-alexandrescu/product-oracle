@@ -1,5 +1,6 @@
-import { GOALS, knowGoalOrderGoals } from './simple-roadmap';
 import { expect, test } from 'vitest';
+
+import { GOALS, knowGoalOrderGoals } from './simple-roadmap';
 
 /**
  * build-goal-order-control review: the "goal-order" scenarios name their added goals in the mock's

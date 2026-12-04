@@ -1,5 +1,3 @@
-import { expect, test, type Page } from './test';
-
 import fixture from '../lib/api/mock/checkpoint-review.json';
 import {
   ROADMAP_FILE_PROBLEM_RUN,
@@ -9,6 +7,7 @@ import {
   type RunsContext,
 } from '../lib/api/mock/runs';
 import { MOCK_REVIEW_CHANGE_KEY, MOCK_SLOW_KEY } from '../lib/api/mock/server';
+
 import {
   login,
   openSeeded,
@@ -16,6 +15,7 @@ import {
   seedRoadmapFileProblem,
   seedRoadmapReview,
 } from './helpers';
+import { expect, test, type Page } from './test';
 
 // D1 Roadmap items review (/runs/<id>/review/<checkpoint>): the seeded roadmap review run
 // (ROADMAP_REVIEW_RUN: nine items, three blocking reasons, a dropped item) on the mock.

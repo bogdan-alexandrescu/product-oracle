@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Detailed visual QA, Nov 12, 2026 (pass A), finding 5: the request panel names a feature by its

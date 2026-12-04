@@ -3,9 +3,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
+import { PageSkeleton } from '@/components/ds';
 import { NewDraft, NewPrd } from '@/components/NewDraft';
 import { useSearchParams } from '@/lib/nav';
-import { PageSkeleton } from '@/components/ds';
 
 function Picker() {
   const q = useSearchParams();

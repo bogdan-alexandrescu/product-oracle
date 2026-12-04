@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // #268: the "proposal-overlap" scenario adds two run proposals on Referral link that both set
 // its milestone (lib/api/mock/baseline.ts addOverlappingProposals).

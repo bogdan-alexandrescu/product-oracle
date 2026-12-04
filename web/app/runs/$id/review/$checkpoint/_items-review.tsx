@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import {
@@ -29,10 +28,12 @@ import { datesInWords } from '@/lib/dates';
 import { formatCount } from '@/lib/format';
 import { docLabel } from '@/lib/labels';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { usePageView } from '@/lib/screen-subject';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
+import { draftKey, loadDraft } from './_draft';
 import {
   AGENT_KINDS,
   answersReason,
@@ -60,7 +61,7 @@ import {
   type Reason,
   type Review,
 } from './_items-lib';
-import { draftKey, loadDraft } from './_draft';
+
 import type { ReviewViewProps } from './_shell';
 
 type Filter = 'needs' | 'all' | 'changed';
@@ -1471,8 +1472,8 @@ function ReviewInspector({
     );
   const horizon = (staged('horizon')?.value as string | undefined) ?? item.horizon ?? 'now';
   const outcome = (staged('outcome')?.value as string | undefined) ?? item.outcome ?? '';
-  const removedDeps = ((staged('depends_on')?.value as { remove?: string[] } | undefined)?.remove ??
-    []) as string[];
+  const removedDeps =
+    (staged('depends_on')?.value as { remove?: string[] } | undefined)?.remove ?? [];
   // An approver's × joins the item's dependency edit, a commenter's suggestion too (as Remove dependency does).
   const depsEdit =
     mode === 'approver'

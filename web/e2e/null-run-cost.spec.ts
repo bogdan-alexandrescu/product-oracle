@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // #1572: a cost nobody reported is unknown ("—"), never "$0.00" ("free"): a run cancelled
 // before SwarmCloud reported any cost shows its spend as unknown against its estimate, and

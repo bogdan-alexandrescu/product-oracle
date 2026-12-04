@@ -8,10 +8,11 @@
  */
 import type { Schemas } from '@/lib/api/client';
 
-import type { DraftRow } from './runs';
-import type { LlmContext } from './llm-jobs';
 import { originLine, stagedChanges } from './next-draft';
 import { reply } from './typed';
+
+import type { LlmContext } from './llm-jobs';
+import type { DraftRow } from './runs';
 
 type Item = Schemas['StagingItem'];
 type Role = Schemas['Me']['role'];

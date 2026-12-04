@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * H1 follow-ups (#193): pickers for the evidence, linked Ground Truth items and subjects of a

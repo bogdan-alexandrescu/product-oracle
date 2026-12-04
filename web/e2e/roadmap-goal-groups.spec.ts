@@ -1,7 +1,7 @@
-import type { FrameLocator } from '@playwright/test';
-
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
+
+import type { FrameLocator } from '@playwright/test';
 
 /**
  * O5 owner decision (2026-10-26): the roadmap's audience preview groups Board's and Team's

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openTab, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * G2 §4 Research this, from inside a discussion, on the mock layer ("discussion-replies"

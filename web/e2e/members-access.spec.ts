@@ -1,7 +1,7 @@
-import type { Page } from '@playwright/test';
+import { login } from './helpers';
 import { expect, test, mockNow } from './test';
 
-import { login } from './helpers';
+import type { Page } from '@playwright/test';
 
 /*
  * A5 Members and access, on the mock layer (the API's rules are in api/tests/test_access_requests.py).

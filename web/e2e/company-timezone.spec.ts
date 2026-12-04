@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login, pickZone } from './helpers';
+import { expect, test } from './test';
 
 /**
  * One Company time zone (owner decision 2026-10-22) and the company's goal horizons (B5

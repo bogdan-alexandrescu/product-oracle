@@ -1,11 +1,12 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { OnePager } from './_one-pager';
 import { PageSkeleton } from '@/components/ds';
+import { useParams } from '@/lib/nav';
+
+import { OnePager } from './_one-pager';
 
 function Doc() {
   const { doc } = useParams<{ doc: string }>();

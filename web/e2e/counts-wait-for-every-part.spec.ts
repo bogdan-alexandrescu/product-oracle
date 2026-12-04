@@ -1,4 +1,5 @@
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -26,7 +27,7 @@ async function watch(page: Page, path: string, selectors: string[] | 'waiting') 
         const s =
           sels === 'waiting'
             ? (document.body?.textContent?.match(/\d+ waiting/g) ?? []).join(' | ')
-            : (sels as string[])
+            : sels
                 .map((sel) => document.querySelector(sel)?.textContent?.trim() || '-')
                 .join(' | ');
         if (seen[seen.length - 1] !== s) seen.push(s);

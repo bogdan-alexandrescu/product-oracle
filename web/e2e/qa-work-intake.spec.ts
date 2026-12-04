@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass on the Before drafting page, /intakes/<id> (qa-work-11, 21, 22, 46, 47), on the

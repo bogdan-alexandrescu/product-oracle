@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * P3d Cost prominence (owner, 2026-10-19): cost is not a headline. A run shows one small line in

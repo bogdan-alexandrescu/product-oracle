@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * O5 lane 5 (spec-O5 "Screens and copy", owner answer O5-Q5: every link has a passcode):

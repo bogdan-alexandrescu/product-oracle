@@ -1,6 +1,5 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /**
  * B5 Typed goal fields (#148), driven through the Goals UI as a person would, on the mock

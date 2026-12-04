@@ -1,11 +1,11 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { Button, InfoTip, Notice, Panel } from '@/components/ds';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { INPUT } from '../_components/fields';

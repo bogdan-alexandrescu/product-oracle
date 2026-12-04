@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login, pickZone } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * qa-onboarding-33 and qa-onboarding-16 (desktop, mock 'empty' scenario, through the UI only):

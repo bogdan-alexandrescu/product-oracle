@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // The full Markdown export from the version page's Export menu reads as the API writes it.
 // api/oracle/export/render.py render_markdown (X-17): "The stored markdown as plain markdown:
@@ -29,7 +28,7 @@ test('markdown export: no banner line, days month first, citations as footnotes'
   await page.getByRole('button', { name: 'Export Markdown (.md)' }).click();
   const file = await download;
   expect(file.suggestedFilename()).toBe('annual-billing-early-yearly-price-spec-v2.md');
-  const md = readFileSync((await file.path())!, 'utf8');
+  const md = readFileSync(await file.path(), 'utf8');
 
   // No banner comment: the file starts with its front matter, so it imports again.
   expect(md).not.toContain('<!-- ');

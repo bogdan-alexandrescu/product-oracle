@@ -26,7 +26,7 @@ export function useRiskPolicy(): { role: Role; maxDays: number } {
       read('blocker_risk_review_max_days'),
     ]).catch(() => [null, null]);
     return {
-      role: who === 'approver' || who === 'owner' ? (who as Role) : RISK_DEFAULTS.role,
+      role: who === 'approver' || who === 'owner' ? who : RISK_DEFAULTS.role,
       maxDays: typeof days === 'number' && days >= 1 ? days : RISK_DEFAULTS.maxDays,
     };
   });

@@ -5,10 +5,13 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
+
 import { test } from 'vitest';
+
 import { containment, servedSha } from './deployContainment.ts';
+
+import type { AddressInfo } from 'node:net';
 
 const A = '1111111111111111111111111111111111111111';
 const B = '2222222222222222222222222222222222222222';

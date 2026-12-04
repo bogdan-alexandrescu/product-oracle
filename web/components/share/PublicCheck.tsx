@@ -1,10 +1,7 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useId, useState, type ReactNode } from 'react';
 
-import { usePolling } from '@/components/JobsPanel';
-import { peopleByIds } from '@/components/PersonPicker';
 import {
   Button,
   Chip,
@@ -17,6 +14,8 @@ import {
   useDocumentDestination,
   type ChipKind,
 } from '@/components/ds';
+import { usePolling } from '@/components/JobsPanel';
+import { peopleByIds } from '@/components/PersonPicker';
 import {
   findingSentence,
   findingText,
@@ -27,6 +26,7 @@ import { ErrorNote, INPUT, Loading } from '@/components/ui';
 import { api, unwrap, type LlmJob, type Schemas } from '@/lib/api/client';
 import { formatDateTime, NO_ACCOUNT_REASON, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type Texts = Schemas['PublicTextsOut'];
@@ -95,10 +95,7 @@ const HORIZON_STAGE: Record<string, Stage> = {
 
 /** The 422 detail of PUT public-texts as a Refusal. */
 function refusal(error: unknown): Refusal {
-  const detail =
-    error && typeof error === 'object' && 'detail' in error
-      ? (error as { detail: unknown }).detail
-      : null;
+  const detail = error && typeof error === 'object' && 'detail' in error ? error.detail : null;
   if (detail && typeof detail === 'object') {
     const d = detail as {
       code?: string;

@@ -1,7 +1,7 @@
-import { expect, test } from './test';
-
 import { KEY_RENEWED_SCENARIO, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // SwarmCloud #2498: a step that started after the run's key expired in SwarmCloud's queue is
 // parked, Oracle renews the key, and the run page says so in the runtime's notes.
