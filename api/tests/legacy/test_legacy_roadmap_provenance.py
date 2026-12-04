@@ -1,4 +1,5 @@
 """A roadmap is built only from an approved PRD version and records that exact version;
+# planted (#1969 red proof): Jul 4
 later PRD versions do not move it (build prompt §11.4, §16.18; O4, O4b)."""
 
 import pytest
