@@ -55,13 +55,13 @@ test('enabled controls show the hand on every page; a disabled one shows not-all
   await pointers([...(await labels.all()).slice(0, 8), ...(await titles.all())]);
   const chip = page.getByTestId('quick-add-chip');
   await expect(chip).toHaveAttribute('aria-disabled', 'true');
-  expect(await cursor(chip)).toBe('not-allowed');
+  await expect(chip).toHaveCSS('cursor', 'not-allowed');
   await page.getByRole('textbox', { name: 'Add an item' }).fill('Example item');
   await page.getByRole('combobox', { name: 'Roadmap' }).first().selectOption({ index: 1 });
   const track = page.getByRole('combobox', { name: "New item's track" });
   if (await track.isVisible()) await track.selectOption({ index: 1 });
   await expect(chip).toHaveAttribute('aria-disabled', 'false');
-  expect(await cursor(chip)).toBe('grab');
+  await expect(chip).toHaveCSS('cursor', 'grab');
 
   await open(
     page,
@@ -76,8 +76,11 @@ test('enabled controls show the hand on every page; a disabled one shows not-all
 
   await open(page, '/plan', page.getByRole('button', { name: 'About Plan' }));
   await pointers([page.getByRole('button', { name: 'About Plan' })]);
-  await expect(page.getByTestId('track-push')).toBeDisabled();
-  expect(await cursor(page.getByTestId('track-push'))).toBe('not-allowed');
+  // #1936: while the connector read loads, a different track-push is drawn; wait for the settled
+  // one (it names its reason) and re-read its cursor, never one read of a button about to go.
+  const push = page.getByTestId('track-push').and(page.locator('[aria-describedby]'));
+  await expect(push).toBeDisabled();
+  await expect(push).toHaveCSS('cursor', 'not-allowed');
 
   await open(page, '/home', page.getByRole('button', { name: 'About Needs you' }));
   await pointers([
