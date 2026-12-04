@@ -16,6 +16,8 @@ Test cards (protects / fails_when / no_claim):
   sentences (changed, removed) in the Inbox and history; fails_when=they print
   "M1 Prove it" for a goal milestone stored so; no_claim=the rename sentence, which echoes the
   stored names as typed.
+- test_restore_sentence_drops_a_stored_own_number: protects=restore_goal_milestone's sentence
+  in the Inbox and history; fails_when=it prints "M1 Prove it" for a goal milestone stored so.
 - test_track_headline_drops_a_stored_own_number: protects=the track headline's next
   milestone (the /plan track and the weekly report); fails_when=it reads "M1 First release".
 - test_report_markdown_and_slack_drop_a_stored_own_number: protects=the stored alignment
@@ -83,6 +85,17 @@ def test_change_sentence_drops_a_stored_own_number():
     assert removed == "removed the milestone “Prove it”"
 
 
+def test_restore_sentence_drops_a_stored_own_number():
+    """#1960 round 10: restore_goal_milestone's sentence names the milestone without its stored
+    own number, as edit_goal_milestone's does."""
+    from oracle.simple import plan_changes
+
+    target = {"milestone_id": "m-1", "name": "M1 Prove it"}
+    assert plan_changes.phrase("restore_goal_milestone", target, {}, {}) == (
+        "restored the milestone Prove it"
+    )
+
+
 def test_track_headline_drops_a_stored_own_number():
     """The track headline's next milestone reads its stored name without its own number."""
     nxt = NextMilestone(
@@ -124,9 +137,12 @@ HELPER = re.compile(r"\b(milestone_name|milestone_words|roadmap_codes\.split)\("
 # An f-string that interpolates a stored milestone name field: a goal or track milestone's
 # name (nxt, gm, tm, ms, milestone, m), a slice's or an alert's milestone_name, the report's
 # next_milestone["name"].
+# #1960 round 10: a dict reader too, `.get("name")` or `["name"]` on a milestone, a target, nxt.
 FIELD = re.compile(
     r"""\{[^{}]*?(?:\b(?:nxt|gm|tm|ms|milestone|m|sl|p)\.(?:name|milestone_name)\b"""
-    r"""|milestone_name|\bnxt\[['"]name['"]\]|\bnxt\.get\(['"]name['"]\))[^{}]*\}"""
+    r"""|milestone_name"""
+    r"""|\b(?:nxt|gm|tm|ms|milestone|m|target|next_milestone)(?:\[['"]name['"]\]|\.get\(['"]name['"])"""
+    r"""|\[['"](?:milestone|next_milestone)['"]\](?:\[['"]name['"]\]|\.get\(['"]name['"]))[^{}]*\}"""
 )
 F_STRING = re.compile(r"""\bf["']""")
 # (file, the line's text): why it prints what it prints. Edit fields and a PRD's own plan
