@@ -2659,6 +2659,9 @@
     "max-lines": {
       "count": 1
     },
+    "no-control-regex": {
+      "count": 1
+    },
     "sonarjs/cognitive-complexity": {
       "count": 2
     }
@@ -3487,6 +3490,9 @@
     "max-lines": {
       "count": 1
     },
+    "no-irregular-whitespace": {
+      "count": 1
+    },
     "sonarjs/cognitive-complexity": {
       "count": 2
     }
@@ -3726,6 +3732,9 @@
     },
     "max-lines": {
       "count": 1
+    },
+    "no-useless-escape": {
+      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
@@ -6133,6 +6142,9 @@
     },
     "import-x/order": {
       "count": 2
+    },
+    "no-irregular-whitespace": {
+      "count": 2
     }
   },
   "e2e/present-sources.spec.ts": {
@@ -6749,6 +6761,9 @@
       "count": 1
     },
     "max-lines": {
+      "count": 1
+    },
+    "no-irregular-whitespace": {
       "count": 1
     }
   },
@@ -8633,6 +8648,11 @@
       "count": 1
     }
   },
+  "guards/ground-truth-words-source.test.ts": {
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
   "lib/agentSetup.test.ts": {
     "import-x/order": {
       "count": 2
@@ -9055,6 +9075,9 @@
     "max-lines": {
       "count": 1
     },
+    "no-control-regex": {
+      "count": 1
+    },
     "sonarjs/cognitive-complexity": {
       "count": 9
     }
@@ -9194,6 +9217,9 @@
       "count": 2
     },
     "max-lines": {
+      "count": 1
+    },
+    "no-irregular-whitespace": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -9355,6 +9381,9 @@
     "max-lines": {
       "count": 1
     },
+    "no-constant-binary-expression": {
+      "count": 1
+    },
     "sonarjs/cognitive-complexity": {
       "count": 5
     }
@@ -9373,6 +9402,9 @@
       "count": 102
     },
     "max-lines": {
+      "count": 1
+    },
+    "no-control-regex": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -9495,6 +9527,9 @@
       "count": 6
     },
     "max-lines": {
+      "count": 1
+    },
+    "no-control-regex": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -9817,6 +9852,9 @@
     },
     "import-x/order": {
       "count": 1
+    },
+    "no-control-regex": {
+      "count": 1
     }
   },
   "lib/goal-tree.ts": {
@@ -9846,6 +9884,9 @@
     }
   },
   "lib/markdown.ts": {
+    "no-control-regex": {
+      "count": 2
+    },
     "no-param-reassign": {
       "count": 1
     },
@@ -9871,8 +9912,18 @@
       "count": 2
     }
   },
+  "lib/redirects.ts": {
+    "no-control-regex": {
+      "count": 1
+    }
+  },
   "lib/risk-policy.ts": {
     "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "lib/safe-next.ts": {
+    "no-control-regex": {
       "count": 1
     }
   },
