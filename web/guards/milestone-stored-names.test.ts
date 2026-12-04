@@ -20,9 +20,10 @@ const ROOTS = ['app', 'components', 'lib'];
 const SKIP = /(^|\/)(node_modules|mock)(\/|$)|\.test\.tsx?$|schema\.d\.ts$/;
 const HELPER =
   /\b(milestoneName|splitName|codedName|nameBeside|trackWords|joinedNames|joinedWords|planWords|planFlag|sliceWords|keyDateWords|wholeName|goalMilestoneName|codedMilestone|goalMilestoneWords|mWords|alertSentence|bareName)\(/;
-const FIELD = String.raw`\bnxt\.name\b|next_milestone\??\.name\b|\btarget\.name\b|\bmilestone_name\b|\b(s|suggestion)\.basis\b`;
+// #1960 round 10: `?.` as well as `.` (x?.name, target?.name, nxt?.name).
+const FIELD = String.raw`\bnxt\??\.name\b|next_milestone\??\.name\b|\btarget\??\.name\b|\bmilestone_name\b|\b(s|suggestion)\??\.basis\b`;
 // A goal or track milestone's name, in a file that reads milestones.
-const NAME = String.raw`\b(m|gm|tm|ms|x|milestone)\.name\b`;
+const NAME = String.raw`\b(m|gm|tm|ms|x|milestone)\??\.name\b`;
 const READS_MILESTONES = /roadmap_code|goal_milestones|GoalMilestone|GmMilestone|next_milestone/;
 // Printed: inside `${...}` or a JSX `{...}`, or the value a ternary or ?? gives (then printed).
 const printed = (field: string) =>
@@ -92,21 +93,28 @@ const ALLOWED: [string, string, string, number?][] = [
     '${item.suggestion.basis}',
     "a suggestion's basis, written by the rule",
   ],
-  // An item's milestone (item.milestone.name): the API writes it, coded for a goal milestone (service.py:2100), stored for a track's (:744).
+  // An item's milestone (item.milestone.name): for a goal milestone the API writes it in one number through
+  // roadmap_codes.milestone_words (service.py, #1960 round 10); only a track milestone's (service.py:744) or an
+  // item-source one carries the stored value, the one a picker takes back.
   [
     'app/simple/roadmap/_lanes.tsx',
     '${item.milestone.name ??',
-    "an item's milestone, coded by the API",
+    "an item's milestone: one number from the API, else the track's or item's stored value",
   ],
   [
     'app/simple/roadmap/_timeline.tsx',
     '${item.milestone.name ??',
-    "an item's milestone, coded by the API",
+    "an item's milestone: one number from the API, else the track's or item's stored value",
   ],
   [
     'lib/simple-home.ts',
     'i.milestone ? i.milestone.name',
-    "an item's milestone, as the API writes it",
+    "an item's milestone: one number from the API, else the track's or item's stored value",
+  ],
+  [
+    'app/simple/roadmap/_card.tsx',
+    "value: item.milestone?.name ?? 'None'",
+    "an item's milestone: one number from the API, else the track's or item's stored value",
   ],
   // A change's target.name that is not a milestone's: a decision sheet's suggestion names its decision.
   [
@@ -115,6 +123,12 @@ const ALLOWED: [string, string, string, number?][] = [
     "a decision's name (the op is not edit_goal_milestone)",
   ],
   // A PRD's own plan milestones: their own number is their code (b).
+  [
+    'app/simple/priorities/milestone-codes.ts',
+    'm?.name',
+    "a PRD's own plan milestone, read by planMilestone's coded (b)",
+    3,
+  ],
   [
     'components/simple/FitDate.tsx',
     'milestone_name',
