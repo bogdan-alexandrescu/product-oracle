@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from '@/lib/nav';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import {
   Button,
@@ -133,6 +133,37 @@ function reasonChip(r: Reason, f: Feature, scope: Scope): string {
 }
 
 /**
+ * #1936: whether the page fits the window, for a column that fills it (`el`, the part that takes
+ * the room left, inside the Page). It fits when it would not scroll with its foot padding cut to
+ * what a fitting page keeps (none; on a phone, the tab bar's): the same answer either way.
+ */
+function useFitsWindow(el: HTMLElement | null): boolean {
+  const [fits, setFits] = useState(false);
+  useLayoutEffect(() => {
+    const page = el?.parentElement;
+    if (!el || !page) return;
+    const root = document.documentElement;
+    const check = () => {
+      const style = getComputedStyle(root);
+      const keep = window.matchMedia('(max-width: 600px)').matches
+        ? parseFloat(style.getPropertyValue('--phone-tab-bar')) || 0
+        : 0;
+      const cut = parseFloat(getComputedStyle(page).paddingBottom) - keep;
+      setFits(root.scrollHeight - root.clientHeight <= cut);
+    };
+    check();
+    const watch = new ResizeObserver(check);
+    watch.observe(el);
+    window.addEventListener('resize', check);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener('resize', check);
+    };
+  }, [el]);
+  return fits;
+}
+
+/**
  * C7 Scope review: the feature set as rows a person decides. Approvers fix, leave out, edit,
  * add and enhance rows in place (each write re-checks the set and the bar follows); commenters
  * suggest (D8 "suggested"); viewers read. Approve with edits writes the edits without an agent
@@ -142,6 +173,8 @@ export function ScopeReview({ run, cp, item, reloadRun }: ReviewViewProps) {
   const router = useRouter();
   const { can } = useMe();
   const phone = usePhone();
+  const [column, setColumn] = useState<HTMLDivElement | null>(null);
+  const fits = useFitsWindow(column);
   const scopeQ = useQuery(`scope-review|${run.id}|${cp.id}`, async () => {
     const latest = await unwrap(
       api.GET('/v1/runs/{run_id}/scope', { params: { path: { run_id: run.id } } }),
@@ -477,15 +510,16 @@ export function ScopeReview({ run, cp, item, reloadRun }: ReviewViewProps) {
     />
   );
 
-  // #1936: with the bar shown the column fills the window (and its foot padding: 24 px, on a
-  // phone 96 px less the 68 px tab bar), the bar at its end, so a short page's bar sits at the
-  // window's foot too; a long page's bar sticks there as before.
+  // #1936: with the bar shown the column fills the window exactly (on a phone, below the top
+  // bar), the bar at its end. A page that fits drops its foot padding (on a phone, all but the
+  // tab bar's), so its bar sits at the window's foot and it cannot scroll; a long page keeps the
+  // padding and its bar sticks there as before.
   const barShown = !!review && fileProblems.length === 0;
   return (
     <Page
       className={
         barShown
-          ? 'flex min-h-[calc(100dvh_+_1.5rem)] flex-col max-[600px]:min-h-[calc(100dvh_-_var(--phone-top-bar)_-_var(--phone-tab-bar)_+_6rem)]'
+          ? `flex min-h-dvh flex-col max-[600px]:min-h-[calc(100dvh_-_var(--phone-top-bar))] ${fits ? 'pb-0! max-[600px]:pb-(--phone-tab-bar)!' : ''}`
           : ''
       }
     >
@@ -536,7 +570,7 @@ export function ScopeReview({ run, cp, item, reloadRun }: ReviewViewProps) {
       ) : (
         <>
           {/* #1936: takes the room left, so the bar sits at the column's end. */}
-          <div className="flex-1">
+          <div ref={setColumn} className="flex-1">
             <Split inspector={!phone ? inspector : undefined}>
               <div className="flex min-w-0 flex-wrap items-center gap-3">
                 <FilterChips<Filter>
