@@ -258,3 +258,20 @@ test('the alignment report names a next milestone stored "M1 First release" with
   );
   for (const t of await tracks.all()) await expect(t).not.toContainText('M1 First release');
 });
+
+/*
+ * #1960 round 9: Home's proposals card names the same proposal by its roadmap code and the name alone, as the tray does.
+ * fails_when = the card reads "M1 Prove it".
+ */
+test('Home names a proposal on a stored "M1 Prove it" by its roadmap code alone', async ({
+  page,
+}) => {
+  await seed(page, SCENARIO);
+  await login(page);
+  await page.goto('/simple');
+  const card = page.getByTestId('home-proposal').filter({ hasText: /Prove it/ });
+  await expect(card.first()).toContainText(/M\d+ Prove it/);
+  const code = /(M\d+) Prove it/.exec((await card.first().textContent())!)![1];
+  expect(code).not.toBe('M1');
+  await expect(page.getByTestId('home-proposals')).not.toContainText('M1 Prove it');
+});
