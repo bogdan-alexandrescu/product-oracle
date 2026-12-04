@@ -395,6 +395,7 @@ function SourcesSearchPage() {
           busy={syncing}
           canSync={canSync}
           capsReady={capsReady}
+          settled={detail.data != null || detail.error != null}
           notice={syncNotice?.sourceId === current.source_id ? syncNotice : null}
           onSync={() => void syncNow()}
           onLoadMore={() => void loadMore()}

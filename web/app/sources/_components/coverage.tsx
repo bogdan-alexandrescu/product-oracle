@@ -312,6 +312,7 @@ export function CoverageInspector({
   busy,
   canSync,
   capsReady,
+  settled,
   notice,
   onSync,
   onLoadMore,
@@ -325,6 +326,9 @@ export function CoverageInspector({
   canSync: boolean;
   /** Whether the capabilities have loaded: until then neither Sync now nor the read-only note shows. */
   capsReady: boolean;
+  /** Whether the source's detail has answered (or failed): until then they wait too, so they
+   * do not move under a click as the sections above them fill (#1936). */
+  settled: boolean;
   /** How the last sync of this source went when it did not finish (rate limited, superseded). */
   notice?: { tone: 'pass' | 'warn'; text: string } | null;
   onSync: () => void;
@@ -472,7 +476,7 @@ export function CoverageInspector({
         )}
       </InspectorSection>
       {/* fix-work review: nothing until the capabilities answer; if they fail, the shell's Retry shows. */}
-      {capsReady && (
+      {capsReady && settled && (
         <InspectorSection>
           {notice && (
             <div className="mb-2">

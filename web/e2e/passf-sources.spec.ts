@@ -75,6 +75,31 @@ test.describe('desktop (1440)', () => {
     expect(new Set(at).size, `the (i) moved: ${[...new Set(at)].join(', ')}`).toBe(1);
   });
 
+  test("a viewer's read-only (i) appears where it stays: not before the sections above it fill", async ({
+    page,
+  }) => {
+    // fails_when=the read-only line shows before the source's detail lands, then moves down
+    // as the sections above it fill, so a click on its (i) lands elsewhere (#1936).
+    await login(page, 'viewer@example.com');
+    await page.addInitScript(() => {
+      const seen: number[] = [];
+      (window as { __noteAt?: number[] }).__noteAt = seen;
+      new MutationObserver(() => {
+        const note = document.querySelector('[data-testid="sync-viewer-note"]');
+        if (note) seen.push(Math.round(note.getBoundingClientRect().y));
+      }).observe(document, { subtree: true, childList: true, attributes: true });
+    });
+    await page.goto('/sources');
+    // The detail has landed: "Used in" lists its uses, or says there are none.
+    const usedIn = inspector(page).getByRole('list', { name: 'Used in' });
+    await expect(
+      usedIn.getByRole('listitem').first().or(inspector(page).getByText('Not used yet')),
+    ).toBeVisible();
+    await expect(page.getByTestId('sync-viewer-note')).toBeVisible();
+    const at = await page.evaluate(() => (window as { __noteAt?: number[] }).__noteAt!);
+    expect(new Set(at).size, `the note moved: ${[...new Set(at)].join(', ')}`).toBe(1);
+  });
+
   test('F-55: each chip leads to the members it counts; the first column names the member, not a code', async ({
     page,
   }) => {
