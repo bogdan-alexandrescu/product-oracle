@@ -49,3 +49,19 @@ test("another tab's late save keeps this tab signed out", async ({ page, context
   await page.goto('/simple/priorities');
   await expect(page.getByTestId('simple-priorities')).toBeVisible();
 });
+
+/*
+ * #1936, round 4: a tab that signed out gives way to a later sign-in in another tab, as the one
+ * shared sign-in of a real browser does: it goes back to a signed-in page as that person.
+ */
+test('a tab that signed out is the next person another tab signs in', async ({ page, context }) => {
+  await login(page, ADMIN.email);
+  await signOut(page);
+  const theirs = await context.newPage();
+  await login(theirs, 'approver@example.com');
+  await theirs.close();
+  await page.goto('/home');
+  await expect(page).toHaveURL(/\/home$/);
+  await page.getByTestId('user-menu').click();
+  await expect(page.getByRole('dialog', { name: 'Account' })).toContainText('approver@example.com');
+});
