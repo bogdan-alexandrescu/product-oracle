@@ -27,3 +27,25 @@ test("another tab's late save keeps this tab signed in", async ({ page, context 
   await page.goto('/simple/priorities');
   await expect(page.getByTestId('simple-priorities')).toBeVisible();
 });
+
+/*
+ * #1936, the mirror race: a new tab is signed in only through the data's last sign-in (the
+ * owner's). It signs out, then the owner's tab writes back what it read before that sign-out;
+ * the new tab stays signed out.
+ */
+test("another tab's late save keeps this tab signed out", async ({ page, context }) => {
+  await login(page, ADMIN.email);
+  const theirs = await context.newPage();
+  await theirs.goto('/home');
+  await expect(theirs).toHaveURL(/\/home$/);
+  const read = await page.evaluate((k) => localStorage.getItem(k)!, KEY);
+  await signOut(theirs);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, read] as const);
+  await theirs.reload();
+  await theirs.goto('/home');
+  await expect(theirs).toHaveURL(/\/login/);
+  await expect(theirs.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  // The owner's own tab is still the owner's.
+  await page.goto('/simple/priorities');
+  await expect(page.getByTestId('simple-priorities')).toBeVisible();
+});
