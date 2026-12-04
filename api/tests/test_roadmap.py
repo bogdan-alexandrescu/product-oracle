@@ -32,6 +32,7 @@ from tests.fixtures import draft, import_draft, seed_auth
 RESERVED_DAYS = frozenset(
     {
         "Jan 1",
+        "Jan 3",
         "Jan 4",
         "Jan 5",
         "Jan 9",
@@ -80,6 +81,8 @@ RESERVED_DAYS = frozenset(
         "Dec 19",
         "Dec 20",
         "Dec 21",
+        "Dec 22",
+        "Dec 23",
         "Dec 24",
         "Dec 26",
         "Dec 31",
