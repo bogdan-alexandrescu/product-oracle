@@ -149,7 +149,6 @@ ALLOWED: dict[tuple[str, str], str] = {
     ("simple/one_pager_text.py", "{sl.milestone} · {sl.milestone_name}"): "a PRD's own, (b)",
     ("simple/priorities.py", "{m.name} · {_day(m.target_date)}"): "a PRD's own plan milestone",
     ("simple/service.py", '" ".join(f"{code} {m.name}"'): "a PRD's own plan milestone, (b)",
-    ("simple/service.py", "{gm.roadmap_code or gm.code} {gm.name}"): "item.milestone.name, stored",
     ("simple/suggestions.py", "{sl.milestone} {sl.milestone_name}"): "milestone_words' fallback",
 }
 
