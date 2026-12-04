@@ -4,6 +4,47 @@ import { ADMIN, login, openRoadmapItem } from './helpers';
 import { expect, test, type Page } from './test';
 
 /*
+ * STORED NAMES BY FIELD (#1960 round 8): every web reader (web/app, web/components, web/lib; grep of the field, its
+ * type's uses and the helpers wholeName, goalMilestoneName, alertSentence, mWords, planWords, sliceWords, joinedWords,
+ * trackWords, codedFlag, codedMilestone) that prints a stored milestone name, and how. "helper" = milestoneName /
+ * splitName / trackWords / joinedNames / joinedWords / planWords / sliceWords of web/lib/milestone-code.ts, or a
+ * twin built on them (wholeName via splitName, codedMilestone, mWords), each of which drops a stored own number.
+ *
+ * 1. A goal milestone's `name` (SimpleRoadmapOut.goal_milestones; the Goal map's milestones):
+ *    - lib/simple-home.ts:526-542 wholeName/goalMilestoneName (splitName: drops any stored code, round 8), read by
+ *      Home's next milestone app/simple/page.tsx:2146 (its rows' meta :2176 prints that mapped name) and Home's plan
+ *      rows lib/simple-home.ts:687, :773, :786. helper. Proven: plan-own-number.spec.ts ("M1 Prove it", round 8).
+ *    - app/simple/roadmap/_lib.ts:667-678 goalMilestoneWords/codedMilestone (:870 lists; _fields.tsx:395, :1106 the
+ *      panel's Milestone field and picker; _board.tsx:617, :623 and codedFlag's goal branch _lib.ts:711). helper.
+ *    - _timeline.tsx:598, :738, _zoom.tsx:593, :2144, _milestones.tsx:84, :1345, :2402, :3015-3022 joinedNames/
+ *      joinedWords/words; _keydates.tsx:270-272 keyDateWords; priorities/milestone-codes.ts:42, 52. helper.
+ *    - app/simple/goals/_map.tsx:254-255 mWords, :515, :1125, :1323; goals/_editors.tsx:179, :205. helper.
+ *    - Left as they are: _map.tsx:1124, :1319 (title=, the stored name whole), :1315 (the Rename field's value).
+ *    - Left for a later pass (below): goals/_editors.tsx:298, :349; _map.tsx:2056; roadmap/_zoom.tsx:2107.
+ * 2. A track milestone's `name` (SimpleRoadmapOut.milestones; /plan's RoadmapOut milestones):
+ *    - app/plan/_tracks.tsx:88, :422, :564, :571, :678; app/plan/_timeline.tsx:72; app/simple/page.tsx:2138-2139;
+ *      roadmap/_lanes.tsx:824, :956 and _lib.ts:884 (trackWords); Home's plan rows lib/simple-home.ts:718-773
+ *      (wholeName of restOf); _fields.tsx:410-414 (codedMilestone of the item's milestone when it names one). helper.
+ *    - Left as they are: _tracks.tsx:701 (the Name field's value); components/simple/PrdTimeline.tsx:1098 (a PRD's own
+ *      plan milestone, (b) below).
+ *    - Left for a later pass: roadmap/_lib.ts:713 codedFlag's track branch prints `${roadmap_code} ${stored name}`
+ *      when the API's outside_milestone flag names the item's track milestone by its stored name (constraints.py:183);
+ *      no mock scenario places an item in a track milestone stored with its own number (seeding one moves the
+ *      item's own milestone name, field "item.milestone.name", which the API writes stored for a track milestone,
+ *      service.py:744).
+ * 3. A plan slice's `milestone_name`: read only through sliceWords (lib/milestone-code.ts:134, planWords): _card.tsx:1461,
+ *    _lanes.tsx:1904, _timeline.tsx:2399, _roadmap.tsx:1330, _fields.tsx:402, _lib.ts:877. helper. Left as they are:
+ *    components/simple/FitDate.tsx:206 and its other milestone_name lines (nothing imports FitDate).
+ * 4. An alert's `data.milestone_name`: lib/api/track-alerts.ts:76 alertSentence prints milestoneName(...) (round 8),
+ *    shown at app/inbox/_track-alert.tsx:56, app/inbox/_needs.tsx:3088-3089, app/plan/_inspector.tsx:529. helper.
+ *    Proven: plan-own-number.spec.ts ("M1 First release", round 8). Its fallback a.detail is the API's sentence.
+ * 5. A suggestion's `basis`: app/simple/roadmap/_card.tsx:418, _fields.tsx:337, app/inbox/_proposals.tsx:300-310 print
+ *    it as the API wrote it. Left as they are: the API writes it through roadmap_codes.milestone_words
+ *    (suggestions.py:403), whose split drops a stored own number (pytest tests/test_milestone_words.py).
+ * Also printed whole, not one of these fields: components/simple/questions/Questions.tsx:397 (later pass, below).
+ */
+
+/*
  * CENSUS (#1960 round 5): every place in web/ and api/ that prints or builds a milestone number, found by grep
  * (`M${`, `'M' +`, `"M" +`, f"M{, `.code`, `roadmap_code`, `milestone_name`, `index + 1`, `at + 1`, `n + 1` in
  * web/app, web/components, web/lib and api/oracle; SVG path data "M${x}" left out). Three numberings exist:
@@ -36,7 +77,9 @@ import { expect, test, type Page } from './test';
  * - /plan Table rows and the Plan inspector, /company, /documents: no milestone number (grep: none); visited anyway.
  * - Stored names (#1960 round 6): a track or goal milestone's stored name may carry a number of its own ("M1 Prove
  *   it", "M3 · Prices live"); web/lib/milestone-code.ts splitName/milestoneName (roadmap_codes.split's twin) drop it
- *   wherever the name is printed beside or without a code: web/app/plan/_tracks.tsx:88 (next milestone), :417 (card
+ *   wherever the name is printed beside or without a code (round 8: lib/simple-home.ts:526 wholeName for Home's goal
+ *   milestones, web/app/simple/page.tsx:2146 and lib/simple-home.ts:786; lib/api/track-alerts.ts:76 alertSentence):
+ *   web/app/plan/_tracks.tsx:88 (next milestone), :417 (card
  *   name line), :559, :673 (inspector labels), :566 (inspector Name); web/app/plan/_timeline.tsx:72 (trackMarks);
  *   web/app/simple/page.tsx:2136 (Home's next milestone, a track milestone by its roadmap code); web/app/simple/goals/
  *   _map.tsx:254 (mWords); web/app/simple/roadmap/_milestones.tsx:84 (words), :2402 (PRD milestone heading). Round 7:
@@ -46,14 +89,15 @@ import { expect, test, type Page } from './test';
  *   the mock's roadmap read lists the Plan's track milestones by id, on their PRD's track, with their items; the Goal
  *   map tests rename a goal milestone "M1 ..." in the UI).
  *   Left as they are: an item's milestone name (`item.milestone.name`: _card.tsx:864, _lanes.tsx:1965,
- *   _timeline.tsx:2215, priorities/task-edit.tsx:356-377, 690, 769), which the API already writes with its roadmap
- *   code (service.py:2100); Priorities' planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already
+ *   _timeline.tsx:2215, priorities/task-edit.tsx:356-377, 690, 769), which the API writes with its roadmap
+ *   code for a goal milestone (service.py:2100) and as stored for a track milestone (service.py:744: a later pass); Priorities' planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already
  *   read through the one rule; the rename fields (_map.tsx:1315 `was`, _tracks.tsx:597), which edit the stored name as
  *   it is, and the title attributes beside them (_map.tsx:1124, :1319), which show it whole; React keys
  *   (task-edit.tsx:165 key/value, the stored name as the API takes it); and a PRD's own plan milestones
  *   (components/simple/PrdTimeline.tsx:657, 1306, 1476, 1563, 1572; components/review/ItemsTable.tsx:81,
  *   ItemInspector.tsx:108, 146: a PRD version's milestone, numbered (b) by the PRD itself).
- *   Left for a later pass (other pages or drawers, no spec reaches them yet): web/app/simple/roadmap/_zoom.tsx:2107
+ *   Left for a later pass (other pages or drawers, no spec reaches them yet): web/app/simple/roadmap/_lib.ts:713
+ *   (codedFlag's track branch, see STORED NAMES above); web/app/simple/roadmap/_zoom.tsx:2107
  *   (ms-quarter-row's fallback when no joined name, phone only); web/app/simple/goals/_editors.tsx:298 (the "Comes after" list
  *   of the drawer that proposes a milestone, a proposer's only), :349 (the feature editor's Milestone list); web/app/simple/goals/_map.tsx:2056 (a proposed goal milestone's problem text, "Reach
  *   <name> ...");
