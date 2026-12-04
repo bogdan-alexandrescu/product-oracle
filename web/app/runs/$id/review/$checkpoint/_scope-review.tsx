@@ -524,130 +524,139 @@ export function ScopeReview({ run, cp, item, reloadRun }: ReviewViewProps) {
           onDecided={() => router.push(`/runs/${run.id}`)}
         />
       ) : (
-        <Split inspector={!phone ? inspector : undefined}>
-          <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <FilterChips<Filter>
-              label="Show"
-              value={filter}
-              onChange={setFilter}
-              items={[
-                { value: 'needs', label: needsWord, count: s.needs_you },
-                { value: 'all', label: 'All', count: s.features },
-                {
-                  value: 'out',
-                  label: 'Left out',
-                  count: scope.features.filter((f) => f.decision !== 'include').length,
-                },
-                ...(scope.attempt > 1 && scope.previous
-                  ? [
-                      {
-                        value: 'changed' as const,
-                        label: 'Changed',
-                        count: scope.features.filter((f) => changedChips(f, scope).length > 0)
-                          .length,
-                      },
-                    ]
-                  : []),
-              ]}
-            />
-            <span className="ml-auto flex items-center gap-2 text-sm text-text2">
-              Group by
-              <SegmentedControl<Group>
-                label="Group by"
-                size="sm"
-                value={group}
-                onChange={setGroup}
+        <>
+          <Split inspector={!phone ? inspector : undefined}>
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
+              <FilterChips<Filter>
+                label="Show"
+                value={filter}
+                onChange={setFilter}
                 items={[
-                  { value: 'goal', label: 'Goal' },
-                  { value: 'reason', label: 'Reason' },
+                  { value: 'needs', label: needsWord, count: s.needs_you },
+                  { value: 'all', label: 'All', count: s.features },
+                  {
+                    value: 'out',
+                    label: 'Left out',
+                    count: scope.features.filter((f) => f.decision !== 'include').length,
+                  },
+                  ...(scope.attempt > 1 && scope.previous
+                    ? [
+                        {
+                          value: 'changed' as const,
+                          label: 'Changed',
+                          count: scope.features.filter((f) => changedChips(f, scope).length > 0)
+                            .length,
+                        },
+                      ]
+                    : []),
                 ]}
               />
-            </span>
-          </div>
-          {/* qa4-work-46: on a phone each group's heading has room above it, as the desktop's band does. */}
-          <div
-            role="table"
-            aria-label="Features"
-            className="min-w-0 rounded-panel border border-line bg-surface max-[600px]:flex max-[600px]:flex-col max-[600px]:gap-5 max-[600px]:border-0 max-[600px]:bg-transparent"
-            data-testid="scope-table"
-          >
-            <div
-              role="row"
-              className={`grid ${COLS} items-center gap-x-2 border-b border-line px-2 py-2 text-sm font-semibold text-text2 max-[600px]:hidden`}
-            >
-              <span role="columnheader" aria-label="Requirements" />
-              <span role="columnheader">#</span>
-              <span role="columnheader">Feature</span>
-              <span role="columnheader">Goal</span>
-              {/* rirs-12: the narrow columns keep a short head; the full word is its name and tooltip. */}
-              <span role="columnheader">Confidence</span>
-              <span role="columnheader">Requirements</span>
-              <span role="columnheader">{needsWord} because</span>
-              {/* qa4-work-45: a commenter suggests, a viewer reads the decision; only an approver makes the call. */}
-              <span role="columnheader">
-                {mode === 'approver' ? 'Your call' : mode === 'commenter' ? 'Suggest' : 'Decision'}
+              <span className="ml-auto flex items-center gap-2 text-sm text-text2">
+                Group by
+                <SegmentedControl<Group>
+                  label="Group by"
+                  size="sm"
+                  value={group}
+                  onChange={setGroup}
+                  items={[
+                    { value: 'goal', label: 'Goal' },
+                    { value: 'reason', label: 'Reason' },
+                  ]}
+                />
               </span>
             </div>
-            {rows.length === 0 && (
-              <p className="px-4 py-6 text-sm text-text2" data-testid="scope-empty">
-                {filter === 'needs'
-                  ? mode === 'approver'
-                    ? 'Nothing needs you: every feature is fine as the agents proposed it.'
-                    : 'Nothing needs a decision: every feature is fine as the agents proposed it.'
-                  : 'No features here.'}
-              </p>
-            )}
-            {groups.map((g) => (
+            {/* qa4-work-46: on a phone each group's heading has room above it, as the desktop's band does. */}
+            <div
+              role="table"
+              aria-label="Features"
+              className="min-w-0 rounded-panel border border-line bg-surface max-[600px]:flex max-[600px]:flex-col max-[600px]:gap-5 max-[600px]:border-0 max-[600px]:bg-transparent"
+              data-testid="scope-table"
+            >
               <div
-                key={g.label}
-                role="rowgroup"
-                aria-label={g.label}
-                className="max-[600px]:flex max-[600px]:flex-col max-[600px]:gap-2"
+                role="row"
+                className={`grid ${COLS} items-center gap-x-2 border-b border-line px-2 py-2 text-sm font-semibold text-text2 max-[600px]:hidden`}
               >
-                <div
-                  role="row"
-                  className="border-b border-line bg-surface2 px-3 py-1.5 text-sm font-semibold max-[600px]:rounded-button max-[600px]:border-0 max-[600px]:bg-transparent max-[600px]:px-1"
-                >
-                  <span role="cell">
-                    {g.label} <span className="tnum text-text2">{g.rows.length}</span>
-                  </span>
-                </div>
-                {g.rows.map((f) => (
-                  <FeatureRow
-                    key={f.id}
-                    f={f}
-                    number={numbers.get(f.key) ?? f.position}
-                    scope={scope}
-                    review={review}
-                    mode={mode}
-                    ops={ops}
-                    ui={makeUi('row')}
-                    selected={selectedFeature?.key === f.key}
-                    expanded={expanded.has(f.key)}
-                    changed={filter === 'changed' ? changedChips(f, scope) : []}
-                    goalTitle={goalTitle}
-                    leavingOut={
-                      leaveOut?.key === f.key && leaveOut.where === 'row'
-                        ? (leaveOut.preset ?? null)
-                        : undefined
-                    }
-                    onLeaveOutDone={() => setLeaveOut(null)}
-                    onToggle={() =>
-                      setExpanded((x) => {
-                        const n = new Set(x);
-                        if (n.has(f.key)) n.delete(f.key);
-                        else n.add(f.key);
-                        return n;
-                      })
-                    }
-                    onSelect={() => pick(f)}
-                  />
-                ))}
+                <span role="columnheader" aria-label="Requirements" />
+                <span role="columnheader">#</span>
+                <span role="columnheader">Feature</span>
+                <span role="columnheader">Goal</span>
+                {/* rirs-12: the narrow columns keep a short head; the full word is its name and tooltip. */}
+                <span role="columnheader">Confidence</span>
+                <span role="columnheader">Requirements</span>
+                <span role="columnheader">{needsWord} because</span>
+                {/* qa4-work-45: a commenter suggests, a viewer reads the decision; only an approver makes the call. */}
+                <span role="columnheader">
+                  {mode === 'approver'
+                    ? 'Your call'
+                    : mode === 'commenter'
+                      ? 'Suggest'
+                      : 'Decision'}
+                </span>
               </div>
-            ))}
-          </div>
+              {rows.length === 0 && (
+                <p className="px-4 py-6 text-sm text-text2" data-testid="scope-empty">
+                  {filter === 'needs'
+                    ? mode === 'approver'
+                      ? 'Nothing needs you: every feature is fine as the agents proposed it.'
+                      : 'Nothing needs a decision: every feature is fine as the agents proposed it.'
+                    : 'No features here.'}
+                </p>
+              )}
+              {groups.map((g) => (
+                <div
+                  key={g.label}
+                  role="rowgroup"
+                  aria-label={g.label}
+                  className="max-[600px]:flex max-[600px]:flex-col max-[600px]:gap-2"
+                >
+                  <div
+                    role="row"
+                    className="border-b border-line bg-surface2 px-3 py-1.5 text-sm font-semibold max-[600px]:rounded-button max-[600px]:border-0 max-[600px]:bg-transparent max-[600px]:px-1"
+                  >
+                    <span role="cell">
+                      {g.label} <span className="tnum text-text2">{g.rows.length}</span>
+                    </span>
+                  </div>
+                  {g.rows.map((f) => (
+                    <FeatureRow
+                      key={f.id}
+                      f={f}
+                      number={numbers.get(f.key) ?? f.position}
+                      scope={scope}
+                      review={review}
+                      mode={mode}
+                      ops={ops}
+                      ui={makeUi('row')}
+                      selected={selectedFeature?.key === f.key}
+                      expanded={expanded.has(f.key)}
+                      changed={filter === 'changed' ? changedChips(f, scope) : []}
+                      goalTitle={goalTitle}
+                      leavingOut={
+                        leaveOut?.key === f.key && leaveOut.where === 'row'
+                          ? (leaveOut.preset ?? null)
+                          : undefined
+                      }
+                      onLeaveOutDone={() => setLeaveOut(null)}
+                      onToggle={() =>
+                        setExpanded((x) => {
+                          const n = new Set(x);
+                          if (n.has(f.key)) n.delete(f.key);
+                          else n.add(f.key);
+                          return n;
+                        })
+                      }
+                      onSelect={() => pick(f)}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Split>
           {review && (
             <DecisionBar
+              // #1936: below the Split, so it sticks to the window's foot even while the agents'
+              // questions push the table below the fold; it spans the inspector too.
+              className="mt-4"
               runId={run.id}
               checkpointId={cp.id}
               tally={tally}
@@ -677,7 +686,7 @@ export function ScopeReview({ run, cp, item, reloadRun }: ReviewViewProps) {
               }}
             />
           )}
-        </Split>
+        </>
       )}
       <Sheet
         open={phone && sheet && !!inspector}
