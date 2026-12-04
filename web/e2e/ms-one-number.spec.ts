@@ -38,7 +38,7 @@ import { expect, test, type Page } from './test';
  *      9); rituals/blocks.py tracks passes next_milestone through as data, printed nowhere. Proven: plan-own-number
  *      .spec.ts ("M1 First release" in the report, round 9) and api/tests/test_milestone_stored_names.py.
  *    - Left as they are: _tracks.tsx:701 (the Name field's value); components/simple/PrdTimeline.tsx (a PRD's own plan
- *      milestones, (b) below); an item's milestone (`item.milestone.name`), as the API writes it.
+ *      milestones, (b) below); an item's milestone (`item.milestone.name`): row 7.
  * 3. A plan slice's `milestone_name`: read only through sliceWords (lib/milestone-code.ts, planWords): _card.tsx:1461,
  *    _lanes.tsx:1904, _timeline.tsx:2399, _roadmap.tsx:1330, _fields.tsx:402, _lib.ts:877. helper. Left as they are:
  *    components/simple/FitDate.tsx (nothing imports FitDate). A question's blocks.milestone_name
@@ -60,6 +60,20 @@ import { expect, test, type Page } from './test';
  *      tests/test_milestone_stored_names.py). The rename sentence ("renamed the milestone <was> to <new>") echoes the
  *      stored names as typed, as the rename toast does.
  *    - Left as they are (ALLOWED): page.tsx's targetTitle for any other op (a decision's name), showOutdated's name.
+ *    - A restore_goal_milestone change's sentence ("restored the milestone <name>", plan_changes.py phrase) and its
+ *      mock twin lib/api/mock/simple-removed.ts: milestone_name / milestoneName (round 10; pytest
+ *      tests/test_milestone_stored_names.py::test_restore_sentence_drops_a_stored_own_number).
+ * 7. A roadmap item's milestone `name` (SimpleRoadmapItem.milestone.name, the roadmap read): for a goal milestone
+ *    picked in the feature panel the API writes its roadmap code and stored name through
+ *    roadmap_codes.milestone_words (service.py build, round 10: "M1 Prove it" of M3 reads "M3 Prove it", a bare "M1"
+ *    of M4 reads "M4"); the mock's read through codedName (lib/api/mock/simple-roadmap.ts roadmapRead). Its readers
+ *    print it as written: the Move to Trash details' Milestone row app/simple/roadmap/_card.tsx:864 (pointsAt), the
+ *    milestone marker's tip _lanes.tsx:1965 and _timeline.tsx:2215, Home's plan strip lib/simple-home.ts:501
+ *    (planInput). Proven: plan-own-number.spec.ts (the details row, round 10) and
+ *    api/tests/test_milestone_stored_names_read.py. Left as they are (ALLOWED, both guards): a track milestone's
+ *    (service.py:744) or an item-source milestone's name, the stored value a picker takes back (task-edit.tsx). Its
+ *    `record_name` (a linked track milestone's stored name) is read only by Home's plan strip, lib/simple-home.ts:504,
+ *    through milestoneOf (:352), which splits the stored code off.
  * Left for a later pass: none.
  */
 
@@ -108,10 +122,11 @@ import { expect, test, type Page } from './test';
  *   list). Proven by e2e/plan-own-number.spec.ts ("plan-own-number":
  *   the mock's roadmap read lists the Plan's track milestones by id, on their PRD's track, with their items; the Goal
  *   map tests rename a goal milestone "M1 ..." in the UI).
- *   Left as they are: an item's milestone name (`item.milestone.name`: _card.tsx:864, _lanes.tsx:1965,
- *   _timeline.tsx:2215, priorities/task-edit.tsx:356-377, 690, 769), which the API writes with its roadmap
- *   code for a goal milestone (service.py:2100) and as stored for a track milestone (service.py:744): the item's Milestone field, the value its picker edits and
- *   the API takes back (task-edit.tsx:165), so it shows what is stored; Priorities' planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already
+ *   Left as they are: an item's milestone name (`item.milestone.name`) where it is a track milestone's or an
+ *   item-source one (priorities/task-edit.tsx:356-377, 690, 769), stored as is (service.py:744): the item's Milestone
+ *   field, the value its picker edits and the API takes back (task-edit.tsx:165), so it shows what is stored; a goal
+ *   milestone's reads one number since round 10 (STORED NAMES row 7: _card.tsx:864, _lanes.tsx:1965,
+ *   _timeline.tsx:2215); Priorities' planMilestone (goal-buckets.tsx:944, plan-buckets.tsx:259, 365-374), already
  *   read through the one rule; the rename fields (_map.tsx:1315 `was`, _tracks.tsx:597), which edit the stored name as
  *   it is, and the title attributes beside them (_map.tsx:1124, :1319), which show it whole; React keys
  *   (task-edit.tsx:165 key/value, the stored name as the API takes it); and a PRD's own plan milestones
