@@ -36,16 +36,18 @@ for (const viewport of [
         (await select.locator('option').allTextContents()).filter((t) =>
           /^(Key date|From the PRD): /.test(t),
         );
+      // #1894: the PRD's own M1, M2 are not their roadmap codes (the roadmap's M1 is Beta): their names alone.
       await expect
         .poll(keyDates)
         .toEqual(
           expect.arrayContaining([
-            'From the PRD: M1 · Prove it · Nov 27, 2026',
-            'From the PRD: M2 · Scale volume · Dec 25, 2026',
+            'From the PRD: Prove it · Nov 27, 2026',
+            'From the PRD: Scale volume · Dec 25, 2026',
             expect.stringMatching(/^Key date: Board meeting · [A-Z][a-z]{2} \d{1,2}, \d{4}$/),
           ]),
         );
-      const m1 = select.locator('option', { hasText: 'From the PRD: M1 · Prove it' });
+      expect((await keyDates()).join(' | ')).not.toMatch(/From the PRD: M\d/);
+      const m1 = select.locator('option', { hasText: 'From the PRD: Prove it' });
       await expect(m1).toHaveAttribute(
         'title',
         'A key date from the PRD; change it in the PRD, Guided setup',
@@ -56,14 +58,8 @@ for (const viewport of [
       await select.selectOption((await m1.getAttribute('value'))!);
       const heads = page.getByTestId('prio-part-head');
       await expect(heads).toHaveCount(2);
-      await expect(heads.nth(0)).toHaveAttribute(
-        'aria-label',
-        'Makes M1 · Prove it · Nov 27, 2026',
-      );
-      await expect(heads.nth(1)).toHaveAttribute(
-        'aria-label',
-        'Misses M1 · Prove it · Nov 27, 2026',
-      );
+      await expect(heads.nth(0)).toHaveAttribute('aria-label', 'Makes Prove it · Nov 27, 2026');
+      await expect(heads.nth(1)).toHaveAttribute('aria-label', 'Misses Prove it · Nov 27, 2026');
 
       // The PRD changes: its next version, moving M2 to Jan 8, is published.
       await page.goto('/documents/guided-setup/publish');
@@ -78,8 +74,8 @@ for (const viewport of [
 
       await page.goto('/simple/priorities');
       await expect(page.getByTestId('simple-priorities')).toBeVisible();
-      await expect.poll(keyDates).toContain('From the PRD: M2 · Scale volume · Jan 8, 2027');
-      expect(await keyDates()).not.toContain('From the PRD: M2 · Scale volume · Dec 25, 2026');
+      await expect.poll(keyDates).toContain('From the PRD: Scale volume · Jan 8, 2027');
+      expect(await keyDates()).not.toContain('From the PRD: Scale volume · Dec 25, 2026');
     });
   });
 }

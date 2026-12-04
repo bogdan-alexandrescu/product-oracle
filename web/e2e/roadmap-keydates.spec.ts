@@ -112,7 +112,7 @@ for (const viewport of [
         page.locator('[data-testid="track-milestone"]', { hasText: 'Prove it' }),
       ).toHaveCount(1);
       await expect(
-        page.locator('[data-testid="key-date-marker"][data-name="M2 · Scale volume"]'),
+        page.locator('[data-testid="key-date-marker"][data-name="Scale volume"]'),
       ).toHaveCount(1);
       await expect(
         page.locator('[data-testid="key-date-marker"][data-name="M1 · Prove it"]'),

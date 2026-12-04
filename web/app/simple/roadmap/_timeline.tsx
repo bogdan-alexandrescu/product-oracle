@@ -31,7 +31,14 @@ import {
   type ChatPreview,
   type PreviewDetail,
 } from '@/lib/api/simple-chat';
-import { joinedNames, joinedWords } from '@/lib/milestone-code';
+import {
+  inMilestone,
+  joinedNames,
+  joinedWords,
+  planFlag,
+  planWords,
+  sliceWords,
+} from '@/lib/milestone-code';
 
 import {
   addDays,
@@ -46,8 +53,8 @@ import {
   markDrag,
   type Lifted,
   milestonePrd,
-  milestoneWords,
   ms,
+  planMsLinks,
   planMilestones,
   planPrds,
   currentMilestone,
@@ -719,7 +726,7 @@ export const Chart = memo(function Chart({
     ];
     for (const m of planMilestones(data)) {
       const prd = many ? milestonePrd(data, m) : null;
-      const code = `${codeOf(m.name)}${prd ? ` ${prd.title}` : ''}`;
+      const code = `${planFlag(m, planMsLinks(data, m))}${prd ? ` ${prd.title}` : ''}`;
       list.push({
         key: `end-${m.id}`,
         kind: 'end',
@@ -818,7 +825,7 @@ export const Chart = memo(function Chart({
     const el = box.current;
     if (!el || !onOffscreen) return;
     const ends = planMilestones(data).map((m) => ({
-      code: codeOf(m.name),
+      code: planFlag(m, planMsLinks(data, m)),
       x: sc.x(m.end_date!) + sc.px,
     }));
     const tell = () =>
@@ -1436,7 +1443,7 @@ export const Chart = memo(function Chart({
               const code = codeOf(m.name);
               // Two or more planned PRDs: each end names its PRD ("M1 Prove it (Usage alerts)").
               const prd = planPrds(data).size > 1 ? milestonePrd(data, m) : null;
-              const words = `${milestoneWords(m.name)}${prd ? ` (${prd.title})` : ''} ends ${shortDay(m.end_date!)}`;
+              const words = `${planWords(m, planMsLinks(data, m))}${prd ? ` (${prd.title})` : ''} ends ${shortDay(m.end_date!)}`;
               const by = baseline(mk?.row ?? 0);
               const cy = by - 4;
               return (
@@ -2091,7 +2098,7 @@ const Bar = memo(function Bar({
           .map((f) => codedFlag(item, f, milestones, roadmapMs).reason)
           .join('; ')}`
       : ''
-  }${sliced ? `, ${item.slices.map((x) => `${x.code} in ${x.milestone} ${x.milestone_name}`).join(', ')}` : ''}${canDrag && planned(item) && !closedItem(item) ? ". Its dates follow the PRD's plan: change them in the PRD" : ''}${canDrag && !fixed ? (phased ? '. Arrows move the whole item' : '. Arrows move it, Shift+arrows its end') + ', sent when you pause; Escape cancels' : ''}`;
+  }${sliced ? `, ${item.slices.map((x) => inMilestone(item, x, { goals: milestones ?? [], tracks: roadmapMs ?? [] })).join(', ')}` : ''}${canDrag && planned(item) && !closedItem(item) ? ". Its dates follow the PRD's plan: change them in the PRD" : ''}${canDrag && !fixed ? (phased ? '. Arrows move the whole item' : '. Arrows move it, Shift+arrows its end') + ', sent when you pause; Escape cancels' : ''}`;
   // finding 49: the suggestion's dashed outline is clamped to the chart's own width (its dates
   // can run past the chart's span); a small arrow says it continues past the edge.
   const sx = sc.x(s?.start_date ?? start);
@@ -2191,6 +2198,7 @@ const Bar = memo(function Bar({
             gantt={gantt}
             open={open}
             compact={compact}
+            links={{ goals: milestones ?? [], tracks: roadmapMs ?? [] }}
           />
         )}
         {item.milestone?.date && !sliced && (
@@ -2274,6 +2282,7 @@ function Slices({
   gantt,
   open,
   compact,
+  links,
 }: {
   item: Item;
   y: number;
@@ -2282,6 +2291,7 @@ function Slices({
   gantt: boolean;
   open: boolean;
   compact: boolean;
+  links: Parameters<typeof sliceWords>[2];
 }) {
   const dated = placedSlices(item);
   const feature = dated[0]?.feature_code ?? item.code ?? item.key;
@@ -2386,7 +2396,7 @@ function Slices({
             data-estimated={x.estimated ? 'true' : 'false'}
             data-pm-owned={pm ? 'true' : undefined}
           >
-            <title>{`${x.name} · ${x.milestone} ${x.milestone_name} · ${shortDay(x.start_date!)} – ${shortDay(x.end_date!)}${pm ? ' · PM-owned' : ` · ${x.effort_weeks} engineer-weeks`}${x.estimated ? ' · placed by Oracle' : ''}`}</title>
+            <title>{`${x.name} · ${sliceWords(item, x, links)} · ${shortDay(x.start_date!)} – ${shortDay(x.end_date!)}${pm ? ' · PM-owned' : ` · ${x.effort_weeks} engineer-weeks`}${x.estimated ? ' · placed by Oracle' : ''}`}</title>
             <rect
               data-slice-body
               x={b.x}

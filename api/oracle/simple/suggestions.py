@@ -18,6 +18,7 @@ model call (oracle.simple.dates.suggest has the rule).
 
 import uuid
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -89,6 +90,12 @@ async def regenerate(db: AsyncSession) -> int:
 
     await service.item_codes(db, entries)
     views = await plan.views(db, {e.prd.id for e in entries if e.prd})
+    # #1960: a plan basis names its milestone by the one rule, with its own roadmap's codes.
+    words: dict[uuid.UUID, Callable[[Any, str, str], str]] = {}
+    for e in entries:
+        view = views.get(e.prd.id) if e.prd else None
+        if view is not None and e.roadmap.id not in words and view.slices_of(e.code):
+            words[e.roadmap.id] = await _words_of(db, principal, e.roadmap.id)
     count = 0
     for e in entries:
         rows = existing.get(e.row.id, [])
@@ -98,7 +105,7 @@ async def regenerate(db: AsyncSession) -> int:
                     await db.delete(r)
             continue
         view = views.get(e.prd.id) if e.prd else None
-        wanted = _planned(e, view)
+        wanted = _planned(e, view, words.get(e.roadmap.id))
         if wanted is None:
             deps = [(by_id[d].row.title, by_id[d].resolved.end.date) for d in e.depends_on]
             # roadmap-dates: inside the quarter the item was added to (from today on), else
@@ -369,17 +376,53 @@ async def reopen(
     return s, entry.row, True
 
 
-def _planned(e: service.Entry, view: Any) -> list[tuple[str, dates.Suggestion]] | None:
+async def _words_of(
+    db: AsyncSession, principal: Any, roadmap_id: uuid.UUID
+) -> Callable[[Any, str, str], str]:
+    """#1960: (PRD id, plan milestone number, its name) -> the milestone's words by the one
+    rule (roadmap_codes.milestone_words), with the codes of this roadmap's own read."""
+    from oracle.auth.deps import Principal
+    from oracle.simple import roadmap_codes
+    from oracle.simple.one_pager_text import roadmap_codes_of
+
+    # The daily run has no caller: the read every reader's codes come from (no visibility).
+    who = principal or Principal(
+        tenant_id=current_tenant(db), kind="token", role="owner", read_only=True
+    )
+    visibility.bind(db, None)
+    try:
+        read = await service.build(db, who, roadmap=str(roadmap_id))
+    finally:
+        visibility.bind(db, principal)
+    held = {m.roadmap_code for m in [*read.goal_milestones, *read.milestones] if m.roadmap_code}
+    code_of: dict[Any, Callable[..., str | None]] = {}
+
+    def words(prd_id: Any, own: str, name: str) -> str:
+        if prd_id not in code_of:
+            code_of[prd_id] = roadmap_codes_of(read, prd_id)
+        return roadmap_codes.milestone_words(own, name, code_of[prd_id](f"{own} · {name}"), held)
+
+    return words
+
+
+def _planned(
+    e: service.Entry, view: Any, words: Callable[[Any, str, str], str] | None = None
+) -> list[tuple[str, dates.Suggestion]] | None:
     """One suggestion per dated slice of the item's feature in its PRD's plan; None when
-    the plan does not place the item."""
+    the plan does not place the item. ``words``: :func:`_words_of`, the milestone's words."""
     if view is None:
         return None
     out = []
     for sl in view.slices_of(e.code):
         if sl.start_date is None or sl.end_date is None:
             continue
+        milestone = (
+            words(e.prd.id if e.prd else None, sl.milestone, sl.milestone_name)
+            if words is not None
+            else f"{sl.milestone} {sl.milestone_name}"
+        )
         basis = (
-            f"Placed inside {sl.milestone} {sl.milestone_name} by the PRD's order "
+            f"Placed inside {milestone} by the PRD's order "
             f"({plan_label(sl.milestone_start, sl.milestone_end)})."
         )
         out.append((sl.code, dates.Suggestion(sl.start_date, sl.end_date, basis)))

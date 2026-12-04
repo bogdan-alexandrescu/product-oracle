@@ -55,7 +55,9 @@ test.describe('desktop', () => {
     await expect(page.getByTestId('milestone-end-label').first()).toBeVisible();
     for (const label of await page.getByTestId('milestone-end-label').allTextContents())
       expect(label).not.toMatch(GB_DAY);
-    await expect(page.getByTestId('milestone-end-label').first()).toHaveText('M1 ends Nov 27');
+    await expect(page.getByTestId('milestone-end-label').first()).toHaveText(
+      'Prove it ends Nov 27',
+    );
   });
 
   // Re-pointed: the pills with slices and milestone marks are the Gantt's now.
