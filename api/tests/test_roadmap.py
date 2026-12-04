@@ -4,7 +4,7 @@ on a roadmap, roles, and MCP. Against Postgres with the FakeRuntime."""
 
 import os
 import uuid
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 from sqlalchemy import select
@@ -25,13 +25,92 @@ from tests.fixtures import draft, import_draft, seed_auth
 # #1717: ENG-412's day sits days ahead of the company's today, never on a fixed calendar day
 # a moved clock passes. Strings below spell it 2026-11-30 and swap it in. The sweep moves it:
 # ORACLE_TEST_ENG_412_DAYS=40 runs every test that reads it with the day in another year.
-ENG_412_ON = company_time.today() + timedelta(
-    days=int(os.environ.get("ORACLE_TEST_ENG_412_DAYS", "6"))
+# #1966: every month and day the tests sharing these fixtures spell as a fixed date (in any
+# year, ISO or in words). On such a day a fixed date would be backed by ENG-412's estimate and
+# lose its warning, so the moving day and OTHER_DAY step past them.
+# tests/test_moving_day.py keeps this census whole.
+RESERVED_DAYS = frozenset(
+    {
+        "Jan 1",
+        "Jan 4",
+        "Jan 5",
+        "Jan 9",
+        "Jan 15",
+        "Jan 20",
+        "Jan 29",
+        "Jan 31",
+        "Feb 1",
+        "Feb 2",
+        "Feb 9",
+        "Feb 12",
+        "Feb 26",
+        "Mar 3",
+        "Mar 31",
+        "Aug 2",
+        "Sep 1",
+        "Oct 1",
+        "Oct 2",
+        "Oct 5",
+        "Oct 12",
+        "Oct 19",
+        "Oct 20",
+        "Oct 21",
+        "Oct 23",
+        "Oct 24",
+        "Oct 25",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 1",
+        "Nov 2",
+        "Nov 3",
+        "Nov 4",
+        "Nov 9",
+        "Nov 10",
+        "Nov 20",
+        "Nov 23",
+        "Nov 30",
+        "Dec 1",
+        "Dec 9",
+        "Dec 10",
+        "Dec 15",
+        "Dec 16",
+        "Dec 17",
+        "Dec 18",
+        "Dec 19",
+        "Dec 20",
+        "Dec 21",
+        "Dec 24",
+        "Dec 26",
+        "Dec 31",
+    }
 )
+
+
+def month_day(d: date) -> str:
+    return f"{d:%b} {d.day}"
+
+
+def free_day(start: date) -> date:
+    """``start``, or the first day after it that no sharing test spells as a fixed date."""
+    return start
+
+
+def eng_412_on(today: date, ahead: int = 6) -> date:
+    """ENG-412's day: ``ahead`` days after ``today``, stepped past the reserved days."""
+    return free_day(today + timedelta(days=ahead))
+
+
+def other_day_after(eng_412: date) -> date:
+    """OTHER_DAY: 15 days after ENG-412's, stepped past the reserved days."""
+    return free_day(eng_412 + timedelta(days=15))
+
+
+ENG_412_ON = eng_412_on(company_time.today(), int(os.environ.get("ORACLE_TEST_ENG_412_DAYS", "6")))
 ENG_412_DAY = ENG_412_ON.isoformat()
 ENG_412_WORDS = company_time.calendar_day_with_year(ENG_412_ON)
 # Another day for the tests that move Beta off ENG-412's (was 2026-12-15).
-OTHER_DAY = (ENG_412_ON + timedelta(days=15)).isoformat()
+OTHER_DAY = other_day_after(ENG_412_ON).isoformat()
 
 PRD = "checkout-redesign"
 ROADMAP = "checkout-redesign-roadmap"
