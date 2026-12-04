@@ -212,3 +212,49 @@ test('a date slip on a stored "M1 First release" reads its name without the stor
   await expect(card).toContainText(SENTENCE);
   await expect(card).not.toContainText('M1 First release');
 });
+
+/*
+ * #1960 round 9: a proposed change to the roadmap's own milestone stored "M1 Prove it" (an edit_goal_milestone change's
+ * target.name, the stored name as the API copies it) reads in the Roadmap's review tray by its roadmap code and the name
+ * alone: "Milestone '<code> Prove it'". fails_when = the row reads "M1 Prove it" (beside its code or alone).
+ */
+test('the review tray names a proposal on a stored "M1 Prove it" by its roadmap code alone', async ({
+  page,
+}) => {
+  await seed(page, SCENARIO);
+  await login(page);
+  await page.goto('/simple/roadmap');
+  await page.getByTestId('needs-decision').click();
+  const tray = page.getByTestId('decision-tray');
+  const row = tray.getByTestId('tray-proposal').filter({ hasText: /Prove it/ });
+  await expect(row).toContainText(/Milestone 'M\d+ Prove it'/);
+  const code = /Milestone '(M\d+) Prove it'/.exec((await row.textContent())!)![1];
+  expect(code).not.toBe('M1');
+  await expect(tray).not.toContainText('M1 Prove it');
+});
+
+/*
+ * #1960 round 9: the alignment report's track panel names the Plan's next milestone, stored "M1 First release", without
+ * the stored number, in its headline and its "Next milestone" row, as /plan does. fails_when = the panel reads
+ * "M1 First release", M1 being Beta's.
+ */
+test('the alignment report names a next milestone stored "M1 First release" without the stored number', async ({
+  page,
+}) => {
+  await seed(page, SCENARIO);
+  // Before Nov 30, First release is the Plan's next milestone.
+  await page.clock.setSystemTime(new Date('2026-11-20T12:00:00Z'));
+  await login(page);
+  await page.goto('/plan/reports');
+  await page.getByRole('button', { name: 'Generate now' }).click();
+  await page
+    .getByRole('dialog', { name: 'Generate a report now' })
+    .getByRole('button', { name: 'Generate', exact: true })
+    .click();
+  const tracks = page.getByTestId('report-track').filter({ visible: true });
+  await expect(tracks.filter({ hasText: 'First release' }).first()).toBeVisible();
+  await expect(tracks.filter({ hasText: 'First release' }).first()).toContainText(
+    /Next milestone\s*First release, Nov 30/,
+  );
+  for (const t of await tracks.all()) await expect(t).not.toContainText('M1 First release');
+});
