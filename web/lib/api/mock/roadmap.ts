@@ -18,6 +18,7 @@ import type {
   TrackerRecordEventOut,
 } from '@/lib/api/track-alerts';
 import { calendarDay } from '@/lib/dates';
+import { milestoneName } from '@/lib/milestone-code';
 
 import { APPROVED_ROADMAP_SCENARIO, TRAILS_BASES, TRAILS_PRD_SLUG } from './approved-roadmap';
 import { companyDayIso } from './connections';
@@ -614,7 +615,7 @@ export function seedRoadmap(
     if (scenario === PLAN_OWN_NUMBER_SCENARIO) {
       seedAlerts(db, track.id);
       db.alerts![0].data = { ...db.alerts![0].data, milestone_name: 'M1 First release' };
-      db.alerts![0].detail = 'ENG-405 moved to 2026-12-09; M1 First release rests on 2026-11-30';
+      db.alerts![0].detail = 'ENG-405 moved to 2026-12-09; First release rests on 2026-11-30';
     }
     // "launches": a second track, Annual billing PRD, with no roadmap yet (New launch's Track picker).
     // fix4: the alignment report scenarios have it too, so a report's second track is one the mock keeps.
@@ -1539,7 +1540,7 @@ function overview(ctx: RoadmapContext, db: RoadmapDb, t: Track): Schemas['TrackO
             ? 'at_risk'
             : 'on_track';
   const when = nextName
-    ? ` Next milestone: ${nextName}${nextDate ? `, ${calendarDay(nextDate)}` : ''}.`
+    ? ` Next milestone: ${milestoneName(nextName)}${nextDate ? `, ${calendarDay(nextDate)}` : ''}.`
     : '';
   const headline = trackHeadline(health, counts, when, prdMoved ? latestApproved : null);
   const out: Schemas['TrackOverview'] = {
@@ -2922,7 +2923,7 @@ export function reportTracks(
       const nxt = o.next_milestone;
       const n = o.counts.items;
       const when = nxt
-        ? ` Next milestone: ${nxt.name}${nxt.target_date ? `, ${calendarDay(nxt.target_date)}` : ''}.`
+        ? ` Next milestone: ${milestoneName(nxt.name)}${nxt.target_date ? `, ${calendarDay(nxt.target_date)}` : ''}.`
         : '';
       const quiet = calm && o.health !== 'paused' && o.health !== 'no_roadmap';
       const bases = (status: string) =>

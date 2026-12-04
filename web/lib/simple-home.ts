@@ -529,7 +529,7 @@ const wholeName = (code: string | null, name: string) => {
   if (own && (!code || own === code)) {
     code = own;
     n = rest;
-  } else if (own && rest) n = rest;
+  } else if (own) n = rest; // #1960 round 9: "M1" of M3 reads "M3" alone
   n = unwrap(n);
   return code ? (n ? `${code} · ${n}` : code) : n || 'Milestone';
 };

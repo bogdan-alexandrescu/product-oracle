@@ -29,7 +29,7 @@ import { CURRENCY_SIGNS, goalFigure } from '@/lib/format';
 import { joinTwins } from '@/lib/goal-map-twins';
 import { keyResults, type KeyResults } from '@/lib/key-results';
 import { useMe } from '@/lib/me';
-import { milestoneName } from '@/lib/milestone-code';
+import { codedName, milestoneName } from '@/lib/milestone-code';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { PendingMark, useFeatureOrder } from '../priorities/feature-order';
@@ -251,8 +251,7 @@ interface Ghost {
   proposed?: boolean;
 }
 
-const mWords = (m: M, c: { mcode: Map<string, string> }) =>
-  `${c.mcode.get(m.id) ?? ''} ${milestoneName(m.name)}`.trim();
+const mWords = (m: M, c: { mcode: Map<string, string> }) => codedName(c.mcode.get(m.id), m.name);
 
 /** A status badge; one that asks for something (No gate, Not measured) leads to the action that resolves it. */
 function Status({
@@ -2052,8 +2051,8 @@ export function GoalMapPage() {
       const g = map.guardrail;
       setEdit(null);
       setPrd({
-        name: m.name,
-        problem: `Reach ${m.name} (${goal?.name.toLowerCase() ?? m.measure}, ${m.threshold === null ? 'no gate yet' : `at least ${num(m.threshold, m.unit)}, held 7 days in a row`}; now ${num(m.current, m.unit)}). Areas: ${areas.join(', ')}.${g ? ` Guardrail: ${g.name.toLowerCase()} ${g.rule}.` : ''}`,
+        name: milestoneName(m.name),
+        problem: `Reach ${milestoneName(m.name)} (${goal?.name.toLowerCase() ?? m.measure}, ${m.threshold === null ? 'no gate yet' : `at least ${num(m.threshold, m.unit)}, held 7 days in a row`}; now ${num(m.current, m.unit)}). Areas: ${areas.join(', ')}.${g ? ` Guardrail: ${g.name.toLowerCase()} ${g.rule}.` : ''}`,
       });
       return;
     }

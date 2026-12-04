@@ -23,7 +23,7 @@ import { CommentCount } from '@/components/simple/FeatureComments';
 import { GoalNum, GoalNumbers } from '@/components/simple/GoalOrder';
 import { addMonths, calendarDay, utcDay } from '@/lib/dates';
 import { useMe } from '@/lib/me';
-import { joinedNames, joinedWords } from '@/lib/milestone-code';
+import { codedName, joinedNames, joinedWords } from '@/lib/milestone-code';
 
 import { PendingMark } from '../priorities/feature-order';
 
@@ -2104,7 +2104,7 @@ function QuarterMilestones({ from, to }: { from: string; to: string }) {
         >
           <MkIcon kind={m.kind} size={11} color={msEdge(msCode(m))} />
           <span className="min-w-0 truncate font-semibold" style={{ color: msInk(msCode(m)) }}>
-            {msCode(m)} {ms?.joined.get(msCode(m))?.name ?? m.name}
+            {codedName(msCode(m), ms?.joined.get(msCode(m))?.name ?? m.name)}
           </span>
           <span data-testid="ms-status" data-status={m.status ?? 'on_track'} className="flex-none">
             <MkStatusMark status={m.status ?? 'on_track'} size={11} />

@@ -295,7 +295,7 @@ function ProposeDrawer({
           <option value="">Nothing: it can start now</option>
           {map.milestones.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.name}
+              {milestoneName(m.name)}
             </option>
           ))}
         </select>
@@ -346,7 +346,7 @@ function PrdDrawer({
           <option value="">Pick a milestone</option>
           {map.milestones.map((x) => (
             <option key={x.id} value={x.id}>
-              {x.name}
+              {milestoneName(x.name)}
             </option>
           ))}
         </select>

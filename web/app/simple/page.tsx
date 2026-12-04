@@ -65,7 +65,7 @@ import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { calendarDay, formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
-import { milestoneName } from '@/lib/milestone-code';
+import { codedName, milestoneName } from '@/lib/milestone-code';
 import { Link } from '@/lib/nav';
 import { shownTitle } from '@/lib/placeholders';
 import {
@@ -595,10 +595,15 @@ function SimpleHome() {
   const itemTitle = (id: unknown) =>
     roadmap.data?.items.find((i) => i.id === id)?.title ?? 'An item';
   // A decision sheet's suggestion names its decision ("D-5 Ship usage caps…"), not an item.
+  // #1960 round 9: a goal milestone's proposal names it by its roadmap code, its stored name without a number of its own.
+  const milestoneCode = (id: unknown) =>
+    roadmap.data?.goal_milestones?.find((m) => m.id === id)?.roadmap_code;
   const targetTitle = (c: Change) =>
     c.target.item_id || typeof c.target.name !== 'string'
       ? itemTitle(c.target.item_id)
-      : c.target.name;
+      : c.op === 'edit_goal_milestone'
+        ? codedName(milestoneCode(c.target.milestone_id), c.target.name)
+        : c.target.name;
   const sheetRef = useRef<ReturnType<typeof useDecisionSheet>>(null);
 
   const now = new Date();

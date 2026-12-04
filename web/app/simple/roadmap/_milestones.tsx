@@ -1883,7 +1883,7 @@ export function MsLayer(props: MsLayerProps) {
       const g =
         ms.goals.find((o) => o.id === m.goal_id)?.title ??
         goalOf(m)?.title ??
-        (m.goal_target ? m.name : null) ??
+        (m.goal_target ? milestoneName(m.name) : null) ??
         'No goal';
       return {
         head: `${bandWords(m)} · ${fullDay(m.date!)}`,

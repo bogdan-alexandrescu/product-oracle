@@ -92,7 +92,7 @@ const ALLOWED: [string, string, string, number?][] = [
     '${item.suggestion.basis}',
     "a suggestion's basis, written by the rule",
   ],
-  // An item's milestone (item.milestone.name): the API writes it with its roadmap code (service.py).
+  // An item's milestone (item.milestone.name): the API writes it, coded for a goal milestone (service.py:2100), stored for a track's (:744).
   [
     'app/simple/roadmap/_lanes.tsx',
     '${item.milestone.name ??',
@@ -102,6 +102,17 @@ const ALLOWED: [string, string, string, number?][] = [
     'app/simple/roadmap/_timeline.tsx',
     '${item.milestone.name ??',
     "an item's milestone, coded by the API",
+  ],
+  [
+    'lib/simple-home.ts',
+    'i.milestone ? i.milestone.name',
+    "an item's milestone, as the API writes it",
+  ],
+  // A change's target.name that is not a milestone's: a decision sheet's suggestion names its decision.
+  [
+    'app/simple/page.tsx',
+    ': c.target.name;',
+    "a decision's name (the op is not edit_goal_milestone)",
   ],
   // A PRD's own plan milestones: their own number is their code (b).
   [
