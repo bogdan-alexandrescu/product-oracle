@@ -1040,7 +1040,8 @@ export function MsLayer(props: MsLayerProps) {
       );
       const shown = labels.filter((el) => {
         const mx = lx + Number(el.dataset.mx);
-        const gone = mx < leftEdge - 6 || mx > right + 6;
+        // #1936: a change asked of a PRD stays in sight (at the edge) when its day is out of it.
+        const gone = el.dataset.testid !== 'ms-asked' && (mx < leftEdge - 6 || mx > right + 6);
         el.style.visibility = gone ? 'hidden' : '';
         return !gone;
       });
