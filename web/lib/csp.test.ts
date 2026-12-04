@@ -29,8 +29,6 @@ test('only this origin and the Saga apps hub may frame the app', () => {
     const ancestors = appCsp(dev)
       .split('; ')
       .find((directive) => directive.startsWith('frame-ancestors '));
-    expect(ancestors).toBe(
-      "frame-ancestors 'self' https://hub.saga.xyz https://hub.galatia.saga.xyz",
-    );
+    expect(ancestors).toBe("frame-ancestors 'self' https://hub.saga.xyz");
   }
 });
