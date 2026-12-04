@@ -609,6 +609,13 @@ export function seedRoadmap(
         staleScenario,
         scenario === TRACK_ALERTS_STALE_REMOVED_SCENARIO,
       );
+    // #1960 round 8: the slip rests on the Plan's First release, its milestone_name the stored "M1 First release" as the
+    // API writes it (alerts.py).
+    if (scenario === PLAN_OWN_NUMBER_SCENARIO) {
+      seedAlerts(db, track.id);
+      db.alerts![0].data = { ...db.alerts![0].data, milestone_name: 'M1 First release' };
+      db.alerts![0].detail = 'ENG-405 moved to 2026-12-09; M1 First release rests on 2026-11-30';
+    }
     // "launches": a second track, Annual billing PRD, with no roadmap yet (New launch's Track picker).
     // fix4: the alignment report scenarios have it too, so a report's second track is one the mock keeps.
     const secondTrack =

@@ -157,3 +157,58 @@ test('the Goal map gate drawer reads a stored "M1 ..." name without its own numb
   const after = page.getByTestId('gm-after');
   await expect(after.locator('option', { hasText: OTHER })).toHaveText([OTHER]);
 });
+
+/*
+ * #1960 round 8: Home names a roadmap's own (goal) milestone stored as "M1 Prove it" whose roadmap code is another (M1 is
+ * Beta's) by its roadmap code and the name alone, in its next milestone and its plan rows, as the Goal map does.
+ * fails_when = Home reads "M1 Prove it" ("<code> · M1 Prove it"), or M1 for it.
+ */
+test('Home names a goal milestone stored as "M1 Prove it" by its roadmap code alone', async ({
+  page,
+}) => {
+  await seed(page, SCENARIO);
+  // In early December First release (Nov 30) is behind, so Prove it (Dec 18) is the next milestone.
+  await page.clock.setSystemTime(new Date('2026-12-05T12:00:00Z'));
+  await login(page, 'viewer@example.com');
+  await page.goto('/simple');
+  const next = page.getByTestId('home-next-milestone');
+  const rows = next.getByTestId('home-milestone-row');
+  await expect(rows.first()).toContainText(/M\d+ · Prove it · /);
+  const code = /(M\d+) · Prove it/.exec((await rows.first().textContent())!)![1];
+  expect(code).not.toBe('M1');
+  await expect(next).not.toContainText('M1 Prove it');
+  const plan = page.getByTestId('home-plan');
+  await expect(plan).toContainText(`${code} · Prove it`);
+  await expect(plan).not.toContainText('M1 Prove it');
+});
+
+/*
+ * #1960 round 8: a date slip on First release (stored "M1 First release", the API's alert milestone_name as stored)
+ * reads in the Inbox and on the Plan's inspector without the stored number: "... First release rests on Nov 30".
+ * fails_when = the sentence reads "M1 First release", M1 being Beta's.
+ */
+test('a date slip on a stored "M1 First release" reads its name without the stored number', async ({
+  page,
+}) => {
+  await seed(page, SCENARIO);
+  await login(page);
+  await page.goto('/inbox');
+  const SENTENCE = 'ENG-405 moved to Dec 9; First release rests on Nov 30';
+  const row = page
+    .locator('[data-need="Track alert"]')
+    .filter({ visible: true })
+    .filter({ hasText: 'Weekly alert digest' });
+  await expect(row.getByTestId('track-alert-detail')).toHaveText(SENTENCE);
+  await page.goto('/plan');
+  await page
+    .locator('[data-testid="plan-row"][data-item="alert-digest"]')
+    .filter({ visible: true })
+    .getByTestId('plan-title')
+    .click();
+  const card = page
+    .getByTestId('plan-inspector')
+    .filter({ visible: true })
+    .getByTestId('plan-alert');
+  await expect(card).toContainText(SENTENCE);
+  await expect(card).not.toContainText('M1 First release');
+});

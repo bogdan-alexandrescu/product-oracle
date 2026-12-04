@@ -14881,6 +14881,27 @@ async function route(db: Db, req: Request): Promise<Response> {
           ? [{ id: x.id, prd, name: x.name, date: x.target_date, item_keys: x.item_keys }]
           : [];
       });
+    // #1960 round 8: a roadmap's own (goal) milestone stored with a number of its own ("M1 Prove it", as the API's
+    // roadmap read sends a goal milestone's stored name) whose roadmap code is another (M1 is Beta's).
+    if (
+      db.simple_roadmap &&
+      localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO &&
+      !db.simple_roadmap.goal_milestones?.some((m) => m.id === stableUuid('simple-gm/own-number'))
+    )
+      db.simple_roadmap.goal_milestones = [
+        ...(db.simple_roadmap.goal_milestones ?? []),
+        {
+          id: stableUuid('simple-gm/own-number'),
+          roadmap: 'alerts-roadmap',
+          code: 'M2',
+          name: 'M1 Prove it',
+          date: '2026-12-18',
+          goal: 'grow-retention',
+          gates: ['alert-export'],
+          counts_when: '',
+          progress: 'on_track',
+        },
+      ];
     const simpleRes = await routeSimpleRoadmap(
       db.simple_roadmap!,
       {
