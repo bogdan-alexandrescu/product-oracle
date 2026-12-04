@@ -235,20 +235,41 @@ def test_parse_draft_reports_the_line_of_a_refusal():
 # --- POST /v1/documents/{doc}/versions and MCP push_draft ----------------------------------
 
 
-@pytest.mark.timing
 @pytest.mark.parametrize(
     "name", ["deep_sequence", "billion_laughs", "long_decimal", "tag_binary", "nan"]
 )
-async def test_import_version_answers_422(client, name):
-    """Importing a version with unsafe front matter answers 422 quickly, not a hang."""
+async def test_import_version_answers_422(client, monkeypatch, name):
+    """Importing a version with unsafe front matter answers 422 without doing the probe's
+    work: the loader reads no YAML past the probe's own lines (a number is refused when its
+    value is built, once the front matter is read). Counted, not timed, so a busy runner
+    can not fail it (#1936); an alias bomb the loader let through reads on, and expands."""
     _, auth = await seed_auth()
     await import_draft(client, auth, PRD, doc="warm-up")
-    start = time.perf_counter()
-    resp = await import_draft(client, auth, with_front_matter(REFUSED[name][0]))
-    took = time.perf_counter() - start
+    lines: list[int] = []  # the line of each YAML event the loader read
+
+    def counted(read):
+        def spy(loader):
+            event = read(loader)
+            lines.append(event.start_mark.line)
+            return event
+
+        return spy
+
+    for read in ("peek_event", "get_event"):  # the composer peeks at each event it refuses
+        monkeypatch.setattr(
+            safe_yaml.SafeYamlLoader, read, counted(getattr(safe_yaml.SafeYamlLoader, read))
+        )
+    text = with_front_matter(REFUSED[name][0])
+    resp = await import_draft(client, auth, text)
     assert resp.status_code == 422, resp.text
     assert resp.json()["errors"][0]["code"] == "invalid_front_matter"
-    assert took < FAST, f"{name} took {took:.3f}s"
+    # The first line it must not read: past the probe, or for a number (refused as its value
+    # is built) past the stream's end, which follows the front matter's last line.
+    built = name in ("nan", "long_decimal")
+    stop = (
+        len(split_front_matter(text)[0].splitlines()) + 1 if built else REFUSED[name][0].count("\n")
+    )
+    assert lines and max(lines) < stop, f"{name} read to line {max(lines)}"
 
 
 @pytest.mark.timing
