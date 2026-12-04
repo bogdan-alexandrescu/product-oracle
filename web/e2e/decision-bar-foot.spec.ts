@@ -13,17 +13,20 @@ import { expect, test, type Page } from './test';
  * last line, at 1512x820 and at 390x844; fails_when=the bar sits below the window until the
  * page is scrolled, or hides the end of the list or the inspector; no_claim=the roadmap items
  * review (its table starts at the top).
+ *
+ * On a page shorter than the window (no agents' questions, a short table) the bar still sits at
+ * the window's foot (on the phone, at the tab bar's top edge), not right under the content.
  */
 
-async function openReview(page: Page) {
+async function openReview(page: Page, scenario = 'scope-review-questions', doc = 'bulk-import') {
   await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
     MOCK_SCENARIO_KEY,
-    'scope-review-questions',
+    scenario,
   ] as const);
   await login(page, 'approver@example.com');
   await page.goto('/runs');
   await page
-    .locator('[data-testid="run-row"][data-document="bulk-import"]')
+    .locator(`[data-testid="run-row"][data-document="${doc}"]`)
     .filter({ visible: true })
     .getByRole('link')
     .first()
@@ -32,6 +35,7 @@ async function openReview(page: Page) {
     .getByTestId('segment-feature_set')
     .getByRole('link', { name: 'Review feature set' })
     .click();
+  if (scenario !== 'scope-review-questions') return;
   await expect(page.getByTestId('scope-row').filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByTestId('agent-question').first()).toBeVisible();
 }
@@ -77,7 +81,6 @@ for (const [device, viewport] of [
     }
 
     // Scrolled to the end, the table's last row and the inspector's last line clear the bar.
-    await page.keyboard.press('End');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect
       .poll(() =>
@@ -96,6 +99,70 @@ for (const [device, viewport] of [
     if (device === 'desktop') {
       const inspector = page.locator('[data-split-table] + div');
       const ins = (await inspector.boundingBox())!;
+      expect(ins.height).toBeGreaterThan(0);
+      expect(ins.y + ins.height).toBeLessThanOrEqual(top);
+    }
+  });
+}
+
+for (const [device, viewport] of [
+  // At 820 high the selected feature's inspector alone is taller than the window.
+  ['desktop', { width: 1512, height: 820 }],
+  // A taller wide window: the table and the inspector both end above the window's foot.
+  ['desktop', { width: 1512, height: 1400 }],
+  ['phone', { width: 390, height: 844 }],
+] as const) {
+  test(`${device} ${viewport.width}x${viewport.height}: with a short table the decision bar sits at the window's foot and covers nothing`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    // The second attempt: no agents' questions; its left-out features make a short table.
+    await openReview(page, 'scope-review', 'bulk-import-next');
+    await page.getByRole('button', { name: /^Left out/ }).click();
+    await expect(page.getByTestId('agent-question')).toHaveCount(0);
+    const rows = page.getByTestId('scope-row').filter({ visible: true });
+    await expect(rows.first()).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    // The bar's bottom edge is at the window's foot (on the phone, at the tab bar's top edge),
+    // though the table ends well above it.
+    const foot =
+      device === 'phone' ? (await page.getByTestId('tab-bar').boundingBox())!.y : viewport.height;
+    const last = (await rows.last().boundingBox())!;
+    expect(last.y + last.height).toBeLessThan(foot - 200);
+    await expect(bar(page)).toBeInViewport({ ratio: 1 });
+    const b = (await bar(page).boundingBox())!;
+    expect(Math.abs(b.y + b.height - foot)).toBeLessThanOrEqual(1);
+    // Nothing wider than the window.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      viewport.width,
+    );
+    if (device === 'desktop') {
+      // On a wide window it spans the inspector too.
+      const ins = (await page.locator('[data-split-table] + div').boundingBox())!;
+      expect(b.x + b.width).toBeGreaterThanOrEqual(ins.x + ins.width);
+      // The note takes typing at once, where a person clicks it.
+      const note = bar(page).getByRole('textbox', { name: 'Note to the agents' });
+      const n = (await note.boundingBox())!;
+      await page.mouse.click(n.x + 20, n.y + n.height / 2);
+      await expect(note).toBeFocused();
+      await page.keyboard.type('Keep it short');
+      await expect(note).toHaveValue('Keep it short');
+    }
+
+    // Scrolled to the end, the table's last row and the inspector's last line clear the bar.
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1,
+        ),
+      )
+      .toBe(true);
+    const top = (await bar(page).boundingBox())!.y;
+    const end = (await rows.last().boundingBox())!;
+    expect(end.y + end.height).toBeLessThanOrEqual(top);
+    if (device === 'desktop') {
+      const ins = (await page.locator('[data-split-table] + div').boundingBox())!;
       expect(ins.height).toBeGreaterThan(0);
       expect(ins.y + ins.height).toBeLessThanOrEqual(top);
     }
