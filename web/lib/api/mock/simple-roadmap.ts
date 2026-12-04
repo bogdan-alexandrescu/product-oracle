@@ -10,6 +10,7 @@
  */
 import type { Schemas } from '@/lib/api/client';
 import { goalFigure } from '@/lib/goal-figure';
+import { codedName } from '@/lib/milestone-code';
 import { goalPosition, sortGoals, type OrderedGoal } from '@/lib/goal-order';
 
 import {
@@ -3734,6 +3735,18 @@ function roadmapRead(
     });
   // board-quarters: the columns are calendar quarters.
   const qw = quarterWindows(today);
+  // item-milestone, #1960 round 10 (service.build): a picked goal milestone reads its live roadmap code and its stored
+  // name in one number (roadmap_codes.milestone_words): "M1 Prove it" of M3 reads "M3 Prove it", a bare "M1" of M4 "M4".
+  const liveGm = new Map((shownGoalMilestones ?? []).map((m) => [m.id, m]));
+  const oneNumber = (i: (typeof shown)[number]): (typeof shown)[number] => {
+    const gm = i.milestone?.id ? liveGm.get(i.milestone.id) : undefined;
+    return gm && i.milestone
+      ? {
+          ...i,
+          milestone: { ...i.milestone, name: codedName(gm.roadmap_code ?? gm.code, gm.name) },
+        }
+      : i;
+  };
   return {
     today,
     group,
@@ -3745,7 +3758,7 @@ function roadmapRead(
     groups: [...groups.entries()]
       .sort((a, b) => (a[1].sort < b[1].sort ? -1 : 1))
       .map(([key, g]) => ({ key, title: g.title, item_ids: g.item_ids })),
-    items: shown,
+    items: shown.map(oneNumber),
     milestones: trackMilestones(chosen ? [chosen] : readable).map(withCode),
     goal_milestones: shownGoalMilestones,
     tracks: roadmapTracks,
