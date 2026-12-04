@@ -7,6 +7,10 @@
 //
 //   npm run lint [-- <eslint arguments>]   e.g. `-- app/inbox`, `-- --suppress-all`
 //
+// No warning passes (--max-warnings 0). A rewrite that would add an entry or raise a count is
+// refused unless `--raise-suppressions` is given, and scripts/suppressions-ratchet.mjs then fails
+// it against the merge base all the same (#1726): new findings are fixed, not baselined.
+//
 // Plain `npx eslint` runs the untyped rules only, and fails on a file with typed suppressions.
 //
 // eslint-suppressions.json stays one file. The untyped and the typed passes each get their rules'
@@ -19,6 +23,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { TYPED_RULES } from '../eslint.config.mjs';
+
+import { compare, mergeBase, ratchet } from './suppressions-ratchet.mjs';
 
 const SUPPRESSIONS = 'eslint-suppressions.json';
 const ESLINT = join(import.meta.dirname, '../node_modules/eslint/bin/eslint.js');
@@ -44,6 +50,8 @@ function slice(suppressions, typed) {
   return out;
 }
 
+const RAISE = '--raise-suppressions';
+const eslintArgs = process.argv.slice(2).filter((arg) => arg !== RAISE);
 const all = existsSync(SUPPRESSIONS) ? JSON.parse(readFileSync(SUPPRESSIONS, 'utf8')) : {};
 const dir = mkdtempSync(join(tmpdir(), 'lint-'));
 const copies = [false, true].map((typed) => {
@@ -70,7 +78,9 @@ for (const { pass, file, args } of passes) {
       '--suppressions-location',
       file,
       ...args,
-      ...process.argv.slice(2),
+      '--max-warnings',
+      '0',
+      ...eslintArgs,
     ],
     { stdio: 'inherit', env: { ...process.env, LINT_PASS: pass } },
   );
@@ -85,7 +95,26 @@ if (after.some((text, i) => text !== copies[i].text)) {
       merged[file] = { ...merged[file], ...rules };
     }
   }
-  writeFileSync(SUPPRESSIONS, stringify(merged));
+  const raised = compare(all, merged, () => true);
+  if (raised.length && !process.argv.includes(RAISE)) {
+    for (const line of raised) console.error(`lint: refused, ${line}`);
+    console.error(`lint: ${SUPPRESSIONS} unchanged; fix the findings (or pass ${RAISE})`);
+    status = Math.max(status, 1);
+  } else writeFileSync(SUPPRESSIONS, stringify(merged));
 }
 rmSync(dir, { recursive: true, force: true });
+
+// The ratchet's own self-test, then the ratchet against the merge base when there is one.
+const selfTest = spawnSync(
+  process.execPath,
+  [join(import.meta.dirname, 'suppressions-ratchet.mjs'), '--self-test'],
+  { stdio: 'inherit' },
+);
+status = Math.max(status, selfTest.status ?? 2);
+const base = mergeBase();
+if (base) {
+  const failures = ratchet(base);
+  for (const line of failures) console.error(`suppressions-ratchet: ${line}`);
+  if (failures.length) status = Math.max(status, 1);
+} else console.log('suppressions-ratchet: no merge base with origin/main, not compared');
 process.exit(status);
