@@ -102,12 +102,13 @@ for (const phone of [false, true]) {
     });
 
     // protects = qa-plan-32: the milestone row gives its date and its real item count, as the
-    // track's headline names it; fails_when = "M1 · no date … Now · 1 item".
+    // track's headline names it; fails_when = "no date … Now · 1 item". #1960 round 5: no number, the roadmap gives
+    // it no code (never its place in the track).
     test(`the milestone shows its date and its items (${where})`, async ({ page }) => {
       await openPlan(page);
       const t = track(page);
       const m1 = t.getByTestId('track-milestone').filter({ hasText: 'First release' });
-      await expect(m1.getByTestId('milestone-title')).toHaveText('M1 · Oct 19 – Nov 30');
+      await expect(m1.getByTestId('milestone-title')).toHaveText('Oct 19 – Nov 30');
       await expect(m1).toContainText('Now · 5 items');
       await expect(t).toContainText('Next milestone: First release, Nov 30.');
     });

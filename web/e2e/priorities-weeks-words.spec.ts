@@ -62,11 +62,11 @@ test("a 1-week segment says '1 engineer-week', and a caption's noun follows its 
   const head = page.getByTestId('buckets-head');
   // Revenue's M2 work is 1 week: too narrow for its label, its words in its title.
   const revenue = segment(page, 'Revenue', 'M2');
-  await expect(revenue).toHaveAttribute('title', 'M2 Scale volume: 1 engineer-week');
-  await expect(revenue.locator('[data-label]')).toHaveText('M2 Scale volume · 1 week');
+  await expect(revenue).toHaveAttribute('title', 'Scale volume: 1 engineer-week');
+  await expect(revenue.locator('[data-label]')).toHaveText('Scale volume · 1 week');
   await expect(segment(page, 'Revenue', 'M3')).toHaveAttribute(
     'title',
-    'M3 Open to all: 9 engineer-weeks',
+    'Open to all: 9 engineer-weeks',
   );
   // M1 has no name: its code alone, no stray space, in its title as in its label.
   const m1 = page.locator('[data-testid="goal-bar-segment"][data-milestone="M1"]').first();
@@ -82,9 +82,9 @@ test("a 1-week segment says '1 engineer-week', and a caption's noun follows its 
 
 test("a bar's label shows whenever its text fits its segment, and only then", async ({ page }) => {
   await open(page, 'buckets', 'simple-plan');
-  // "M3 Open to all · 4 weeks" fits Reliability's 4-week segment with room to spare: shown, whole.
+  // "Open to all · 4 weeks" fits Reliability's 4-week segment with room to spare: shown, whole.
   const m3 = segment(page, 'Reliability', 'M3');
-  await expect(m3.getByTestId('goal-bar-label')).toHaveText('M3 Open to all · 4 weeks');
+  await expect(m3.getByTestId('goal-bar-label')).toHaveText('Open to all · 4 weeks');
   await expect(m3.getByTestId('goal-bar-label')).toBeVisible();
   const fits = await page.getByTestId('goal-bar-segment').evaluateAll((segs) =>
     segs.map((s) => {

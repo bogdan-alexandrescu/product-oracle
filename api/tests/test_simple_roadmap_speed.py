@@ -62,12 +62,15 @@ VIEWS = {
 # person-label (#1763): the five roadmap views gain owner.email (400 on this seed), decider_emails
 # (400) and decided_in[].decided_by.email (60), each the person's email, and nothing else (JSON
 # diff against main ebeae18f); the two counts are unchanged.
+# ms-one-number (#1960 round 5): each plan suggestion's basis names its milestone by its
+# roadmap code ("Placed inside M71 Rollout ..." for the PRD's own "M2 Rollout"), and nothing
+# else (JSON diff against main 33b0ef9e: 64 basis lines in each of the views below, no other).
 DIGESTS = {
-    "goal": "4b28d782b7bb1e56441cc009a3e5b7a403645c1ec8219439df0aad661c030df6",
-    "track": "b09770ab0c9222ff7eba55195e0dc5a17c214462607062d1b224e8ae735d7955",
-    "prd": "fd4af6e10aa6f9d2943e99859837aaa2bcd5e27e9881ddd18f30215da6373b50",
-    "one-roadmap": "3dbeff2b40dcbc71474bac6968cdaa8eec9a17269c58608acc3075c5f9608dce",
-    "viewer": "c53a4bf6031990436498846bc1580b722881f5a9a0b7684b56151c883ffc0acb",
+    "goal": "2af591e86a815826bcf640a668fb072a422b46fdb21b4d9f4c07ffb51e3a1c4a",
+    "track": "a789661e9b9641dfe803e4adbc5af6c791d53f3c7ce7ff618013852e37853090",
+    "prd": "d383a1c143f8ddb58caacb2f0e6bf2adc8b494f19bed0fe81fa502cf57c84674",
+    "one-roadmap": "8cc5da6c081f281b7eda2f0e9f96e9e979cc59771db6dbf132c7e86696bc42b5",
+    "viewer": "6eb82fa3f01170257bdc37658077d90e3c90e96c9068d7e54a4939812b43193d",
     "waiting": "6ec46197015480da730ce7e5d0b228599ec45f31eb3ddac72fe02b136eef19b6",
     "waiting-viewer": "8e3c599ef74b60ae7cc28c7bbcbee560464dfc074a18d9e9ac36e11f81feded5",
 }

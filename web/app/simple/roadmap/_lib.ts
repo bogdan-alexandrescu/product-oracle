@@ -4,6 +4,8 @@
  */
 import { api, type Schemas } from '@/lib/api/client';
 import { calendarDay, displayZone, todayIn, utcDay } from '@/lib/dates';
+import { planWords, sliceWords, trackWords } from '@/lib/milestone-code';
+import { OWN_NUMBER } from '@/lib/milestone-link';
 
 export type Roadmap = Schemas['SimpleRoadmapOut'];
 export type Item = Schemas['SimpleRoadmapItem'];
@@ -518,9 +520,9 @@ export function rephase(item: Item, start: string, end: string): Item['phases'] 
   });
 }
 
-/** Roadmap-plus: the key dates of the item's roadmap it ends within 2 weeks of, in words; null when none. */
-export function nearWords(item: Item, keyDates: KeyDate[]): string | null {
-  const near = keyDates
+/** Roadmap-plus: the key dates of the item's roadmap it ends within 2 weeks of, in words (a PRD's by prdKeyDateName); null when none. */
+export function nearWords(item: Item, data: Roadmap): string | null {
+  const near = (data.key_dates ?? [])
     .filter(
       (k) => k.roadmap.id === item.roadmap.id && Math.abs(daysBetween(item.end.date, k.date)) <= 14,
     )
@@ -532,7 +534,7 @@ export function nearWords(item: Item, keyDates: KeyDate[]): string | null {
           : n > 0
             ? `ends ${n} day${n === 1 ? '' : 's'} before`
             : `ends ${-n} day${n === -1 ? '' : 's'} after`;
-      return `${k.name} (${shortDay(k.date)}): ${when}`;
+      return `${k.prd ? prdKeyDateName(data, k) : k.name} (${shortDay(k.date)}): ${when}`;
     });
   return near.length ? near.join(' · ') : null;
 }
@@ -738,15 +740,30 @@ export function drawnKeyDates(data: Roadmap): KeyDate[] {
         .flatMap((d) => [`${code(m.name)}|${d}`, `~${words(m.name)}|${d}`]),
     ),
   );
-  return (data.key_dates ?? []).filter(
-    (k) =>
-      !k.prd ||
-      !(
-        drawn.has(`${code(k.name)}|${k.date}`) ||
-        (!!words(k.name) && drawn.has(`~${words(k.name)}|${k.date}`))
-      ),
-  );
+  return (data.key_dates ?? [])
+    .filter(
+      (k) =>
+        !k.prd ||
+        !(
+          drawn.has(`${code(k.name)}|${k.date}`) ||
+          (!!words(k.name) && drawn.has(`~${words(k.name)}|${k.date}`))
+        ),
+    )
+    .map((k) => (k.prd ? { ...k, name: prdKeyDateName(data, k) } : k));
 }
+
+/** #1894: a PRD's key date by the roadmap's one code of that milestone ("M17 · Gamma"), never the PRD's own number
+ * when the roadmap gives that number to another milestone. */
+export function prdKeyDateName(data: Roadmap, k: KeyDate): string {
+  if (!OWN_NUMBER.test(k.name.trim()) || !k.prd) return k.name;
+  return planWords({ name: k.name }, { ...planLinks(data), prd: k.prd }, ' · ');
+}
+
+/** #1894: the roadmap's milestones a PRD plan's milestone is read against (planWords, planFlag, sliceWords). */
+export const planLinks = (data: Roadmap) => ({
+  goals: data.goal_milestones ?? [],
+  tracks: data.milestones,
+});
 
 /** The milestone a person is in now: the one running today, else the next one, else the last. */
 export function currentMilestone(data: Roadmap): Milestone | null {
@@ -765,13 +782,22 @@ export function planPrds(data: Roadmap): Map<string, string> {
 
 /** A dated milestone's PRD: the PRD of the planned items it names, else of its track's (null: none). */
 export function milestonePrd(data: Roadmap, m: Milestone): { slug: string; title: string } | null {
-  const ids = new Set(m.item_ids);
-  const planned = data.items.filter((i) => i.slices.length && i.prd);
-  const prd = (
-    planned.find((i) => ids.has(i.id)) ?? planned.find((i) => i.track?.id === m.track_id)
-  )?.prd;
+  const prd = planItemPrd(data, m);
   return prd ? { slug: prd.slug, title: prd.title } : null;
 }
+
+const planItemPrd = (data: Roadmap, m: Milestone) => {
+  const ids = new Set(m.item_ids);
+  const planned = data.items.filter((i) => i.slices.length && i.prd);
+  return (planned.find((i) => ids.has(i.id)) ?? planned.find((i) => i.track?.id === m.track_id))
+    ?.prd;
+};
+
+/** #1960: a plan milestone's links (planLinks) with its PRD, so its flag reads the code its PRD's milestone holds. */
+export const planMsLinks = (data: Roadmap, m: Milestone) => ({
+  ...planLinks(data),
+  prd: planItemPrd(data, m) ?? null,
+});
 
 /** The goal a planned item's PRD gives it: the one most of its slices name (the first on a tie); null: none. */
 export function planGoal(item: Item | undefined): string | null {
@@ -848,14 +874,14 @@ export function lanes(data: Roadmap, by: Lane): Roadmap {
           order.set(key, [first.milestone, prd?.title ?? '']);
           put(
             key,
-            `${first.milestone} ${first.milestone_name}${many && prd ? ` (${prd.title})` : ''}`,
+            `${sliceWords(item, first, planLinks(data))}${many && prd ? ` (${prd.title})` : ''}`,
             id,
           );
         } else if (tm) {
           const key = `track-milestone:${tm.id}`;
           // After the plan's coded milestones, in date order.
           order.set(key, [`\uffff${tm.date}`, '']);
-          put(key, `${tm.name} (${shortDay(tm.date!)})`, id);
+          put(key, `${trackWords(tm)} (${shortDay(tm.date!)})`, id);
         } else put('none', 'No milestone', id);
       }
   }

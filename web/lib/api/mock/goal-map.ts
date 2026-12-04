@@ -37,6 +37,7 @@ import {
 import { GM_TRACKS_HARD_SCENARIO, isTracksScenario, tracksMap } from './goal-map-tracks';
 import { stableUuid } from './ids';
 import { codedTitle, shownCode, shownTitle } from './item-code';
+import { oneNumberGoalMap } from './milestone-one-number';
 import { COMPANY_SLUG } from './one-roadmap';
 import { canEditRoadmap, type SimpleDb } from './simple-roadmap';
 import { reply } from './typed';
@@ -942,7 +943,7 @@ export function seedGoalMap(scenario: string | null): GoalMap {
                         ? tracksMap(scenario === GM_TRACKS_HARD_SCENARIO, scenario)
                         : plain();
   seedReadings(map);
-  return withIds(map);
+  return oneNumberGoalMap(withIds(map), scenario);
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

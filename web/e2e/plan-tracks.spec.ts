@@ -82,7 +82,8 @@ test('milestones are added and edited in the inspector, with dated titles', asyn
   await openPlan(page);
   const t = track(page);
   const m1 = t.getByTestId('track-milestone').filter({ hasText: 'First release' });
-  await expect(m1.getByTestId('milestone-title')).toHaveText('M1 · Oct 19 – Nov 30');
+  // #1960 round 5: its dates alone, never its place in the track ("M1"); the roadmap gives it no code.
+  await expect(m1.getByTestId('milestone-title')).toHaveText('Oct 19 – Nov 30');
 
   await m1.click();
   const e = editor(page);
@@ -101,7 +102,7 @@ test('milestones are added and edited in the inspector, with dated titles', asyn
   await expect(items.first()).toBeVisible();
   await items.first().uncheck();
   await e.getByRole('button', { name: 'Save milestone' }).click();
-  await expect(m1.getByTestId('milestone-title')).toHaveText('M1 · Oct 19 – Nov 30');
+  await expect(m1.getByTestId('milestone-title')).toHaveText('Oct 19 – Nov 30');
 
   // Add a second milestone in Next, then mark it done.
   await t.getByRole('button', { name: 'Add milestone' }).click();
@@ -113,7 +114,7 @@ test('milestones are added and edited in the inspector, with dated titles', asyn
     .click();
   await editor(page).getByRole('button', { name: 'Add milestone' }).click();
   const m2 = t.getByTestId('track-milestone').filter({ hasText: 'Weekly digest' });
-  await expect(m2.getByTestId('milestone-title')).toHaveText('M2 · no date');
+  await expect(m2.getByTestId('milestone-title')).toHaveText('no date');
   await expect(editor(page).getByLabel('Name')).toHaveValue('Weekly digest');
   await editor(page)
     .getByRole('group', { name: 'Milestone status' })

@@ -75,7 +75,7 @@ import {
   usePriorityKeyResults,
   type PriorityKeyResults,
 } from './key-results';
-import { codedLine, useCodedMilestone } from './milestone-codes';
+import { bareName, codedLine, useCodedMilestone } from './milestone-codes';
 import { pinAt, placed } from './places';
 import { knownCode, TaskRow, useBucketTasks, type Task } from './task-edit';
 import { MsCard, MsProvider, MsToast, useMilestones } from '../roadmap/_milestones';
@@ -4403,9 +4403,17 @@ function PlanBuckets({
     openItem: () => {},
   });
   // The plan's code is the PRD's own (its roadmap-wide code may differ); else its name.
-  const milestoneOf = (code: string, name: string) => {
+  // #1960: by its name, else (a rename not yet read back) by its code on the same day when the PRD's milestones are its
+  // plan's (another one shares a name); never by its number alone (the PRD's key date M1 Alpha is not its plan's M1 Zeta).
+  const milestoneOf = (code: string, name: string, end?: string | null) => {
     const mine = ms?.list.filter((m) => m.prd?.slug === read.prd.slug) ?? [];
-    return mine.find((m) => m.code === code) ?? mine.find((m) => m.name === name) ?? null;
+    const same = (m: { name: string }, n: string) => bareName(m.name) === bareName(n);
+    const plans = plan.milestones.some((p) => mine.some((m) => same(m, p.name)));
+    return (
+      mine.find((m) => same(m, name)) ??
+      (plans ? mine.find((m) => m.code === code && !!end && m.date === end) : undefined) ??
+      null
+    );
   };
   return (
     <section aria-label="Goal buckets" className={note ? 'max-sm:pb-48' : ''}>

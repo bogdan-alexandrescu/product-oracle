@@ -146,17 +146,17 @@ for (const phone of [false, true]) {
           ends.filter({ has: page.locator('text', { hasText: 'Usage alerts' }) }),
         ).toHaveCount(3);
         await expect(
-          page.getByRole('img', { name: /^M1 Prove it \(Usage alerts\) ends/ }),
+          page.getByRole('img', { name: /^Prove it \(Usage alerts\) ends/ }),
         ).toBeAttached();
         await expect(
-          page.getByRole('img', { name: /^M1 Prove it \(Guided setup\) ends/ }),
+          page.getByRole('img', { name: /^Prove it \(Guided setup\) ends/ }),
         ).toBeAttached();
 
         await page.getByTestId('group-milestone').click();
-        await expect(lane(page, 'M1 Prove it (Usage alerts)')).toHaveCount(1);
-        await expect(lane(page, 'M1 Prove it (Guided setup)')).toHaveCount(1);
-        expect(await itemsIn(page, 'M1 Prove it (Usage alerts)')).toEqual(['alert-digest']);
-        const guided = await itemsIn(page, 'M1 Prove it (Guided setup)');
+        await expect(lane(page, 'Prove it (Usage alerts)')).toHaveCount(1);
+        await expect(lane(page, 'Prove it (Guided setup)')).toHaveCount(1);
+        expect(await itemsIn(page, 'Prove it (Usage alerts)')).toEqual(['alert-digest']);
+        const guided = await itemsIn(page, 'Prove it (Guided setup)');
         expect(guided).toContain('plan-f-05');
         expect(guided).not.toContain('alert-digest');
       });
