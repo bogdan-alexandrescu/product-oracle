@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { codedName, milestoneName, trackWords } from './milestone-code';
+import { codedName, milestoneName, nameBeside, trackWords } from './milestone-code';
 import { goalMilestoneName } from './simple-home';
 
 /*
@@ -23,6 +23,11 @@ describe('a stored milestone name beside its roadmap code', () => {
     expect(goalMilestoneName({ code: 'M2', roadmap_code: 'M3', name: 'M1 Prove it' })).toBe(
       'M3 · Prove it',
     );
+    // Beside a code printed apart (a heading's coloured code), the name part is empty; joined by " · ".
+    expect(nameBeside('M3', 'M1')).toBe('');
+    expect(nameBeside('M3', 'M1 Prove it')).toBe('Prove it');
+    expect(codedName('M3', 'M1 Prove it', ' · ')).toBe('M3 · Prove it');
+    expect(codedName('M3', 'M1', ' · ')).toBe('M3');
     // With no code at all it keeps what is stored.
     expect(codedName(null, 'M1')).toBe('M1');
   });
