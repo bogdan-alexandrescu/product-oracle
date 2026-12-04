@@ -405,6 +405,10 @@ function SourcesSearchPage() {
     );
   } else if (tab === 'company' && cPicked && !isPhone) {
     inspector = <CompanyInspector row={cPicked} />;
+  } else if (tab === 'company' && company.loading && !isPhone) {
+    // The inspector's column stays while the rows load, so nothing moves under the pointer
+    // when they land (#1936: the (i) beside the tabs jumped as a person clicked it).
+    inspector = <div aria-busy="true" />;
   }
 
   return (

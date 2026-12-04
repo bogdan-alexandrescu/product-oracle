@@ -56,6 +56,25 @@ test.describe('desktop (1440)', () => {
     await expect(bubble).not.toContainText('(');
   });
 
+  test('the Company tab keeps its (i) in place while its rows load', async ({ page }) => {
+    // fails_when=the inspector's column goes while the rows load and comes back when they
+    // land, so the (i) jumps under a click (#1936).
+    await openCoverage(page);
+    await page.evaluate(() => {
+      const seen: number[] = [];
+      (window as { __tipAt?: number[] }).__tipAt = seen;
+      new MutationObserver(() => {
+        const tip = document.querySelector('[aria-label="About Company"]');
+        if (tip) seen.push(Math.round(tip.getBoundingClientRect().x));
+      }).observe(document.body, { subtree: true, childList: true, attributes: true });
+    });
+    await page.getByTestId('coverage-tab-company').click();
+    await expect(companyTable(page).locator('tr[data-row]').first()).toBeVisible();
+    const at = await page.evaluate(() => (window as { __tipAt?: number[] }).__tipAt!);
+    expect(at.length).toBeGreaterThan(0);
+    expect(new Set(at).size, `the (i) moved: ${[...new Set(at)].join(', ')}`).toBe(1);
+  });
+
   test('F-55: each chip leads to the members it counts; the first column names the member, not a code', async ({
     page,
   }) => {
