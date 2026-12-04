@@ -853,6 +853,10 @@ export interface Db {
   session: string | null;
   /** D8: each tab's own sign-in, by the tab's id (sessionStorage). */
   tab_sessions?: Record<string, string>;
+  /** #1936: these data's sign-ins, by an id a tab keeps with its own; a sign-out keeps it, only new data or `endSession` clears it. */
+  sign_ins?: string;
+  /** #1936: when the last sign-in or sign-out in any tab was (ms, raised by every one), kept by a tab with its own. */
+  sign_in_at?: number;
   tenant_id: string;
   /** The seed owner (admin@example.com): author of the seeded comments and verdicts. */
   user_id: string;
@@ -1325,14 +1329,43 @@ function tabId(): string {
   return id;
 }
 
-/** The signed-in member's email: this tab's sign-in, else the last one in any tab. */
+/**
+ * #1936: a tab keeps its sign-in, or its sign-out, in its sessionStorage too, with the data's
+ * `sign_ins` id. Another tab that read the data before this tab signed in or out and saves it
+ * after (its localStorage lags under load) writes back the old sign-in; the kept copy still holds
+ * while the id is the same. A sign-out keeps the id; only new data, or ending every tab's sign-in
+ * (sign out everywhere, a changed password: `endSession`), clears it. Every sign-in or sign-out
+ * raises the data's `sign_in_at`: a kept sign-out gives way when the data's is later than its own
+ * (another tab signed in or out since, as the one shared cookie of a real browser does), and holds
+ * against a stale save, whose `sign_in_at` is not later. A kept sign-in holds either way (D8).
+ */
+const TAB_SIGN_IN_KEY = 'po-mock-tab-sign-in';
+
+function keptSignIn(db: Db): { email: string | null } | null {
+  const kept = JSON.parse(sessionStorage.getItem(TAB_SIGN_IN_KEY) ?? 'null') as {
+    email: string | null;
+    of: string;
+    at?: number;
+  } | null;
+  if (!kept || !db.sign_ins || kept.of !== db.sign_ins) return null;
+  return kept.email === null && (db.sign_in_at ?? 0) > (kept.at ?? 0) ? null : kept;
+}
+
+/** The signed-in member's email: this tab's sign-in (or sign-out), else the last one in any tab. */
 function sessionOf(db: Db): string | null {
-  return db.tab_sessions?.[tabId()] ?? db.session;
+  const kept = keptSignIn(db);
+  return kept ? kept.email : (db.tab_sessions?.[tabId()] ?? db.session);
 }
 
 function setSession(db: Db, email: string | null) {
   db.session = email;
   db.tab_sessions ??= {};
+  db.sign_ins ??= crypto.randomUUID();
+  db.sign_in_at = Math.max(Date.now(), (db.sign_in_at ?? 0) + 1);
+  sessionStorage.setItem(
+    TAB_SIGN_IN_KEY,
+    JSON.stringify({ email, of: db.sign_ins, at: db.sign_in_at }),
+  );
   if (email) db.tab_sessions[tabId()] = email;
   else delete db.tab_sessions[tabId()];
 }
@@ -13138,6 +13171,7 @@ async function route(db: Db, req: Request): Promise<Response> {
       endSession: () => {
         setSession(db, null);
         db.tab_sessions = {};
+        db.sign_ins = undefined;
       },
       readOnly: localStorage.getItem(MOCK_SCENARIO_KEY) === 'read-only-credential',
     },

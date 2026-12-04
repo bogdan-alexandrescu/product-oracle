@@ -395,6 +395,7 @@ function SourcesSearchPage() {
           busy={syncing}
           canSync={canSync}
           capsReady={capsReady}
+          settled={detail.data != null || detail.error != null}
           notice={syncNotice?.sourceId === current.source_id ? syncNotice : null}
           onSync={() => void syncNow()}
           onLoadMore={() => void loadMore()}
@@ -405,6 +406,10 @@ function SourcesSearchPage() {
     );
   } else if (tab === 'company' && cPicked && !isPhone) {
     inspector = <CompanyInspector row={cPicked} />;
+  } else if (tab === 'company' && company.loading && !isPhone) {
+    // The inspector's column stays while the rows load, so nothing moves under the pointer
+    // when they land (#1936: the (i) beside the tabs jumped as a person clicked it).
+    inspector = <div aria-busy="true" />;
   }
 
   return (
