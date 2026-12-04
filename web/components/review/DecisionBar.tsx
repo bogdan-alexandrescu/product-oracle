@@ -101,6 +101,7 @@ export function DecisionBar({
   sendBackSummary = null,
   decidedBy = null,
   approveAsk = null,
+  className = '',
 }: {
   runId: string;
   checkpointId: string;
@@ -129,6 +130,8 @@ export function DecisionBar({
   decidedBy?: string | null;
   /** Calls still open: Approve asks this first ("2 features still need you: …"). */
   approveAsk?: string | null;
+  /** #1936: the gap above the bar when it sits below a Split, at the page's foot. */
+  className?: string;
 }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
@@ -400,7 +403,7 @@ export function DecisionBar({
         </Sheet>
         <div
           ref={setBar}
-          className="sticky bottom-[68px] z-20 -mx-2.5 border-t border-line bg-surface px-2.5 py-2"
+          className={`sticky bottom-[68px] z-20 -mx-2.5 border-t border-line bg-surface px-2.5 py-2 ${className}`}
           data-testid="decision-bar"
           data-collapsed="true"
         >
@@ -425,7 +428,7 @@ export function DecisionBar({
       {confirmSheet}
       <div
         ref={setBar}
-        className="sticky bottom-0 z-20 border-t border-line bg-surface px-4 py-3 shadow-panel"
+        className={`sticky bottom-0 z-20 border-t border-line bg-surface px-4 py-3 shadow-panel ${className}`}
         data-testid="decision-bar"
       >
         {body}
