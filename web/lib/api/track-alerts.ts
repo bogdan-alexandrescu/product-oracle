@@ -3,6 +3,7 @@
  * track group, and the words the Inbox rows and Plan cards share.
  */
 import { calendarDay } from '@/lib/dates';
+import { milestoneName } from '@/lib/milestone-code';
 
 import { api, unwrap } from './client';
 import type { components } from './schema';
@@ -72,7 +73,7 @@ export function alertSentence(a: TrackAlertOut): string {
     const ref = typeof a.data.tracker_ref === 'string' ? a.data.tracker_ref : null;
     const name =
       typeof a.data.milestone_name === 'string' && a.data.milestone_name
-        ? a.data.milestone_name
+        ? milestoneName(a.data.milestone_name)
         : 'The milestone';
     if (ref && to && from) return `${ref} moved to ${to}; ${name} rests on ${from}`;
   }

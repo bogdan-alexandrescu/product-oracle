@@ -19,6 +19,7 @@ import { LoadError, Loading } from '@/components/ui';
 import { ApiError, api, unwrap } from '@/lib/api/client';
 import { formatDay, zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { milestoneName } from '@/lib/milestone-code';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
@@ -257,7 +258,7 @@ function TrackPanel({ track: t, asOfNow }: { track: ReportTrack; asOfNow: boolea
         <Row label="Next milestone">
           {nxt ? (
             <>
-              {nxt.name}
+              {milestoneName(nxt.name)}
               {nxt.date ? `, ${formatDay(nxt.date)}` : ''}{' '}
               {/* qa4-plan-7: an item of the milestone slipping past it puts it at risk, whatever supports its date. */}
               {nxt.at_risk ? (

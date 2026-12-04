@@ -4,7 +4,7 @@
  */
 import { api, type Schemas } from '@/lib/api/client';
 import { calendarDay, displayZone, todayIn, utcDay } from '@/lib/dates';
-import { planWords, sliceWords, trackWords } from '@/lib/milestone-code';
+import { codedName, planWords, sliceWords, trackWords } from '@/lib/milestone-code';
 import { OWN_NUMBER } from '@/lib/milestone-link';
 
 export type Roadmap = Schemas['SimpleRoadmapOut'];
@@ -710,7 +710,7 @@ export function codedFlag(
   const words = gm
     ? goalMilestoneWords(gm, milestones)
     : tm
-      ? milestoneWords(`${tm.roadmap_code} ${tm.name}`)
+      ? milestoneWords(codedName(tm.roadmap_code, tm.name))
       : null;
   return words ? { ...f, reason: f.reason.replace(`‘${f.subject}’`, `‘${words}’`) } : f;
 }

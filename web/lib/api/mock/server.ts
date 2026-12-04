@@ -14893,13 +14893,81 @@ async function route(db: Db, req: Request): Promise<Response> {
         db.baseline.entities.filter((e) => e.type === 'goal'),
       );
     if (goalMapRes) return goalMapRes;
-    // #1960 round 6 ("plan-own-number"): the one roadmap read lists the Plan's dated track milestones by their ids.
+    // #1960: the one roadmap read lists the Plan's dated track milestones by their ids, as the API's read lists every
+    // track's milestones (simple-roadmap.ts places each on its PRD's track). Only in "plan-own-number" for now: in the
+    // other scenarios the Simple roadmap's seed was set without the Plan's First release, and listing it moves their
+    // codes and groups (handoff.md: 42 tests in 16 of 103 spec files sampled).
     if (db.simple_roadmap && localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO)
-      db.simple_roadmap.plan_milestones = (db.roadmap?.milestones ?? []).flatMap((x) =>
-        x.target_date && x.status !== 'dropped'
-          ? [{ id: x.id, track: 'alerts', name: x.name, date: x.target_date }]
-          : [],
-      );
+      db.simple_roadmap.plan_milestones = (db.roadmap?.milestones ?? []).flatMap((x) => {
+        const track = db.roadmap!.tracks.find((t) => t.id === x.track_id);
+        const prd = track?.prd_id && db.documents.find((d) => d.id === track.prd_id)?.slug;
+        return x.target_date && x.status !== 'dropped' && prd
+          ? [{ id: x.id, prd, name: x.name, date: x.target_date, item_keys: x.item_keys }]
+          : [];
+      });
+    // #1960 round 8: a roadmap's own (goal) milestone stored with a number of its own ("M1 Prove it", as the API's
+    // roadmap read sends a goal milestone's stored name) whose roadmap code is another (M1 is Beta's).
+    if (
+      db.simple_roadmap &&
+      localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO &&
+      !db.simple_roadmap.goal_milestones?.some((m) => m.id === stableUuid('simple-gm/own-number'))
+    )
+      db.simple_roadmap.goal_milestones = [
+        ...(db.simple_roadmap.goal_milestones ?? []),
+        {
+          id: stableUuid('simple-gm/own-number'),
+          roadmap: 'alerts-roadmap',
+          code: 'M2',
+          name: 'M1 Prove it',
+          date: '2026-12-18',
+          goal: 'grow-retention',
+          gates: ['alert-export'],
+          counts_when: '',
+          progress: 'on_track',
+        },
+      ];
+    // #1960 round 9: a proposed change to it, its target.name the stored "M1 Prove it" as the API copies it
+    // (goal_milestones.py), waiting in the Roadmap's review tray.
+    if (
+      db.simple_roadmap &&
+      localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO &&
+      !db.simple_roadmap.changes?.some((c) => c.id === stableUuid('simple-gm-change/own-number'))
+    ) {
+      const was = { name: 'M1 Prove it', date: '2026-12-18', counts_when: '' };
+      db.simple_roadmap.changes = [
+        ...(db.simple_roadmap.changes ?? []),
+        {
+          id: stableUuid('simple-gm-change/own-number'),
+          session_id: null,
+          document_id: stableUuid('simple-doc/alerts-roadmap'),
+          op: 'edit_goal_milestone',
+          draft_ids: [],
+          target: {
+            milestone_id: stableUuid('simple-gm/own-number'),
+            roadmap_id: stableUuid('simple-doc/alerts-roadmap'),
+            name: 'M1 Prove it',
+          },
+          before: { milestone: was },
+          after: { milestone: { ...was, date: '2026-12-22' } },
+          status: 'proposed',
+          by: stableUuid('simple-user/sam-lee'),
+          by_name: 'Sam Lee',
+          at: '2026-11-20T17:00:00Z',
+          decided_by: null,
+          decided_at: null,
+          reason: null,
+          decision_reason: null,
+          routed_to: [],
+          undoes_id: null,
+          undone: false,
+          can_decide: false,
+          can_undo: false,
+          words: '',
+          from_meeting: null,
+          off_agenda: false,
+        } as unknown as Schemas['SimpleChangeOut'],
+      ];
+    }
     const simpleRes = await routeSimpleRoadmap(
       db.simple_roadmap!,
       {

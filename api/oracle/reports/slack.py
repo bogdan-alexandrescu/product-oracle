@@ -25,6 +25,7 @@ from oracle.integrations import slack_api, slack_oauth
 from oracle.reports import clock
 from oracle.reports.alignment import HEALTH_LABEL, short_day, title
 from oracle.reports.models import AlignmentReport
+from oracle.simple.roadmap_codes import milestone_name
 
 log = logging.getLogger(__name__)
 
@@ -67,8 +68,8 @@ def _track_line(t: dict[str, Any]) -> str:
         if nxt.get("date"):
             mark = " ✓" if nxt.get("verified") else ""
             day = short_day(date.fromisoformat(nxt["date"]))
-            return f"{head} · next: {_escape(nxt['name'])}, {day}{mark}"
-        return f"{head} · next: {_escape(nxt['name'])}"
+            return f"{head} · next: {_escape(milestone_name(nxt['name']))}, {day}{mark}"
+        return f"{head} · next: {_escape(milestone_name(nxt['name']))}"
     return head
 
 

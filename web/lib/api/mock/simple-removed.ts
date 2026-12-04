@@ -6,6 +6,7 @@
  * (./simple-changes.ts).
  */
 import type { Schemas } from '@/lib/api/client';
+import { milestoneName } from '@/lib/milestone-code';
 
 import { mockNowMs } from './clock';
 import { goalBucketsDb, seedGoalBuckets } from './goal-buckets';
@@ -662,7 +663,7 @@ export async function routeRemoved(
     const edits = canEditRoadmap(db, ms.roadmap, ctx);
     if (edits) ms.deleted = false;
     return done(
-      change(ctx, body, edits, ctx.owners, `restored the milestone ${ms.name}`),
+      change(ctx, body, edits, ctx.owners, `restored the milestone ${milestoneName(ms.name)}`),
       () => void (ms.deleted = true),
     );
   }

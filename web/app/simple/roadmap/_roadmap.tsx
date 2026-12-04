@@ -51,7 +51,7 @@ import { formatDate, formatShortDate } from '@/lib/format';
 import { goalNumbers } from '@/lib/goal-tree';
 import { keyResults, topGoalSuggestions, type KeyResults } from '@/lib/key-results';
 import { useMe } from '@/lib/me';
-import { planFlag, planWords, sliceWords } from '@/lib/milestone-code';
+import { codedName, planFlag, planWords, sliceWords } from '@/lib/milestone-code';
 import { Link, useSearchParams } from '@/lib/nav';
 import { byPrdOrderOf, usePrdOrder } from '@/lib/prd-order';
 import { draftNext } from '@/lib/simple-home';
@@ -1358,7 +1358,7 @@ function DecisionTray({
   // roadmap-decide: a change the roadmap asked of a PRD names its milestone.
   const msName = (c: Change) => {
     const code = milestones.find((m) => m.id === c.target.milestone_id)?.roadmap_code;
-    return `${code ? `${code} ` : ''}${String(c.target.name ?? '')}`;
+    return codedName(code, String(c.target.name ?? ''));
   };
   const asked = (c: Change) =>
     c.op === 'edit_goal_milestone' && !('milestone' in c.before)

@@ -11,6 +11,7 @@ import { editedWords, useDecisionSheet } from '@/components/simple/questions/Dec
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { milestoneName } from '@/lib/milestone-code';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
@@ -394,7 +395,7 @@ export function plainBlocks(blocks: Schemas['SimpleQuestion']['blocks'] & object
     ? ORDINALS[n - 1]
       ? `${ORDINALS[n - 1]} milestone`
       : `milestone ${n}`
-    : (blocks.milestone_name ?? null);
+    : milestoneName(blocks.milestone_name ?? '') || null;
   const what = [(blocks.features ?? []).map((f) => f.title).join(', '), milestone]
     .filter(Boolean)
     .join(', ');

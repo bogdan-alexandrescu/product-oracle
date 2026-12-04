@@ -149,6 +149,17 @@ async def test_a_slip_opens_one_alert_and_resolves_when_the_date_comes_back(
     assert gone["state"] == "resolved" and gone["resolved_at"]
 
 
+async def test_a_slips_detail_drops_a_stored_own_number(client, owner, runtime, monkeypatch):  # noqa: F811
+    """protects=#1960 round 9: the slip's detail (the fallback the web shows when an alert's data
+    lacks its fields) names a milestone stored "M1 Launch" without its own number, as
+    alertSentence does; fails_when=it reads "M1 Launch rests on"; no_claim=the web."""
+    _, auth = owner
+    monkeypatch.setattr(alerts, "_milestone_name", lambda *a: "M1 Launch")
+    _, slip = await slipped(client, auth, runtime)
+    assert slip["detail"] == f"ENG-405 moved to {SLIPPED}; Launch rests on {BETA}"
+    assert slip["data"]["milestone_name"] == "M1 Launch"  # stored; the web reads milestoneName
+
+
 async def test_a_kept_alert_waits_until_the_facts_change(client, owner, runtime):  # noqa: F811
     """protects=criterion 3 and keep/reopen's 409s; fails_when=a kept alert shows as open,
     or a new date does not open a new alert and resolve the kept one; no_claim=audience."""

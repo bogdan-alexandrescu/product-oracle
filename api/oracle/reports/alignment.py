@@ -41,6 +41,7 @@ from oracle.reports.models import AlignmentReport
 from oracle.rituals.schedule import DEFAULT_ZONE
 from oracle.roadmap import views
 from oracle.roadmap.models import ProductTrack, ScheduleBasis
+from oracle.simple.roadmap_codes import milestone_name
 from oracle.v2.models import ChangeEvent
 
 log = logging.getLogger(__name__)
@@ -518,7 +519,7 @@ def markdown(content: dict[str, Any]) -> str:
             basis = "verified basis" if nxt["verified"] else "no verified basis"
             if nxt.get("at_risk"):
                 basis = "at risk: an item slips past it"
-            lines.append(f"- Next milestone: {_line(nxt['name'])}, {day} ({basis})")
+            lines.append(f"- Next milestone: {_line(milestone_name(nxt['name']))}, {day} ({basis})")
         a = t["alignment"]
         lines.append(
             f"- Alignment: {a['aligned']} aligned, {a['drift']} drift, "
