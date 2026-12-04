@@ -853,6 +853,8 @@ export interface Db {
   session: string | null;
   /** D8: each tab's own sign-in, by the tab's id (sessionStorage). */
   tab_sessions?: Record<string, string>;
+  /** #1936: these data's sign-ins, by an id a tab keeps with its own (new data, or every tab signed out, a new id). */
+  sign_ins?: string;
   tenant_id: string;
   /** The seed owner (admin@example.com): author of the seeded comments and verdicts. */
   user_id: string;
@@ -1325,16 +1327,37 @@ function tabId(): string {
   return id;
 }
 
+/**
+ * #1936: a tab keeps its sign-in in its sessionStorage too, with the data's `sign_ins` id. Another
+ * tab that read the data before this sign-in and saves it after (its localStorage lags under load)
+ * drops the sign-in from `tab_sessions`; the kept copy still holds while the id is the same.
+ */
+const TAB_SIGN_IN_KEY = 'po-mock-tab-sign-in';
+
+function keptSignIn(db: Db): string | null {
+  const kept = JSON.parse(sessionStorage.getItem(TAB_SIGN_IN_KEY) ?? 'null') as {
+    email: string;
+    of: string;
+  } | null;
+  return kept && db.sign_ins && kept.of === db.sign_ins ? kept.email : null;
+}
+
 /** The signed-in member's email: this tab's sign-in, else the last one in any tab. */
 function sessionOf(db: Db): string | null {
-  return db.tab_sessions?.[tabId()] ?? db.session;
+  return db.tab_sessions?.[tabId()] ?? keptSignIn(db) ?? db.session;
 }
 
 function setSession(db: Db, email: string | null) {
   db.session = email;
   db.tab_sessions ??= {};
-  if (email) db.tab_sessions[tabId()] = email;
-  else delete db.tab_sessions[tabId()];
+  if (email) {
+    db.tab_sessions[tabId()] = email;
+    db.sign_ins ??= crypto.randomUUID();
+    sessionStorage.setItem(TAB_SIGN_IN_KEY, JSON.stringify({ email, of: db.sign_ins }));
+  } else {
+    delete db.tab_sessions[tabId()];
+    sessionStorage.removeItem(TAB_SIGN_IN_KEY);
+  }
 }
 const ROLES: readonly Schemas['Me']['role'][] = ['viewer', 'commenter', 'approver', 'owner'];
 
@@ -13138,6 +13161,7 @@ async function route(db: Db, req: Request): Promise<Response> {
       endSession: () => {
         setSession(db, null);
         db.tab_sessions = {};
+        db.sign_ins = undefined;
       },
       readOnly: localStorage.getItem(MOCK_SCENARIO_KEY) === 'read-only-credential',
     },
