@@ -30,6 +30,8 @@ import pathlib
 import re
 from datetime import date
 
+import pytest
+
 from oracle.reports import alignment, slack
 from oracle.roadmap import views
 from oracle.roadmap.schemas import NextMilestone
@@ -37,6 +39,19 @@ from oracle.simple import change_words
 from oracle.simple.roadmap_codes import milestone_words
 
 STORED = "M1 First release"
+
+
+# #1960 round 10: none of these cases touch a database, so they override the suite's autouse
+# database fixtures (as tests/connectors does) and run, and guard, without Postgres too. The
+# roadmap read's case is in tests/test_milestone_stored_names_read.py.
+@pytest.fixture(scope="module")
+def migrated_db() -> None:
+    return None
+
+
+@pytest.fixture
+def _truncate_after_test() -> None:
+    return None
 
 
 def test_a_name_that_is_only_a_code_reads_the_roadmap_code():
