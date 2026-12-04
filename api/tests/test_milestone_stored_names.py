@@ -152,6 +152,8 @@ ALLOWED: dict[tuple[str, str], str] = {
     ("mcp/tools.py", "{p.name} is not a valid"): "a path's name",
     ("discussions/plan.py", "milestone {e.milestone.name}{on}"): "a model's context, not shown",
     ("discussions/plan.py", 'f"Milestone: {m.name}"'): "a model's context, not shown",
+    ("roadmap/variants.py", "{m['name']}, "): "an imported item's own milestone; no code beside",
+    ("simple/change_words.py", "withdrew {_quoted(target.get('name'))"): "a decision's name",
     ("rituals/blocks.py", "{m.name}: {day_text(m.target_date)}"): "a PRD milestone's own",
     ("runs/plan_tables.py", "{_cell(m.name)}"): "a PRD's plan table: its own milestones",
     ("runs/plan_tables.py", 'f"Milestone {m.name}"'): "a PRD's plan table: its own milestones",

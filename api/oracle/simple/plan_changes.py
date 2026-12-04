@@ -44,6 +44,7 @@ from oracle.members.names import display_name
 from oracle.roadmap.models import TRACK_ORDER, TRACK_STATUSES, ProductTrack, TrackMilestone
 from oracle.simple import drafts
 from oracle.simple.models import SimpleChange
+from oracle.simple.roadmap_codes import milestone_name
 
 OPS: frozenset[str] = frozenset(
     {"restore_goal_milestone", "add_track", "edit_track", "move_track", "delete_track"}
@@ -783,7 +784,9 @@ def phrase(op: str, target: dict, before: dict, after: dict, item: str | None = 
     title = target.get("title") or item or "a track"
     match op:
         case "restore_goal_milestone":
-            return f"restored the milestone {target.get('name') or item or ''}".rstrip()
+            # #1960 round 10: the stored name without its own number, as edit_goal_milestone's.
+            name = milestone_name(str(target.get("name") or ""))
+            return f"restored the milestone {name or item or ''}".rstrip()
         case "add_track":
             return f"added the track {after.get('title') or item or ''}".rstrip()
         case "delete_track":
