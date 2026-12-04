@@ -240,8 +240,9 @@ def test_parse_draft_reports_the_line_of_a_refusal():
 )
 async def test_import_version_answers_422(client, monkeypatch, name):
     """Importing a version with unsafe front matter answers 422 without doing the probe's
-    work: the loader reads no YAML past the probe's own lines (a number is refused when its
-    value is built, once the front matter is read). Counted, not timed, so a busy runner
+    work: the loader reads no YAML past the probe's own lines, except a number ('nan',
+    'long_decimal'), refused as its value is built: that check is only that it reads no
+    further than the front matter's end. Counted, not timed, so a busy runner
     can not fail it (#1936); an alias bomb the loader let through reads on, and expands."""
     _, auth = await seed_auth()
     await import_draft(client, auth, PRD, doc="warm-up")
