@@ -126,9 +126,9 @@ for (const phone of [false, true]) {
 
         const m1 = page
           .getByTestId('milestone-end')
-          .filter({ has: page.getByTestId('milestone-end-label').getByText(/^M1 ends/) });
+          .filter({ has: page.getByTestId('milestone-end-label').getByText(/^Prove it ends/) });
         await expect(m1.getByTestId('milestone-end-label')).toHaveText(
-          phone ? 'M1 ends' : /^M1 ends (Nov 27|27 Nov)$/,
+          phone ? 'Prove it ends' : /^Prove it ends (Nov 27|27 Nov)$/,
         );
         await expect(m1.getByTestId('milestone-end-line')).toHaveAttribute(
           'stroke-dasharray',
@@ -222,7 +222,9 @@ for (const phone of [false, true]) {
           expect(
             (await page.getByRole('heading', { name: 'Roadmap', level: 1 }).boundingBox())!.width,
           ).toBeLessThanOrEqual(1);
-          await expect(page.getByTestId('swipe-hint')).toHaveText(/^Swipe sideways for M\d \S/);
+          await expect(page.getByTestId('swipe-hint')).toHaveText(
+            /^Swipe sideways for (Prove it|Scale volume|Open to all)$/,
+          );
           const y = async (l: Locator) => (await l.boundingBox())!.y;
           const [sw, scale, chart, actions, filters] = [
             await y(page.getByTestId('format-switch')),

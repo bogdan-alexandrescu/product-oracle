@@ -406,6 +406,7 @@ import {
   seedRoadmap,
   seededPlanItems,
   PLAN_APPROVE_STALE_SCENARIO,
+  PLAN_OWN_NUMBER_SCENARIO,
   STALE_RULE_SCENARIO,
   trackRunBody,
   tracedWrite,
@@ -7684,7 +7685,9 @@ function load(): Db {
                                                                                                                                                                                               GOAL_BUCKETS_LINKED_DRAFT_SCENARIO
                                                                                                                                                                                             ? seedGoalBucketsLinkedDraftScenario
                                                                                                                                                                                             : scenario ===
-                                                                                                                                                                                                'simple-plan'
+                                                                                                                                                                                                  'simple-plan' ||
+                                                                                                                                                                                                scenario ===
+                                                                                                                                                                                                  'milestone-one-number'
                                                                                                                                                                                               ? () =>
                                                                                                                                                                                                   seedSimplePlanScenario()
                                                                                                                                                                                               : scenario ===
@@ -14866,6 +14869,13 @@ async function route(db: Db, req: Request): Promise<Response> {
         db.baseline.entities.filter((e) => e.type === 'goal'),
       );
     if (goalMapRes) return goalMapRes;
+    // #1960 round 6 ("plan-own-number"): the one roadmap read lists the Plan's dated track milestones by their ids.
+    if (db.simple_roadmap && localStorage.getItem(MOCK_SCENARIO_KEY) === PLAN_OWN_NUMBER_SCENARIO)
+      db.simple_roadmap.plan_milestones = (db.roadmap?.milestones ?? []).flatMap((x) =>
+        x.target_date && x.status !== 'dropped'
+          ? [{ id: x.id, track: 'alerts', name: x.name, date: x.target_date }]
+          : [],
+      );
     const simpleRes = await routeSimpleRoadmap(
       db.simple_roadmap!,
       {

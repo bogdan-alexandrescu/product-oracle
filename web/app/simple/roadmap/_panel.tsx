@@ -261,7 +261,7 @@ export function FeaturePanel({
       canChange={canChange}
       onDecide={(c, how) => void onDecide(c, how)}
       onClose={onClose}
-      near={nearWords(item, data.key_dates ?? [])}
+      near={nearWords(item, data)}
       onOpen={setOpened}
       onSuggestion={(how, dates) => void onSuggestion(how, dates)}
       milestones={data.goal_milestones}

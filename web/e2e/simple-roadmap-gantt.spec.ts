@@ -144,11 +144,9 @@ for (const phone of [false, true]) {
           const ends = page.getByTestId('milestone-end');
           await expect(ends).toHaveCount(3);
           await expect(ends.nth(0)).toHaveAttribute('data-date', '2026-11-27');
-          await expect(ends.nth(0)).toHaveAccessibleName(
-            /M1 Prove it ends 27 Nov|M1 Prove it ends Nov 27/,
-          );
-          await expect(ends.nth(1)).toHaveAccessibleName(/M2 Scale volume/);
-          await expect(ends.nth(2)).toHaveAccessibleName(/M3 Open to all/);
+          await expect(ends.nth(0)).toHaveAccessibleName(/^Prove it ends (27 Nov|Nov 27)/);
+          await expect(ends.nth(1)).toHaveAccessibleName(/^Scale volume ends/);
+          await expect(ends.nth(2)).toHaveAccessibleName(/^Open to all ends/);
           await expect(
             ends.nth(0).locator('line[data-testid="milestone-end-line"]'),
           ).toHaveAttribute('stroke-dasharray', /\d/);
@@ -247,13 +245,13 @@ for (const phone of [false, true]) {
           }
 
           await page.getByTestId('group-milestone').click();
-          const m1 = lane(page, 'M1 Prove it');
+          const m1 = lane(page, 'Prove it');
           await expect(m1).toHaveCount(1);
-          await expect(lane(page, 'M2 Scale volume')).toHaveCount(1);
-          await expect(lane(page, 'M3 Open to all')).toHaveCount(1);
+          await expect(lane(page, 'Scale volume')).toHaveCount(1);
+          await expect(lane(page, 'Open to all')).toHaveCount(1);
           await expect(slice(page, 'F-05b')).toBeAttached();
-          expect(await itemsIn(page, 'M1 Prove it')).toContain('plan-f-05');
-          expect(await itemsIn(page, 'M2 Scale volume')).not.toContain('plan-f-05');
+          expect(await itemsIn(page, 'Prove it')).toContain('plan-f-05');
+          expect(await itemsIn(page, 'Scale volume')).not.toContain('plan-f-05');
         });
       }
 
@@ -271,17 +269,18 @@ for (const phone of [false, true]) {
         await openRoadmapItem(page, 'plan-f-05');
         const card = page.getByTestId('floating-card');
         await expect(card).toBeVisible();
-        await expect(card.getByTestId('card-milestone')).toHaveText('M1 Prove it, M2 Scale volume');
+        // #1894: the plan's own numbers are not its roadmap codes: the names alone.
+        await expect(card.getByTestId('card-milestone')).toHaveText('Prove it, Scale volume');
         const rows = card.getByTestId('card-slice');
         await expect(rows).toHaveCount(2);
         // qa4-simple-roadmap-32: the slice by its name, no feature code.
         await expect(rows.nth(0)).toContainText('Team invites, part 1 of 2');
         await expect(rows.nth(0)).not.toContainText('F-05a');
-        await expect(rows.nth(0)).toContainText('M1 Prove it');
+        await expect(rows.nth(0)).toContainText('Prove it');
         await expect(rows.nth(0)).toContainText(/9 Nov – 27 Nov|Nov 9 – Nov 27/);
         await expect(rows.nth(0)).toContainText('3 engineer-weeks');
         await expect(rows.nth(1)).toContainText('Team invites');
-        await expect(rows.nth(1)).toContainText('M2 Scale volume');
+        await expect(rows.nth(1)).toContainText('Scale volume');
         await expect(rows.nth(1)).toContainText('2 engineer-weeks');
         await card.getByRole('button', { name: 'Close' }).click();
 
@@ -316,11 +315,11 @@ for (const phone of [false, true]) {
         await expect(parts).toHaveCount(2);
         await expect(parts.nth(0)).toHaveAttribute('data-slice', 'F-11a');
         await expect(parts.nth(0)).toHaveText(
-          /^F-11a (Dec 14 – Dec 25|14 Dec – 25 Dec) · M2 Scale volume$/,
+          /^F-11a (Dec 14 – Dec 25|14 Dec – 25 Dec) · Scale volume$/,
         );
         await expect(parts.nth(1)).toHaveAttribute('data-slice', 'F-11b');
         await expect(parts.nth(1)).toHaveText(
-          /^F-11b (Jan 4 – Jan 22|4 Jan – 22 Jan) · M3 Open to all$/,
+          /^F-11b (Jan 4 – Jan 22|4 Jan – 22 Jan) · Open to all$/,
         );
         await row.getByRole('button', { name: 'Accept' }).click();
         await expect(row).toHaveCount(0);

@@ -29,6 +29,7 @@ import {
 import { unitOk } from './goal-units';
 import { newCompany, seeded, stableUuid } from './ids';
 import { codedTitle, inheritedCode, prdCode, shownCode } from './item-code';
+import { oneNumberRoadmap, placedWords } from './milestone-one-number';
 import { COMPANY_SLUG, COMPANY_TITLE } from './one-roadmap';
 import { byPrdRank, prdRanker } from './prd-rank';
 import { withRoadmapCodes } from './roadmap-codes';
@@ -307,6 +308,9 @@ interface SimpleDb {
   record_dates?: Record<string, string>;
   /** home-milestones-current: track milestone records that were dropped (record names). */
   record_dropped?: string[];
+  /** #1960 round 6 ("plan-own-number"): the Plan's own track milestones (GET /v1/tracks), read here by the same ids
+   * as the API's one roadmap read gives them (server.ts sets them before each read). */
+  plan_milestones?: { id: string; track: string; name: string; date: string }[];
   /** approved-roadmap-to-simple: roadmaps Simple knows besides ROADMAPS (slug -> its title,
    * PRD, track key and track title), known while their items are the roadmap's. */
   extra_roadmaps?: Record<
@@ -2694,6 +2698,9 @@ function regenerate(db: SimpleDb, today: string): number {
     durations.set(k, [...(durations.get(k) ?? []), span(r.start.date, r.end.date)]);
   }
   let open = 0;
+  // #1960 round 5 (suggestions._words_of): a plan basis names its milestone by the one rule, with the roadmap read's
+  // codes (they run across every roadmap, so the API's read of the item's own roadmap gives the same ones).
+  let read: Schemas['SimpleRoadmapOut'] | null | undefined;
   for (const { s, r } of resolved.values()) {
     const id = db.ids[s.key];
     const current = db.suggestions.find((x) => x.item_id === id && x.status === 'open');
@@ -2716,7 +2723,16 @@ function regenerate(db: SimpleDb, today: string): number {
       );
       for (const sl of planned) {
         const [start, end] = [sl.start_date!, sl.end_date!];
-        const basis = `Placed inside ${sl.milestone} ${sl.milestone_name} by the PRD's order (${word(sl.milestone_start!)} – ${word(sl.milestone_end!)}).`;
+        if (read === undefined) read = roadmapOut(db, 'owner', new URLSearchParams());
+        const words = read
+          ? placedWords(
+              sl.milestone,
+              sl.milestone_name,
+              read,
+              read.items.find((i) => i.id === id)?.prd,
+            )
+          : `${sl.milestone} ${sl.milestone_name}`;
+        const basis = `Placed inside ${words} by the PRD's order (${word(sl.milestone_start!)} – ${word(sl.milestone_end!)}).`;
         open += 1;
         const mine = db.suggestions.find(
           (x) => x.item_id === id && x.status === 'open' && x.slice_code === sl.code,
@@ -3011,7 +3027,7 @@ export function roadmapOut(
   me?: Who,
 ): Schemas['SimpleRoadmapOut'] | null {
   const out = roadmapRead(db, role, q, me);
-  return out && liveShapeRoadmap(out);
+  return out && oneNumberRoadmap(liveShapeRoadmap(out));
 }
 
 function roadmapRead(
@@ -3412,6 +3428,17 @@ function roadmapRead(
         ...UNDATED,
       };
     }),
+    // #1960 round 6: the Plan's track milestones, as stored ("M1 First release"), by their own ids.
+    ...(db.plan_milestones ?? []).map((m) => ({
+      id: m.id,
+      track_id: stableUuid(`simple-track/${m.track}`),
+      name: m.name,
+      date: m.date,
+      horizon: 'now' as const,
+      status: 'planned' as const,
+      item_ids: [],
+      ...UNDATED,
+    })),
     // approved-roadmap-to-simple: each shown roadmap's applied version's milestones.
     ...slugs.flatMap((slug) => appliedMilestones(db, slug)),
     // The plan's dated milestones (M1-M3), each naming the items with a slice in it.
@@ -4199,7 +4226,10 @@ export async function routeSimpleRoadmap(
   if (p[1] !== 'simple' || p[2] !== 'roadmap') return null;
   const m = req.method;
   const today = companyToday();
-  if (!db.suggestions.length && !Object.keys(db.own).length) regenerate(db, today);
+  // The mock makes suggestions at the first read from a Simple page (the API's daily tick); the Plan page's read of
+  // the milestone codes (#1960 useMilestoneCodes) is not that read, so the Inbox reads as before it.
+  const onPlan = typeof location !== 'undefined' && location.pathname.startsWith('/plan');
+  if (!db.suggestions.length && !Object.keys(db.own).length && !onPlan) regenerate(db, today);
   settleDrafting(db);
   if (!p[3] && m === 'GET') {
     if (q.get('roadmap') && !readableRoadmap(q.get('roadmap'), me.role))

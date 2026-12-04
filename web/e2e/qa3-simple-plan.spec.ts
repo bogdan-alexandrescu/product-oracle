@@ -429,7 +429,8 @@ test.describe('QA pass 3: simple-plan, a dated plan', () => {
       .getByTestId('goal-bar-segment')
       .locator('[data-label]')
       .allTextContents())
-      expect(l).toMatch(/^M\d [A-Z][\w ]* · [\d.]+ weeks?$/);
+      // #1894: the plan's own M1-M3 are not its roadmap codes: the name alone, never the number.
+      expect(l).toMatch(/^(Prove it|Scale volume|Open to all) · [\d.]+ weeks?$/);
     const outside = page.getByTestId('plan-outside-goal').first();
     if ((await outside.count()) > 0) await expect(outside).toContainText(/\d weeks?\b/);
   });
