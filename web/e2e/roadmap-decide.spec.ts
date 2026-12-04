@@ -408,6 +408,21 @@ test('milestone labels and the PRD ask keep to their header row: none covers ano
   }
 });
 
+test("a change asked of a PRD to a day past the chart's edge still shows its chip, at that edge", async ({
+  page,
+}) => {
+  await open(page, 'simple-prd-milestones');
+  await page.getByTestId('ms-prd-label').filter({ hasText: 'Digest for all teams' }).click();
+  const prd = page.getByTestId('ms-prd-card');
+  // At 3 months the chart shows into early January: March is past its right edge.
+  await prd.getByLabel('Date').fill('2027-03-01');
+  await prd.getByRole('button', { name: 'Ask to change it' }).click();
+  await expect(page.getByTestId('ms-proposed')).not.toBeInViewport();
+  const chip = page.getByTestId('ms-asked');
+  await expect(chip).toBeVisible();
+  await expect(chip).toBeInViewport({ ratio: 1 });
+});
+
 test('an item with no dates of its own says so beside its bar when the bar has no room for its dates', async ({
   page,
 }) => {
