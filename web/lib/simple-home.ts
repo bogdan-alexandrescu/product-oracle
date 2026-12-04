@@ -1,6 +1,7 @@
 import { goalViews } from '@/app/home/_goals';
 import type { Schemas } from '@/lib/api/client';
 import { utcDay } from '@/lib/dates';
+import { splitName } from '@/lib/milestone-code';
 
 /**
  * Simple's Home (#723 S1, the owner's "Brief as cards" pick): what the goal band, the summary
@@ -520,14 +521,15 @@ const unwrap = (name: string) => {
 
 /** A milestone's name as a person reads it, whole: its code and name ("M1 · Launch (beta)"), its
  * code alone when it has no name ("M2"), never "Milestone M2" nor "M3 · "; a name wrapped in
- * brackets reads without them, and one that repeats its code ("M2 · Pilot") reads it once. */
+ * brackets reads without them, and one that repeats its code ("M2 · Pilot") reads it once. #1960:
+ * a stored number of its own that is not its code ("M1 Prove it" of M3) reads by its code alone. */
 const wholeName = (code: string | null, name: string) => {
   let n = name.trim().split(/\s+/).filter(Boolean).join(' ');
-  const own = MILESTONE_CODE.exec(n);
-  if (own && (!code || own[1].toUpperCase() === code)) {
-    code = own[1].toUpperCase();
-    n = own[2].trim();
-  }
+  const [own, rest] = splitName(n);
+  if (own && (!code || own === code)) {
+    code = own;
+    n = rest;
+  } else if (own && rest) n = rest;
   n = unwrap(n);
   return code ? (n ? `${code} · ${n}` : code) : n || 'Milestone';
 };
