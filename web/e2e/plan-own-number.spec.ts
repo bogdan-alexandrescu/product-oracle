@@ -2,7 +2,7 @@ import { LADDER_SCENARIO } from '../lib/api/mock/goal-ladder';
 import { GM_TRACKS_SCENARIO } from '../lib/api/mock/goal-map-tracks';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
-import { login } from './helpers';
+import { login, openRoadmapItem, signOut } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 
 /*
@@ -274,4 +274,44 @@ test('Home names a proposal on a stored "M1 Prove it" by its roadmap code alone'
   const code = /(M\d+) Prove it/.exec((await card.first().textContent())!)![1];
   expect(code).not.toBe('M1');
   await expect(page.getByTestId('home-proposals')).not.toContainText('M1 Prove it');
+});
+
+/*
+ * #1960 round 10: a feature placed in the roadmap's own milestone stored "M1 Prove it" (roadmap code M3, M1 being
+ * Beta's) reads one number in its details: the roadmap read's item.milestone.name, which the panel's Move to Trash
+ * confirm lists as its Milestone row, is "<code> Prove it". fails_when = the row reads "M3 M1 Prove it" or "M1 Prove it".
+ */
+test('a feature placed in a milestone stored "M1 Prove it" lists it by one number', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const card = page.getByTestId('floating-card');
+  const openFeature = async () => {
+    await page.goto('/simple/roadmap');
+    await expect(page.getByTestId('simple-roadmap')).toBeVisible();
+    await openRoadmapItem(page, 'alert-export');
+    await expect(card).toBeVisible();
+  };
+  await seed(page, SCENARIO);
+  await login(page);
+  await openFeature();
+  await card.getByRole('button', { name: 'Change the milestone' }).click();
+  const picker = card.getByLabel('Milestone', { exact: true });
+  const label = (await picker.locator('option').allTextContents()).find((t) => /Prove it/.test(t))!;
+  await picker.selectOption({ label });
+  await expect(card.getByTestId('card-milestone')).toContainText('Prove it');
+
+  await signOut(page);
+  await login(page, 'commenter@example.com');
+  await openFeature();
+  await card.getByRole('button', { name: 'More actions' }).click();
+  await card.getByRole('menuitem', { name: 'Propose: move to Trash…' }).click();
+  const row = page
+    .getByRole('alertdialog')
+    .getByTestId('confirm-row')
+    .filter({ hasText: 'Milestone' });
+  await expect(row).toContainText(/M\d+ Prove it/);
+  const code = /(M\d+) Prove it/.exec((await row.textContent())!)![1];
+  expect(code).not.toBe('M1');
+  await expect(row).not.toContainText('M1 Prove it');
 });
