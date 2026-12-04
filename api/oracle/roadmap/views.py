@@ -48,6 +48,7 @@ from oracle.roadmap.schemas import (
     TrackSummary,
 )
 from oracle.runs.flows import prd_link
+from oracle.simple.roadmap_codes import milestone_name
 
 log = logging.getLogger(__name__)
 
@@ -718,7 +719,7 @@ def _headline(
     when = ""
     if nxt is not None:
         day = nxt.target_date
-        when = f" Next milestone: {nxt.name}" + (
+        when = f" Next milestone: {milestone_name(nxt.name)}" + (
             f", {company_time.calendar_day(day)}." if day else "."
         )
     moved = f" The PRD has a newer approved version (v{prd_moved_to})." if prd_moved_to else ""
@@ -808,7 +809,8 @@ def item_risk(
             and not risk.done
         ):
             risk.passed = True
-            detail = f"Milestone {m.name}, {company_time.calendar_day(m.target_date)}, has passed."
+            day = company_time.calendar_day(m.target_date)
+            detail = f"Milestone {milestone_name(m.name)}, {day}, has passed."
             if all(r["detail"] != detail for r in reasons):
                 reasons.append({"kind": "slipping", "detail": detail})
     return risk

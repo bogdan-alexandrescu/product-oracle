@@ -50,6 +50,13 @@ def split(name: str) -> tuple[str | None, str]:
     return (m[1].upper(), m[2].strip()) if m else (None, name.strip())
 
 
+def milestone_name(name: str) -> str:
+    """#1960 round 9: a stored milestone name as a person reads it beside or without its roadmap
+    code, without a number of its own ("M1 Prove it" -> "Prove it"; a bare "M1" stays). Its web
+    twin: milestone-code.ts milestoneName."""
+    return split(name)[1] or name.strip()
+
+
 def milestone_words(own: str | None, name: str, roadmap_code: str | None, held: set[str]) -> str:
     """#1894, #1960: a PRD plan milestone's words wherever the API writes them: its roadmap-wide
     code if it has one, else its own number only when no other milestone holds it, else its name
