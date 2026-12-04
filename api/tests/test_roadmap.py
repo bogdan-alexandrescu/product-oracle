@@ -84,6 +84,7 @@ RESERVED_DAYS = frozenset(
         "Dec 22",
         "Dec 23",
         "Dec 24",
+        "Dec 25",
         "Dec 26",
         "Dec 31",
     }
