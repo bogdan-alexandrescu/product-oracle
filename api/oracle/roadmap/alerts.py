@@ -53,6 +53,7 @@ from oracle.roadmap.schemas import (
     TrackAlertOut,
     TrackAlertPrd,
 )
+from oracle.simple.roadmap_codes import milestone_name
 from oracle.tenancy import tenant_session
 
 if TYPE_CHECKING:
@@ -213,7 +214,7 @@ async def situations(db: AsyncSession, track: ProductTrack, found: "TrackRead") 
                 item.item_key,
                 "date_slip",
                 f"{r.external_ref}|{_day(r.target_date)}|{when.isoformat()}",
-                f"{r.external_ref} moved to {_day(r.target_date)}; {name} rests on "
+                f"{r.external_ref} moved to {_day(r.target_date)}; {milestone_name(name)} rests on "
                 f"{when.isoformat()}",
                 {
                     "record_id": str(r.id),

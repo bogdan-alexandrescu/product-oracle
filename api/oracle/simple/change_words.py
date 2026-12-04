@@ -9,6 +9,8 @@ here, and an op without one reads "changed <the item>".
 import re
 from typing import Any
 
+from oracle.simple.roadmap_codes import milestone_name
+
 HORIZON_WORDS = {"now": "Now", "next": "Next", "later": "Later"}
 
 
@@ -191,7 +193,8 @@ def phrase(op: str, target: dict, before: dict, after: dict, item: str | None) -
             return f"asked {asked} in {prd}" if prd else f"asked {asked}{on}"
         # Goal milestones: a PRD's own milestone's date or counts-when rule, asked of its owner.
         case "edit_goal_milestone":
-            name = _quoted(target.get("name")) or item
+            # #1960 round 9: the stored name without a number of its own ("M1 Prove it").
+            name = _quoted(milestone_name(str(target.get("name") or ""))) or item
             if "milestone" in before and after.get("milestone") is None:
                 return f"removed the milestone {name}" if name else "removed a milestone"
             # milestone-rename: a new name (a roadmap's own: in ``milestone``; a PRD's: as is).

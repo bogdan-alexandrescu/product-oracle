@@ -12,6 +12,7 @@ import { Icon } from '@/components/ds/Icon';
 import type { GmArea, GmGoal, GmMilestone, GoalMap } from '@/lib/api/mock/goal-map';
 import { CURRENCY_SIGNS, goalFigure } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { milestoneName } from '@/lib/milestone-code';
 
 export type Edit =
   { kind: 'gate' | 'prd'; milestone: string } | { kind: 'metric' | 'propose'; goal: string };
@@ -175,7 +176,7 @@ function GateDrawer({
   const [confirm, setConfirm] = useState(false);
   const t = Number(threshold);
   return (
-    <Drawer title={`The gate of ${m.name}`} onClose={onClose}>
+    <Drawer title={`The gate of ${milestoneName(m.name)}`} onClose={onClose}>
       <p className="simple-small">
         Met when {m.measure} holds this for 7 days in a row. Now {num(m.current, m.unit)}.
       </p>
@@ -201,7 +202,7 @@ function GateDrawer({
             .filter((x) => x.id !== m.id)
             .map((x) => (
               <option key={x.id} value={x.id}>
-                {x.name}
+                {milestoneName(x.name)}
               </option>
             ))}
         </select>
@@ -294,7 +295,7 @@ function ProposeDrawer({
           <option value="">Nothing: it can start now</option>
           {map.milestones.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.name}
+              {milestoneName(m.name)}
             </option>
           ))}
         </select>
@@ -345,7 +346,7 @@ function PrdDrawer({
           <option value="">Pick a milestone</option>
           {map.milestones.map((x) => (
             <option key={x.id} value={x.id}>
-              {x.name}
+              {milestoneName(x.name)}
             </option>
           ))}
         </select>

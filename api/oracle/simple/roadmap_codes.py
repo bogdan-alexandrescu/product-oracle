@@ -50,6 +50,13 @@ def split(name: str) -> tuple[str | None, str]:
     return (m[1].upper(), m[2].strip()) if m else (None, name.strip())
 
 
+def milestone_name(name: str) -> str:
+    """#1960 round 9: a stored milestone name as a person reads it beside or without its roadmap
+    code, without a number of its own ("M1 Prove it" -> "Prove it"; a bare "M1" stays). Its web
+    twin: milestone-code.ts milestoneName."""
+    return split(name)[1] or name.strip()
+
+
 def milestone_words(own: str | None, name: str, roadmap_code: str | None, held: set[str]) -> str:
     """#1894, #1960: a PRD plan milestone's words wherever the API writes them: its roadmap-wide
     code if it has one, else its own number only when no other milestone holds it, else its name
@@ -59,6 +66,21 @@ def milestone_words(own: str | None, name: str, roadmap_code: str | None, held: 
     rest = " ".join(rest.split())
     word = roadmap_code or (own if own and own not in {h.upper() for h in held} else None)
     return f"{word} {rest}" if word and rest else word or rest
+
+
+def item_milestone_words(
+    items: list[SimpleRoadmapItem], shown_goal_milestones: list[SimpleGoalMilestone]
+) -> None:
+    """item-milestone: a picked roadmap milestone reads its live code (the roadmap's one,
+    roadmap-milestone-codes) and name (a PRD may rename it); #1960 round 10: a stored name's
+    own number never prints beside that code ("M1 Prove it" of M3 reads "M3 Prove it", a
+    bare "M1" of M4 reads "M4")."""
+    live = {m.id: m for m in shown_goal_milestones}
+    for it in items:
+        ms = it.milestone
+        gm = live.get(ms.id) if ms is not None and ms.id else None
+        if ms is not None and gm is not None:
+            ms.name = milestone_words(None, gm.name, gm.roadmap_code or gm.code, set())
 
 
 def _unwrap(name: str) -> str:

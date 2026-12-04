@@ -5,6 +5,7 @@
  */
 
 import { requestOf } from '@/app/inbox/_request-words';
+import { milestoneName } from '@/lib/milestone-code';
 
 type Values = Record<string, unknown>;
 
@@ -192,7 +193,8 @@ export function changePhrase(
       return `decided ${x}`;
     // Goal milestones (goal_milestones): a roadmap's own milestone changed, or removed.
     case 'edit_goal_milestone': {
-      const name = quoted(target.name) ?? item;
+      // #1960 round 9: the stored name without a number of its own, as change_words says it.
+      const name = quoted(milestoneName(String(target.name ?? ''))) ?? item;
       if ('milestone' in before && after.milestone === null)
         return name ? `removed the milestone ${name}` : 'removed a milestone';
       // milestone-rename: a new name (a roadmap's own: in milestone; a PRD's: as is), as change_words says it.
