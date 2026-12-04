@@ -68,6 +68,21 @@ def milestone_words(own: str | None, name: str, roadmap_code: str | None, held: 
     return f"{word} {rest}" if word and rest else word or rest
 
 
+def item_milestone_words(
+    items: list[SimpleRoadmapItem], shown_goal_milestones: list[SimpleGoalMilestone]
+) -> None:
+    """item-milestone: a picked roadmap milestone reads its live code (the roadmap's one,
+    roadmap-milestone-codes) and name (a PRD may rename it); #1960 round 10: a stored name's
+    own number never prints beside that code ("M1 Prove it" of M3 reads "M3 Prove it", a
+    bare "M1" of M4 reads "M4")."""
+    live = {m.id: m for m in shown_goal_milestones}
+    for it in items:
+        ms = it.milestone
+        gm = live.get(ms.id) if ms is not None and ms.id else None
+        if ms is not None and gm is not None:
+            ms.name = milestone_words(None, gm.name, gm.roadmap_code or gm.code, set())
+
+
 def _unwrap(name: str) -> str:
     """A name with one pair of brackets round it, read without them ("[Launch (beta)]")."""
     n = name.strip()

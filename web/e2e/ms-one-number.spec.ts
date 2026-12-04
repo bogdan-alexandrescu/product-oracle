@@ -148,7 +148,7 @@ import { expect, test, type Page } from './test';
  * - api/oracle/simple/suggestions.py _words_of/_planned: a plan suggestion's basis ("Placed inside M71 Rollout ..."),
  *   written by milestone_words with its own roadmap's codes where it is generated; the Roadmap read, the Inbox and
  *   the date-suggestions routes serve it as stored. (a)/(b); pytest tests/test_milestone_words.py.
- * - api/oracle/simple/service.py:2104: an item's milestone name, milestone_words(roadmap_code or code) (round 10); :1866 a health line,
+ * - api/oracle/simple/roadmap_codes.py:83 (item_milestone_words, called at service.py:2097): an item's milestone name, milestone_words(roadmap_code or code) (round 10); service.py:1866 a health line,
  *   roadmap_code or code. (a), (b) only for a milestone outside the roadmap read.
  * - api/oracle/simple/one_pager_text.py:335-411 roadmap_codes_of, :393 and plan_strip.py:71, 90, 112
  *   `{code} · {name}`: the one-pager's rows, re-read through roadmap_codes_of. (a)

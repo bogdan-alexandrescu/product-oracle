@@ -2091,17 +2091,10 @@ async def _build(
     coded = {m.id: m.roadmap_code for m in all_goal_milestones}
     for m in shown_goal_milestones:
         m.roadmap_code = coded.get(m.id)
-    # item-milestone: a picked roadmap milestone reads its live code (the roadmap's one,
-    # roadmap-milestone-codes) and name (a PRD may rename it); #1960 round 10: a stored name's
-    # own number never prints beside that code ("M1 Prove it" of M3 reads "M3 Prove it", a
-    # bare "M1" of M4 reads "M4").
-    from oracle.simple.roadmap_codes import milestone_words
+    # item-milestone: a picked roadmap milestone's live code and name, one number (#1960 round 10).
+    from oracle.simple.roadmap_codes import item_milestone_words
 
-    live = {m.id: m for m in shown_goal_milestones}
-    for it in items:
-        gm = live.get(it.milestone.id) if it.milestone is not None and it.milestone.id else None
-        if gm is not None:
-            it.milestone.name = milestone_words(None, gm.name, gm.roadmap_code or gm.code, set())
+    item_milestone_words(items, shown_goal_milestones)
     shown_prds = {e.prd.id for e in shown if e.prd}
     span = plans.current_span([v for p, v in views.items() if p in shown_prds], read.today)
     return SimpleRoadmapOut(
