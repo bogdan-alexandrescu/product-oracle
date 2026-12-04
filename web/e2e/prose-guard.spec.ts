@@ -37,7 +37,7 @@
  * A lane that adds prose hides it (an InfoTip, a tick whose tooltip says why, a link) or this
  * spec fails (docs/agents/lane-rules.md).
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -319,6 +319,16 @@ test.describe('prose guard', () => {
         .map((route) => `${role} ${route}`),
     );
     expect(dropped, 'Ceilings dropped while their page is still there').toEqual([]);
+  });
+
+  // #1726: the lint baseline only shrinks, against the same merge base (PROSE_BASE).
+  test("eslint-suppressions.json is not above the merge base's", () => {
+    const run = spawnSync(process.execPath, ['scripts/suppressions-ratchet.mjs'], {
+      cwd: path.join(__dirname, '..'),
+      encoding: 'utf8',
+    });
+    expect(run.stderr, 'scripts/suppressions-ratchet.mjs').toBe('');
+    expect(run.status).toBe(0);
   });
 
   test('a page whose route file is new since the merge base starts at 0', () => {

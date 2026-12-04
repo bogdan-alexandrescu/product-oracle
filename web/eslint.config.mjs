@@ -203,14 +203,10 @@ const ALL_RULES = defineConfig([
       'jsx-a11y/aria-unsupported-elements': 'warn',
       'jsx-a11y/role-has-required-aria-props': 'warn',
       'jsx-a11y/role-supports-aria-props': 'warn',
-      // eslint-config-next did not turn on @eslint/js's recommended set; these four of it fail
-      // on code that passed there (control characters and escapes in regexes, NBSP in copy).
-      'no-control-regex': 'off',
-      'no-irregular-whitespace': 'off',
-      'no-useless-escape': 'off',
-      'no-constant-binary-expression': 'off',
     },
   },
+  // #1725: `npm run lint` passes no warning (--max-warnings 0) and no unused disable comment.
+  { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   // #1585 phase 1, core and imports, every rule at error. Findings from before it sit in
   // eslint-suppressions.json (`npx eslint --suppress-all`) and only go down from there:
   // `npm run lint -- --prune-suppressions` after a fix. Typed rules are phase 4's, below.
