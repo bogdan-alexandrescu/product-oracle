@@ -19,7 +19,7 @@ vi.setConfig({ testTimeout: 120_000 });
 const ROOTS = ['app', 'components', 'lib'];
 const SKIP = /(^|\/)(node_modules|mock)(\/|$)|\.test\.tsx?$|schema\.d\.ts$/;
 const HELPER =
-  /\b(milestoneName|splitName|codedName|trackWords|joinedNames|joinedWords|planWords|planFlag|sliceWords|keyDateWords|wholeName|goalMilestoneName|codedMilestone|goalMilestoneWords|mWords|alertSentence|bareName)\(/;
+  /\b(milestoneName|splitName|codedName|nameBeside|trackWords|joinedNames|joinedWords|planWords|planFlag|sliceWords|keyDateWords|wholeName|goalMilestoneName|codedMilestone|goalMilestoneWords|mWords|alertSentence|bareName)\(/;
 const FIELD = String.raw`\bnxt\.name\b|next_milestone\??\.name\b|\btarget\.name\b|\bmilestone_name\b|\b(s|suggestion)\.basis\b`;
 // A goal or track milestone's name, in a file that reads milestones.
 const NAME = String.raw`\b(m|gm|tm|ms|x|milestone)\.name\b`;

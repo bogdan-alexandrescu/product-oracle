@@ -23,7 +23,13 @@ import {
 import { Button, InfoTip } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { addDays, calendarDay } from '@/lib/dates';
-import { joinedNames, joinedWords, milestoneName } from '@/lib/milestone-code';
+import {
+  codedName,
+  joinedNames,
+  joinedWords,
+  milestoneName,
+  nameBeside,
+} from '@/lib/milestone-code';
 
 import {
   closedItem,
@@ -81,7 +87,7 @@ const endsAfter = (i: Item | undefined, date: string): boolean =>
   !!i && !closedItem(i) && !estimateOnly(i) && i.end.date > date;
 const fullDay = (d: string) => calendarDay(d, { month: 'short', day: 'numeric', year: 'numeric' });
 const words = (m: { code: string; roadmap_code?: string | null; name: string }) =>
-  `${msCode(m)} ${milestoneName(m.name)}`;
+  codedName(msCode(m), m.name);
 
 /** The rules a milestone counts by, offered on the card (its own one kept when it differs). */
 const RULES = [
@@ -2399,7 +2405,8 @@ export function MsCard() {
         )}
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold">
-            <span style={{ color: msInk(msCode(m)) }}>{msCode(m)}</span> {milestoneName(m.name)}
+            <span style={{ color: msInk(msCode(m)) }}>{msCode(m)}</span>{' '}
+            {nameBeside(msCode(m), m.name)}
           </h2>
           <span className="rounded-full bg-na-bg px-2 text-xs leading-5 text-na">From the PRD</span>
         </div>

@@ -27,10 +27,15 @@ export const milestoneName = (name: string): string => splitName(name)[1] || nam
  * #1960 round 9: a stored milestone name beside its roadmap code, without a number of its own ("M1 Prove it" of M3 ->
  * "M3 Prove it"); a name that is only a code ("M1" of M3) reads the roadmap code alone; with no code, milestoneName.
  */
-export function codedName(code: string | null | undefined, name: string): string {
+export function codedName(code: string | null | undefined, name: string, sep = ' '): string {
+  const n = nameBeside(code, name);
+  return code ? (n ? `${code}${sep}${n}` : code) : n;
+}
+
+/** The name part codedName prints beside `code` (a code printed apart): empty for a name that is only a code. */
+export function nameBeside(code: string | null | undefined, name: string): string {
   const rest = splitName(name)[1];
-  if (!code) return rest || name.trim();
-  return rest ? `${code} ${rest}` : code;
+  return code ? rest : rest || name.trim();
 }
 
 /** A track milestone's name with its roadmap code in place of its own ("M1 Measured" -> "M3 Measured"). */

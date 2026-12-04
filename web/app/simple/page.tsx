@@ -65,7 +65,7 @@ import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { calendarDay, formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
-import { codedName, milestoneName } from '@/lib/milestone-code';
+import { codedName } from '@/lib/milestone-code';
 import { Link } from '@/lib/nav';
 import { shownTitle } from '@/lib/placeholders';
 import {
@@ -2139,9 +2139,7 @@ function SimpleHome() {
                             ...r.milestones
                               .filter((x) => x.status === 'planned')
                               .map((x) => ({
-                                name: x.roadmap_code
-                                  ? `${x.roadmap_code} · ${milestoneName(x.name)}`
-                                  : milestoneName(x.name),
+                                name: codedName(x.roadmap_code, x.name, ' · '),
                                 date: x.date ?? null,
                                 has: (i: (typeof r.items)[number]) => x.item_ids.includes(i.id),
                               })),
