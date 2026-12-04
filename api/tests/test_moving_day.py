@@ -198,7 +198,6 @@ OFFSETS = {
 # A meeting found harmless, and why.
 HARMLESS = {
     ("test_roadmap_dates.py", 20, "OTHER_DAY"): "SLIP_DAY's one test records no basis",
-    ("test_roadmap_dates.py", 20, "2027-02-01"): "recorded in a test that has no SLIP_DAY",
 }
 OFFSET = re.compile(r"ENG_412_ON\)?\s*\+\s*timedelta\(days=(\d+)\)|after_beta\((\d+)\)")
 FULL_DATE = re.compile(r"\bdate(?:time)?\((20\d\d),\s*(\d{1,2}),\s*(\d{1,2})")

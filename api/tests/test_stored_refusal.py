@@ -1,5 +1,4 @@
 """#556 item 2: a refusal stored before #403's wording reads the way #403 writes one now."""
-# planted (#1969 red proof): 2027-07-07
 
 import json
 import uuid
