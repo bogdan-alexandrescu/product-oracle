@@ -1,9 +1,9 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { CHAT_MEETING_ID } from '../lib/api/mock/simple-chat';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * chat-reader: a line Oracle's fixed parser does not know goes to Oracle's reader (an async

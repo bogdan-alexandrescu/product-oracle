@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #1590: how-to and background text moved off the page into the (i) beside what it explains.

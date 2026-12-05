@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 2, docs lane: the PRDs list (/documents), a PRD's overview, its Review settings
 // sheet, its Publish page and a roadmap's Public version, driven as a person.

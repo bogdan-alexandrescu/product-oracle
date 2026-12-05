@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Walk 2 problem 19: on the Before drafting page, an answer that says the thing is unknown

@@ -1,7 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
+
+import { Link } from '@/lib/nav';
 
 export type Segment<V extends string> = {
   value: V;

@@ -11,11 +11,12 @@
 import type { Schemas } from '@/lib/api/client';
 
 import { mockSettingValue, setMockSetting } from './connections';
-import { reply } from './typed';
-import type { DiscussionsDb } from './discussions';
 import { mockUuid, seeded } from './ids';
 import { REPORT_ITEM_MILESTONE_SCENARIO, REPORT_OFF_TRACK_SCENARIO } from './roadmap';
 import { needsReconnect, SLACK_CHANNELS, SLACK_SCENARIO, slackInstall, unlinkAll } from './slack';
+import { reply } from './typed';
+
+import type { DiscussionsDb } from './discussions';
 
 type Report = Schemas['AlignmentReportOut'];
 type Track = Schemas['ReportTrack'];
@@ -125,7 +126,7 @@ function needsByItem(needs: Need[]): [Need, Need[]][] {
   const out = new Map<string, Need[]>();
   for (const n of needs) out.set(n.item_key, [...(out.get(n.item_key) ?? []), n]);
   return [...out.values()].map((rs) => [
-    rs[0]!,
+    rs[0],
     [...rs].sort((a, b) => (REASON_ORDER[a.kind] ?? 9) - (REASON_ORDER[b.kind] ?? 9)),
   ]);
 }
@@ -141,7 +142,7 @@ function markdown(r: Omit<Report, 'read' | 'markdown'>): string {
         : []),
       ...needsByItem(t.needs_attention).map(
         ([n, rs]) =>
-          `- [${n.title}](${n.link}) · ${n.horizon[0]!.toUpperCase()}${n.horizon.slice(1)}: ${rs.map((r) => r.detail).join(' ')}`,
+          `- [${n.title}](${n.link}) · ${n.horizon[0].toUpperCase()}${n.horizon.slice(1)}: ${rs.map((r) => r.detail).join(' ')}`,
       ),
     ].join('\n'),
   );

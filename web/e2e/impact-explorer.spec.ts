@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * The Impact explorer and targeted regeneration plan (v2 screen 2): B's lineage graph and

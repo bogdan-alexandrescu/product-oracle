@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * walk-eng-check: a run's engineering check and its run page, from a walk on production. On

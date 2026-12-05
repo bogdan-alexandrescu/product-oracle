@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Simple's Home and its "Walk me through it" (desktop, mock-backed):

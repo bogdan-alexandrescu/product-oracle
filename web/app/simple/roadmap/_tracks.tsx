@@ -197,7 +197,7 @@ export function TracksButton({
         target: { track_id: t.id },
         before: {},
         after,
-      } as Schemas['SimpleChangeIn'],
+      },
       done,
       t.decider_name ?? null,
       asking(after),
@@ -214,7 +214,7 @@ export function TracksButton({
         target: { track_id: t.id },
         before: {},
         after: { to },
-      } as Schemas['SimpleChangeIn'],
+      },
       `Moved ${t.title} ${to}.`,
       t.decider_name ?? null,
       'Move',
@@ -233,7 +233,7 @@ export function TracksButton({
         target: { track_id: t.id },
         before: {},
         after: {},
-      } as Schemas['SimpleChangeIn'],
+      },
       done,
       t.decider_name ?? null,
       'Move to Trash',
@@ -278,7 +278,7 @@ export function TracksButton({
               onCancel={() => setAdding(false)}
               onAdd={async (after) =>
                 (await send(
-                  { op: 'add_track', target: {}, before: {}, after } as Schemas['SimpleChangeIn'],
+                  { op: 'add_track', target: {}, before: {}, after },
                   `Added ${after.title}`,
                   data.add_decider_name ?? null,
                   'New track',
@@ -385,7 +385,7 @@ export function TracksButton({
                               onPointerLeave={settle}
                               onBlur={(e) =>
                                 e.relatedTarget &&
-                                !e.currentTarget.contains(e.relatedTarget as Node) &&
+                                !e.currentTarget.contains(e.relatedTarget) &&
                                 settle()
                               }
                             >

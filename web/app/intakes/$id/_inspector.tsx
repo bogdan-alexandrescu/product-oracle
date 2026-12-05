@@ -1,8 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
+import { assess, goalViews } from '@/app/home/_goals';
 import {
   Button,
   Chip,
@@ -14,10 +14,10 @@ import {
 } from '@/components/ds';
 import { FIELD_LABEL, InlineError, TEXTAREA } from '@/components/review/parts';
 import { LoadError } from '@/components/ui';
-import { assess, goalViews } from '@/app/home/_goals';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatCount, plural } from '@/lib/format';
 import { useMe, type Role } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { sectionHref } from '@/lib/section-link';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
@@ -435,11 +435,11 @@ export function IntakeInspector({
           <div data-testid="unknown-work" className="mt-3 flex flex-col gap-1.5">
             <p className="text-sm text-text2">
               Not known yet. Finding out is part of this work, so the PRD makes{' '}
-              {s.work!.length === 1 ? 'it a requirement' : 'them requirements'}, not{' '}
-              {s.work!.length === 1 ? 'a blocker' : 'blockers'}:
+              {s.work.length === 1 ? 'it a requirement' : 'them requirements'}, not{' '}
+              {s.work.length === 1 ? 'a blocker' : 'blockers'}:
             </p>
             <ul className="flex flex-col gap-2">
-              {s.work!.map((w) => (
+              {s.work.map((w) => (
                 <li
                   key={w.answer_id}
                   className="flex min-w-0 flex-col gap-0.5"

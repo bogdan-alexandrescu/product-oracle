@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_INTERVIEW_TOKEN } from '../lib/api/mock/interviews';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Make a new link (qa-work-43, decided 2026-10-28): an interview's link is shown once, so a

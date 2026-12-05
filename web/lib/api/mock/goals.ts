@@ -190,9 +190,7 @@ export function goalCheck(
     typed &&
     ['start', 'current'].some(
       (k) =>
-        isNumber(a[k]) &&
-        !bad.has(k) &&
-        meets(a[k] as number, a.comparison as string, a.target as number),
+        isNumber(a[k]) && !bad.has(k) && meets(a[k], a.comparison as string, a.target as number),
     )
   ) {
     warnings.push('target_already_met');

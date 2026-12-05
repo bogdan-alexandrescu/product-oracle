@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-
 import { Numeral } from './Figures';
 import { PanelCloseButton } from './panel-close';
+
+import type { ReactNode } from 'react';
 
 export type InspectorStat = {
   label: string;

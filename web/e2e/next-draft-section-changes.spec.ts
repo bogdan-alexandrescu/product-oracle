@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * D12 + G4: a section change staged from a discussion goes with the agents when Build next

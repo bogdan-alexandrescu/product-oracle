@@ -1,11 +1,12 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { InterviewDetail } from './_detail';
 import { PageSkeleton, PageTabsProvider } from '@/components/ds';
+import { useParams } from '@/lib/nav';
+
+import { InterviewDetail } from './_detail';
 
 function Detail() {
   const { id } = useParams<{ id: string }>();

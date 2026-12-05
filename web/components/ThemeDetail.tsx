@@ -1,11 +1,10 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
-import { GrowingTextarea } from '@/app/settings/_components/GrowingTextarea';
 import { Field, INPUT, SELECT, TEXTAREA } from '@/app/settings/_components/fields';
 import { FormActions } from '@/app/settings/_components/FormActions';
+import { GrowingTextarea } from '@/app/settings/_components/GrowingTextarea';
 import {
   Button,
   Chip,
@@ -27,6 +26,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { ProblemsError, unwrapProblems, type Problem } from '@/lib/api/problems';
 import { formatDate } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useLive } from '@/lib/use-live';
 import { errorMessage, useQuery } from '@/lib/use-query';
 

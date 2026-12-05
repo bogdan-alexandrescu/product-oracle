@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // #338: link items to goals and to each other, and manage their evidence, from the drawer.
 

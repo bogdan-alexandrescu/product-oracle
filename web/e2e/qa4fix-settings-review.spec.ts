@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Review follow-ups on the QA pass 4 Settings fixes, driven through the UI on the mock layer

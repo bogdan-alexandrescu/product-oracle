@@ -1,12 +1,13 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
-import { Button, Chip, InfoTip, LinkButton, Panel } from '@/components/ds';
 import { assess, type GoalView } from '@/app/home/_goals';
+import { Button, Chip, InfoTip, LinkButton, Panel } from '@/components/ds';
+import { Link } from '@/lib/nav';
 
 import { CompanyEmpty } from '../../_empty';
+
 import {
   BELIEF,
   DOC,

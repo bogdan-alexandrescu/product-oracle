@@ -2,11 +2,11 @@
 
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 
+import { LowConfidence } from '@/components/CitationChip';
+import { Icon, Inspector, InspectorRow, Label } from '@/components/ds';
 import { ResolutionPanel, type GoTo } from '@/components/FeedbackPanel';
 import { JobsPanel, keyWords, ORACLE_WORK } from '@/components/JobsPanel';
 import { ReportsPanel } from '@/components/ReportsPanel';
-import { LowConfidence } from '@/components/CitationChip';
-import { Icon, Inspector, InspectorRow, Label } from '@/components/ds';
 import { FeedbackList } from '@/components/review/FeedbackList';
 import { TabBar } from '@/components/review/parts';
 import { ErrorNote, Loading, SpecStateBadge } from '@/components/ui';

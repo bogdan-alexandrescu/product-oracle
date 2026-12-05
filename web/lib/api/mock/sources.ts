@@ -4,7 +4,7 @@
  * scoring, so the UI's badge and breakdown can be exercised.
  */
 import type { Schemas } from '@/lib/api/client';
-import type { CitedItem } from './baseline';
+
 import {
   mockConnectionEndpoint,
   mockConnectionRows,
@@ -13,6 +13,8 @@ import {
 } from './connections';
 import { mockUuid, PRODUCT_CHAT_ID, seeded, seededItemId } from './ids';
 import { reply } from './typed';
+
+import type { CitedItem } from './baseline';
 
 type Source = Schemas['SourceOut'];
 // `folder`: the picked Drive folder a Google Doc came from (mock only).
@@ -944,7 +946,7 @@ async function route(
         kind,
         provider: PROVIDER[kind],
         connector_available: AVAILABLE[kind],
-        connections: PROVIDER[kind] ? choicesFor(PROVIDER[kind]!, ctx.me.email) : [],
+        connections: PROVIDER[kind] ? choicesFor(PROVIDER[kind], ctx.me.email) : [],
       })),
     );
   }

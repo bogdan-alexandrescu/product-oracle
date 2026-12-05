@@ -421,7 +421,7 @@ function ChangeSheet({
                       aria-invalid={problems[name] ? true : undefined}
                       value={
                         typeof limits[name] === 'number'
-                          ? String(isShare(p) ? pct(limits[name] as number) : limits[name])
+                          ? String(isShare(p) ? pct(limits[name]) : limits[name])
                           : ''
                       }
                       onChange={(e) =>

@@ -1,6 +1,6 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_INTERVIEW_TOKEN } from '../lib/api/mock/interviews';
+
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 1, docs lane, the customer's interview page /i/<token> (no sign-in), on the mock API.

@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
 import { Chip, Inspector, InspectorSection, SegmentedControl } from '@/components/ds';
 import type { ItemRow } from '@/components/roadmap/item-row';
 import type { Schemas } from '@/lib/api/client';
 import { formatDate } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 import { HorizonChip } from './ItemsTable';
 
@@ -84,9 +84,9 @@ export function ItemInspector({
 }) {
   const [tab, setTab] = useState('item');
   const m = row.milestone;
-  const ms = (item?.milestone ?? null) as Record<string, unknown> | null;
-  const basisIds = Array.isArray(ms?.basis_ids) ? (ms!.basis_ids as string[]) : [];
-  const priority = (priorityIn ?? item?.priority ?? null) as Record<string, unknown> | null;
+  const ms = item?.milestone ?? null;
+  const basisIds = Array.isArray(ms?.basis_ids) ? (ms.basis_ids as string[]) : [];
+  const priority = priorityIn ?? item?.priority ?? null;
   const rank = str(priority?.rank);
   const doc = item?.prd.document;
   const byKey = new Map(rows.map((r) => [r.key, r]));

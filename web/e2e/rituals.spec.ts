@@ -1,11 +1,9 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
-import { MOCK_RITUALS_KEY } from '../lib/api/mock/rituals';
-
 import { mockName } from '../lib/api/mock/people';
+import { MOCK_RITUALS_KEY } from '../lib/api/mock/rituals';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { ADMIN, login, pickZone } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * H2 Cadence engine: Company › Rituals and the occurrence page, driven through the UI as a

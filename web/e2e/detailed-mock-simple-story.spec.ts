@@ -1,7 +1,7 @@
-import { expect, test } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * detailed-mock (QA Nov 14 follow-ups): Detailed Priorities tells Simple's story, the same

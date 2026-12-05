@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
+import { Field, SELECT_FIELD } from '@/app/settings/_components/fields';
 import { Button, Sheet } from '@/components/ds';
 import { ErrorNote, LoadError } from '@/components/ui';
-import { Field, SELECT_FIELD } from '@/app/settings/_components/fields';
 import { api, unwrap } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';

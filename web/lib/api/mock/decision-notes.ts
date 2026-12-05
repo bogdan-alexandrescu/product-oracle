@@ -1,4 +1,5 @@
 import type { Schemas } from '@/lib/api/client';
+
 import { mockNowMs } from './clock';
 import { companyDayInWords } from './connections';
 import { MOCK_SCENARIO_KEY, stableUuid } from './ids';

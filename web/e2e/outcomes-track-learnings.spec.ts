@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #349: track an outcome, add a learning and retire a learning by hand, driven through the

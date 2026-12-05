@@ -4,8 +4,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
 import { DiffView } from '@/components/DiffView';
-import { useParams, useSearchParams } from '@/lib/nav';
 import { PageSkeleton } from '@/components/ds';
+import { useParams, useSearchParams } from '@/lib/nav';
 
 function num(v: string | null): number | undefined {
   const n = Number(v ?? undefined);

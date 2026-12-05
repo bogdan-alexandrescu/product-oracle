@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA fixes on Settings › Webhooks and Autonomy (qa-settings-33, -34), driven through the UI on

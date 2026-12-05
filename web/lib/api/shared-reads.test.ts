@@ -38,13 +38,13 @@ test('a first read that fails after a newer read began gives every waiting calle
   const newer = read(new Request(URL_A, { cache: 'no-store' }));
   expect(calls).toHaveLength(2);
 
-  calls[0]!.answer(json({ detail: 'Example failure' }, 500));
+  calls[0].answer(json({ detail: 'Example failure' }, 500));
   await settle();
   // Read while the newer read is on its way: it waits for that one, never the failed first try.
   const next = read(new Request(URL_A));
   expect(calls).toHaveLength(2);
 
-  calls[1]!.answer(json({ count: 2 }));
+  calls[1].answer(json({ count: 2 }));
   for (const res of [first, newer, next]) {
     const r = await res;
     expect(r.status).toBe(200);
@@ -57,12 +57,12 @@ test("a first read that fails after a newer read began gives the newer read's fa
   const { read, calls } = await setup();
   const first = read(new Request(URL_A));
   read(new Request(URL_A, { cache: 'no-store' })).catch(() => undefined);
-  calls[0]!.fail(new Error('first try lost'));
+  calls[0].fail(new Error('first try lost'));
   await settle();
   const next = read(new Request(URL_A));
   expect(calls).toHaveLength(2);
 
-  calls[1]!.fail(new Error('newer try lost'));
+  calls[1].fail(new Error('newer try lost'));
   await expect(first).rejects.toThrow('newer try lost');
   await expect(next).rejects.toThrow('newer try lost');
 });
@@ -71,14 +71,14 @@ test('a first read that fails gives way to the newest read, even one begun after
   const { read, calls } = await setup();
   const first = read(new Request(URL_A));
   read(new Request(URL_A, { cache: 'no-store' })).catch(() => undefined);
-  calls[0]!.fail(new Error('first try lost'));
+  calls[0].fail(new Error('first try lost'));
   await settle();
   // A third read begins after the first failed, while the second is still on its way.
   const newest = read(new Request(URL_A, { cache: 'no-store' }));
   expect(calls).toHaveLength(3);
 
-  calls[1]!.fail(new Error('second try lost'));
-  calls[2]!.answer(json({ count: 3 }));
+  calls[1].fail(new Error('second try lost'));
+  calls[2].answer(json({ count: 3 }));
   for (const res of [first, newest]) {
     const r = await res;
     expect(r.status).toBe(200);

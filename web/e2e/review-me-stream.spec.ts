@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login, pickZone } from './helpers';
+import { expect, test } from './test';
 
 /**
  * trainag-mock-fixes-3 review: a new GET /v1/me answer lands at once. Under Next, me.tsx

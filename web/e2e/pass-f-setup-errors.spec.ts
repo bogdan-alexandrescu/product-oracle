@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_FAIL_KEY, MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login, openSection, sectionAction } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass F, first-run setup, error and not-found pages, Oracle's work and the run

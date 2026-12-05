@@ -1,8 +1,8 @@
-import { expect, type Locator, type Page, test } from './test';
-
 import { NOTION_PAGED_SCENARIO } from '../lib/api/mock/notion';
 import { SOURCES_STORAGE_KEY } from '../lib/api/mock/sources';
+
 import { login } from './helpers';
+import { expect, type Locator, type Page, test } from './test';
 
 const id = (n: number) => `a0000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const HANDBOOK = id(1);

@@ -1,9 +1,9 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { CHAT_MEETING_ID, MEETING_ONLY } from '../lib/api/mock/simple-chat';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { CHAT_MEETING_ID, MEETING_ONLY } from '../lib/api/mock/simple-chat';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, signOut } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Simple chat actions: seven new cards typed in a chat ("<person> owns <item>", "<person>

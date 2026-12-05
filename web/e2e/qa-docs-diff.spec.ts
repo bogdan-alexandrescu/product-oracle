@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
+import { readableWords, wordDiff } from '../lib/diff';
 
 import { login } from './helpers';
-import { readableWords, wordDiff } from '../lib/diff';
+import { expect, test, type Locator, type Page } from './test';
 
 // QA pass 1, docs lane: the text diff of Referral link v1 → v2 (its Problem section was rewritten;
 // v2 has no roadmap items yet), opened at its address.

@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname } from '@/lib/nav';
 import {
   createContext,
   useContext,
@@ -12,6 +11,7 @@ import {
 } from 'react';
 
 import type { Schemas } from '@/lib/api/client';
+import { usePathname } from '@/lib/nav';
 import { pageNameOnly } from '@/lib/page-context';
 import { PRD_LIST } from '@/lib/prd-list-name';
 

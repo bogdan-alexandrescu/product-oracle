@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
 import {
@@ -25,6 +24,7 @@ import {
   type InterviewOut,
 } from '@/lib/api/interviews';
 import { formatDateTime, formatDay } from '@/lib/format';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { expiresIn, LinkShown } from '../../_components/InterviewDialog';

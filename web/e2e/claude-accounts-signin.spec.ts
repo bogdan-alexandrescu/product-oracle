@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, standInClaudePage } from './helpers';
+import { expect, test, type Page } from './test';
 
 // #405: the Add account panel had two look-alike "Sign in with Claude" controls (the dark
 // one only picked the method; the real one looked disabled), and nothing showed which

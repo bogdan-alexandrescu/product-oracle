@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { OKR_IMPORT_SCENARIO } from '../lib/api/mock/baseline';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * gt-goal-rename, driven through the UI on the mock API as a person would. "okr-import" adds a

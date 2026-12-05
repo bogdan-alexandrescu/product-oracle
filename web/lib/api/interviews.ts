@@ -173,10 +173,7 @@ export async function interviewsCall<T>(method: string, path: string, body?: unk
   const res = await send(request(method, path, body));
   const data = await readJson(res);
   if (res.ok) return data as T;
-  const detail =
-    data && typeof data === 'object' && 'detail' in data
-      ? (data as { detail: unknown }).detail
-      : null;
+  const detail = data && typeof data === 'object' && 'detail' in data ? data.detail : null;
   const message =
     res.status === 401
       ? 'Your session has expired. Sign in again.'

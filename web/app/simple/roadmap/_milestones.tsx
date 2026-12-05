@@ -626,7 +626,7 @@ export function useMilestones({
         made = await unwrap(
           api.POST('/v1/simple/roadmap/milestones', {
             body: {
-              roadmap_id: roadmapOf(d.goal_id)!,
+              roadmap_id: roadmapOf(d.goal_id),
               name: d.name.trim() || 'New milestone',
               date: d.date,
               goal_id: d.goal_id,
@@ -1821,7 +1821,7 @@ export function MsLayer(props: MsLayerProps) {
       // most of its words (at 6 months close labels cut each other to "M…" when all took row one).
       const fits = (p: Placed | null) => !p || p.left + MIN + (p.more.length ? 30 : 0) <= l - 4;
       const row = last.reduce(
-        (b, p, n) => (!fits(p) ? b : b < 0 || (last[b] && (!p || p.left < last[b]!.left)) ? n : b),
+        (b, p, n) => (!fits(p) ? b : b < 0 || (last[b] && (!p || p.left < last[b].left)) ? n : b),
         -1,
       );
       if (row < 0) {
@@ -1958,9 +1958,7 @@ export function MsLayer(props: MsLayerProps) {
             data-ms-pop
             data-ms-more
             onPointerLeave={() => setShut(false)}
-            onBlur={(e) =>
-              !e.currentTarget.contains(e.relatedTarget as Node | null) && setShut(false)
-            }
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setShut(false)}
             className="group absolute z-[15]"
             style={{ left: p.left + Math.max(p.w, 40) + 3, top }}
           >

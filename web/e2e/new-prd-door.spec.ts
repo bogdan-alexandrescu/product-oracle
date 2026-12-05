@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * C4 One New PRD door (issue #153): a short brief and a template, then Oracle asks its

@@ -7,8 +7,9 @@
  */
 import type { Schemas } from '@/lib/api/client';
 
-import type { SectionSeed } from './fixtures';
 import { reply } from './typed';
+
+import type { SectionSeed } from './fixtures';
 
 type DealOut = Schemas['DealOutcomeOut'];
 type DealIn = Schemas['DealOutcomeIn'];
@@ -731,11 +732,10 @@ export async function routeDeals(
       ...Object.fromEntries(
         Object.entries(b).filter(([k, v]) => k !== 'lock_version' && v !== undefined),
       ),
-    } as DealOut;
+    };
     const relinked = b.competitor_id !== undefined && b.competitor_id !== row.competitor_id;
     const problem =
-      checked(next as unknown as DealIn, today) ??
-      (relinked ? linkProblem(b.competitor_id, alternatives) : null);
+      checked(next, today) ?? (relinked ? linkProblem(b.competitor_id, alternatives) : null);
     if (problem) return fail(422, problem);
     next.annual_value = next.annual_value == null ? null : Number(next.annual_value);
     Object.assign(row, next, { lock_version: row.lock_version + 1, updated_at: ctx.now() });

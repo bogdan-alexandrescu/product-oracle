@@ -1,9 +1,9 @@
-import { expect, test, type Page } from './test';
-
 import { ALERTS_APPROVED_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #339: a PRD's track and its milestones on the Plan, driven through the UI on the mock

@@ -5,8 +5,9 @@
  */
 import type { Schemas } from '@/lib/api/client';
 
-import type { DocumentSeed } from './fixtures';
 import { reply } from './typed';
+
+import type { DocumentSeed } from './fixtures';
 
 type Finding = Schemas['StrategyFindingOut'];
 type Stack = Schemas['StrategyStackOut'];

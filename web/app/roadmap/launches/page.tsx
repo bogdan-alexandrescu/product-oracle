@@ -1,9 +1,9 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useSearchParams } from '@/lib/nav';
 import { Suspense, useEffect, useState, useSyncExternalStore } from 'react';
 
+import { PlanCrumb } from '@/app/plan/_crumb';
 import {
   Button,
   Chip,
@@ -23,12 +23,12 @@ import {
   type ChipKind,
   type Column,
 } from '@/components/ds';
-import { PlanCrumb } from '@/app/plan/_crumb';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { AutonomyNote, useAutonomyLevel } from '@/lib/autonomy';
 import { todayIn, useCompanyZone } from '@/lib/dates';
 import { formatDate, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 

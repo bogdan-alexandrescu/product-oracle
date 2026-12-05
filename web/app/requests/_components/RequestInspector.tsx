@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useState, type FormEvent, type ReactNode } from 'react';
 
 import { DeleteMenu } from '@/components/ArtifactMenu';
@@ -11,6 +10,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText } from '@/lib/codes';
 import { formatDate, formatDay, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CHANNEL_LABEL, STATE } from './RequestList';

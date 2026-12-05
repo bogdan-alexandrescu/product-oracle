@@ -1,8 +1,6 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-import type { ReactNode } from 'react';
-
+import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
 import {
   Chip,
   Icon,
@@ -13,13 +11,15 @@ import {
   Panel,
   type ChipKind,
 } from '@/components/ds';
-import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
 import { DOCS_ONLY, FRESHNESS, approachParts, readerText, sizeText } from '@/components/tech-brief';
 import { Loading, LoadError } from '@/components/ui';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
+import { Link } from '@/lib/nav';
 import { PRD_LIST } from '@/lib/prd-list-name';
 import { useQuery } from '@/lib/use-query';
+
+import type { ReactNode } from 'react';
 
 type TechBrief = Schemas['TechBriefOut'];
 

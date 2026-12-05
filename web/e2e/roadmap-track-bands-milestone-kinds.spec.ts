@@ -1,5 +1,6 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { TRACKS } from '../lib/api/mock/simple-roadmap';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

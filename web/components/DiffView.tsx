@@ -1,13 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { DocToolbar } from '@/components/DocToolbar';
-import { baseName, changeSummary } from '@/components/roadmap/CompareBar';
-import { horizonLabel } from '@/components/roadmap/item-row';
-import { ChangeChips } from '@/components/roadmap/ItemChanges';
-import { changeLine } from '@/components/roadmap/useItemsDiff';
 import {
   Chip,
   Empty,
@@ -18,13 +13,18 @@ import {
   Panel,
   type ChipKind,
 } from '@/components/ds';
-import { VersionSwitcher } from '@/components/VersionSwitcher';
+import { baseName, changeSummary } from '@/components/roadmap/CompareBar';
+import { horizonLabel } from '@/components/roadmap/item-row';
+import { ChangeChips } from '@/components/roadmap/ItemChanges';
+import { changeLine } from '@/components/roadmap/useItemsDiff';
 import { ErrorNote, LayerBadge, Loading, SpecStateBadge } from '@/components/ui';
+import { VersionSwitcher } from '@/components/VersionSwitcher';
 import { api, ApiError, unwrap, type Schemas, type SectionDiff } from '@/lib/api/client';
-import { useQuery } from '@/lib/use-query';
 import { readableWords } from '@/lib/diff';
+import { Link } from '@/lib/nav';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { sectionHref } from '@/lib/section-link';
+import { useQuery } from '@/lib/use-query';
 
 const STATUS: Record<SectionDiff['status'], { label: string; kind: ChipKind }> = {
   added: { label: 'Added', kind: 'pass' },

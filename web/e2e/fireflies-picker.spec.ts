@@ -1,7 +1,7 @@
-import { expect, type Locator, type Page, test } from './test';
-
 import { SOURCES_STORAGE_KEY } from '../lib/api/mock/sources';
+
 import { login } from './helpers';
+import { expect, type Locator, type Page, test } from './test';
 
 async function openAdd(page: Page): Promise<{ form: Locator; picker: Locator }> {
   await login(page);

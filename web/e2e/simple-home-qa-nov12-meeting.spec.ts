@@ -97,7 +97,7 @@ test.describe('phone', () => {
     const [linkTop, byTop] = await row.evaluate((el) => {
       const rects = el.querySelector('a')!.getClientRects();
       const by = el.querySelector('span.whitespace-nowrap')!;
-      return [rects[rects.length - 1]!.top, by.getClientRects()[0]!.top];
+      return [rects[rects.length - 1].top, by.getClientRects()[0].top];
     });
     expect(Math.abs(byTop - linkTop)).toBeLessThan(4);
   });

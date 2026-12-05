@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * QA fixes on Settings › Sources (round 4), walked through the UI as a person would.

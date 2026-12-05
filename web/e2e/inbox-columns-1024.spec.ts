@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
 
 import { login } from './helpers';
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+import { expect, test, type Page } from './test';
 
 /*
  * Inbox rows at 1024 and 390 (visual QA R-6): the middle column keeps its room, so no word is cut

@@ -1,12 +1,13 @@
 'use client';
 
-import Loading from './loading';
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { BeforeDrafting } from './_shell';
 import { PageSkeleton } from '@/components/ds';
+import { useParams } from '@/lib/nav';
+
+import { BeforeDrafting } from './_shell';
+import Loading from './loading';
 
 function Shell() {
   const { id } = useParams<{ id: string }>();

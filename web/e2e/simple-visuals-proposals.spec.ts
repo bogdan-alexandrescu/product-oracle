@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Simple S10 (#723): a roadmap draft item's flow and a Priorities proposal's flow open in the

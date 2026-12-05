@@ -1,7 +1,7 @@
-import type { Page } from '@playwright/test';
-
 import { login } from './helpers';
 import { expect, test } from './test';
+
+import type { Page } from '@playwright/test';
 
 /**
  * X-3: printing a Detailed version page (a roadmap or a PRD saved as PDF) prints the document

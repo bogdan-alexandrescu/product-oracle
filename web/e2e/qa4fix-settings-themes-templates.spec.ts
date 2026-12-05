@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, standInClaudePage } from './helpers';
+import { expect, test, type Page } from './test';
 
 async function openAccounts(page: Page) {
   await standInClaudePage(page);

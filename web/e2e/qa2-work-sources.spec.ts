@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 2 on /sources (rirs-38, 39), driven through the UI on the mock.

@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { ENG_CHECK_RUN } from '../lib/api/mock/runs';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Answers at a run's stops, on the run page: the questions the engineering lead answered at the

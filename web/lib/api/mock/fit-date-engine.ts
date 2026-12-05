@@ -132,7 +132,7 @@ export function basePlan(share: number, target: string): Plan {
     };
   });
   const milestones: Milestone[] = raw.milestones.map((m) => {
-    const r = m as typeof m & Partial<{ wait_days: number; wait_name: string; wait_cost: string }>;
+    const r = m;
     return {
       code: r.code,
       name: r.name,

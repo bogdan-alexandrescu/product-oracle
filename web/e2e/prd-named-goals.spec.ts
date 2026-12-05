@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // PRD source words: Oracle's own PRD checks name each goal by its name with its code beside
 // it ("Activation (g.activation)"), never by the bare code. The mock's quality rules

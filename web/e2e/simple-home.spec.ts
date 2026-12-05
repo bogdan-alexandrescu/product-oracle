@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_FAIL_KEY, MOCK_SCENARIO_KEY, MOCK_SLOW_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #723 S1 restyle and Simple's Home ("Brief as cards", the owner's picks of 2026-10-26), in the

@@ -21,7 +21,7 @@
  * Seed: one invited interview of the fixture's customer, Ana Lima of Example Co, whose link
  * token is `i-mock-token`. Synthetic placeholders only.
  */
-import { mockName as displayName } from './people';
+import type { Schemas } from '@/lib/api/client';
 import type {
   GuideItem,
   InterviewMessage,
@@ -36,10 +36,9 @@ import type {
   PublicTurn,
 } from '@/lib/api/interviews';
 
-import type { Schemas } from '@/lib/api/client';
-
 import { mockUuid } from './ids';
 import { SPENT } from './llm-jobs';
+import { mockName as displayName } from './people';
 import { jobOut } from './refusal';
 import { reply, type MockBody } from './typed';
 

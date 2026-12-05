@@ -1,6 +1,8 @@
-import { prdOnePager } from './simple-one-pager';
-import { contract } from '../../ownTreeOnly';
 import { expect, test } from 'vitest';
+
+import { contract } from '../../ownTreeOnly';
+
+import { prdOnePager } from './simple-one-pager';
 
 /**
  * Contract: the mock's per-PRD one-pager (prdOnePager, a hand copy of the API's

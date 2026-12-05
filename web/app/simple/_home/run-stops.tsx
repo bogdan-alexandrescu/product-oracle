@@ -1,10 +1,9 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import { Icon } from '@/components/ds/Icon';
 import type { Schemas } from '@/lib/api/client';
 import { formatInZone, useCompanyZone } from '@/lib/dates';
+import { Link } from '@/lib/nav';
 
 import { CHECKPOINT_LABEL } from '../../runs/_lib';
 

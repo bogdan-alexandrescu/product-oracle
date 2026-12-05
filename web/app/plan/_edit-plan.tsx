@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useId, useState } from 'react';
 
 import { Button, Chip, Notice, Panel } from '@/components/ds';
 import { api, unwrap, type DocumentSummary, type Schemas } from '@/lib/api/client';
 import { DOC_STATUS_LABEL } from '@/lib/format';
 import { docLabel } from '@/lib/labels';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 

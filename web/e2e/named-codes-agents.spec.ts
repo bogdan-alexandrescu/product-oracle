@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection, outlineRow } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #306 Named codes (owner, 2026-10-22): agents name the codes they write. In the

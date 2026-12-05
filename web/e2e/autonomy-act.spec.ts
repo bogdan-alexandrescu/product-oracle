@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * H11 at work, as a person sees it: an owner sets Decide reversible calls or Check outcomes in

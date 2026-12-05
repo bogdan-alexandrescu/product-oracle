@@ -8,11 +8,11 @@
  * gateway runs on it (`pool.on_fallback`), and the notice says so and until when instead.
  * Drawn on Home and Settings > Claude accounts, owners only.
  */
-import { Link } from '@/lib/nav';
 
 import { Button, Notice } from '@/components/ds';
 import type { Schemas } from '@/lib/api/client';
 import { inWords } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 type Page = Schemas['AccountsPage'];
 

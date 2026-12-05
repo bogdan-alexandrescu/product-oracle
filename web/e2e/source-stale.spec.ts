@@ -1,6 +1,5 @@
-import { expect, type Locator, type Page, test } from './test';
-
 import { login } from './helpers';
+import { expect, type Locator, type Page, test } from './test';
 
 const KEY = 'po-mock-sources-v2';
 const MESSAGE = 'This source changed since you opened it. Reload to see the current picks.';
@@ -9,11 +8,11 @@ const MESSAGE = 'This source changed since you opened it. Reload to see the curr
 async function changeUnderneath(page: Page, name: string, config: Record<string, unknown>) {
   await page.evaluate(
     ([key, n, c]) => {
-      const db = JSON.parse(localStorage.getItem(key as string)!);
+      const db = JSON.parse(localStorage.getItem(key)!);
       const s = db.sources.find((x: { name: string }) => x.name === n);
       s.config = c;
       s.config_version += 1;
-      localStorage.setItem(key as string, JSON.stringify(db));
+      localStorage.setItem(key, JSON.stringify(db));
     },
     [KEY, name, config] as const,
   );

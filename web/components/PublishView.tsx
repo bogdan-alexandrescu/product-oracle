@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import { DocCrumb } from '@/components/DocToolbar';
@@ -24,13 +23,14 @@ import { ErrorNote, INPUT, LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { blockedLabel } from '@/lib/blocked';
 import { addDays, todayIn, useCompanyZone, zoneInstant } from '@/lib/dates';
+import { formatDate, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { OWNER_APPROVES } from '@/lib/owner-kinds';
 import { useRiskPolicy } from '@/lib/risk-policy';
 import { useScreenSubject } from '@/lib/screen-subject';
-import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 import { sectionHref } from '@/lib/section-link';
-import { formatDate, plural } from '@/lib/format';
+import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 type Readiness = Schemas['ReadinessDashboard'];

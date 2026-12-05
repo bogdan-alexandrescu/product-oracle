@@ -5,7 +5,6 @@
  * milestone's gate, a proposed milestone, a goal's metric and a new PRD from a milestone. The
  * grid opens them from its ⋯ menus and from the badges that ask for them (No gate, Not measured).
  */
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
 import { Icon } from '@/components/ds/Icon';
@@ -13,6 +12,7 @@ import type { GmArea, GmGoal, GmMilestone, GoalMap } from '@/lib/api/mock/goal-m
 import { CURRENCY_SIGNS, goalFigure } from '@/lib/format';
 import { useMe } from '@/lib/me';
 import { milestoneName } from '@/lib/milestone-code';
+import { Link } from '@/lib/nav';
 
 export type Edit =
   { kind: 'gate' | 'prd'; milestone: string } | { kind: 'metric' | 'propose'; goal: string };

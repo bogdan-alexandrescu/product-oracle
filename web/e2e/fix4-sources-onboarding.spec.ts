@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * QA onboarding fixes on Settings › Sources (round 4), walked through on a new company (the

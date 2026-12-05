@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Second QA pass on Company › Metrics, Decisions and Market, driven through the UI on the

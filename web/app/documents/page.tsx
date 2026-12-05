@@ -1,8 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { RoleBadge } from '@/components/RoleBadge';
-import { Link, useRouter } from '@/lib/nav';
 import { useRef, useState, useSyncExternalStore } from 'react';
 
 import { DocStatusChip } from '@/app/documents/_components/DocStatusChip';
@@ -28,12 +26,14 @@ import {
   type Column,
 } from '@/components/ds';
 import { peopleByIds } from '@/components/PersonPicker';
+import { RoleBadge } from '@/components/RoleBadge';
 import { LoadError } from '@/components/ui';
 import { api, unwrap, type DocumentSummary, type Schemas } from '@/lib/api/client';
+import { useArtifactsChanged } from '@/lib/artifacts';
 import { formatDate, formatDateTime, plural } from '@/lib/format';
 import { docLabel } from '@/lib/labels';
-import { useArtifactsChanged } from '@/lib/artifacts';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { PRD_LIST } from '@/lib/prd-list-name';
 import { sortPrds } from '@/lib/prd-order';
 import { NAMES_FAILED, useTemplateNames, type TemplateNames } from '@/lib/template-names';

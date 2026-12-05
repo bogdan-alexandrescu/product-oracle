@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_FAIL_ONCE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Visual QA pass F, Company › Strategy (F-12, F-13, F-41 to F-46): the drift list and the

@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, clearName } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass 4 fixes on Simple Home (mock-backed, desktop 1512 and phone 390), as the owner, a
@@ -195,8 +195,8 @@ test("qa4-simple-home-7: the plan's row label is never cut with Ask Oracle open 
         const text = n.textContent ?? '';
         for (const w of text.matchAll(/\S+/g)) {
           const r = document.createRange();
-          r.setStart(n, w.index!);
-          r.setEnd(n, w.index! + w[0].length);
+          r.setStart(n, w.index);
+          r.setEnd(n, w.index + w[0].length);
           words.push(r.getClientRects().length);
         }
       }

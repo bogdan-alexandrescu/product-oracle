@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { answerWords, noRawTokens } from '../lib/raw-tokens';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { answerWords, noRawTokens } from '../lib/raw-tokens';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * chat-citations: Simple > Ask Oracle, General. Asked for the focus areas with their Ground Truth

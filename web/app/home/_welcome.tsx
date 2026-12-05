@@ -1,10 +1,9 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import { Button, Panel } from '@/components/ds';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe, type Role } from '@/lib/me';
+import { Link } from '@/lib/nav';
 
 /** A first thing to do; `step`: the Set up step it is, when it is one. */
 export type WelcomeCopy = { role: string; steps: { label: string; href: string; step?: string }[] };

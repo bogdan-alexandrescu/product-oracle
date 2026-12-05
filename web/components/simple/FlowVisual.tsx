@@ -686,7 +686,7 @@ export function FlowPanel({
           aria-label="Notes"
           data-testid="flow-annotations"
         >
-          {f.annotations!.map((a) => (
+          {f.annotations.map((a) => (
             <li key={a.n}>
               <span className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-text text-xs font-bold text-surface">
                 {a.n}
@@ -753,7 +753,7 @@ export function FlowPanel({
                 className="h-8 rounded-lg border border-line-strong bg-surface px-2 text-sm"
               >
                 <option value="">The whole flow</option>
-                {f.annotations!.map((a) => (
+                {f.annotations.map((a) => (
                   <option key={a.n} value={a.n}>
                     Note {a.n}
                   </option>

@@ -1,5 +1,6 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login, openRoadmapItem } from './helpers';
 import { expect, test, type Page } from './test';
 

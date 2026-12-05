@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { gateReason, openCriticalCount, type Summary } from '../app/intakes/$id/_lib';
+import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Production minors, detailed docs lane, on the mock API and driven as a person: a feature's

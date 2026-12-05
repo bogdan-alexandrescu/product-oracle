@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // E3 on the PRD text diff page: under "Changes from v1 to v2", the roadmap items of the two
 // versions compared item by item, as a roadmap version's Items tab compares them.

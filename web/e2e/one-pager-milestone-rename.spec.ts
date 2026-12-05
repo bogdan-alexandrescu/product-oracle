@@ -1,5 +1,6 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { ONE_PAGER_MILESTONE_RENAME_SCENARIO } from '../lib/api/mock/simple-milestones';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

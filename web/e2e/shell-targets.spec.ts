@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Hit targets, the Plan crumb and the Not reviewed mark (qa-company-49, qa-plan-65, qa-plan-22,

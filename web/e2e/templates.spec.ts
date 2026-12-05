@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 test('templates: listed by kind, with built-in badges and an archived toggle', async ({ page }) => {
   await login(page);

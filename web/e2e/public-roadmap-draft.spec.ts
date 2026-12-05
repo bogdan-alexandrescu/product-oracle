@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * #651 review: Draft public texts on the Public check (spec-O5 §2, owner answer O5-Q7),

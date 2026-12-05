@@ -1,15 +1,11 @@
 'use client';
 
-import { RoleBadge } from '@/components/RoleBadge';
-import { Link, useRouter } from '@/lib/nav';
 import { useMemo, useState } from 'react';
 
 import { DocStatusChip } from '@/app/documents/_components/DocStatusChip';
 import { BuildRoadmapButton, SourceLink } from '@/components/BuildRoadmap';
 import { DocToolbar } from '@/components/DocToolbar';
 import { DOC_MISSING, DocumentNotFound } from '@/components/DocumentNotFound';
-import { RoadmapSharing } from '@/components/share/RoadmapSharing';
-import { PricingDecide } from '@/components/PricingDecide';
 import { DraftWithOracleButton, isTemplateOnly } from '@/components/DraftWithOracle';
 import {
   Button,
@@ -29,6 +25,8 @@ import {
   type Column,
 } from '@/components/ds';
 import { ORACLE_WORK } from '@/components/JobsPanel';
+import { PricingDecide } from '@/components/PricingDecide';
+import { RebuildSign } from '@/components/RebuildSign';
 import { ReplacedByButton } from '@/components/ReplacedBy';
 import {
   RequestSpecDialog,
@@ -38,16 +36,18 @@ import {
   type SpecSummary,
 } from '@/components/RequestSpec';
 import { Campaigns, ReviewSettingsButton, SectionAssignments } from '@/components/ReviewSetup';
+import { RoleBadge } from '@/components/RoleBadge';
+import { RoadmapSharing } from '@/components/share/RoadmapSharing';
 import { FRESHNESS, sizeText } from '@/components/tech-brief';
 import { ErrorNote, Loading } from '@/components/ui';
 import { api, ApiError, unwrap, type Schemas, type VersionSummary } from '@/lib/api/client';
 import { formatDateTime, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { NAMES_FAILED, useTemplateNames } from '@/lib/template-names';
 import { useQuery, type Query } from '@/lib/use-query';
 import { versionHref } from '@/lib/version-href';
-import { RebuildSign } from '@/components/RebuildSign';
 
 /** A template or theme beside the title, by its name: a small hairline pill. */
 const META =
@@ -76,7 +76,7 @@ export function assignableSections(states: SectionState[], title: string): Secti
       return [{ ...s, heading: 'Introduction' }];
     const h = norm(s.heading);
     if (h === t || `${h} prd` === t || h === `${t} prd`) return [];
-    const prev = i > 0 ? norm(states[i - 1]!.heading) : '';
+    const prev = i > 0 ? norm(states[i - 1].heading) : '';
     return prev && prev !== h && prev.startsWith(`${h} `) ? [] : [s];
   });
 }
@@ -626,7 +626,7 @@ export function DocumentOverview({ doc }: { doc: string }) {
                 )}
                 <span>
                   Replaced by{' '}
-                  {d.replaced_by!.map((r, i, all) => (
+                  {d.replaced_by.map((r, i, all) => (
                     <span key={r.id}>
                       {i > 0 && (i === all.length - 1 ? ' and ' : ', ')}
                       <Link
@@ -645,7 +645,7 @@ export function DocumentOverview({ doc }: { doc: string }) {
             {(d.replaces?.length ?? 0) > 0 && (
               <p data-testid="replaces" className="mb-3 text-sm text-text2">
                 Replaces{' '}
-                {d.replaces!.map((r, i, all) => (
+                {d.replaces.map((r, i, all) => (
                   <span key={r.id}>
                     {i > 0 && (i === all.length - 1 ? ' and ' : ', ')}
                     <Link href={`/documents/${r.slug}`} className="font-medium text-text underline">

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * F4 Engineering review stop, lane A (issue #181, review fix 1): the Engineering check of

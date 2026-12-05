@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { DiscussionList, type DiscussionRow } from '@/components/discuss/DiscussionList';
+import { Avatar, Button, Chip, Empty, FilterChips, type ChipKind } from '@/components/ds';
 import {
   AgentStagedNote,
   FromQuestionLink,
@@ -10,6 +12,7 @@ import {
   TriageActions,
   type GoTo,
 } from '@/components/FeedbackPanel';
+import { LayerChip, Quote, SELECT, TEXTAREA, VerdictChip } from '@/components/review/parts';
 import {
   SuggestionActions,
   SuggestionCard,
@@ -17,9 +20,6 @@ import {
   useSuggestionDecision,
   type SuggestionDecision as SuggestionDecisionState,
 } from '@/components/SuggestionCard';
-import { DiscussionList, type DiscussionRow } from '@/components/discuss/DiscussionList';
-import { Avatar, Button, Chip, Empty, FilterChips, type ChipKind } from '@/components/ds';
-import { LayerChip, Quote, SELECT, TEXTAREA, VerdictChip } from '@/components/review/parts';
 import type { CommentOut, Suggestion } from '@/lib/api/client';
 import {
   FEEDBACK_KIND_LABEL,
@@ -199,7 +199,7 @@ function FeedbackCard({ entry, ctx }: { entry: FeedbackEntry; ctx: Ctx }) {
     const actions =
       deciding && openSuggestion ? (
         <>
-          <SuggestionActions d={d!} />
+          <SuggestionActions d={d} />
           <StageForAgents item={item} onChanged={onChanged} />
         </>
       ) : null;
@@ -246,7 +246,7 @@ function FeedbackCard({ entry, ctx }: { entry: FeedbackEntry; ctx: Ctx }) {
             {reply}
           </div>
         )}
-        {deciding && openSuggestion && <SuggestionForm d={d!} />}
+        {deciding && openSuggestion && <SuggestionForm d={d} />}
         {replying && comment && (
           <ReplyForm
             onReply={(b) => ctx.onReply(comment.id, b)}

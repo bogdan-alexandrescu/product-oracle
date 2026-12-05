@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /** #203 (A5) AC10: an owner adds a personal message to an invite; the open invite shows it. */
 

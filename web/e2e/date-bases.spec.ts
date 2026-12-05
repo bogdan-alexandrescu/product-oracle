@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { DATE_BASES_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * F3 Date bases: the engineering lead records and verifies the estimates dates rest on, and

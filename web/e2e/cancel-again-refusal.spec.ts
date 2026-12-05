@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login, seedStuckRuns } from './helpers';
+import { expect, test } from './test';
 
 /**
  * #396 fixes 3 item 2: Cancel again in the Inbox, refused because another tab already

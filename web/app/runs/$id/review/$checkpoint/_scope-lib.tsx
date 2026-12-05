@@ -165,7 +165,7 @@ function setField(
   field: 'depends_on' | 'blocker_keys' | 'goals',
   value: unknown,
 ) {
-  if (mode === 'approver') return ops.patch(f, { [field]: value } as Patch);
+  if (mode === 'approver') return ops.patch(f, { [field]: value });
   return ops.act({ item_key: f.key, kind: 'edit', field, value, answers: [] });
 }
 

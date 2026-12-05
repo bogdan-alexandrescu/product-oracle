@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { PublishView } from '@/components/PublishView';
 import { PageSkeleton } from '@/components/ds';
+import { PublishView } from '@/components/PublishView';
+import { useParams } from '@/lib/nav';
 
 function Publish() {
   const { doc } = useParams<{ doc: string }>();

@@ -4,9 +4,9 @@
  * both together; web/e2e/baseline.spec.ts checks this port against the API's strings.
  */
 import type { Schemas } from '@/lib/api/client';
-import { mockName as displayName } from './people';
 
 import { companyDayInWords } from './connections';
+import { mockName as displayName } from './people';
 
 type Entity = Pick<Schemas['EntityOut'], 'id' | 'type' | 'title' | 'body' | 'status' | 'attrs'>;
 type Edge = Pick<Schemas['EdgeOut'], 'id' | 'src_id' | 'dst_id' | 'type' | 'status' | 'attrs'>;
@@ -108,7 +108,7 @@ function changes(fields: Fields): [string, unknown][] {
 function old(current: Entity | Edge | undefined, key: string): [boolean, unknown] {
   if (!current) return [false, null];
   if (key.startsWith('attrs.')) {
-    const attrs = (current.attrs ?? {}) as Fields;
+    const attrs = current.attrs ?? {};
     const k = key.slice('attrs.'.length);
     return [k in attrs && attrs[k] != null, attrs[k]];
   }
@@ -269,7 +269,7 @@ function edgeSentence(
 
 /** The proposal as one sentence; `awaiting` for a question-only intake proposal. */
 export function describe(p: Proposal, entities: Entity[], edges: Edge[], awaiting = false): string {
-  const payload = (p.payload ?? {}) as Fields;
+  const payload = p.payload ?? {};
   const fields = isRecord(payload.fields) ? payload.fields : {};
   const byId = new Map(entities.map((e) => [e.id.toLowerCase(), e]));
   if (awaiting) {
@@ -326,8 +326,7 @@ export function proposer(
   if (p.run_id || p.actor?.startsWith('run:'))
     return { ...none, kind: 'run', label: 'A run that was removed' };
   // Never the person: which answer made it is the finding author's (S6).
-  if (fromIntake((p.payload ?? {}) as Fields))
-    return { ...none, kind: 'intake', label: INTAKE_LABEL };
+  if (fromIntake(p.payload ?? {})) return { ...none, kind: 'intake', label: INTAKE_LABEL };
   const userId = actorId(p, 'user');
   if (userId) {
     const email = lookup.memberEmail?.(userId) ?? null;

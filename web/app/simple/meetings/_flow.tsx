@@ -1,11 +1,10 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
+import { FlowPanel, subjectOf } from '@/components/simple/FlowVisual';
 import type { Schemas } from '@/lib/api/client';
 import { formatInZone } from '@/lib/dates';
 
-import { FlowPanel, subjectOf } from '@/components/simple/FlowVisual';
+import type { ReactNode } from 'react';
 
 /** qa-simple-decide-30: the one link style of Meetings, a meeting and Decisions. */
 export const LINK = 'font-semibold text-accent-ink hover:underline';

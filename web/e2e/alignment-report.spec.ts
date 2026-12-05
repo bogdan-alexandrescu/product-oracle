@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY, MOCK_SLOW_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * F6 Weekly alignment report, driven through the UI as an owner would, on the mock layer.

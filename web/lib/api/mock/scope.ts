@@ -9,10 +9,11 @@
  * checkpoint's D8 draft revision.
  */
 import type { Schemas } from '@/lib/api/client';
+
 import { mockName as displayName } from './people';
+import { reply } from './typed';
 
 import type { DraftRow, RunsContext, RunsDb } from './runs';
-import { reply } from './typed';
 
 type PrdScopeOut = Schemas['PrdScopeOut'];
 type FeatureOut = PrdScopeOut['features'][number];
@@ -113,7 +114,7 @@ function edited(r: Row): boolean {
 // ------------------------------------------------------------------------------- lookups
 
 export function allScopes(db: RunsDb): StoredScope[] {
-  return Object.values(db.scopes ?? {}).flat() as StoredScope[];
+  return Object.values(db.scopes ?? {}).flat();
 }
 function scopeById(db: RunsDb, id: string): StoredScope | undefined {
   return allScopes(db).find((s) => s.id === id);
@@ -507,9 +508,8 @@ export function applyChange(
     return fail(422, 'text: 1 to 1000 characters');
   keepOriginal(row);
   if (body.decision != null) {
-    row.decision = body.decision as never;
-    row.decision_reason =
-      body.decision === 'exclude' ? (reason as string) : (body.decision_reason ?? null);
+    row.decision = body.decision;
+    row.decision_reason = body.decision === 'exclude' ? reason : (body.decision_reason ?? null);
   }
   if (body.text != null) {
     row.text = body.text;
@@ -630,7 +630,7 @@ export function applySuggestion(ctx: Ctx, runId: string, a: Action, by: string):
   } else {
     const found = findRow(scope, (r) => r.key === a.item_key);
     if (!found) return fail(422, `no row ${a.item_key} in this feature set`);
-    const v = a.value as unknown;
+    const v = a.value;
     const patch: Patch = {};
     if (a.field === 'decision') {
       const d = (typeof v === 'string' ? { decision: v } : (v ?? {})) as {

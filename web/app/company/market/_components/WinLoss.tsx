@@ -12,6 +12,7 @@ import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../../_empty';
 import { RowMenu, RowMenuItem } from '../../updates/_components/RowMenu';
+
 import { DealDialog } from './DealDialog';
 import { ImportDialog } from './ImportDialog';
 import {

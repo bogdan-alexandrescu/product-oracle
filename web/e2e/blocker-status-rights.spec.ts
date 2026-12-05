@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { BLOCKER_NARROWED_SCENARIO } from '../lib/api/mock/blockers';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Set status on a blocker the API would refuse to reopen for this person (B4): the

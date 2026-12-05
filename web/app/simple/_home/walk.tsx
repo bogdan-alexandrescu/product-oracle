@@ -1,17 +1,16 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useCallback, useEffect, useState } from 'react';
 
 import { toast } from '@/components/ds/Toast';
 import { ChatCard } from '@/components/simple/chat/ChatCard';
-import { LoadError } from '@/components/ui';
 import {
   recommendsLine,
   type Answer,
   type Question,
 } from '@/components/simple/questions/Questions';
 import { useItemCode } from '@/components/simple/WaitingItems';
+import { LoadError } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import {
   askSay,
@@ -24,6 +23,7 @@ import {
   type WalkStep,
 } from '@/lib/api/simple-chat';
 import { formatInZone, useCompanyZone } from '@/lib/dates';
+import { Link } from '@/lib/nav';
 import { beforeAfter, OP_WORDS } from '@/lib/simple-home';
 import { errorMessage } from '@/lib/use-query';
 import { invalidateWaiting, loadInbox, waitingChanged } from '@/lib/waiting';

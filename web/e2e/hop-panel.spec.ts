@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * G7 Head-of-product panel through the UI, on the mock layer: the 44 px "Ask" strip on the

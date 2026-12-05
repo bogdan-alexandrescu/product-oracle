@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -61,7 +62,7 @@ async function exported(page: Page, kind: 'PNG' | 'PDF'): Promise<{ svg: string;
   expect(file.suggestedFilename()).toMatch(new RegExp(`\\.${kind.toLowerCase()}$`));
   const all = await page.evaluate(() => window.__exportSvgs ?? []);
   expect(all.length).toBeGreaterThan(before);
-  return { svg: all[all.length - 1], bytes: readFileSync((await file.path())!) };
+  return { svg: all[all.length - 1], bytes: readFileSync(await file.path()) };
 }
 
 /** The texts of the elements a selector finds in an exported picture. */
@@ -153,8 +154,8 @@ test.describe("A phone's Timeline export names every quarter and every track ban
           .getByTestId('timeline-band')
           .evaluateAll((els) =>
             els.map((el) =>
-              (el.querySelector('[data-testid="track-name-tip"]') ?? el)
-                .textContent!.replace(/\s+/g, ' ')
+              (el.querySelector('[data-testid="track-name-tip"]') ?? el).textContent
+                .replace(/\s+/g, ' ')
                 .trim(),
             ),
           );
@@ -261,9 +262,9 @@ test.describe('desktop', () => {
       els.map((el) => {
         const name = el.querySelector('[data-testid="track-name-tip"]');
         return name
-          ? name.textContent!.trim()
-          : el
-              .textContent!.replace(/\s+/g, ' ')
+          ? name.textContent.trim()
+          : el.textContent
+              .replace(/\s+/g, ' ')
               .trim()
               .split(' · ')[0]
               .replace(/^\d+\s*/, '');

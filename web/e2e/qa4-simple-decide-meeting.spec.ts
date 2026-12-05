@@ -344,14 +344,14 @@ for (const phone of [false, true]) {
         const textBottom = (el: Element | null) => {
           const r = document.createRange();
           r.selectNodeContents(el!);
-          return r.getClientRects()[0]!.bottom;
+          return r.getClientRects()[0].bottom;
         };
         return [
           textBottom(h.querySelector('a[href="/simple/meetings"]')),
           textBottom(h.querySelector('h1')),
         ];
       });
-      expect(Math.abs(bottoms[0]! - bottoms[1]!)).toBeLessThanOrEqual(4);
+      expect(Math.abs(bottoms[0] - bottoms[1])).toBeLessThanOrEqual(4);
     });
   });
 }

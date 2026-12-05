@@ -505,9 +505,7 @@ function TokensPanel({ query }: { query: ReturnType<typeof useQuery<ApiToken[]>>
   }
 
   const toggle = (s: Scope) =>
-    setScopes((prev) =>
-      prev.includes(s) ? prev.filter((x) => x !== s) : ([...prev, s].sort() as Scope[]),
-    );
+    setScopes((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s].sort()));
   const rows = query.data ? [...query.data].reverse() : undefined;
   const columns: Column<ApiToken>[] = [
     {

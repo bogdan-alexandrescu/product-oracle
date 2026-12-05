@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 1, docs lane, the brief pages on the mock API: a brief before drafting

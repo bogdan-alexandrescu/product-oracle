@@ -1,9 +1,9 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type ReactNode } from 'react';
 
 import { Icon, type IconName } from '@/components/ds/Icon';
+import { Link } from '@/lib/nav';
 
 /**
  * The parts of Simple's Home (#723 S1, "Brief as cards"): a section card with its header row
@@ -263,7 +263,7 @@ export function Avatar({ name }: { name: string }) {
       .split(/[\s@.]+/)
       .filter(Boolean)
       .slice(0, 2)
-      .map((w) => w[0]!.toUpperCase())
+      .map((w) => w[0].toUpperCase())
       .join('') || '?';
   return (
     <span

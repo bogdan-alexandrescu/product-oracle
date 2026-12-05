@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import {
@@ -26,6 +25,7 @@ import { ErrorNote, LoadError } from '@/components/ui';
 import { ApiError, api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type Spec = Schemas['SpecOut'];

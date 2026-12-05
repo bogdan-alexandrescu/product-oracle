@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { CONSOLE_HELD_RUN, CONSOLE_HELD_RUN_ID } from '../lib/api/mock/runs';
 import { MOCK_FAIL_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSeeded, seedConsoleHeld, seedRun } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Run review stops, follow-ups: the Engineering check's staged chips name each change, and the

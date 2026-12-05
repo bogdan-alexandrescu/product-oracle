@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * fix4 shell, the Ask Oracle panel (desktop): a chat started on a page is titled by the page's

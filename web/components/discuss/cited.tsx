@@ -40,7 +40,7 @@ function chipCitation(c: Cite): CitationOut {
     added: false,
     confidence: c.confidence ?? null,
     low_confidence: !!c.low_confidence,
-  } as CitationOut;
+  };
 }
 
 /** A marker still being written at the end of a streaming reply ("[", "[c", "[c:1", "[l:1"). */

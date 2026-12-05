@@ -1,14 +1,14 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
+import { assess, goalViews } from '@/app/home/_goals';
 import { Button, Chip, Inspector, InspectorRow, InspectorSection, toast } from '@/components/ds';
 import { ErrorNote, INPUT } from '@/components/ui';
-import { assess, goalViews } from '@/app/home/_goals';
 import { api, unwrap } from '@/lib/api/client';
 import { useCompanyZone, zoneDateTime } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 import {
@@ -29,6 +29,7 @@ import {
   type MetricDetail,
 } from './lib';
 import { MetricChart } from './MetricChart';
+
 import type { Goal } from './MetricForm';
 
 /** The goal's distance to go in Home's words ("7 pts to go", "Target met", "Not below"); null when Home gives none. */

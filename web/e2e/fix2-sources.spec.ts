@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { disconnectAll, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * QA fixes on Settings › Sources, Settings › Connections, the Set up checklist's Pick sources

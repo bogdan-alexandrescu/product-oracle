@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState, type FormEvent } from 'react';
 
 import { Button, InfoTip, InspectorSection, Notice, SegmentedControl } from '@/components/ds';
@@ -9,6 +8,7 @@ import { api, unwrap, type EntityDetail, type EntityOut, type Schemas } from '@/
 import { calendarDay } from '@/lib/dates';
 import { goalFigure } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 /**

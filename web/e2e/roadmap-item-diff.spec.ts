@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // E3 Changed since the last roadmap: a roadmap version's Items tab compared with the
 // previous version or the approved plan, item by item.

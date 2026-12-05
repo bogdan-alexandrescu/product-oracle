@@ -1,9 +1,11 @@
-import type { Locator, Page } from '@playwright/test';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { PRIORITIES_TWINS_OLD_SCENARIO, TWINS } from '../lib/api/mock/simple-priorities';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, login, signOut } from './helpers';
 import { expect, test } from './test';
+
+import type { Locator, Page } from '@playwright/test';
 
 /*
  * prio-twin-propose (the owner, Nov 10: "Offer a proposal"): on "priorities-twins-old" (invented data) Block list's

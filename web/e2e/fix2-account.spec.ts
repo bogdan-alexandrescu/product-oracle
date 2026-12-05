@@ -1,6 +1,5 @@
-import { expect, test, type Locator } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator } from './test';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 

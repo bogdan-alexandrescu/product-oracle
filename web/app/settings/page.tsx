@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useRouter } from '@/lib/nav';
 import { useEffect } from 'react';
 
 import { Loading } from '@/components/ui';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { useSettingsTabs } from '@/lib/settings-tabs';
 
 /** Settings opens on the first tab the signed-in role can read (#370). */

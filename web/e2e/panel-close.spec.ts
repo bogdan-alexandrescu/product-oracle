@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
 import { LONG_GOALS_SCENARIO, ranking } from '../lib/api/mock/lane-f';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * panel-close: in Detailed, a page's side panel closes with an × in its head, beside its title,

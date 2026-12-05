@@ -412,8 +412,7 @@ function recommend(
   template: string | null,
   learned: Nudges = {},
 ): Schemas['RecommendationOut'] {
-  const caps = ((extra.scope as { capabilities?: string[] } | undefined)?.capabilities ??
-    []) as string[];
+  const caps = (extra.scope as { capabilities?: string[] } | undefined)?.capabilities ?? [];
   const hints: Record<string, string> = {
     'platform.tenant-isolation': 'multi_tenant',
     'agents.tool-policies': 'tool_use',

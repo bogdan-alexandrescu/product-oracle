@@ -1,6 +1,8 @@
 // #1560: npm run test:unit (Vitest, #1583).
 import assert from 'node:assert/strict';
+
 import { test } from 'vitest';
+
 import { adjudicate, exitCodeFor } from './coderabbitCliReview.ts';
 
 const files = ['web/lib/example.ts', 'api/oracle/example.py'];

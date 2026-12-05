@@ -108,7 +108,7 @@ export function topGoalSuggestions<B extends GoalRef, T extends SuggestionsOut<B
   if (!data) return data;
   const top = (b: B): B => {
     const p = krs.parentOf(b.id) ?? krs.parentOf(b.key);
-    return p ? (data.goals.find((g) => g.goal.id === p.id)?.goal ?? ({ ...b, ...p } as B)) : b;
+    return p ? (data.goals.find((g) => g.goal.id === p.id)?.goal ?? { ...b, ...p }) : b;
   };
   const subs = (id: string) => data.goals.filter((g) => g.goal.id !== id && top(g.goal).id === id);
   const goals = data.goals
@@ -124,7 +124,7 @@ export function topGoalSuggestions<B extends GoalRef, T extends SuggestionsOut<B
     );
   // kr-name-kept: a key result's suggestion is listed under its parent goal (its home, whose id,
   // key and title its goal carries) and keeps the key result it serves as kr_title (servedName).
-  const home = (b: B): B => (top(b).id === b.id ? b : ({ ...top(b), kr_title: b.title } as B));
+  const home = (b: B): B => (top(b).id === b.id ? b : { ...top(b), kr_title: b.title });
   return {
     ...data,
     goals,

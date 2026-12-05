@@ -1,7 +1,6 @@
-import { expect, test, type Page } from './test';
-
 import { fakeGoogle, FOLDER } from './google-fake';
 import { disconnectAll, login, searchSources } from './helpers';
+import { expect, test, type Page } from './test';
 
 const PICKED = [
   { id: '1DocRoadmapExample', name: 'Roadmap notes' },

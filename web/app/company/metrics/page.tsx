@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { Suspense, useState, useSyncExternalStore } from 'react';
 
 import {
@@ -20,10 +19,12 @@ import {
 import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../_empty';
 import { CompanyHeader } from '../_nav';
+
 import {
   KIND_LABEL,
   SOURCE_LABEL,

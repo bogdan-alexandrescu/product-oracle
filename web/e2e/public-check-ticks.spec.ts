@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * O5, the Public check's "I checked this" ticks (owner decision BGD, 2026-10-26): an item

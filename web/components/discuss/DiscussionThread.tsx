@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import {
   useEffect,
   useId,
@@ -11,7 +10,6 @@ import {
   type Ref,
 } from 'react';
 
-import { findPeople, PersonPicker, type Person } from '@/components/PersonPicker';
 import {
   Button,
   Chip,
@@ -22,14 +20,16 @@ import {
   Notice,
   useFocusTrap,
 } from '@/components/ds';
+import { findPeople, PersonPicker, type Person } from '@/components/PersonPicker';
 import { InlineError, Menu, TEXTAREA } from '@/components/review/parts';
 import { INPUT, Loading } from '@/components/ui';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { openStream } from '@/lib/stream';
-import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 import { errorMessage, useQuery } from '@/lib/use-query';
+import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 import { ChangesCard } from './ChangesCard';
 import { type Cite, ReplyBody } from './cited';
@@ -234,7 +234,7 @@ function OracleReply({
         setMsg((x) => (x.status === 'pending' ? { ...x, status: 'streaming' } : x));
       },
       // Sent as each marker completes, so it shows as a chip while the reply streams.
-      onCitations: (cites) => setMsg((x) => ({ ...x, citations: cites as Message['citations'] })),
+      onCitations: (cites) => setMsg((x) => ({ ...x, citations: cites })),
       onDone: (out) => {
         const done = out as Message;
         setMsg(done);

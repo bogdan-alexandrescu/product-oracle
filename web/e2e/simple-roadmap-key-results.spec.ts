@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * kr-in-goal-card, on the mock's "goal-key-results" scenario (invented: Faster activation has two
@@ -109,7 +109,7 @@ test.describe("Simple roadmap: key results sit inside their goal's card", () => 
     const value = await goal
       .locator('option', { hasText: 'Faster activation' })
       .getAttribute('value');
-    await goal.selectOption(value!);
+    await goal.selectOption(value);
     await expect(page.getByTestId('goal-counters').getByTestId('goal-counter')).toHaveCount(1);
     await expect(page.getByText('Guided setup checklist').first()).toBeVisible();
     await expect(page.getByText('Starter report template').first()).toBeVisible();

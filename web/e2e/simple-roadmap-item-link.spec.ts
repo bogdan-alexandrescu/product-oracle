@@ -1,6 +1,7 @@
 import { stableUuid } from '../lib/api/mock/ids';
-import { expect, test, type Page } from './test';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Simple's roadmap reads ?item=<id> (train AN 1b8d555db and 775ac69ed, ported): a link to one

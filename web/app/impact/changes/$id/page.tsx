@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
 import { ImpactExplorer } from '@/app/impact/_explorer';
 import { PageSkeleton } from '@/components/ds';
+import { useParams } from '@/lib/nav';
 
 function Explorer() {
   const { id } = useParams<{ id: string }>();

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /** Connects the mock Google account (OAuth connects at once in mock mode). */
 async function connectGoogle(page: Page) {

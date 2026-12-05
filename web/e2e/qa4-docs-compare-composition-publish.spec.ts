@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 4, docs lane: Compare (/documents/annual-billing/diff), Composition
 // (/documents/annual-billing/composition), Publish (/documents/<doc>/publish) and the tech

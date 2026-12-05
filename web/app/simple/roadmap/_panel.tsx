@@ -17,8 +17,8 @@ import {
 } from '@/lib/api/simple-chat';
 import { useMe } from '@/lib/me';
 import { useSearchParams } from '@/lib/nav';
-import { useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/simple-waiting';
+import { useQuery } from '@/lib/use-query';
 
 import { FloatingCard, type Act } from './_card';
 import { DraftDetails, type DraftItem, type DraftPrd } from './_drafts';

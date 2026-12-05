@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, pickZone } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA findings on Requests (qa-onboarding-1, qa-onboarding-9, rirs-9 … rirs-40): the New request

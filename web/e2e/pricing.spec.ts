@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { MOCK_DENY_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, section, signOut } from './helpers';
 
 /*

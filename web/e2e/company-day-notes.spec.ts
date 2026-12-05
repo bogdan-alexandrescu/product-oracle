@@ -1,6 +1,5 @@
-import { expect, type Page, test, mockNow } from './test';
-
 import { login, pickZone } from './helpers';
+import { expect, type Page, test, mockNow } from './test';
 
 /**
  * #463: days the API writes into text a person reads are the Company time zone's day. The

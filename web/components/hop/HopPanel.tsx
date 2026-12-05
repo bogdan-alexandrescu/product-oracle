@@ -1,14 +1,13 @@
 'use client';
 
-import { usePathname } from '@/lib/nav';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
-import { DiscussionThread } from '@/components/discuss/DiscussionThread';
 import {
   isHidden,
   type DiscussionRow,
   type DiscussionSummary,
 } from '@/components/discuss/DiscussionList';
+import { DiscussionThread } from '@/components/discuss/DiscussionThread';
 import { Button, Icon, InfoTip, Mark, Notice, SegmentedControl } from '@/components/ds';
 import { useLinkedThread, type LinkedThread } from '@/components/hop/open-state';
 import { ShareForm } from '@/components/hop/ShareForm';
@@ -16,6 +15,7 @@ import { InlineError } from '@/components/review/parts';
 import { SimpleAskPanel } from '@/components/simple/chat/SimpleAsk';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { usePathname } from '@/lib/nav';
 import {
   GENERAL,
   subjectKey,

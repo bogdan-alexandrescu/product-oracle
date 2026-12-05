@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * QA V-9: on the passcode gate of a shared link (/s/<token>), a wrong passcode shows its

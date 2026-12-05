@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #343: the brief page (/intakes/<id>) handles knowledge gaps and intake proposals in the

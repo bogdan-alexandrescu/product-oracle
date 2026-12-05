@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { NO_DOCUMENT_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // Owner decisions, 2026-10-25: a run that finished with no document (its review approved
 // past a refused draft) gets an Inbox row with a plain reason and the action to take; its

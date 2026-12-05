@@ -1,10 +1,10 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useRouter } from '@/lib/nav';
 import { useEffect } from 'react';
 
 import { loadLanding } from '@/lib/experience';
+import { useRouter } from '@/lib/nav';
 
 /**
  * The bare site URL opens the person's home (UI test finding E1): Detailed's Home, or Simple's

@@ -1,4 +1,5 @@
 import { MOCK_SCENARIO_KEY, ONE_PAGER_PLAN_LOOSE_SCENARIO } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

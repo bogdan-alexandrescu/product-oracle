@@ -4,6 +4,7 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { openSection } from '../helpers';
+
 import { FAKE_CLAUDE_PORT, oracle, stackState } from './stack';
 
 /*

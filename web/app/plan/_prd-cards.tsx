@@ -1,7 +1,6 @@
-import { Link } from '@/lib/nav';
-
 import { Chip, JOURNEY_STEPS, JourneyTrack, LinkButton, Panel } from '@/components/ds';
 import type { Schemas } from '@/lib/api/client';
+import { Link } from '@/lib/nav';
 
 import { trackHealth, type PlanPrd } from './_lib';
 

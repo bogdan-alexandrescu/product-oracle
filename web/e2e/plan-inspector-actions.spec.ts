@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { TRACK_ALERTS_ACTIONS_SCENARIO, TRACK_ALERTS_SCENARIO } from '../lib/api/mock/roadmap';
+import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * The Plan inspector's owed pieces, driven through the UI on the mock layer

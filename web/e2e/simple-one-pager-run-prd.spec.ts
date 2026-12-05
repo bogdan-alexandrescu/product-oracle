@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -72,7 +73,7 @@ async function readsCleanly(page: Page) {
   // Export PDF exports the same resolved words.
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export PDF' }).click();
-  const pdf = await readFile((await (await download).path())!, 'utf8');
+  const pdf = await readFile(await (await download).path(), 'utf8');
   expect(pdf).toContain('about 9 minutes per day).');
   expect(pdf).not.toContain('[c');
 }

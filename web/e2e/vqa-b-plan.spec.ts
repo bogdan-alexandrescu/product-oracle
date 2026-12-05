@@ -1,5 +1,3 @@
-import { expect, test, type Page } from './test';
-
 import { DATE_BASES_SCENARIO } from '../lib/api/mock/roadmap';
 import {
   MOCK_FAIL_KEY,
@@ -7,7 +5,9 @@ import {
   MOCK_SLOW_KEY,
   MOCK_SLOW_MS_KEY,
 } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass B on Plan (B-07, B-08, B-11, B-12, B-24, B-25), on the mock layer, driven

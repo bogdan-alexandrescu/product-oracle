@@ -1,7 +1,7 @@
-import { expect, test } from './test';
-
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * The walk-fixes-3 review: a ritual's occurrence held by its Simple review meeting is still

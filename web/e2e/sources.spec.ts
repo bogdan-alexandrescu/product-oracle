@@ -1,8 +1,7 @@
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY } from '../lib/api/mock/server';
 
-import { expect, test } from './test';
-
 import { login, searchSources } from './helpers';
+import { expect, test } from './test';
 
 test('settings › sources: my sources, status and last error, sync, allowlist, pause', async ({
   page,

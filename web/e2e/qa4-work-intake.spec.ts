@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { V2_IDS } from '../lib/api/mock/v2';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 4 on the brief page, /intakes/<id> (qa4-work-1, 3, 4, 6, 8, 9, 10, 12), driven

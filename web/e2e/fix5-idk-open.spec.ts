@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * fix5-idk-open (owner 2026-10-29, qa-work-2 "Open"): on a brief, a question answered "I don't

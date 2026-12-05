@@ -125,7 +125,7 @@ export function seedReplacedBases(prdId: string, keys: string[], uuid: () => str
     more: Partial<Basis>,
   ): Basis | null =>
     item_key
-      ? ({
+      ? {
           id: uuid(),
           kind: 'estimate',
           reference,
@@ -149,7 +149,7 @@ export function seedReplacedBases(prdId: string, keys: string[], uuid: () => str
           rejected_reason: null,
           created_at: at,
           ...more,
-        } as Basis)
+        }
       : null;
   return [
     basis(first, 'EX-101', { detail: "Two weeks, lead's estimate" }),

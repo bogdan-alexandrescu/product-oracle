@@ -1,11 +1,10 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import { SimpleEmpty, SimpleSection } from '@/components/simple/SimplePage';
 import { ErrorNote, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatInZone, useCompanyZone } from '@/lib/dates';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 type Upcoming = Schemas['SimpleUpcomingMeeting'];

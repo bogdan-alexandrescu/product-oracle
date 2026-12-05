@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
+import { deciderWords, partsWords } from '@/app/simple/roadmap/_lib';
 import { confirmInPage, toast as dsToast, type ToastAsk } from '@/components/ds';
 import { api, unwrap } from '@/lib/api/client';
 import { errorMessage } from '@/lib/use-query';
-import { deciderWords, partsWords } from '@/app/simple/roadmap/_lib';
 
 /**
  * trash-features-goals: a roadmap feature's Delete from its row (the Gantt or Timeline row's

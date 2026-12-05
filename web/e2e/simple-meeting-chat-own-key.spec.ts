@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { ADMIN } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * meet-chat-own-key: a meeting's chat has its own discussion, apart from the Ask panel on the

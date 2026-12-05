@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login, openSection, openTab } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * C2 Questions to people: every open question reaches a named person, who answers it from

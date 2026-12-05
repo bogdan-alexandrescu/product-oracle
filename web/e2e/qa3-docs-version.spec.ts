@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_DENY_KEY, MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, openTab, outlineRow } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // QA pass 3, docs lane: the version page /documents/<doc>/v/<n> (Referral link v2, a PRD with a
 // brief; Clinic outreach v5, a PRD without one; the early shipping cost technical brief) and a

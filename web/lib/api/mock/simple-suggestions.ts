@@ -13,8 +13,7 @@
  * Undo) or rejects.
  */
 import type { Schemas } from '@/lib/api/client';
-import { reply } from './typed';
-import { bundleFlow, plainFlow } from './simple-visuals';
+
 import { mockNowMs } from './clock';
 import { newCompany, stableUuid } from './ids';
 import {
@@ -34,6 +33,8 @@ import {
   type GoalSuggestionRow,
   type SimpleDb,
 } from './simple-roadmap';
+import { bundleFlow, plainFlow } from './simple-visuals';
+import { reply } from './typed';
 
 type Role = Schemas['Me']['role'];
 

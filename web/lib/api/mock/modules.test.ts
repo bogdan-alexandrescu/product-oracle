@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
 
-import type { Nudges } from './learned';
 import { routeModules, seedModules } from './modules';
+
+import type { Nudges } from './learned';
 
 // The mock's composition routes mirror the API's (no page: no screen confirms yet).
 const DOC = {

@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * O5 lane 5, the Public check (spec-O5 §2, acceptance 18; owner answers O5-Q1, Q5, Q7): an

@@ -5,8 +5,10 @@
  * One linked row per entity, synthetic placeholders only. Lanes add their writes here.
  */
 import type { Schemas } from '@/lib/api/client';
-import type { DeletedEntity } from './impact';
+
 import { reply } from './typed';
+
+import type { DeletedEntity } from './impact';
 
 export interface V2Db {
   modules: Schemas['ModuleDefinitionOut'][];

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { ADMIN, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // qa-shell-3, 4, 24, 25, 26: a wrong URL is the app's own "Page not found" (title, sentence,
 // Go to Home, a link back to its section), without a hydration error, without a vertical

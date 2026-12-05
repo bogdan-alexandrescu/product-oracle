@@ -23,10 +23,20 @@
  * owners' to apply and others' to propose, kept in `db.targets` and undone like the rest.
  */
 import type { Schemas } from '@/lib/api/client';
+
 import { ownsActionItem } from './action-items';
 import { mockNowMs } from './clock';
 import { draftDecisionNotes } from './decision-notes';
+import {
+  archiveGoal,
+  goalBucketsDb,
+  touchFeature,
+  trashGoal,
+  unarchiveGoal,
+  type GoalBucketsTrash,
+} from './goal-buckets';
 import { stableUuid } from './ids';
+import { madeOrder } from './made-order';
 import { changePhrase, changeSentence } from './simple-change-words';
 import { milestoneValue, writeMilestone } from './simple-milestones';
 import {
@@ -41,14 +51,6 @@ import {
   sameName,
   twinBlock,
 } from './simple-priorities';
-import {
-  archiveGoal,
-  goalBucketsDb,
-  touchFeature,
-  trashGoal,
-  unarchiveGoal,
-  type GoalBucketsTrash,
-} from './goal-buckets';
 import {
   canDecideItem,
   canEditRoadmap,
@@ -117,7 +119,6 @@ import {
 import { routeGoalSuggestions } from './simple-suggestions';
 import { pushTask } from './task-push';
 import { entryOut, mayRestore, restoreFromTrash, type TrashDb, type TrashEntryRow } from './trash';
-import { madeOrder } from './made-order';
 import { reply } from './typed';
 
 type Change = Schemas['SimpleChangeOut'];
@@ -3069,7 +3070,7 @@ export async function routeSimpleChanges(
       target: { item_id: s.item_id, suggestion_id: s.id },
       before: { start_date: null, end_date: null },
       after: p[5] === 'edit' ? { start_date: dates.start_date, end_date: dates.end_date } : {},
-    } as Schemas['SimpleChangeIn']);
+    });
     return res.status === 201 ? new Response(res.body, { status: 200, headers: res.headers }) : res;
   }
   if (p[2] === 'drafts') return routeDrafts(db, ctx, m, p, q);

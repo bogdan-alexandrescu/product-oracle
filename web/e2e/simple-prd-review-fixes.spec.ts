@@ -1,6 +1,7 @@
+import { quoteLine } from '../components/simple/quote-line';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { MOCK_MEETINGS_KEY } from '../lib/api/mock/simple-meetings';
-import { quoteLine } from '../components/simple/quote-line';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

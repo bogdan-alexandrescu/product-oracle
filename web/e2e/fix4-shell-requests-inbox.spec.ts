@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * QA pass 4, shell lane: Requests' header actions and the Inbox's sources panel, driven

@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { REPLACED_PRD_SCENARIO } from '../lib/api/mock/replaced-prd';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Simple › New PRD › Replaces (new-prd-from-replaced-prd, owner Nov 4): a new PRD can start

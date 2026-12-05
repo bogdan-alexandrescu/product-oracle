@@ -1,6 +1,6 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
+import { expect, test, type Page } from './test';
 
 /*
  * A5 /access (#203, AC 35-36), on the mock layer: a Google sign-in that is not a member is

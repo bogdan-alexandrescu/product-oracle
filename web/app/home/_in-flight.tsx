@@ -1,8 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-import type { ReactNode } from 'react';
-
 import { DocStatusChip } from '@/app/documents/_components/DocStatusChip';
 import {
   Chip,
@@ -21,8 +18,9 @@ import {
 import { LoadError, Loading } from '@/components/ui';
 import { api, unwrap, type DocumentSummary, type Schemas, type VersionOut } from '@/lib/api/client';
 import { plural } from '@/lib/format';
-import { useMe } from '@/lib/me';
 import { docLabel, runLabel } from '@/lib/labels';
+import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import {
@@ -35,6 +33,8 @@ import {
   type RunOut,
   type RunSummary,
 } from '../runs/_lib';
+
+import type { ReactNode } from 'react';
 
 /** A goal a row serves: its G tag, and whether the goal is still proposed. */
 export type RowGoal = { id: string; tag: string; title: string; proposed: boolean };

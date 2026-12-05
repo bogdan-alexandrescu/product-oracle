@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useId, useState } from 'react';
 
 import { Button, Dialog, InfoTip } from '@/components/ds';
@@ -10,6 +9,7 @@ import { AutonomyNote, useAutonomyLevel } from '@/lib/autonomy';
 import { todayIn, useCompanyZone } from '@/lib/dates';
 import { useFlowCost } from '@/lib/flow-cost';
 import { formatMoney } from '@/lib/format';
+import { useRouter } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 import { DOC, type DocKind, type DocRef } from './lib';

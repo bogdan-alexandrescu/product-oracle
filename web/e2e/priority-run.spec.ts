@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { PRIORITY_BLOCKED_RUN, PRIORITY_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * C8 Priority order snapshot: the run's priority.yaml is a proposed snapshot; the

@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useSearchParams } from '@/lib/nav';
 import {
   createContext,
   useCallback,
@@ -13,7 +12,13 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 
+import { ShowFilter } from '@/components/current-state/CurrentState';
 import { Button, InfoTip, Sheet, toast } from '@/components/ds';
+import { usePanelOpen } from '@/components/hop/open-state';
+import { FeatureMenu, useFeatureDelete } from '@/components/simple/FeatureDelete';
+import { Named, NotInGt } from '@/components/simple/FeatureName';
+import { FlowDiagram } from '@/components/simple/FlowViews';
+import { FlowPanel, subjectOf } from '@/components/simple/FlowVisual';
 import {
   GoalPanel,
   SuggestionsButton,
@@ -22,23 +27,20 @@ import {
   type GoalPanelStart,
   type GoalSuggestionsApi,
 } from '@/components/simple/GoalSuggestions';
-import { FlowPanel, subjectOf } from '@/components/simple/FlowVisual';
-import { FlowDiagram } from '@/components/simple/FlowViews';
-import { usePanelOpen } from '@/components/hop/open-state';
+import { LoadError, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { sendCardChanged, ITEM_CHANGED_EVENT } from '@/lib/api/simple-chat';
 import { calendarDay } from '@/lib/dates';
-import { useMe } from '@/lib/me';
-import { ShowFilter } from '@/components/current-state/CurrentState';
-import { useSetParams } from '@/lib/use-set-params';
 import { topGoalSuggestions } from '@/lib/key-results';
-import { LoadError, Loading } from '@/components/ui';
+import { useMe } from '@/lib/me';
+import { Link, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
+import { useSetParams } from '@/lib/use-set-params';
 
+import { MsCard, MsProvider, MsToast, useMilestones } from '../roadmap/_milestones';
 import { FeaturePanel, useItemChanged } from '../roadmap/_panel';
 import { targetWords } from '../roadmap/_panel-words';
-import { FeatureMenu, useFeatureDelete } from '@/components/simple/FeatureDelete';
-import { Named, NotInGt } from '@/components/simple/FeatureName';
+
 import {
   ArchiveDialog,
   ArchivedGoals,
@@ -75,10 +77,9 @@ import {
   usePriorityKeyResults,
   type PriorityKeyResults,
 } from './key-results';
+import { CrowdMark, CrowdSheet, MARK_R, markLayout, type Box, type Crowd } from './mark-counts';
 import { bareName, codedLine, useCodedMilestone } from './milestone-codes';
 import { pinAt, placed } from './places';
-import { knownCode, TaskRow, useBucketTasks, type Task } from './task-edit';
-import { MsCard, MsProvider, MsToast, useMilestones } from '../roadmap/_milestones';
 import {
   CodeTag,
   featureCount,
@@ -89,7 +90,7 @@ import {
   planSpan,
   weeksWords,
 } from './plan-buckets';
-import { CrowdMark, CrowdSheet, MARK_R, markLayout, type Box, type Crowd } from './mark-counts';
+import { knownCode, TaskRow, useBucketTasks, type Task } from './task-edit';
 
 type Out = Schemas['SimplePrioritiesOut'];
 type Row = Schemas['SimplePriorityRow'];
@@ -195,7 +196,7 @@ function detailMessage(error: unknown, response: Response): string {
   return typeof detail === 'string'
     ? detail
     : detail && typeof detail === 'object' && 'message' in detail
-      ? String((detail as { message: unknown }).message)
+      ? String(detail.message)
       : response.statusText;
 }
 

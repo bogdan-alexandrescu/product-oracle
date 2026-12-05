@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * QA pass 3, Documents across pages: the account menu and Review settings answer a viewer's

@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { ROADMAP_REVIEW_RUN } from '../lib/api/mock/runs';
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS } from '../lib/api/mock/server';
+
 import { login, seedRoadmapReview } from './helpers';
+import { expect, test, type Page } from './test';
 
 // D1 Roadmap items review, first load (found on 2026-10-24: "Loading…" for seconds before
 // the table drew). The screen needs the run and the checkpoint's shared draft; it asks for

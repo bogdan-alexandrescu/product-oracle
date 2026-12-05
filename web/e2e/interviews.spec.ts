@@ -1,12 +1,12 @@
-import { expect, test, type BrowserContext, type Page } from './test';
-
 import {
   MOCK_CLOSING,
   MOCK_FOLLOW_UP,
   MOCK_GUIDE,
   MOCK_INTERVIEW_TOKEN,
 } from '../lib/api/mock/interviews';
+
 import { login } from './helpers';
+import { expect, test, type BrowserContext, type Page } from './test';
 
 /*
  * C3 customer interviews, lane 1 (#152, criteria 12, 13, 14, 16 and 18), driven through the UI

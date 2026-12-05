@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // walkb-roadmap 3: Mobile alert push has only an end date and depends on Alert rules engine.
 // Its start is never made up as its window's first day: it starts after Alert rules engine

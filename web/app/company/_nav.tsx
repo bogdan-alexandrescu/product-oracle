@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, usePathname } from '@/lib/nav';
 import { cloneElement, isValidElement, Suspense, type ReactElement, type ReactNode } from 'react';
 
 import {
@@ -12,6 +11,7 @@ import {
   ViewOnly,
 } from '@/components/ds';
 import { useMe } from '@/lib/me';
+import { Link, usePathname } from '@/lib/nav';
 
 import { COMPANY_TABS, type CompanyTab } from './_tabs';
 

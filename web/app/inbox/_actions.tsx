@@ -1,10 +1,10 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 
 import { Button, LinkButton } from '@/components/ds';
 import { api, unwrap } from '@/lib/api/client';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 

@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { feedbackState, login, openSection, openTab, sectionAction, showAll } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * C5 late answers: an answer given after drafting started becomes a feedback item on the
@@ -346,7 +346,7 @@ test("a late answer's lines in a version's reports and their export are withheld
   const exported = async (panel: Awaited<ReturnType<typeof reports>>) => {
     const download = page.waitForEvent('download');
     await panel.getByRole('button', { name: 'Export reports MD' }).click();
-    return readFile((await (await download).path())!, 'utf8');
+    return readFile(await (await download).path(), 'utf8');
   };
   let panel = await reports();
   await expect(panel.getByRole('region', { name: 'Resolution report' })).toContainText(REPLY);

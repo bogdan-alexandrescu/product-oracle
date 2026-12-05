@@ -1,13 +1,13 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { DeleteDialog, type DeleteMenu } from '@/components/ArtifactMenu';
-import { decisionSentence, runLabel } from '@/lib/labels';
 import { SourceLink } from '@/components/BuildRoadmap';
-import { RoadmapRead } from './_roadmap-read';
+import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
+import { DiscussSubject } from '@/components/discuss/StartDiscussion';
+import { VagueGoalsLine } from '@/components/discuss/VagueGoalsLine';
 import {
   Button,
   Chip,
@@ -29,23 +29,20 @@ import {
   Split,
   type ChipKind,
 } from '@/components/ds';
-import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
-import { DiscussSubject } from '@/components/discuss/StartDiscussion';
-import { VagueGoalsLine } from '@/components/discuss/VagueGoalsLine';
 import { RawFileSheet } from '@/components/review/RawFileSheet';
 import { StagingBar } from '@/components/staging/StagingBar';
 import { ErrorNote, INPUT, Loading } from '@/components/ui';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText, useNames, type Names } from '@/lib/codes';
 import { failedAt, formatDateTime, formatDay, formatTime, plural } from '@/lib/format';
+import { decisionSentence, runLabel } from '@/lib/labels';
 import { useMe, type Operation } from '@/lib/me';
-
-import { NewRunDialog, type RunStart } from './_new-run-dialog';
-import { QueueWaitNote } from './_queue-wait';
+import { Link, useRouter } from '@/lib/nav';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
+import { openText, reviewCounts } from './$id/review/$checkpoint/_items-lib';
 import {
   briefsCheck,
   CANCEL_AGAIN_CONFIRM,
@@ -81,7 +78,9 @@ import {
   type RunOut,
   type SegmentOut,
 } from './_lib';
-import { openText, reviewCounts } from './$id/review/$checkpoint/_items-lib';
+import { NewRunDialog, type RunStart } from './_new-run-dialog';
+import { QueueWaitNote } from './_queue-wait';
+import { RoadmapRead } from './_roadmap-read';
 
 const POLL_MS = 5000;
 // D8: a pending checkpoint's shared draft is read again this often while the page shows.
@@ -169,7 +168,7 @@ export function RunDetail({ id }: { id: string }) {
       ? { kind: 'checkpoint', subject: { run_id: run.id, checkpoint_id: pendingCp.id } }
       : null,
     run && pendingCp
-      ? `${run.flow_title} · ${CHECKPOINT_LABEL[pendingCp.kind as keyof typeof CHECKPOINT_LABEL] ?? pendingCp.kind}`
+      ? `${run.flow_title} · ${CHECKPOINT_LABEL[pendingCp.kind] ?? pendingCp.kind}`
       : null,
   );
 
@@ -1067,7 +1066,7 @@ function RunDecisions({ run }: { run: RunOut }) {
               {said(d)}
               {d.answers?.length ? (
                 <ul
-                  aria-label={`Answered at ${CHECKPOINT_LABEL[d.kind as keyof typeof CHECKPOINT_LABEL] ?? 'this checkpoint'}`}
+                  aria-label={`Answered at ${CHECKPOINT_LABEL[d.kind] ?? 'this checkpoint'}`}
                   className="mt-1 ml-4 list-disc space-y-0.5 text-text2"
                 >
                   {d.answers.map((a, i) => (

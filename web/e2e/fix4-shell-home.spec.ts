@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * QA pass 4, shell lane: Home, at desktop and phone width, on the mock's default company.

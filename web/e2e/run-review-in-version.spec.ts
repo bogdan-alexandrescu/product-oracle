@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { RUN_REVIEW_RUN } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * D10 One review place: a run's PRD review is decided in the version its draft made. Decide

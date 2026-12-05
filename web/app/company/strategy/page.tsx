@@ -3,19 +3,21 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
+import { goalViews } from '@/app/home/_goals';
 import { InfoTip, Panel, Sheet, Split, ViewOnly } from '@/components/ds';
 import { LoadError } from '@/components/ui';
-import { goalViews } from '@/app/home/_goals';
 import { api, unwrap } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
 import { useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 import { CompanyHeader } from '../_nav';
+
 import { StrategyCard, VisionCard } from './_components/Cards';
 import { DraftSheet } from './_components/DraftSheet';
 import { DriftList } from './_components/DriftList';
 import { StackInspector, StackTable, stackRows } from './_components/StackTable';
+
 import type { DocKind, FindingState } from './_components/lib';
 
 const PHONE = '(max-width: 600px)';

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { disconnectAll, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Settings › Connections (qa-settings-21, -22), driven through the UI on the mock

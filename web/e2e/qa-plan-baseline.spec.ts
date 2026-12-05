@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass 1 on /baseline (qa-plan-2, 3, 11, 12, 16, 43-50, prod-7), through the UI on the mock

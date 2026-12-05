@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * The owner's production walk of Simple mode, round 3 (2026-10-28): findings H2 and M1, driven

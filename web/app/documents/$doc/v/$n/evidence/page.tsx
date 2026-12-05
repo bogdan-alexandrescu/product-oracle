@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { VersionView } from '@/components/VersionView';
 import { PageSkeleton } from '@/components/ds';
+import { VersionView } from '@/components/VersionView';
+import { useParams } from '@/lib/nav';
 
 /** A PRD version's Evidence tab (v2 screen 3: the evidence inspector). */
 function Evidence() {

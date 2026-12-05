@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * INT2: reading an intake again is capped per Company day (owner decision 2026-10-26, on

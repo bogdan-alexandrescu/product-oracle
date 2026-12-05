@@ -1,7 +1,7 @@
-import { Link } from '@/lib/nav';
-import type { ReactNode } from 'react';
-
 import { InfoTip } from '@/components/ds';
+import { Link } from '@/lib/nav';
+
+import type { ReactNode } from 'react';
 
 /**
  * A Simple page (#723 S1): its title and parts, drawn from the Simple tokens (globals.css,

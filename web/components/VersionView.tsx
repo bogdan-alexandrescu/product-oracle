@@ -22,6 +22,7 @@ import { StartDiscussion, type DiscussionSubject } from '@/components/discuss/St
 import { DocCrumb } from '@/components/DocToolbar';
 import { DocumentNotFound } from '@/components/DocumentNotFound';
 import { DraftNewItems } from '@/components/DraftNewItems';
+import { DraftWithOracleButton, isTemplateOnly } from '@/components/DraftWithOracle';
 import {
   Button,
   Chip,
@@ -35,9 +36,14 @@ import {
   SegmentedControl,
   Sheet,
 } from '@/components/ds';
-import { PricingDecide } from '@/components/PricingDecide';
+import { EvidencePane } from '@/components/evidence/EvidencePane';
 import { SectionQuestions, type GoTo } from '@/components/FeedbackPanel';
 import { HeldRewritesButton, HeldRewritesPanel, useHeldRewrites } from '@/components/HeldRewrites';
+import { DateMarker, type ExpandCtx, type Highlight } from '@/components/MarkdownBody';
+import { BuildDraftButton } from '@/components/NextDraft';
+import { addPageKeys } from '@/components/palette/hotkeys';
+import { numbersOf, PrdLook } from '@/components/PrdLook';
+import { PricingDecide } from '@/components/PricingDecide';
 import {
   DEFAULT_FILTERS,
   type FeedbackFilters,
@@ -54,10 +60,6 @@ import {
 import { Kbd } from '@/components/review/parts';
 import { ReviewPanel, type PanelTab } from '@/components/review/ReviewPanel';
 import { RunReviewBar } from '@/components/review/RunReviewBar';
-import { DateMarker, type ExpandCtx, type Highlight } from '@/components/MarkdownBody';
-import { addPageKeys } from '@/components/palette/hotkeys';
-import { DraftWithOracleButton, isTemplateOnly } from '@/components/DraftWithOracle';
-import { numbersOf, PrdLook } from '@/components/PrdLook';
 import { DraftRoadmapPane } from '@/components/roadmap/DraftRoadmapPane';
 import { RoadmapItemsPane } from '@/components/roadmap/RoadmapItemsPane';
 import { VersionTabs } from '@/components/roadmap/VersionTabs';
@@ -68,10 +70,6 @@ import { ErrorNote, LoadError, Loading } from '@/components/ui';
 import { ApproveButton, ExportButtons } from '@/components/VersionActions';
 import { VersionSwitcher } from '@/components/VersionSwitcher';
 import { resolveSelector, selectorFromRange, type TextQuoteSelector } from '@/lib/anchor';
-import { buildCodeIndex } from '@/lib/code-index';
-import { useCodeEntities } from '@/lib/codes';
-import { BuildDraftButton } from '@/components/NextDraft';
-import { EvidencePane } from '@/components/evidence/EvidencePane';
 import {
   ApiError,
   api,
@@ -82,6 +80,8 @@ import {
   type Verdict,
 } from '@/lib/api/client';
 import { draftRoadmapOf } from '@/lib/api/draft-roadmap';
+import { buildCodeIndex } from '@/lib/code-index';
+import { useCodeEntities } from '@/lib/codes';
 import { feedbackEntries, openBySection } from '@/lib/feedback';
 import { formatDate } from '@/lib/format';
 import { blocksText, parseBlocks } from '@/lib/markdown';

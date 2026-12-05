@@ -1,9 +1,9 @@
-import { expect, test, type Page } from './test';
-
 import { POOL_SPENT_SCENARIO } from '../lib/api/mock/claude-accounts';
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #370 meets merge train H: the controls the trains added since #421 (the Requests queue and

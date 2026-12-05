@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // Publish (I3, B1): the Quillfield deposits PRD is held by a critical blocker and an
 // unsupported third-party operation; visit-reminders passes every check.
@@ -51,7 +51,7 @@ async function setCompanySetting(page: Page, key: string, value: unknown) {
     ([k, v]) => {
       const raw = localStorage.getItem('po-mock-connections-v1');
       const db = raw ? JSON.parse(raw) : { connections: [], settings: {} };
-      db.settings[k as string] = v;
+      db.settings[k] = v;
       localStorage.setItem('po-mock-connections-v1', JSON.stringify(db));
     },
     [key, value] as const,

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { Icon } from '@/components/ds/Icon';
-import { askWith } from '@/components/hop/open-state';
 import { toast } from '@/components/ds/Toast';
+import { askWith } from '@/components/hop/open-state';
 import { meetingMoment } from '@/components/simple/FlowVisual';
 import { useFeatureFound, useOpenFeature } from '@/components/simple/OpenFeature';
 import { editedWords, useDecisionSheet } from '@/components/simple/questions/DecisionSheet';
@@ -171,8 +171,8 @@ export function sourceName(questions: Question[]): string | null {
   const prds = new Set(questions.map((q) => q.prd.id));
   if (prds.size > 1) return `${prds.size} PRDs`;
   const versions = new Set(questions.map((q) => q.source?.version ?? null));
-  const v = versions.size === 1 ? questions[0]!.source?.version : null;
-  return `${questions[0]!.prd.title}${v ? ` draft ${v}` : ''}`;
+  const v = versions.size === 1 ? questions[0].source?.version : null;
+  return `${questions[0].prd.title}${v ? ` draft ${v}` : ''}`;
 }
 
 /** qa-simple-decide-18: "Questions from the Guided setup PRD (draft 3), checked Oct 22": where and when the questions shown were read. */
@@ -181,11 +181,11 @@ export function useSourceLine(questions: Question[]): string | null {
   if (questions.length === 0) return null;
   const prds = new Set(questions.map((q) => q.prd.id));
   const versions = new Set(questions.map((q) => q.source?.version ?? null));
-  const v = versions.size === 1 ? questions[0]!.source?.version : null;
+  const v = versions.size === 1 ? questions[0].source?.version : null;
   const name =
     prds.size > 1
       ? `${prds.size} PRDs`
-      : `the ${questions[0]!.prd.title} PRD${v ? ` (draft ${v})` : ''}`;
+      : `the ${questions[0].prd.title} PRD${v ? ` (draft ${v})` : ''}`;
   const reads = questions
     .map((q) => q.source?.read_at)
     .filter((x): x is string => !!x)

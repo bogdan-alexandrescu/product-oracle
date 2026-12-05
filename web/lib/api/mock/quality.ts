@@ -8,8 +8,10 @@
  */
 import type { Schemas } from '@/lib/api/client';
 import { goalFigure } from '@/lib/goal-figure';
+
 import { DEPOSITS_IDS } from './blockers';
 import { reply } from './typed';
+
 import type { V2Db } from './v2';
 
 type Role = Schemas['Me']['role'];

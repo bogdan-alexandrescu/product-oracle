@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { Button, Chip, DataTable, InfoTip, Panel, type Column } from '@/components/ds';
@@ -9,9 +8,11 @@ import { api, unwrap } from '@/lib/api/client';
 import { useCompanyZone } from '@/lib/dates';
 import { formatDate, zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../../_empty';
+
 import { MEMOS_KEY, MEMO_STATE, type Memo } from './lib';
 import { NewPricingMemo } from './NewPricingMemo';
 

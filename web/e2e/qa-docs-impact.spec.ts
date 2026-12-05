@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 1, docs lane: the Impact page of Referral link v2, on which nothing is built yet.
 

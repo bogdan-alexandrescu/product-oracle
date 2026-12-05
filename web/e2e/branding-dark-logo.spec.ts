@@ -1,8 +1,7 @@
 import { deflateSync } from 'node:zlib';
 
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /**
  * O5 dark logo (owner decision, 2026-10-26): exports and decks use the dark logo when the

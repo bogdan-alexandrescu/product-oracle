@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useState } from 'react';
 
 import {
@@ -17,6 +16,7 @@ import { LoadError } from '@/components/ui';
 import { api, type Schemas, unwrap } from '@/lib/api/client';
 import { failedAt, formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 type Source = Schemas['SourceOut'];

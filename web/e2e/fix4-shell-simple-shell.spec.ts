@@ -1,8 +1,8 @@
-import { clearName, login } from './helpers';
-import { expect, test, type Page } from './test';
-
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
+import { clearName, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Simple's shell (qa-shell-17, 18, 20), driven through the UI against the mock.

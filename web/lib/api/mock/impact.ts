@@ -6,6 +6,7 @@
  * data only; the trace mock (./trace.ts) turns these rows into ImpactReports.
  */
 import type { Schemas } from '@/lib/api/client';
+
 import type { V2Db } from './v2';
 
 type Dep = Schemas['ArtifactDependencyOut'];
@@ -78,7 +79,7 @@ export function seedImpact(v2: V2Db, ctx: ImpactSeedContext, large: boolean): vo
       lock_version: 1,
       created_at: AT,
       updated_at: AT,
-    } as Schemas['ArtifactRequestOut']);
+    });
     v2.artifact_versions.push({
       id: version,
       request_id: request,
@@ -94,7 +95,7 @@ export function seedImpact(v2: V2Db, ctx: ImpactSeedContext, large: boolean): vo
       approved_by: status === 'approved' ? ctx.userId : null,
       approved_at: status === 'approved' ? AT : null,
       created_at: AT,
-    } as Schemas['ArtifactVersionOut']);
+    });
     for (const up of ups)
       v2.artifact_dependencies.push(dep({ artifact_version_id: version, freshness, ...up }));
   };
@@ -124,7 +125,7 @@ export function seedImpact(v2: V2Db, ctx: ImpactSeedContext, large: boolean): vo
     data: {},
     handled_by: ['trace.mark_stale'],
     created_at: AT,
-  } as Schemas['ChangeEventOut']);
+  });
   output('tech_brief', 'Early yearly price brief', 'approved', 'potentially_stale', [
     { upstream_section_key: 'problem' },
     { upstream_section_key: 'users', caused_by_change_id: revoked },
@@ -149,7 +150,7 @@ export function seedImpact(v2: V2Db, ctx: ImpactSeedContext, large: boolean): vo
     data: {},
     handled_by: ['trace.mark_stale'],
     created_at: deleted.deleted_at,
-  } as Schemas['ChangeEventOut']);
+  });
   output('acceptance_tests', 'Acceptance tests', 'draft', 'potentially_stale', [
     { upstream_section_key: 'risks', caused_by_change_id: change },
     { upstream_version_id: null, upstream_entity_id: deleted.id, caused_by_change_id: change },

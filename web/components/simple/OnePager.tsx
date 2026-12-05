@@ -1,16 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 import { DocStatusChip } from '@/app/documents/_components/DocStatusChip';
-import { Button, InfoTip, LinkButton } from '@/components/ds';
-import { clock, FlowPanel, meetingMoment } from '@/components/simple/FlowVisual';
-import { WithFeatureMarks } from '@/components/current-state/CurrentState';
-import { PlanByMonth } from '@/components/simple/PlanByMonth';
-import { OpenFeatureContext, type OpenFeature } from '@/components/simple/OpenFeature';
-import { OnePagerSlides } from '@/components/simple/OnePagerSlides';
-import { FeaturePanel } from '@/app/simple/roadmap/_panel';
 import {
   MsCard,
   MsProvider,
@@ -19,26 +11,24 @@ import {
   stripMilestone,
   useMilestones,
 } from '@/app/simple/roadmap/_milestones';
-import { dmy, ew, looseItems, PrdPlan, TAP44, usePhone } from '@/components/simple/PrdTimeline';
+import { FeaturePanel } from '@/app/simple/roadmap/_panel';
+import { WithFeatureMarks } from '@/components/current-state/CurrentState';
+import { DownloadNote, useDownloadNote } from '@/components/DownloadNote';
+import { Button, InfoTip, LinkButton } from '@/components/ds';
+import { DecisionNotes, LeftOutLine } from '@/components/simple/DecisionNotes';
+import { NotInGt } from '@/components/simple/FeatureName';
+import { clock, FlowPanel, meetingMoment } from '@/components/simple/FlowVisual';
+import { StartSheet } from '@/components/simple/meetings/StartSheet';
+import { OnePagerFeatures } from '@/components/simple/OnePagerFeatures';
+import { OnePagerSlides } from '@/components/simple/OnePagerSlides';
+import { OpenFeatureContext, type OpenFeature } from '@/components/simple/OpenFeature';
+import { PlanByMonth } from '@/components/simple/PlanByMonth';
 import { PrdHeaderMenu } from '@/components/simple/PrdMenu';
 import { PrdStatus } from '@/components/simple/PrdStatus';
-import { RunReviewStep } from '@/components/simple/RunReviewStep';
-import { StartSheet } from '@/components/simple/meetings/StartSheet';
+import { dmy, ew, looseItems, PrdPlan, TAP44, usePhone } from '@/components/simple/PrdTimeline';
 import { quoteLine } from '@/components/simple/quote-line';
-import { NotInGt } from '@/components/simple/FeatureName';
 import { InReviewBar, PresentMenu, SendForApproval } from '@/components/simple/ReviewFlow';
-import { ErrorNote, LoadError, Loading } from '@/components/ui';
-import { api, ApiError, fixHref, unwrap, type ImportFix, type Schemas } from '@/lib/api/client';
-import { useCompanyZone } from '@/lib/dates';
-import { DownloadNote, useDownloadNote } from '@/components/DownloadNote';
-import { DecisionNotes, LeftOutLine } from '@/components/simple/DecisionNotes';
-import { OnePagerFeatures } from '@/components/simple/OnePagerFeatures';
-import { downloadedNote } from '@/lib/export-note';
-import { useMe } from '@/lib/me';
-import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
-import { sectionHref } from '@/lib/section-link';
-import { errorMessage, useQuery } from '@/lib/use-query';
-import { stripRawTokens } from '@/lib/raw-tokens';
+import { RunReviewStep } from '@/components/simple/RunReviewStep';
 import {
   LeadCode,
   leadRest,
@@ -46,6 +36,16 @@ import {
   PrdWhole,
   usePrdSections,
 } from '@/components/simple/SimplePrd';
+import { ErrorNote, LoadError, Loading } from '@/components/ui';
+import { api, ApiError, fixHref, unwrap, type ImportFix, type Schemas } from '@/lib/api/client';
+import { useCompanyZone } from '@/lib/dates';
+import { downloadedNote } from '@/lib/export-note';
+import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
+import { stripRawTokens } from '@/lib/raw-tokens';
+import { sectionHref } from '@/lib/section-link';
+import { errorMessage, useQuery } from '@/lib/use-query';
+import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 type View = Schemas['OnePagerOut'];
 type Line = Schemas['OnePagerLine'];
@@ -106,7 +106,7 @@ function heldWords(d: Schemas['OnePagerDraft']): string {
  */
 export function foldAtSentence(full: string, shown: string): string {
   const room = shown.replace(/…$/, '').length;
-  const ends = [...full.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index! + 1);
+  const ends = [...full.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index + 1);
   if (!ends.length) return full;
   const fit = ends.filter((e) => e <= room);
   return full.slice(0, fit.length ? fit[fit.length - 1] : ends[0]).trim();
@@ -1095,7 +1095,7 @@ export function OnePager({
               {planShown && (
                 <div aria-busy={updating} className={updating ? 'opacity-60' : undefined}>
                   <PrdPlan
-                    plan={plan!}
+                    plan={plan}
                     title={v.document.title}
                     prd={v.document.slug}
                     loose={loose}
@@ -2344,7 +2344,7 @@ export function NeedsALook({
                       type="button"
                       className="text-text-faint underline max-md:min-h-11"
                       data-testid="needs-look-go"
-                      onClick={() => go(w.line!)}
+                      onClick={() => go(w.line)}
                     >
                       In: {w.names.join(', ')}
                     </button>

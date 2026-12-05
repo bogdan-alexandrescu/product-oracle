@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection, section, selectText, showAll } from './helpers';
+import { expect, test, type Page } from './test';
 
 // O1f: every document has a brief layer and a full layer. The referral-link fixture has a
 // brief (summary, goals, problem, features by milestone, roadmap, non-goals, top risks,

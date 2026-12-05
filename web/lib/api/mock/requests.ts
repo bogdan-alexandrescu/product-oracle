@@ -28,9 +28,10 @@
  * askers (one a member), a stop choice on its feature and a theme with a suggested problem.
  */
 import type { Schemas } from '@/lib/api/client';
-import { mockName as displayName } from './people';
+
 import { mockUuid } from './ids';
 import { SPENT } from './llm-jobs';
+import { mockName as displayName } from './people';
 import { readableRefusal } from './refusal';
 import { reply as typedReply } from './typed';
 
@@ -1326,7 +1327,7 @@ export async function routeRequests(
         const n = merged.length;
         return fail(
           409,
-          `${n} ${n === 1 ? 'request is' : 'requests are'} merged into it ('${merged[0]!.title}'${n > 1 ? ' and more' : ''}): reopen them first`,
+          `${n} ${n === 1 ? 'request is' : 'requests are'} merged into it ('${merged[0].title}'${n > 1 ? ' and more' : ''}): reopen them first`,
         );
       }
       db.requests.splice(db.requests.indexOf(row), 1);
@@ -1486,7 +1487,7 @@ export async function routeRequests(
           return fail(422, 'Say why in a note when the reason is Other');
         const kind = basis?.kind ?? 'none';
         if (BASIS_NEEDED[reason] && (kind === 'none' || !basis?.id))
-          return fail(422, BASIS_NEEDED[reason]!);
+          return fail(422, BASIS_NEEDED[reason]);
         if (!BASIS_KINDS[reason].includes(kind))
           return fail(422, `A basis of kind ${kind} does not fit ${REASON_TITLE[reason]}`);
         const picked = kind === 'none' ? null : entity(basis?.id);
@@ -1606,7 +1607,7 @@ export async function routeRequests(
           }
           row.theme_id = theme.id;
         }
-        if (parts.includes('goals')) row.goal_ids = [...new Set(s.goal_ids!)];
+        if (parts.includes('goals')) row.goal_ids = [...new Set(s.goal_ids)];
         if (parts.includes('feature')) row.feature_id = s.feature_id ?? null;
         row.suggestion = { ...s, accepted: [...new Set([...(s.accepted ?? []), ...parts])].sort() };
       }

@@ -1,5 +1,6 @@
-import { DRAFTING_MS } from '../lib/api/mock/simple-changes';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { DRAFTING_MS } from '../lib/api/mock/simple-changes';
+
 import { ADMIN, login, signOut } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 
@@ -174,12 +175,14 @@ for (const phone of [false, true]) {
         /Oracle suggests [A-Z][a-z]{2} \d{1,2}/,
       );
       // The name without its code chip (simple-home-qa-nov12 #4: "F-101 One-tap sign-up link").
-      const name = (await row.getByTestId('feature-name').evaluate((el) =>
-        [...el.childNodes]
-          .filter((n) => !(n instanceof Element && n.classList.contains('simple-code')))
-          .map((n) => n.textContent)
-          .join(''),
-      ))!.trim();
+      const name = (
+        await row.getByTestId('feature-name').evaluate((el) =>
+          [...el.childNodes]
+            .filter((n) => !(n instanceof Element && n.classList.contains('simple-code')))
+            .map((n) => n.textContent)
+            .join(''),
+        )
+      ).trim();
       await tap(row.getByRole('link', { name: `Open Oracle's dates for ${name}` }));
       await expect(page).toHaveURL(/\/simple\/roadmap\?.*dates=/);
       await expect(page.getByTestId('suggestion-popover')).toBeVisible();

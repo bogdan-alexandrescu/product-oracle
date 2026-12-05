@@ -1,13 +1,11 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { AskTeammate } from '@/components/AskTeammate';
 import { DateBasisDialog, shortDay, useDateRights } from '@/components/DateBasisDialog';
 import { DiscussSubject, type DiscussionSubject } from '@/components/discuss/StartDiscussion';
-import { DecidedWho } from '@/components/simple/DecidedWho';
 import {
   Button,
   Chip,
@@ -28,9 +26,9 @@ import {
   specHref,
   useSpecs,
 } from '@/components/RequestSpec';
+import { StalenessActions } from '@/components/roadmap/StalenessActions';
+import { DecidedWho } from '@/components/simple/DecidedWho';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { formatDate, formatDay } from '@/lib/format';
-import { useMe } from '@/lib/me';
 import {
   acceptTrackAlertDate,
   alertDay,
@@ -40,13 +38,14 @@ import {
   reopenTrackAlert,
   type TrackAlertOut,
 } from '@/lib/api/track-alerts';
+import { formatDate, formatDay } from '@/lib/format';
+import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { WaiveForm } from '../company/strategy/_components/DriftList';
-import { StalenessActions } from '@/components/roadmap/StalenessActions';
-
-import { REPLAN, StartRunDialog } from './_start-run';
 import { assess, type GoalView, type Point } from '../home/_goals';
+
 import {
   dateBasis,
   HORIZON_LABEL,
@@ -56,6 +55,7 @@ import {
   type PlanDrift,
   type PlanItem,
 } from './_lib';
+import { REPLAN, StartRunDialog } from './_start-run';
 
 function History({ item }: { item: PlanItem }) {
   const q = useQuery(`plan|history|${item.roadmap.slug}|${item.key}`, () =>
@@ -76,8 +76,8 @@ function History({ item }: { item: PlanItem }) {
     (v, n, all) =>
       n === 0 ||
       !!v.approved_at ||
-      v.prd_version !== all[n - 1]!.prd_version ||
-      v.horizon !== all[n - 1]!.horizon,
+      v.prd_version !== all[n - 1].prd_version ||
+      v.horizon !== all[n - 1].horizon,
   );
   if (versions.length === 0 && events.length === 0) return <span className="text-text2">—</span>;
   return (

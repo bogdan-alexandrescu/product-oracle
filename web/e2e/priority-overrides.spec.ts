@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * C9 Move and pin on the mock: approvers move and pin features with a reason, Oracle

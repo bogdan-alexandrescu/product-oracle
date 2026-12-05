@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import {
@@ -23,14 +22,14 @@ import { api, unwrap } from '@/lib/api/client';
 // detailed-b 3: the row's own code and name (aliased: "named" here is the scope's own, below).
 import { named as namedCode, namedText } from '@/lib/codes';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
-import { draftKey, loadDraft } from './_draft';
-import type { ReviewViewProps } from './_shell';
-import { FixButtons, LeaveOutPicker, RequirementRow, ScopeInspector } from './_scope-inspector';
 import { runDocName } from '../../../_lib';
 
+import { draftKey, loadDraft } from './_draft';
+import { FixButtons, LeaveOutPicker, RequirementRow, ScopeInspector } from './_scope-inspector';
 import {
   actionsOn,
   changeText,
@@ -52,6 +51,8 @@ import {
   type Scope,
   type Ui,
 } from './_scope-lib';
+
+import type { ReviewViewProps } from './_shell';
 
 type Filter = 'needs' | 'all' | 'out' | 'changed';
 type Group = 'goal' | 'reason';

@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 export function initialsOf(name: string): string {
   const local = name.includes('@') ? name.slice(0, name.indexOf('@')) : name;
   const parts = local.split(/[\s._-]+/).filter(Boolean);
-  const letters = parts.length >= 2 ? parts[0]![0]! + parts[1]![0]! : (parts[0] ?? '').slice(0, 2);
+  const letters = parts.length >= 2 ? parts[0][0] + parts[1][0] : (parts[0] ?? '').slice(0, 2);
   return letters.toUpperCase() || '?';
 }
 

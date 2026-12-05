@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-
 import { Mark, Wordmark } from '@/components/ds/Brand';
+
+import type { ReactNode } from 'react';
 
 /**
  * The page outside the app shell (sign-in, OAuth consent): one surface card centred on

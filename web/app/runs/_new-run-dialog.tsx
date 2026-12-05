@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 
 import { Button, Icon, InfoTip } from '@/components/ds';
@@ -8,6 +7,7 @@ import { GoalPicker } from '@/components/NewDraft';
 import { ErrorNote, INPUT, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { prdsFirst, usePrds } from '@/lib/prd-order';
 import { dataChanged, errorMessage, useQuery } from '@/lib/use-query';
 
@@ -138,7 +138,7 @@ export function NewRunDialog({
           ? await unwrap(
               api.PATCH('/v1/runs/{run_id}', { params: { path: { run_id: draft.id } }, body }),
             )
-          : await unwrap(api.POST('/v1/runs', { body: { flow: flow!.key, ...body } }));
+          : await unwrap(api.POST('/v1/runs', { body: { flow: flow.key, ...body } }));
       setDraft({ id: run.id, flow: run.flow });
       setEstimate(
         await unwrap(
@@ -418,7 +418,7 @@ export function NewRunDialog({
                 }
               >
                 {ownerApproves
-                  ? `Approve ${usd(estimate!.total_usd)} and start`
+                  ? `Approve ${usd(estimate.total_usd)} and start`
                   : estimate?.needs_approval
                     ? 'Ask an owner to approve'
                     : 'Start run'}

@@ -1,4 +1,5 @@
 import { stableUuid } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

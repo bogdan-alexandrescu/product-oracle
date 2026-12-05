@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { assess, goalViews, type GoalView } from '@/app/home/_goals';
 import {
   Button,
   Chip,
@@ -20,15 +21,13 @@ import {
   Panel,
   type Column,
 } from '@/components/ds';
+import { GoalNum } from '@/components/simple/GoalOrder';
 import type { EdgeOut, EntityOut, GraphOut, TraceFeature, TraceReport } from '@/lib/api/client';
 import { named, namedText, type Named } from '@/lib/codes';
 import { formatPercent } from '@/lib/format';
-import { assess, goalViews, type GoalView } from '@/app/home/_goals';
-import { GoalNum } from '@/components/simple/GoalOrder';
 import { goalNumbers, goalTree } from '@/lib/goal-tree';
 import { shownTitle } from '@/lib/placeholders';
 
-import type { AddKind } from './AddItem';
 import {
   ConfidenceRing,
   contributionOf,
@@ -53,6 +52,8 @@ import {
   useOwners,
 } from './goal-fields';
 import { byTitle } from './order';
+
+import type { AddKind } from './AddItem';
 
 type Props = {
   graph: GraphOut;

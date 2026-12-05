@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA findings on the Plan's tracks and Edit plan (group "plantracks"), driven through the UI
@@ -169,7 +169,7 @@ test('phone: Edit plan rows put the title on its own line and the controls in on
     ];
     const tops = await Promise.all(controls.map(async (c) => (await box(c)).y));
     for (const top of tops) {
-      expect(Math.abs(top - tops[0]!)).toBeLessThanOrEqual(1);
+      expect(Math.abs(top - tops[0])).toBeLessThanOrEqual(1);
       expect(top).toBeGreaterThanOrEqual(t.y + t.height - 1);
     }
     const cut = await box(row.getByRole('button', { name: 'Cut', exact: true }));

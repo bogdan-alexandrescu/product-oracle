@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useSearchParams } from '@/lib/nav';
 import {
   Suspense,
   useMemo,
@@ -12,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
 import {
   Button,
   CardEyebrow,
@@ -37,19 +37,19 @@ import {
   type Column,
 } from '@/components/ds';
 import { codeTagRoom } from '@/components/ds/CodeChip';
-import { LinkedDiscussion } from '@/components/discuss/LinkedDiscussion';
 import { usePhone } from '@/components/ds/page-info';
+import { usePanelClose } from '@/components/ds/panel-close';
 import { INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText, useNames, type Names } from '@/lib/codes';
-import { byGoalOrder } from '@/lib/goal-order';
 import { formatDateTime, isHttpUrl, plural } from '@/lib/format';
+import { byGoalOrder } from '@/lib/goal-order';
 import { useMe } from '@/lib/me';
 import { displayName } from '@/lib/names';
+import { Link, useSearchParams } from '@/lib/nav';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import { fitWords, textWidth, useFontsReady, useWidth, wordsOf } from '@/lib/words';
-import { usePanelClose } from '@/components/ds/panel-close';
 
 import {
   ChangesPanel,
@@ -359,7 +359,7 @@ function rankReasons(f: RankedFeature, features: RankedFeature[], who: WhoOf): R
   for (const o of f.explanation.order ?? []) {
     const earlier = o.match(/^placed earlier because (.+) depend\(s\) on it$/);
     if (earlier) {
-      const n = names(earlier[1]!);
+      const n = names(earlier[1]);
       out.push({
         label: 'Ranked higher',
         detail: `: ${n.join(', ')} ${n.length > 1 ? 'depend' : 'depends'} on it`,
@@ -371,7 +371,7 @@ function rankReasons(f: RankedFeature, features: RankedFeature[], who: WhoOf): R
     if (after) {
       out.push({
         label: 'Ranked lower',
-        detail: `: depends on ${names(after[1]!).join(', ')}`,
+        detail: `: depends on ${names(after[1]).join(', ')}`,
         title: 'Placed below its score because it needs these features first.',
       });
     }
@@ -538,7 +538,7 @@ function MethodSwitch({
     e.preventDefault();
     const at = METHODS.findIndex((m) => m.method === value);
     const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-    const next = METHODS[(at + step + METHODS.length) % METHODS.length]!;
+    const next = METHODS[(at + step + METHODS.length) % METHODS.length];
     onChange(next.method);
     ref.current?.querySelector<HTMLElement>(`[data-testid="method-${next.method}"]`)?.focus();
   };
@@ -2055,7 +2055,7 @@ function OrderReason({ reason, features }: { reason: string; features: RankedFea
   for (const r of ORDER_REASONS) {
     const m = reason.match(r.re);
     if (!m) continue;
-    const keys = m[1]!.split(/,\s*/).filter(Boolean);
+    const keys = m[1].split(/,\s*/).filter(Boolean);
     return (
       <li className="flex flex-wrap items-center gap-1.5" data-reason={reason}>
         <span className="font-semibold">{r.label}</span>

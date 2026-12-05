@@ -1,8 +1,8 @@
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { WEBHOOKS_SCENARIO } from '../lib/api/mock/webhooks';
-import { expect, test, type Page } from './test';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /** Visual QA pass F, Settings › API tokens, Webhooks and Claude accounts. */
 

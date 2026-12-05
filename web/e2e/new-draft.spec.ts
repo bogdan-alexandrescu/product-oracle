@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 function answer(page: Page, question: string, option: string) {
   return page.getByRole('group', { name: question }).getByText(option, { exact: true }).click();

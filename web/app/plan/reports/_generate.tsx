@@ -1,10 +1,10 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useState } from 'react';
 
 import { Button, Dialog, Notice } from '@/components/ds';
 import { api, unwrap } from '@/lib/api/client';
+import { useRouter } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 /** Generate now (owners, can("create_alignment_report")): a report for the week so far, then open it. */

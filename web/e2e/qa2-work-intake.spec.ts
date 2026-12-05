@@ -1,8 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
 
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass 2 on the brief page, /intakes/<id> (qa-onboarding-5, 28, 40; rirs-10, 25, 27, 28,

@@ -3,6 +3,7 @@ import {
   GM_TRACKS_HEADS_SCENARIO,
 } from '../lib/api/mock/goal-map-tracks';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
 

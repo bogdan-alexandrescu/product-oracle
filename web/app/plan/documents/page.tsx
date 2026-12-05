@@ -1,12 +1,10 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, useSearchParams } from '@/lib/nav';
 import { Suspense, useState } from 'react';
 
 import { ArtifactMenu } from '@/components/ArtifactMenu';
 import { BuildRoadmapButton, SourceLink } from '@/components/BuildRoadmap';
-import { LoadError } from '@/components/ui';
 import {
   Chip,
   DataTable,
@@ -23,11 +21,13 @@ import {
   type ChipKind,
   type Column,
 } from '@/components/ds';
+import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
+import { useArtifactsChanged } from '@/lib/artifacts';
 import { DOC_STATUS_LABEL, formatDateTime, formatDay, plural } from '@/lib/format';
 import { docLabel } from '@/lib/labels';
-import { useArtifactsChanged } from '@/lib/artifacts';
 import { useMe } from '@/lib/me';
+import { Link, useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 import { versionHref } from '@/lib/version-href';
 

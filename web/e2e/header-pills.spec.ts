@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * The PRD header and the Runs table beside the 400 px Ask panel (found after train R): with the
@@ -148,7 +148,7 @@ for (const size of SIZES) {
         .boundingBox())!;
       const chipMiddle = status.y + status.height / 2;
       for (const top of tops) {
-        expect(Math.abs(top - tops[0]!), "the pills' tops").toBeLessThanOrEqual(2);
+        expect(Math.abs(top - tops[0]), "the pills' tops").toBeLessThanOrEqual(2);
         expect(
           Math.abs(top + 13 - chipMiddle),
           "the pills' middles and the status chip's",
@@ -159,8 +159,8 @@ for (const size of SIZES) {
       for (let i = 0; i < boxes.length; i++)
         for (let j = i + 1; j < boxes.length; j++)
           expect(
-            overlaps(boxes[i]!, boxes[j]!),
-            `"${boxes[i]!.name}" overlaps "${boxes[j]!.name}"`,
+            overlaps(boxes[i], boxes[j]),
+            `"${boxes[i].name}" overlaps "${boxes[j].name}"`,
           ).toBe(false);
       const [scroll, inner] = await page.evaluate(() => [
         document.documentElement.scrollWidth,

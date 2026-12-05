@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/ids';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass B on Inbox and Priorities, driven through the UI on the mock (its Runs

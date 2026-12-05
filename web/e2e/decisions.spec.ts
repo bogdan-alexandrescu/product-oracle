@@ -1,7 +1,7 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, sectionAction, seedDecidedRun } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /*
  * H1 Decision log, driven through the UI on the mock layer. The mock seeds five judgement

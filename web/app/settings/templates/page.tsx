@@ -1,9 +1,9 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
+import { revealOnPhone } from '@/app/settings/_components/reveal';
 import {
   Button,
   Chip,
@@ -19,12 +19,12 @@ import {
   Split,
   type Column,
 } from '@/components/ds';
-import { revealOnPhone } from '@/app/settings/_components/reveal';
 import { useThemeNames } from '@/components/TemplateBodyEditor';
 import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatDate } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 type TemplateSummary = Schemas['TemplateSummary'];

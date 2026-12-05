@@ -1,8 +1,7 @@
 import { MOCK_SLOW_KEY } from '../lib/api/mock/server';
 
-import { expect, test, type Page } from './test';
-
 import { feedbackState, login, section } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * The Inbox's feedback rows, one per item (owner, 2026-10-20), lead to their items. Since the

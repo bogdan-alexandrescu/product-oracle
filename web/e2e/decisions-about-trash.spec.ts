@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * decisions-reversed-or-trashed: a decision made in a review meeting of a roadmap that goes to

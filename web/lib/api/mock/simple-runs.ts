@@ -1,5 +1,6 @@
-import type { Schemas } from '../client';
 import { companyDayIso } from './connections';
+
+import type { Schemas } from '../client';
 
 type RunOut = Schemas['RunOut'];
 type NoteCode = Schemas['SimpleNoteCode'];
@@ -132,7 +133,7 @@ export function runGroupsOut(
         return (by && emails.get(by)) || null;
       };
       const stops = [...byStop.values()].map((steps) => {
-        const last = steps[steps.length - 1]!;
+        const last = steps[steps.length - 1];
         const sentBack = steps.slice(0, -1).some((c) => c.status === 'changes_requested');
         const role = (last.payload.decided as { role?: string | null } | undefined)?.role ?? null;
         return {

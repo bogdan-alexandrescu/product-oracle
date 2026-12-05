@@ -1,8 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_ROLE_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass on /sources (qa-work-2, 49, 50, 51, 52, 53), driven through the UI on the mock.

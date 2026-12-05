@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, pickZone } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass 2 on /baseline and the impact page (qa-plan-2, 8, 9, 23-28, 52; qa-onboarding-25-27,

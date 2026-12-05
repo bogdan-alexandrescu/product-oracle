@@ -8,11 +8,11 @@
 // while one waits on a person or to start; else only when the tab comes back. Always also on
 // a page change, on focus and after a change is saved.
 
-import { Link, useParams, usePathname } from '@/lib/nav';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { api, type Schemas } from '@/lib/api/client';
 import { useCompanyZone, zoneDateTime, zoneTime, zoneWeekday } from '@/lib/dates';
+import { Link, useParams, usePathname } from '@/lib/nav';
 import { versionHref } from '@/lib/version-href';
 
 type Rebuild = Schemas['Rebuild'];

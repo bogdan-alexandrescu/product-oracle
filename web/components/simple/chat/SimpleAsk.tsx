@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname, useRouter } from '@/lib/nav';
 import {
   useCallback,
   useEffect,
@@ -13,9 +12,9 @@ import {
 } from 'react';
 
 import { Button, Icon, Mark } from '@/components/ds';
+import { takeAskDraft, useAskDraft } from '@/components/hop/open-state';
 import { ShareForm } from '@/components/hop/ShareForm';
 import { SIMPLE_ASK_PANEL_ID } from '@/components/simple/SimpleShell';
-import { takeAskDraft, useAskDraft } from '@/components/hop/open-state';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import {
   askSay,
@@ -28,7 +27,7 @@ import {
 } from '@/lib/api/simple-chat';
 import { dayIn, formatInZone, todayIn, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
-import { openStream } from '@/lib/stream';
+import { usePathname, useRouter } from '@/lib/nav';
 import {
   GENERAL,
   pageName,
@@ -36,6 +35,7 @@ import {
   useCurrentScreenSubject,
   type ScreenSubject,
 } from '@/lib/screen-subject';
+import { openStream } from '@/lib/stream';
 import { dataChanged, errorMessage } from '@/lib/use-query';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
@@ -880,7 +880,7 @@ function AskLine({
       onCitations: (c) => setCites(c as AnswerCite[]),
       onDone: (out) => {
         setText((out as AskMessage).body);
-        setCites(((out as AskMessage).citations ?? []) as AnswerCite[]);
+        setCites((out as AskMessage).citations ?? []);
         ended.current();
       },
       onError: (e) => {

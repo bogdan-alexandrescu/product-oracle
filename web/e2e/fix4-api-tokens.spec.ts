@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA fixes on Settings › API tokens (qa-settings-35 to -37), driven through the UI on the mock

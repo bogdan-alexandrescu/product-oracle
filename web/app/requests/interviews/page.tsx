@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useRouter } from '@/lib/nav';
 
 import { Chip, DataTable, Icon, Page, Panel, type Column } from '@/components/ds';
 import { LoadError } from '@/components/ui';
@@ -12,6 +11,7 @@ import {
   type InterviewSummary,
 } from '@/lib/api/interviews';
 import { formatAge, formatDateTime } from '@/lib/format';
+import { useRouter } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { RequestsHeader } from '../_components/RequestsHeader';

@@ -274,14 +274,14 @@ function itemsFor(ctx: RoadmapContext, roadmap: Version, trackId: string | null)
               id: prdDoc.id,
               slug: prdDoc.slug,
               title: prdDoc.title,
-              version: prd!.number,
-              approved: !!prd!.approved_at,
+              version: prd.number,
+              approved: !!prd.approved_at,
             }
           : null,
         section_key: section ? prdKey : null,
         section_hash: section?.content_hash ?? null,
         link: prdDoc
-          ? `/documents/${prdDoc.slug}/v/${prd!.number}${section ? `#${prdKey}` : ''}`
+          ? `/documents/${prdDoc.slug}/v/${prd.number}${section ? `#${prdKey}` : ''}`
           : null,
       },
       track_id: trackId,
@@ -437,7 +437,7 @@ export function seedRoadmap(
     if (rv) db.items[rv.id] = itemsFor(ctx, rv, track.id);
     // The stale-marks walk: an item depending on one this version has no row for (named, never its key).
     if (staleScenario && rv?.id && db.items[rv.id]?.[0])
-      db.items[rv.id]![0]!.depends_on = ['team-budgets'];
+      db.items[rv.id][0].depends_on = ['team-budgets'];
     // O4 'document dates': the roadmap's Beta date rests on ENG-412; its GA date's basis
     // (ENG-413) was withdrawn, so the version view marks it "date withdrawn". In the
     // "plan-decider" scenario (#346) and "plan-timeline-edit" it stands, so a version proposed
@@ -552,7 +552,7 @@ export function seedRoadmap(
         recorded_by: ctx.userId,
         created_at: AT,
         updated_at: AT,
-      } as TrackerRecord);
+      });
     }
     // qa-plan-32: on the Plan, First release is the Plan's Now items, on Nov 30 as ENG-412 verifies.
     const eng412 = db.bases.find((b) => b.reference === 'ENG-412' && b.status === 'verified');
@@ -1171,10 +1171,10 @@ function inWords(reasons: readonly string[]): string[] {
     }
     const nouns = [...e.kinds].map(([k, n]) => noun(k, n));
     const subject =
-      nouns.length === 1 ? nouns[0]! : `${nouns.slice(0, -1).join(', ')} and ${nouns.at(-1)}`;
-    const many = nouns.length > 1 || [...e.kinds.values()][0]! > 1;
+      nouns.length === 1 ? nouns[0] : `${nouns.slice(0, -1).join(', ')} and ${nouns.at(-1)}`;
+    const many = nouns.length > 1 || [...e.kinds.values()][0] > 1;
     const line = `${subject} ${many && e.verb.startsWith('was ') ? e.verb.replace('was ', 'were ') : e.verb}`;
-    lines.push(lines.length ? line : line[0]!.toUpperCase() + line.slice(1));
+    lines.push(lines.length ? line : line[0].toUpperCase() + line.slice(1));
   }
   return lines;
 }
@@ -1513,7 +1513,7 @@ function overview(ctx: RoadmapContext, db: RoadmapDb, t: Track): Schemas['TrackO
     : items.map((i) => ({
         item_key: i.item_key,
         horizon: i.horizon,
-        milestone: i.milestone as NamedRow['milestone'],
+        milestone: i.milestone,
       }));
   const named = next ? null : itemNamedMilestone(rows);
   const nextKeys = new Set(next ? next.item_keys : (named?.keys ?? []));
@@ -1753,9 +1753,9 @@ export async function routeRoadmap(
       const keyed = (b.item_keys ?? []).filter(
         (k) => !items.some((i) => i.item_key === k) && db.freshness?.[k],
       );
-      const states = [...items.map((i) => i.freshness), ...keyed.map((k) => db.freshness![k]!)];
+      const states = [...items.map((i) => i.freshness), ...keyed.map((k) => db.freshness![k])];
       const targets = items.filter((i) => from.includes(i.freshness));
-      const keyedTargets = keyed.filter((k) => from.includes(db.freshness![k]!));
+      const keyedTargets = keyed.filter((k) => from.includes(db.freshness![k]));
       if (!targets.length && !keyedTargets.length)
         return json(409, { detail: stalenessRefusal(b.action, states) });
       const changed = [
@@ -1769,7 +1769,7 @@ export async function routeRoadmap(
           const entry = {
             item: k,
             id: stableUuid(`roadmap-item/${k}`),
-            from: db.freshness![k]!,
+            from: db.freshness![k],
             to,
           };
           db.freshness![k] = to;
@@ -2879,7 +2879,7 @@ export function reportTracks(
         ? ALERTS_APPROVED.map((s) => ({
             key: s.key,
             title: s.title,
-            horizon: s.horizon as string,
+            horizon: s.horizon,
             states: [
               ...(s.records ?? []).map((r) => r.state as string),
               ...(db.records as LinkedRecord[])
@@ -2901,7 +2901,7 @@ export function reportTracks(
             return (rv ? (db.items[rv.id] ?? []) : []).map((i) => ({
               key: i.item_key,
               title: i.title,
-              horizon: i.horizon as string,
+              horizon: i.horizon,
               states: db.records
                 .filter((r) => r.track_id === i.track_id && r.item_key === i.item_key)
                 .map((r) => r.state as string),
@@ -3421,7 +3421,7 @@ const HEALTH_WORD: Partial<Record<Schemas['TrackOverview']['health'], string>> =
 function planOut(ctx: PlanContext, db: RoadmapDb, scope: string): Schemas['PlanOut'] {
   const may = (role: Who['role']) =>
     RANK[ctx.role] >=
-    RANK[(role === 'engineering_lead' || role === 'track_owner' ? 'approver' : role) as Role];
+    RANK[role === 'engineering_lead' || role === 'track_owner' ? 'approver' : role];
   const doc = (slug: string) => ctx.documents.find((d) => d.slug === slug);
   const goalIds = (keys: string[] = []) =>
     keys.map((k) => ctx.goals.find((g) => g.key === k)?.id).filter((id): id is string => !!id);

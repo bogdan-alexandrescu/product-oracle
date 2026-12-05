@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 2, the shell: not-found and error pages in one pattern, a rail that scrolls on a

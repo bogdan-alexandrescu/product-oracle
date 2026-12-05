@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useMemo, useState } from 'react';
 
 import { ClaudeOffNotice } from '@/components/ClaudeOffNotice';
@@ -18,9 +17,10 @@ import {
   Split,
 } from '@/components/ds';
 import { LoadError } from '@/components/ui';
-import { sortPrds } from '@/lib/prd-order';
 import { api, unwrap } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
+import { sortPrds } from '@/lib/prd-order';
 import { errorMessage, useQuery } from '@/lib/use-query';
 import {
   invalidateWaiting,
@@ -51,11 +51,12 @@ import {
   trackSuggestionRows,
 } from '../inbox/_proposals';
 import { useQuestionRows } from '../inbox/_questions';
+
 import { GoalsPanel } from './_goals-panel';
 import { FlightInspector, FlightTable, type Flight, type GoalIndex } from './_in-flight';
 import { baselineStep, SetupChip, SetupPanel, setupOpen } from './_setup';
-import { WelcomePanel } from './_welcome';
 import { useGoals } from './_use-goals';
+import { WelcomePanel } from './_welcome';
 
 /** Runs that are still going: under way, or waiting on a person. */
 const IN_FLIGHT = new Set([

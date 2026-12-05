@@ -221,7 +221,7 @@ function useInboxCount(enabled: boolean): number | null {
         inflight.current -= 1;
         const next: { [P in InboxPart]?: InboxReads[P] | null } = {};
         results.forEach((r, i) => {
-          const p = parts[i]!;
+          const p = parts[i];
           if (seq.current[p] !== mine[i]) return;
           fails.current[p] = r.status === 'fulfilled' ? 0 : (fails.current[p] ?? 0) + 1;
           Object.assign(next, { [p]: r.status === 'fulfilled' ? r.value : null });

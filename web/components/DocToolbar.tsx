@@ -1,14 +1,14 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
-import type { ReactNode } from 'react';
-
 import { DocStatusChip } from '@/app/documents/_components/DocStatusChip';
 import { ArtifactMenu } from '@/components/ArtifactMenu';
 import { Icon, useDocumentDestination } from '@/components/ds';
 import type { DocumentOut } from '@/lib/api/client';
 import { REPLACED_PRD_HOME } from '@/lib/experience-paths';
+import { Link, useRouter } from '@/lib/nav';
 import { PRD_LIST } from '@/lib/prd-list-name';
+
+import type { ReactNode } from 'react';
 
 /** The list a document belongs to: Plan for roadmaps (c7), Company › Strategy for a vision or strategy (H4), Company › Updates for updates (H8), Company › Market › Pricing for pricing memos (H9), PRDs for the rest. */
 function home(doc?: DocumentOut) {

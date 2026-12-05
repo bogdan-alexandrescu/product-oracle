@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_CONSENT } from '../app/oauth/consent/mock';
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 4 fixes on My account, Settings › Autonomy, the MCP consent screen and /access,

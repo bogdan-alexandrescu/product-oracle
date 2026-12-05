@@ -1,9 +1,9 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
-import { MOCK_RUN_START_REFUSED_KEY } from '../lib/api/mock/server';
 import { MOCK_TEAM_FOLLOW_UP } from '../lib/api/mock/interviews';
+import { MOCK_RUN_START_REFUSED_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * brief-answers: the PRD brief page (/intakes/<id>), driven as a person would on the mock API.

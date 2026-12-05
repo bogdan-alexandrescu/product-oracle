@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Owner 2026-11-10 ("No: commenters only see them"): a commenter (and a viewer) sees the sources that

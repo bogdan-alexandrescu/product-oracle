@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-import { ActedCell, SETTLING, useActed } from '@/components/account/acted';
 import { SELECT } from '@/app/settings/_components/fields';
+import { ActedCell, SETTLING, useActed } from '@/components/account/acted';
 import { Avatar, Button, Notice, Panel } from '@/components/ds';
 import { LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';

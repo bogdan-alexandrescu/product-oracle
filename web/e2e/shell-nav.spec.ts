@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
-import { switchTarget } from '../lib/experience-paths';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+import { switchTarget } from '../lib/experience-paths';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * The shell's navigation fixes, through the UI on the mock (desktop 1366x820 unless a test

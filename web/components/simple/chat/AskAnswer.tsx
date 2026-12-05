@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { createContext, Fragment, useContext, useMemo, type ReactNode } from 'react';
 
 import {
@@ -14,6 +13,7 @@ import { CodeTag, Icon } from '@/components/ds';
 import { named } from '@/lib/codes';
 import { formatInZone, useCompanyZone } from '@/lib/dates';
 import { isSafeHref, parseBlocks, type Block, type Inline } from '@/lib/markdown';
+import { Link } from '@/lib/nav';
 import { answerWords, noRawTokens } from '@/lib/raw-tokens';
 
 /**
@@ -126,7 +126,7 @@ function quoted(v: string, at: number): boolean {
 
 /** The names in some words that carry a pill: outside quotes. */
 const namesIn = (v: string, namer: Namer) =>
-  [...v.matchAll(namer.re)].filter((m) => !quoted(v, m.index!));
+  [...v.matchAll(namer.re)].filter((m) => !quoted(v, m.index));
 
 /** The features named in a block's words (not in code or a link's words). */
 function namedIn(nodes: Inline[], namer: Namer | null, into = new Set<string>()): Set<string> {
@@ -166,8 +166,8 @@ function withMarks(v: string, namer: Namer | null): ReactNode {
   let at = 0;
   for (const m of namesIn(v, namer)) {
     const f = namer.byName.get(m[0])!;
-    const end = m.index! + m[0].length;
-    const before = v.slice(at, m.index!);
+    const end = m.index + m[0].length;
+    const before = v.slice(at, m.index);
     // The feature's key is its code where it has one (lib/codes: "F-06", never a slug).
     const code = named(f.title, f.code).code;
     const said =
@@ -175,12 +175,12 @@ function withMarks(v: string, namer: Namer | null): ReactNode {
     out.push(
       before,
       code && !said && (
-        <span key={`code-${m.index!}`} className="mr-1.5 inline-flex align-middle">
+        <span key={`code-${m.index}`} className="mr-1.5 inline-flex align-middle">
           <CodeTag code={code} />
         </span>
       ),
       m[0],
-      <NameMark key={m.index!} f={f} />,
+      <NameMark key={m.index} f={f} />,
     );
     at = end;
   }

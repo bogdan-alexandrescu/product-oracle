@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { feedbackState, login, openSection, section, sectionAction, showAll } from './helpers';
+import { expect, test, type Page } from './test';
 
 /** The review panel's tab, in the visible version view; Feedback shows every section's items. */
 async function openTab(page: Page, name: 'Feedback' | 'History') {

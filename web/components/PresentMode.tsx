@@ -1,11 +1,11 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { Icon, InfoTip } from '@/components/ds';
 import { ErrorNote } from '@/components/ui';
 import { api, unwrap, type DeckOut, type ExpandOut } from '@/lib/api/client';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 const SLIDE_W = 960;

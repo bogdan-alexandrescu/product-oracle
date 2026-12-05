@@ -742,7 +742,7 @@ export async function routeSpecs(
           source: prd.slug,
           source_version: sourceVersion,
           knobs: data.knobs,
-        } as Schemas['RunCreate']);
+        });
         if (run instanceof Response) return run;
         runId = run;
       }

@@ -245,11 +245,11 @@ export type CodePiece = string | { text: string; entry: CodeEntry };
 /** Text cut into plain pieces and known codes; joined, the pieces are the text unchanged. */
 export function splitCodes(text: string, index: CodeIndex): CodePiece[] {
   if (!index.size || !text) return [text];
-  const urls = [...text.matchAll(URL_RE)].map((m) => [m.index!, m.index! + m[0].length]);
+  const urls = [...text.matchAll(URL_RE)].map((m) => [m.index, m.index + m[0].length]);
   const out: CodePiece[] = [];
   let at = 0;
   for (const m of text.matchAll(TOKEN)) {
-    const start = m.index!;
+    const start = m.index;
     const end = start + m[0].length;
     if (urls.some(([a, b]) => start < b && end > a)) continue;
     const entry = m[2] ? range(m[1], m[2], m[0], index) : lookupCode(m[1], index);
@@ -310,12 +310,12 @@ export function nameCodes(
   source: string | null | undefined,
 ): string {
   if (!text) return text;
-  const urls = [...text.matchAll(URL_RE)].map((m) => [m.index!, m.index! + m[0].length]);
+  const urls = [...text.matchAll(URL_RE)].map((m) => [m.index, m.index + m[0].length]);
   const from = ` (from ${source})`;
   let out = '';
   let at = 0;
   for (const m of text.matchAll(GROUP)) {
-    const start = m.index!;
+    const start = m.index;
     const end = start + m[0].length;
     if (urls.some(([a, b]) => start < b && end > a)) continue;
     const after = text.slice(end);
@@ -323,7 +323,7 @@ export function nameCodes(
     let last = 0;
     let unknown = false;
     for (const c of m[0].matchAll(ONE)) {
-      const cs = c.index!;
+      const cs = c.index;
       const ce = cs + c[0].length;
       group += m[0].slice(last, ce);
       last = ce;

@@ -1,7 +1,8 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { useCallback, useEffect, useRef } from 'react';
+
+import { usePathname, useRouter, useSearchParams } from '@/lib/nav';
 
 /**
  * Rewrites the page's URL query (null or "" removes a key); the page follows the URL. Each

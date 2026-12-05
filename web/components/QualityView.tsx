@@ -1,11 +1,8 @@
 'use client';
 
-import { RoleBadge } from '@/components/RoleBadge';
-import { Link } from '@/lib/nav';
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import { DocCrumb } from '@/components/DocToolbar';
-import { peopleByIds } from '@/components/PersonPicker';
 import {
   Button,
   Chip,
@@ -23,12 +20,15 @@ import {
   type ChipKind,
   type Column,
 } from '@/components/ds';
+import { peopleByIds } from '@/components/PersonPicker';
+import { RoleBadge } from '@/components/RoleBadge';
 import { INPUT, LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { blockedLabel } from '@/lib/blocked';
 import { dayIn, useCompanyZone, zoneDateTime, zoneDay } from '@/lib/dates';
 import { formatTime, formatUsd, JOB_STATUS_LABEL, NO_ACCOUNT_REASON, plural } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { errorMessage, useAuthRedirect, useQuery } from '@/lib/use-query';
 

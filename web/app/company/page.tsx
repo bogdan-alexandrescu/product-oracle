@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useRouter } from '@/lib/nav';
 import { useEffect } from 'react';
 
 import { Loading } from '@/components/ui';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 
 import { visibleTabs } from './_nav';
 

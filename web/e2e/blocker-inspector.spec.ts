@@ -1,7 +1,7 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { DEPOSITS_IDS } from '../lib/api/mock/blockers';
+
 import { login } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /**
  * #340: the blocker inspector. A person edits a blocker's status, owner and description,

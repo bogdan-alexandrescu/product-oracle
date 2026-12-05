@@ -1,15 +1,16 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useId, useState } from 'react';
 
 import { Button, Chip, FilterChips, InfoTip, Panel } from '@/components/ds';
 import { ErrorNote, INPUT, LoadError, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../../_empty';
+
 import {
   FINDING_LABEL,
   FINDING_STATES,

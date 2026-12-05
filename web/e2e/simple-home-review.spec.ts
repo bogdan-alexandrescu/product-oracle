@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #723 S1 Home review: who decides a broken link's fixes on Simple's Home, and the rest of the

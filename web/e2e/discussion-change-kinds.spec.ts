@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { DISCUSSION_CHANGE_KINDS } from '../lib/api/mock/discussions';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * G3's priority move, ask and decision changes through the UI, on the mock layer

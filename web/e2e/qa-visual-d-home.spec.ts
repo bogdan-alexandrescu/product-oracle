@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_FAIL_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass D on Detailed's Home (mock build, invented data).

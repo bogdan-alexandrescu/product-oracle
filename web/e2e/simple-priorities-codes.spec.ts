@@ -1,6 +1,6 @@
 import { login, signOut } from './helpers';
-import { chartCodes } from './vxe-counts';
 import { expect, test, type BrowserContext, type Locator, type Page } from './test';
+import { chartCodes } from './vxe-counts';
 
 /**
  * Simple Priorities: stable item codes on Value / effort (#723; the owner's pick "Short code +

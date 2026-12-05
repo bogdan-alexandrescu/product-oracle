@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { disconnectAll, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 async function openConnections(page: Page) {
   await login(page);

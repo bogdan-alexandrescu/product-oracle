@@ -4,10 +4,11 @@
  * in-browser mock, as the typed client does. The API's 422 details are shown as they are
  * (the typed client's unwrap adds the status), so the page reads exactly what the API says.
  */
-import type { BrandingIn, BrandingOut, BrandLogo, LogoVariant } from './branding-types';
 import { ApiError, MOCK_MODE } from './client';
 import { mockFetch } from './mock/server';
 import { forgetReads } from './shared-reads';
+
+import type { BrandingIn, BrandingOut, BrandLogo, LogoVariant } from './branding-types';
 
 export * from './branding-types';
 
@@ -34,10 +35,7 @@ async function call<T>(method: string, path: string, body?: BodyInit, json = fal
     data = null;
   }
   if (res.ok) return data as T;
-  const detail =
-    data && typeof data === 'object' && 'detail' in data
-      ? (data as { detail: unknown }).detail
-      : null;
+  const detail = data && typeof data === 'object' && 'detail' in data ? data.detail : null;
   const message =
     res.status === 401
       ? 'Your session has expired. Sign in again.'

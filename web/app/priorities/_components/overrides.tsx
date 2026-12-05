@@ -70,7 +70,7 @@ export function RadioSwitch<V extends string>({
     e.preventDefault();
     const at = items.findIndex((m) => m.value === value);
     const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-    const next = items[(at + step + items.length) % items.length]!;
+    const next = items[(at + step + items.length) % items.length];
     onChange(next.value);
     ref.current?.querySelector<HTMLElement>(`[data-value="${next.value}"]`)?.focus();
   };
@@ -269,7 +269,7 @@ export function RowActions({
         type="button"
         className={btn}
         aria-label="Move up"
-        title={upWhy ?? `Move ${words(f)} above ${words(prev!)}`}
+        title={upWhy ?? `Move ${words(f)} above ${words(prev)}`}
         aria-disabled={!prev || undefined}
         onClick={() => prev && onDraft({ feature: f, kind: 'move', above: prev, position: null })}
       >
@@ -279,7 +279,7 @@ export function RowActions({
         type="button"
         className={btn}
         aria-label="Move down"
-        title={downWhy ?? `Move ${words(f)} below ${words(next!)}`}
+        title={downWhy ?? `Move ${words(f)} below ${words(next)}`}
         aria-disabled={!down || undefined}
         onClick={() => {
           if (down) onDraft(down);
@@ -463,7 +463,7 @@ export function OverrideSheet({
         },
       });
       if (response.status === 409 && err && typeof err === 'object' && 'pushback' in err) {
-        setPushback(err as PushbackOut);
+        setPushback(err);
         return;
       }
       if (!response.ok || !data) {

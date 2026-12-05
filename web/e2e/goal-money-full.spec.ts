@@ -4,6 +4,7 @@
 // typed goal of at least 50,000 USD, from 30,000.
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { goalFigure } from '../lib/format';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

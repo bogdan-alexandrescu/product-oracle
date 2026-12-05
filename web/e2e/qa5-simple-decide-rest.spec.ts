@@ -88,7 +88,7 @@ for (const phone of [false, true]) {
         .getByRole('region', { name: 'Roadmap slice' })
         .locator('li')
         .filter({ hasText: 'Sample data import' });
-      const was = (await row.locator('span').first().innerText()).split(' · ')[1]!;
+      const was = (await row.locator('span').first().innerText()).split(' · ')[1];
       await tap(page.getByRole('button', { name: 'Move Sample data import to Later' }));
       const shown = page
         .getByRole('status')

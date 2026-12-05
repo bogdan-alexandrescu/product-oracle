@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, clearName } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA fixes on Simple's shell and Ask panel (qa-simple-home-18 to 25 and 29), driven through the

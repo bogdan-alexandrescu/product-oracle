@@ -1,12 +1,12 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useId, useState, type ReactNode } from 'react';
 
 import { Button, InfoTip, Notice } from '@/components/ds';
 import { INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { FRESH, usd, type Output, type Proposal } from './_lib';

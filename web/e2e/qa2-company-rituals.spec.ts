@@ -1,8 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Second QA walk of Company › Rituals (qa-company-1..3, 6, 21..24, 34, 35), on the mock layer

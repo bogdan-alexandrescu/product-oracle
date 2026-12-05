@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link, notFound, useSearchParams } from '@/lib/nav';
 import { Suspense, useState } from 'react';
 
 import { Button, PageSkeleton } from '@/components/ds';
@@ -14,9 +13,11 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { useCompanyZone } from '@/lib/dates';
 import { zoneName } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link, notFound, useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { SIMPLE_MODE } from '../_flag';
+
 import { LINK, momentWords } from './_flow';
 
 /** qa-simple-decide-33: a 44 px tap area on a phone. */

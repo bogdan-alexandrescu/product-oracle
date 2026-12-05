@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * ONE Inbox (owner, 2026-10-20): every kind of item in a single list with state tabs New

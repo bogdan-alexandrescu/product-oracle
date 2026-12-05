@@ -10,7 +10,7 @@
  * the re-planned dates and two milestones. Invented data only.
  */
 import type { Schemas } from '@/lib/api/client';
-import type { SectionSeed } from './fixtures';
+
 import { stableUuid } from './ids';
 import { codedTitle, shownCode, shownName } from './item-code';
 import { slugOf } from './plan-edits';
@@ -21,6 +21,8 @@ import {
   type SeedItem,
   type SimpleDb,
 } from './simple-roadmap';
+
+import type { SectionSeed } from './fixtures';
 
 export const APPROVED_ROADMAP_SCENARIO = 'approved-roadmap';
 /** The "crowded-milestones" scenario: Example trails with version 3 already approved and five

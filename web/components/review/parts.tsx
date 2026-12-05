@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import {
   useEffect,
   useLayoutEffect,
@@ -14,6 +13,7 @@ import { Button, Chip, Icon, StatusMark, type ChipKind, type MarkState } from '@
 import type { FeedbackStatus, LlmJob, Verdict } from '@/lib/api/client';
 import { formatDateTime, JOB_STATUS_LABEL, STATUS_LABEL, VERDICT_LABEL } from '@/lib/format';
 import { runLabel } from '@/lib/labels';
+import { Link } from '@/lib/nav';
 
 /*
  * Small parts of the version / review view built on the ds kit. Candidates for the kit:

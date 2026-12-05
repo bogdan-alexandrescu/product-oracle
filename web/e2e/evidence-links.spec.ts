@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection, sectionAction } from './helpers';
+import { expect, test, type Page } from './test';
 
 const NOTION =
   'https://examplecorp.notion.site/Onboarding-research-summary-8c8f4dca142f44198555e626ba58742d';

@@ -1,10 +1,10 @@
-import { expect, test, type Page } from './test';
-
+import { showValue } from '../app/runs/$id/review/$checkpoint/_items-lib';
 import { MOCK_INTERVIEW_TOKEN } from '../lib/api/mock/interviews';
 import { ROADMAP_REVIEW_RUN } from '../lib/api/mock/runs';
 import { datesInWords } from '../lib/dates';
-import { showValue } from '../app/runs/$id/review/$checkpoint/_items-lib';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * fix-work review findings, driven through the UI on the mock API (the dates check is a unit

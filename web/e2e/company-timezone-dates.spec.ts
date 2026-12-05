@@ -1,7 +1,7 @@
-import { expect, type Page, test } from './test';
-
 import { SOURCES_STORAGE_KEY } from '../lib/api/mock/sources';
+
 import { login, pickZone } from './helpers';
+import { expect, type Page, test } from './test';
 
 /**
  * #401: every date and time a person sees is in the Company time zone (Settings ›

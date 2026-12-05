@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // X-9: Present mode's Sources slide lists each source by its title and when it was
 // retrieved, as the API's deck does; never the kind of source ("web", "gdocs").

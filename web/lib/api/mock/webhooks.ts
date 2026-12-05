@@ -19,6 +19,7 @@
  * the token pauses it (tokenRevoked, as oracle.webhooks.service.token_revoked).
  */
 import type { Schemas } from '@/lib/api/client';
+
 import { reply } from './typed';
 
 type Role = Schemas['MemberOut']['role'];

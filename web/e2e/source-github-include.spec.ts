@@ -1,7 +1,7 @@
-import { expect, type Page, test } from './test';
-
 import { SOURCES_STORAGE_KEY } from '../lib/api/mock/sources';
+
 import { login } from './helpers';
+import { expect, type Page, test } from './test';
 
 // GitHub's `include` option (api/oracle/sources/connectors/github.py INCLUDE): which kinds
 // of a repository's content a GitHub source reads, ticked under its repositories. Every

@@ -632,7 +632,7 @@ export function FitPanel({
       <p className="simple-small">
         {hard &&
           newTarget &&
-          `None of this reaches ${day(a!.target)}, so the target moves to ${day(newTarget)} with it. `}
+          `None of this reaches ${day(a.target)}, so the target moves to ${day(newTarget)} with it. `}
         {a && 'Oracle drafts the next PRD and roadmap versions for you to check.'}
         {!mayDraft && ' Only an approver can draft them.'}
       </p>
@@ -649,7 +649,7 @@ export function FitPanel({
         </button>
         {keep && (
           <button type="button" className="simple-button" onClick={() => setEditGoal(true)}>
-            Keep {day(a!.target)} with a smaller goal
+            Keep {day(a.target)} with a smaller goal
           </button>
         )}
       </div>

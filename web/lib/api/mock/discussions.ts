@@ -1281,7 +1281,7 @@ export function discussionInboxRows(
   };
   const active = (d: DiscussionRow) =>
     db.participants.filter((x) => x.discussion_id === d.id && !x.left_at);
-  const fresh = (at: string) => (seen === null || at > seen ? 'new' : 'open') as 'new' | 'open';
+  const fresh = (at: string) => (seen === null || at > seen ? 'new' : 'open');
   const link = (d: DiscussionRow) => {
     const [path, ...anchor] = d.subject_url.split('#');
     return `${path}${path.includes('?') ? '&' : '?'}discussion=${d.id}${anchor.length ? `#${anchor.join('#')}` : ''}`;

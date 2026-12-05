@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * v2 screen 1 (picks.md 1): the Composition inspector of a PRD. A's module table and 380 px

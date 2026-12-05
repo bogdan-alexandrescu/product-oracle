@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login, signOut } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Build prompt §10: learnings kept from outcomes tune later question recommendations, driven

@@ -2,9 +2,10 @@ import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { PageSkeleton } from '@/components/ds';
+
 import { parseQuery, stringifyQuery } from './lib/router-query';
 import { routeTree } from './routeTree.gen';
-import { PageSkeleton } from '@/components/ds';
 
 /**
  * #1581: the app is a single page served as static files (nginx in production, `vite preview`

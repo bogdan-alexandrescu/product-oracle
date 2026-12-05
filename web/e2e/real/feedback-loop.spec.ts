@@ -5,6 +5,7 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { openSection, section, selectText } from '../helpers';
+
 import { oracle, stackState } from './stack';
 
 const DOC = 'e2e-team-invoices';
@@ -192,7 +193,7 @@ test('full loop: push, review, pull, push v2 with resolutions, diff, publish, ex
   await page.getByRole('button', { name: 'Export PDF' }).click();
   const file = await download;
   expect(file.suggestedFilename()).toBe(`${DOC}-v2.pdf`);
-  const pdf = await readFile((await file.path())!);
+  const pdf = await readFile(await file.path());
   expect(pdf.subarray(0, 5).toString('latin1')).toBe('%PDF-');
   expect(pdf.subarray(-1024).toString('latin1')).toContain('%%EOF');
   expect(pdf.length).toBeGreaterThan(2_000);

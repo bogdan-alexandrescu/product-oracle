@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * QA pass 4 on Settings › Members (qa4fix): the owner's role reads once, emails stay on one line,

@@ -1,5 +1,5 @@
-import { expect, test, type Page } from './test';
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Board's goal tables span the page (train O5 follow-up). The roadmap-board theme lays the

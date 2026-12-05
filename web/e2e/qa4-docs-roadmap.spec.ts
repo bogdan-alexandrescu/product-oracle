@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 // QA pass 4, docs lane: the Roadmap tab of a PRD version (Annual billing PRD v2, seeded in
 // lib/api/mock/draft-roadmap.ts: 4 items, 3 Now and 1 Next; Bulk import carries a GA date

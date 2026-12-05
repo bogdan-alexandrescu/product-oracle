@@ -1,9 +1,9 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { DATE_BASES_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Fix round 4 for the Plan's tab strip and its Dates, Documents and Outcomes tabs (qa-plan-15,

@@ -1,8 +1,7 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { ROADMAP_REVIEW_RUN } from '../lib/api/mock/runs';
 
 import { login, openSeeded, seedRoadmapReview } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass on the Roadmap items review (/runs/<id>/review/<checkpoint>): qa-work-3, 4, 13, 14,

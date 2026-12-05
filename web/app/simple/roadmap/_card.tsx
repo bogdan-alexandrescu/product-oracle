@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import {
   createContext,
   useCallback,
@@ -19,29 +18,28 @@ import {
   toast as dsToast,
   type ToastAsk,
 } from '@/components/ds';
-import { useFeatureDelete } from '@/components/simple/FeatureDelete';
-import { FeatureName } from '@/components/simple/FeatureName';
 import { InfoTip } from '@/components/ds/InfoTip';
 import { PersonLabel } from '@/components/PersonLabel';
-import { LoadError, Loading } from '@/components/ui';
-import { useFitViewport } from '@/lib/fit-viewport';
-import { FlowPanel, subjectOf, type FlowSubject } from '@/components/simple/FlowVisual';
-import { FlowDiagram, Icon, ICONS, Tabs } from '@/components/simple/FlowViews';
 import { flagKey } from '@/components/simple/chat/ChatCard';
 import { ItemTalk } from '@/components/simple/chat/ItemTalk';
-import { askThread, itemTalkPage, sendCardChanged, type ChatCard } from '@/lib/api/simple-chat';
 import { DecidedWho } from '@/components/simple/DecidedWho';
 import { FeatureComments } from '@/components/simple/FeatureComments';
+import { useFeatureDelete } from '@/components/simple/FeatureDelete';
+import { FeatureName } from '@/components/simple/FeatureName';
+import { FlowDiagram, Icon, ICONS, Tabs } from '@/components/simple/FlowViews';
+import { FlowPanel, subjectOf, type FlowSubject } from '@/components/simple/FlowVisual';
+import { LoadError, Loading } from '@/components/ui';
+import { askThread, itemTalkPage, sendCardChanged, type ChatCard } from '@/lib/api/simple-chat';
+import { useFitViewport } from '@/lib/fit-viewport';
 import { useMe } from '@/lib/me';
 import { sliceWords } from '@/lib/milestone-code';
+import { Link } from '@/lib/nav';
 import { useScreenSubject } from '@/lib/screen-subject';
 import { errorMessage } from '@/lib/use-query';
 
 import { HORIZONS, type Horizon } from './_board';
 import { NameEdit, PanelFields } from './_fields';
 import { itemName } from './_gtflag';
-import { CutBy } from './_removed';
-import { TasksPart } from './_tasks';
 import {
   closedItem,
   milestoneInk,
@@ -58,6 +56,8 @@ import {
 } from './_lib';
 import { featureHref, useFeatureUrl, useOutsideClose } from './_link';
 import { featureTitle } from './_panel-words';
+import { CutBy } from './_removed';
+import { TasksPart } from './_tasks';
 
 /** What a change asks the engine, built by the page and sent through `act`. */
 export type Act = (

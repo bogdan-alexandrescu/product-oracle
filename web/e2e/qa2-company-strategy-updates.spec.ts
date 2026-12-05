@@ -1,6 +1,5 @@
-import { expect, mockNow, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, mockNow, test, type Page } from './test';
 
 /*
  * QA pass 2 on Company › Strategy and Company › Updates, and the shell pieces seen from them

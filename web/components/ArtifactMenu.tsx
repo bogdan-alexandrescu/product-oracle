@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -12,6 +11,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { artifactsChanged } from '@/lib/artifacts';
 import { formatDay } from '@/lib/format';
 import { useMe, type Operation } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 import { versionHref } from '@/lib/version-href';
 

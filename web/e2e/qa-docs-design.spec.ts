@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 1, docs lane, a spec's design page /specs/<id>/design/<versionId> on the mock API.

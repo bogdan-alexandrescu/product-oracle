@@ -10,10 +10,11 @@
  */
 import { calendarDay, displayZone, zoneTime } from '@/lib/dates';
 
-import type { BoardColumn } from './_board';
 import { itemName, NOT_IN_GT } from './_gtflag';
 import { brokenLinks, estimateOnly, estimateWords, shortDay, spanWords } from './_lib';
 import { ordinal } from './_timeline';
+
+import type { BoardColumn } from './_board';
 
 const SCALE = 2;
 const HEAD = 88;

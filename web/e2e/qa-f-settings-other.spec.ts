@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Visual QA pass F, Settings: a wrong Settings URL keeps the Settings tabs (F-32); Trash deletes

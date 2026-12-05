@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * Pass F, F-1: a list that fails to load says what failed ("Could not load …") with Try again,

@@ -1,13 +1,13 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { notFound } from '@/lib/nav';
 import { Suspense } from 'react';
 
+import { PageSkeleton } from '@/components/ds';
+import { notFound } from '@/lib/nav';
 import { SIMPLE_MODE } from '@/lib/simple-mode';
 
 import { SimpleDecisions } from './_decisions';
-import { PageSkeleton } from '@/components/ds';
 
 /** Simple S8 (#723): Decisions, direction B "By meeting". */
 function SimpleDecisionsPage() {

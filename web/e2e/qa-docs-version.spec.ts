@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_DENY_KEY } from '../lib/api/mock/server';
-import { login, openTab } from './helpers';
+
 import { contrast } from './contrast-helpers';
+import { login, openTab } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 1, docs lane: the version page /documents/<doc>/v/<n> (Referral link v2, a PRD with a
 // brief; the early shipping cost technical brief, v1 earlier and v2 latest), driven as a person.

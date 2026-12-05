@@ -1,7 +1,7 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, login, signOut } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 const memberRow = (page: Page, email: string) =>
   page.getByTestId('member-row').filter({ hasText: email });

@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * Ask and discussions visual QA, Nov 17, 2026, on the mock layer (invented data). Desktop =

@@ -1,6 +1,7 @@
-import { expect, test, type Page } from './test';
+import { CONSOLE_HELD_RUN_ID, ROADMAP_REVIEW_RUN } from '../lib/api/mock/runs';
 
 import { login, openSeeded, seedConsoleHeld, seedRoadmapReview } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * D3 Approve blocked by problems: Approve and continue stays disabled while a blocking reason
@@ -8,8 +9,6 @@ import { login, openSeeded, seedConsoleHeld, seedRoadmapReview } from './helpers
  * given while blocking problems are open is held in the Inbox until they are waived, then
  * confirmed. Driven through the UI over the mock API.
  */
-
-import { CONSOLE_HELD_RUN_ID, ROADMAP_REVIEW_RUN } from '../lib/api/mock/runs';
 
 const RUN = ROADMAP_REVIEW_RUN.run.id;
 const CP = ROADMAP_REVIEW_RUN.run.checkpoints[0].id;

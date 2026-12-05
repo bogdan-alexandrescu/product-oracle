@@ -1,4 +1,5 @@
 import { INBOX_UNKNOWN_PROPOSER_SCENARIO, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
 import { expect, test } from './test';
 

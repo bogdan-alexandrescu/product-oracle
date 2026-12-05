@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, seedRoadmapReview } from './helpers';
+import { expect, test, type Page } from './test';
 
 const row = (page: Page, key: string) =>
   page.locator(`[data-testid="roadmap-item-row"][data-key="${key}"]`);

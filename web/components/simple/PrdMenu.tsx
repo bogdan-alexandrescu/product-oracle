@@ -1,15 +1,15 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { itemKind, itemTitle } from '@/components/ArtifactMenu';
-import { toast } from '@/components/ds/Toast';
 import { useFocusTrap } from '@/components/ds/ConfirmDialog';
+import { toast } from '@/components/ds/Toast';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { artifactsChanged } from '@/lib/artifacts';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 type Entry = Schemas['TrashEntryOut'];

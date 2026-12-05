@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Simple › New PRD picks several goals (owner, Nov 3): each goal chip toggles on and off and

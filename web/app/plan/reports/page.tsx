@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import {
@@ -18,10 +17,12 @@ import { ErrorNote, Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { formatDateTime } from '@/lib/format';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 
 import { NoReportYet } from './_empty';
 import { GenerateDialog } from './_generate';
+
 import type { ReportItem } from './_lib';
 
 const SLACK_KIND = {

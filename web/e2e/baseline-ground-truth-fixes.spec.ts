@@ -1,9 +1,10 @@
-import { expect, test } from './test';
-import type { Page } from '@playwright/test';
-
 import { GROUND_TRUTH_FLAGS_SCENARIO } from '../lib/api/mock/ground-truth';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, signOut } from './helpers';
+import { expect, test } from './test';
+
+import type { Page } from '@playwright/test';
 
 /**
  * The two Ground Truth fixes that had no route (the owner's follow-up, Nov 5), on Detailed's

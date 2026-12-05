@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * qa-onboarding-10, -37, -39, -51: a new company's owner starts the first Ground Truth build from

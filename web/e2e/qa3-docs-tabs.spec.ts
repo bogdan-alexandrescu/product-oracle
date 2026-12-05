@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA pass 3, docs lane: a PRD version's tabs (Evidence, Impact, Roadmap), Present mode and the

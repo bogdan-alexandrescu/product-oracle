@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // The "proposal-duplicates" scenario (lib/api/mock/baseline.ts addDuplicateProposals): the
 // Ground Truth to PRD run's writer and critic propose the same changes twice, and four

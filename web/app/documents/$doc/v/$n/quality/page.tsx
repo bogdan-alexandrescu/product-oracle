@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { QualityView } from '@/components/QualityView';
 import { PageSkeleton } from '@/components/ds';
+import { QualityView } from '@/components/QualityView';
+import { useParams } from '@/lib/nav';
 
 /** v2 screen 5: the quality evaluation of a PRD version (criteria, ratings, History). */
 function Quality() {

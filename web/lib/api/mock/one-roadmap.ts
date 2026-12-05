@@ -8,7 +8,9 @@
  * kept as history (its one item never on Simple). Invented data only.
  */
 import type { Schemas } from '@/lib/api/client';
+
 import { stableUuid } from './ids';
+
 import type { MockMilestone } from './simple-milestones';
 import type { SeedItem, SimpleDb } from './simple-roadmap';
 

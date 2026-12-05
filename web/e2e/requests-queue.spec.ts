@@ -1,7 +1,7 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /*
  * #348 Requests queue: the queue's filters, the inspector's actions (edit, link, qualify,
@@ -273,7 +273,7 @@ test('Inspector: clearing the description sends no description (null)', async ({
         if (init?.method === 'PATCH' && typeof init.body === 'string')
           sent.push(JSON.parse(init.body));
       }
-    } as typeof Request;
+    };
   });
   await login(page);
   await openRequests(page);

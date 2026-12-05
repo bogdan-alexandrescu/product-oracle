@@ -1,15 +1,15 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useEffect, useState } from 'react';
 
-import { usePolling } from '@/components/JobsPanel';
 import { Button, Chip, InfoTip } from '@/components/ds';
+import { usePolling } from '@/components/JobsPanel';
 import { FIELD_LABEL, InlineError, TEXTAREA } from '@/components/review/parts';
 import { api, unwrap, type LlmJob, type RefinementPreview } from '@/lib/api/client';
 import { failedAt, JOB_STATUS_LABEL, jobFailure } from '@/lib/format';
-import { useQuery } from '@/lib/use-query';
+import { useRouter } from '@/lib/nav';
 import { sectionHref } from '@/lib/section-link';
+import { useQuery } from '@/lib/use-query';
 
 /**
  * An approver's "Refine section": Oracle revises this one section from an instruction

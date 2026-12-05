@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname, useRouter } from '@/lib/nav';
 import { useLayoutEffect } from 'react';
 
 import {
@@ -13,6 +12,7 @@ import {
 } from '@/lib/experience';
 import { leave } from '@/lib/leave-guard';
 import { useMe } from '@/lib/me';
+import { usePathname, useRouter } from '@/lib/nav';
 
 import { onRadioKeys, radioTabIndex } from './radio-keys';
 

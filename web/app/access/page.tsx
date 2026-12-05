@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useRouter } from '@/lib/nav';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { AuthCard } from '@/app/login/_components/AuthCard';
@@ -9,6 +8,7 @@ import { Field, TEXTAREA } from '@/app/settings/_components/fields';
 import { Button, InfoTip, Notice } from '@/components/ds';
 import { api, MOCK_MODE, type Schemas } from '@/lib/api/client';
 import { formatDay } from '@/lib/format';
+import { useRouter } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 type Access = Schemas['AccessStateOut'];

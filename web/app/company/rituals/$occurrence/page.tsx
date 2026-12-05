@@ -1,11 +1,12 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { OccurrenceDetail } from '../_components/OccurrenceDetail';
 import { PageSkeleton } from '@/components/ds';
+import { useParams } from '@/lib/nav';
+
+import { OccurrenceDetail } from '../_components/OccurrenceDetail';
 
 function Detail() {
   const { occurrence } = useParams<{ occurrence: string }>();

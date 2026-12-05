@@ -1,7 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
-
 import {
   Chip,
   DataTable,
@@ -11,10 +9,11 @@ import {
   InspectorSection,
   type Column,
 } from '@/components/ds';
-
 import { LoadError, Loading } from '@/components/ui';
+import { Link } from '@/lib/nav';
 
 import { CompanyEmpty } from '../../_empty';
+
 import { StackPending, type StackLoad } from './Cards';
 import { FindingRow } from './DriftList';
 import { findingsAbout, plural, type Choice, type Finding, type Stack } from './lib';

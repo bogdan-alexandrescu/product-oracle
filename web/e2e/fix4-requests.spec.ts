@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { BEFORE_DRAFTING } from '../lib/api/mock/intake';
+
 import { login, pickZone, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * Fix 4 QA findings on Requests (qa-work-8, qa-work-35 … qa-work-44, qa-onboarding-26,

@@ -23,13 +23,15 @@
  */
 import type { Schemas } from '@/lib/api/client';
 import { milestoneOf, planByMonth } from '@/lib/simple-home';
-import { PLAN_PRD_SLUG, planOut, planSlices } from './simple-plan';
+
 import { mockNowMs } from './clock';
 import { companyDayIso } from './connections';
 import { draftDecisionNotes, leftOut } from './decision-notes';
 import { stableUuid } from './ids';
-import { changePhrase, changeSentence } from './simple-change-words';
+import { madeOrder } from './made-order';
 import { annotate, asWritten, resolved, setNumber } from './one-pager-checks';
+import { changePhrase, changeSentence } from './simple-change-words';
+import { PLAN_PRD_SLUG, planOut, planSlices } from './simple-plan';
 import { roadmapOut } from './simple-roadmap';
 import {
   betSubject,
@@ -39,7 +41,6 @@ import {
   requestVisual,
   type VisualsDb,
 } from './simple-visuals';
-import { madeOrder } from './made-order';
 import { reply, rawReply } from './typed';
 
 type Role = Schemas['Me']['role'];
@@ -1536,7 +1537,7 @@ function goalNames(sections: Sec[]): Record<string, string> {
         continue;
       }
       for (const m of raw.matchAll(GOAL_CODE)) {
-        const n = GOAL_AFTER.exec(raw.slice(m.index! + m[0].length));
+        const n = GOAL_AFTER.exec(raw.slice(m.index + m[0].length));
         if (n) out[m[0]] ??= goalName(n[1]);
       }
     }

@@ -9,14 +9,14 @@
  * the decider, anyone else reads. A removed item waits in Settings › Trash (port-an-decisions):
  * the done line has Undo and Open Trash, where its Restore puts it back.
  */
-import { Link } from '@/lib/nav';
 import { useRef, useState } from 'react';
 
-import { InfoTip, Sheet, toast } from '@/components/ds';
 import { MarkFor, WithFeatureMarks } from '@/components/current-state/CurrentState';
+import { InfoTip, Sheet, toast } from '@/components/ds';
 import { NotInGt } from '@/components/simple/FeatureName';
 import { useOpenFeature } from '@/components/simple/OpenFeature';
 import { api, ApiError, unwrap, type Schemas } from '@/lib/api/client';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 type Agenda = Schemas['SimpleAgenda'];
@@ -38,8 +38,8 @@ const ICON = 'h-8 w-8 rounded text-text2 hover:bg-surface2';
 export function agendaSentence(words: string[]): string {
   const w = words.filter((x, i) => x !== words[i - 1]);
   if (!w.length) return '';
-  const s = w.length === 1 ? w[0]! : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`;
-  return `${s[0]!.toUpperCase()}${s.slice(1)}.`;
+  const s = w.length === 1 ? w[0] : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`;
+  return `${s[0].toUpperCase()}${s.slice(1)}.`;
 }
 
 /** A feature's code (from the meeting's roadmap slice: the agenda row carries none), else "". */
@@ -132,15 +132,14 @@ export function AgendaSheet({
   const rows = agenda.items ?? [];
   const nowAt = rows.findIndex((x) => x.state === 'now');
   const chatNext = agenda.next
-    ? (rows.find((x) => x.feature_id === agenda.next!.id) ??
-      ({
+    ? (rows.find((x) => x.feature_id === agenda.next!.id) ?? {
         id: agenda.next.id,
         kind: 'feature',
         feature_id: agenda.next.id,
         title: agenda.next.title,
         mins: 0,
         state: 'next',
-      } as Row))
+      })
     : null;
   const next = chatNext ?? rows.find((x, i) => i > nowAt && x.state === 'next');
   const locked = (x: Row) => x.state === 'done' || x.state === 'now';
@@ -204,7 +203,7 @@ export function AgendaSheet({
       >
         {nowAt >= 0 && (
           <p data-testid="agenda-now">
-            <span className="font-semibold">Now:</span> <Name x={rows[nowAt]!} codeOf={codeOf} />
+            <span className="font-semibold">Now:</span> <Name x={rows[nowAt]} codeOf={codeOf} />
           </p>
         )}
         {next && (

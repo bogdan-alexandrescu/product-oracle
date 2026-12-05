@@ -1,14 +1,14 @@
-import { Link } from '@/lib/nav';
 import { Fragment, type ReactNode } from 'react';
 
 import { CitationChip } from '@/components/CitationChip';
 import { DateMarker } from '@/components/DateMarker';
 import { withCodes } from '@/components/ds/CodeChip';
 import { IGNORE_ATTR } from '@/lib/anchor';
-import { calendarDay } from '@/lib/dates';
 import type { CitationOut, DateMarkOut } from '@/lib/api/client';
 import type { CodeIndex } from '@/lib/code-index';
+import { calendarDay } from '@/lib/dates';
 import { isSafeHref, storedImageSrc, type Block, type Inline } from '@/lib/markdown';
+import { Link } from '@/lib/nav';
 import { sectionHash, sectionHref } from '@/lib/section-link';
 
 /** A highlighted span of a section's anchorable text. */

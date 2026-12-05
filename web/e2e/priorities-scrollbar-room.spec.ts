@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 /*
  * qa-plan-5 where a page scrollbar takes space. Windows and Linux draw one of about 15 px; a Mac's
@@ -43,9 +42,8 @@ test('qa-plan-5: the Feature column keeps its room beside the docked inspector w
     page.locator('tr[data-testid^="priority-row-"]').evaluateAll((trs, id) => {
       const cut: string[] = [];
       for (const tr of trs) {
-        const el = (
-          id === 'rank' ? tr.querySelector('td') : tr.querySelector(`[data-testid="${id}"]`)
-        ) as HTMLElement | null;
+        const el =
+          id === 'rank' ? tr.querySelector('td') : tr.querySelector(`[data-testid="${id}"]`);
         const td = el?.closest('td') as HTMLElement | null;
         if (td && td.scrollWidth > td.clientWidth + 1) cut.push(td.innerText.trim());
       }

@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test } from './test';
 
 /**
  * Visual QA, Nov 12 (detailed-a #7, #18), on the default mock company (invented data only).

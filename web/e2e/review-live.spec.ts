@@ -1,7 +1,7 @@
-import { expect, test, type BrowserContext, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, signOut } from './helpers';
+import { expect, test, type BrowserContext, type Page } from './test';
 
 /**
  * e2e-review-live: a PRD version's review page shows other reviewers' work without a reload.

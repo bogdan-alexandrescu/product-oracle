@@ -1,6 +1,7 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
+
 import { AutonomySettings } from './AutonomySettings';
 
 function AutonomyPage() {

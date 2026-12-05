@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Page } from './test';
 
 // walk-docs-priorities 8-10: a PRD's version page and Publish, driven as a person on the mock.
 // Referral link v2 is a draft whose "Decisions needed" names its days in ISO; the "next-draft"

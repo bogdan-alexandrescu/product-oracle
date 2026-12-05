@@ -599,7 +599,7 @@ function out(
         number: f.version,
         title: f.title,
         made_at: f.made_at ?? at,
-        made_by_name: v.made_by[i] ? (ctx.names[v.made_by[i]!] ?? 'someone') : null,
+        made_by_name: v.made_by[i] ? (ctx.names[v.made_by[i]] ?? 'someone') : null,
         addressed: v.comments.filter((c) => c.addressed_in === f.version).length,
       }))
       .reverse(),
@@ -690,7 +690,7 @@ export async function routeSimpleVisuals(
       ? reply(
           '/v1/simple/visuals/{kind}/{subject_id}/versions/{number}',
           'get',
-          cleanFlow({ ...f, versions: v!.versions.length }),
+          cleanFlow({ ...f, versions: v.versions.length }),
         )
       : json(404, { detail: 'No such version' });
   }

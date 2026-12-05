@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { VERSION_WARNINGS_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * #396 Warnings speak the app's words: a roadmap version's warnings say what to do

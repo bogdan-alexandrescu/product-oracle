@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { GROUND_TRUTH_FLAGS_SCENARIO } from '../lib/api/mock/ground-truth';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * The owner's pick (Nov 10, proposal A): Home's Ground Truth flags, one line at the foot of the

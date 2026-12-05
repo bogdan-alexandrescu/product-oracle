@@ -116,7 +116,7 @@ export function ConflictsTab({
         const words = (v: unknown) => valueWords(c.field, v, graph);
         // A person's pick replaces the rule's winner: the rule then explains nothing.
         const byPerson = c.status === 'resolved' && res.decided_by !== 'precedence';
-        const rule = byPerson ? null : ruleSentence(res, c.claims as Claim[]);
+        const rule = byPerson ? null : ruleSentence(res, c.claims);
         return (
           <li
             key={c.id}

@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // Visual QA pass E: Present mode of Referral link v2. Dates in the brief's text read month
 // first (E-11), a goal in the items table carries its name (E-12), and a version with no

@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import { useId, useState } from 'react';
 
 import { Field, Frame } from '@/components/DateBasisDialog';
@@ -9,6 +8,7 @@ import { PersonPicker, type Person } from '@/components/PersonPicker';
 import { sizeText } from '@/components/tech-brief';
 import { INPUT, LoadError } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
+import { Link, useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 export type SpecSummary = Schemas['SpecSummary'];

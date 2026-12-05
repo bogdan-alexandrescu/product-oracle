@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+
 import { usePickableTable } from './panel-close';
 
 export type Column<T> = {
@@ -151,7 +152,7 @@ export function DataTable<T>({
   const selIndex = list.findIndex((r) => rowKey(r) === selected);
 
   // Rows drawn as rows (not group-only), by index in `list`.
-  const drawn = list.map((_, i) => i).filter((i) => !groupOnly?.(list[i]!));
+  const drawn = list.map((_, i) => i).filter((i) => !groupOnly?.(list[i]));
 
   const focusRow = (i: number) => {
     const el =
@@ -169,8 +170,8 @@ export function DataTable<T>({
     else if (e.key === 'Enter' || e.key === ' ') {
       if (e.target !== e.currentTarget) return;
       e.preventDefault();
-      if (e.key === 'Enter' && onActivate) onActivate(rowKey(list[i]!), list[i]!);
-      else onSelect?.(rowKey(list[i]!), list[i]!);
+      if (e.key === 'Enter' && onActivate) onActivate(rowKey(list[i]), list[i]);
+      else onSelect?.(rowKey(list[i]), list[i]);
       return;
     } else return;
     e.preventDefault();

@@ -5,6 +5,7 @@ import {
   TRACKS_CLOSED_SCENARIO,
 } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 

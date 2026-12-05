@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login, openSection } from './helpers';
+import { expect, test, type Page } from './test';
 
 // walkb-roadmap 2: a roadmap version's approval checks only its schedule dates. The usage
 // alerts roadmap (built from its PRD) says "As of Oct 2, 2026" under its title and has a

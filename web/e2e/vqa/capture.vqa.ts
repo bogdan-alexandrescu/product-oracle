@@ -4,10 +4,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { expect, test, type Page } from '../test';
-import { MOCK_SCENARIO_KEY } from '../../lib/api/mock/server';
 import { PRIORITY_RUN } from '../../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../../lib/api/mock/server';
 import { login } from '../helpers';
+import { expect, test, type Page } from '../test';
 
 const OUT = process.env.VQA_OUT ?? path.join(process.env.TMPDIR ?? '.', 'vqa-shots');
 const MK = process.env.VQA_FRAMES ?? '';
@@ -105,7 +105,7 @@ const openApprove: Go = async (page) => {
     page,
     slice(page)
       .getByRole('dialog', { name: 'Approve dates' })
-      .getByRole('button', { name: 'Approve dates' }) as never,
+      .getByRole('button', { name: 'Approve dates' }),
   );
 };
 const approved: Go = async (page) => {
@@ -127,7 +127,7 @@ const decisions =
     await settle(page);
     const runs = page.getByRole('region', { name: 'Runs', exact: true });
     await expect(runs).toBeVisible();
-    await top(page, runs as never);
+    await top(page, runs);
     if (after) await after(page);
   };
 const showWhat: Go = async (page) => {
@@ -183,7 +183,7 @@ const home =
   };
 const prdCard = (page: Page) => page.getByRole('region', { name: /^Waiting for you: / }).first();
 const rd3Open: Go = async (page) => {
-  await top(page, prdCard(page) as never, 120);
+  await top(page, prdCard(page), 120);
   await prdCard(page).getByRole('button', { name: 'Another answer' }).first().click();
   await page.waitForTimeout(300);
 };
@@ -225,7 +225,7 @@ const waits =
     if (after) await after(page);
   };
 const stops = (page: Page) => page.getByTestId('home-run-stop');
-const toStops: Go = async (page) => top(page, stops(page) as never);
+const toStops: Go = async (page) => top(page, stops(page));
 const hover2: Go = async (page) => {
   await toStops(page);
   await stops(page).nth(1).getByRole('link').hover();
@@ -272,12 +272,12 @@ const ALL: Frame[] = [
   { file: 'rd2-b-done', mk: RD, ...D, go: runReview(rdDone) },
   { file: 'rd2-b-next-1512', mk: RD, ...W9, go: runReview(rdNext) },
   { file: 'rd2-b-open-390', mk: RD, ...P, go: runReview(rdMid) },
-  { file: 'rd3-a-rest', mk: RD, ...D, go: home(async (p) => top(p, prdCard(p) as never, 120)) },
+  { file: 'rd3-a-rest', mk: RD, ...D, go: home(async (p) => top(p, prdCard(p), 120)) },
   { file: 'rd3-a-open', mk: RD, ...D, go: home(rd3Open) },
   { file: 'rd3-a-done', mk: RD, ...D, go: home(rd3Done) },
   { file: 'rd3-a-agenda', mk: RD, ...D, go: agenda },
   { file: 'rd3-a-rest-1512', mk: RD, ...W9, go: home() },
-  { file: 'rd3-a-rest-390', mk: RD, ...P, go: home(async (p) => top(p, prdCard(p) as never)) },
+  { file: 'rd3-a-rest-390', mk: RD, ...P, go: home(async (p) => top(p, prdCard(p))) },
   {
     file: 'sw1-a-zero',
     mk: SW,
@@ -294,7 +294,7 @@ const ALL: Frame[] = [
     file: 'sw1-a-rest-1512',
     mk: SW,
     ...W,
-    go: waits('simple-waits', async (p) => top(p, p.getByTestId('home-summary') as never)),
+    go: waits('simple-waits', async (p) => top(p, p.getByTestId('home-summary'))),
   },
   { file: 'sw1-a-rest-390', mk: SW, ...P, go: waits('simple-waits', toStops) },
 ];

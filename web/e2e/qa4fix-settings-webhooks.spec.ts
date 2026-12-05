@@ -1,8 +1,8 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { WEBHOOK_RECEIVER, WEBHOOKS_SCENARIO } from '../lib/api/mock/webhooks';
-import { expect, test, type Page } from './test';
 
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA pass 4 fixes on Settings › API tokens, Settings › Webhooks and the rail's Inbox badge,

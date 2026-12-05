@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { Button, toast } from '@/components/ds';
-import { useFitViewport } from '@/lib/fit-viewport';
-import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { formatDay } from '@/lib/format';
 import { LoadError, Loading } from '@/components/ui';
+import { api, unwrap, type Schemas } from '@/lib/api/client';
+import { useFitViewport } from '@/lib/fit-viewport';
+import { formatDay } from '@/lib/format';
 import { useQuery } from '@/lib/use-query';
 
-import { ChangeFailed, propose, undo, type Item } from './_lib';
 import { itemName } from './_gtflag';
+import { ChangeFailed, propose, undo, type Item } from './_lib';
 import { withdraw } from './_tracks';
 import { takeRemoved } from './_warm';
 
@@ -55,20 +55,20 @@ function restoreBody(r: Removed): Schemas['SimpleChangeIn'] {
       target: { item_id: r.id },
       before: { cut: true },
       after: { cut: false },
-    } as Schemas['SimpleChangeIn'];
+    };
   if (r.kind === 'goal')
     return {
       op: 'unarchive_goal',
       target: { goal_id: r.id },
       before: {},
       after: {},
-    } as Schemas['SimpleChangeIn'];
+    };
   return {
     op: 'restore_goal_milestone',
     target: { milestone_id: r.id },
     before: {},
     after: {},
-  } as Schemas['SimpleChangeIn'];
+  };
 }
 
 /**

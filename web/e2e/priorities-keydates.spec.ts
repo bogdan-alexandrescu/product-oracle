@@ -1,4 +1,5 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test } from './test';
 
@@ -55,7 +56,7 @@ for (const viewport of [
 
       // Picking it draws the line on its day: since build-plan QP1 the list's two parts say so in
       // their headings (Makes, then Misses, the line's milestone and day), not a caption.
-      await select.selectOption((await m1.getAttribute('value'))!);
+      await select.selectOption(await m1.getAttribute('value'));
       const heads = page.getByTestId('prio-part-head');
       await expect(heads).toHaveCount(2);
       await expect(heads.nth(0)).toHaveAttribute('aria-label', 'Makes Prove it · Nov 27, 2026');

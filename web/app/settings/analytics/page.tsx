@@ -3,8 +3,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
-import { AnalyticsSettings } from './AnalyticsSettings';
 import { PageSkeleton } from '@/components/ds';
+
+import { AnalyticsSettings } from './AnalyticsSettings';
 
 function AnalyticsPage() {
   return (

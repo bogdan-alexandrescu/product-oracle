@@ -366,8 +366,7 @@ export const changedWords = (fields: string[]): string[] => [
 function detailOf(error: unknown): string {
   const d = (error as { detail?: unknown } | undefined)?.detail;
   if (typeof d === 'string') return d;
-  if (d && typeof d === 'object' && 'message' in d)
-    return String((d as { message: unknown }).message);
+  if (d && typeof d === 'object' && 'message' in d) return String(d.message);
   return 'Oracle could not make this change';
 }
 
@@ -869,7 +868,7 @@ export function lanes(data: Roadmap, by: Lane): Roadmap {
           order.set(key, [picked.code, picked.prd?.title ?? '']);
           put(key, goalMilestoneWords(picked, data.goal_milestones), id);
         } else if (first) {
-          const prd = item!.prd;
+          const prd = item.prd;
           const key = `milestone:${prd?.slug ?? ''}:${first.milestone}`;
           order.set(key, [first.milestone, prd?.title ?? '']);
           put(

@@ -1,10 +1,9 @@
 'use client';
 
-import { Link, usePathname, useRouter, useSearchParams } from '@/lib/nav';
-
 import { SELECT_FIELD } from '@/app/settings/_components/fields';
 import { LinkButton, ScrollStrip } from '@/components/ds';
 import { DETAILED_HOME, SIMPLE_HOME } from '@/lib/experience-paths';
+import { Link, usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { settingsTabOf, useSettingsTabs } from '@/lib/settings-tabs';
 
 /**

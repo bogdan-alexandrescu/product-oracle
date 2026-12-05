@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { CONSOLE_HELD_RUN, CONSOLE_HELD_RUN_ID } from '../lib/api/mock/runs';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSeeded, seedConsoleHeld, seedRun } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * D3 on the run page, the review minors PR 1249 skipped: the staged waive chip names the

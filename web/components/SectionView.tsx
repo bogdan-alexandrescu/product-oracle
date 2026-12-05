@@ -1,13 +1,11 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { memo, useMemo, useState, type ReactNode } from 'react';
 
 import { AddEvidenceLink } from '@/components/AddEvidenceLink';
 import { AskTeammate } from '@/components/AskTeammate';
 import { Button, Chip } from '@/components/ds';
 import { EditSection } from '@/components/EditSection';
-import type { CodeIndex } from '@/lib/code-index';
 import {
   DateMarker,
   MarkdownBody,
@@ -15,15 +13,17 @@ import {
   type ExpandCtx,
   type Highlight,
 } from '@/components/MarkdownBody';
-import { RefineSection } from '@/components/RefineSection';
-import { SectionReviewBar } from '@/components/SectionReviewBar';
 import { ownNumber, type SectionLook } from '@/components/PrdLook';
+import { RefineSection } from '@/components/RefineSection';
 import { LayerChip, Menu } from '@/components/review/parts';
+import { SectionReviewBar } from '@/components/SectionReviewBar';
 import { SpecStateBadge } from '@/components/ui';
 import { IGNORE_ATTR } from '@/lib/anchor';
 import type { CitationOut, DateMarkOut, EntityOut, SectionOut, Verdict } from '@/lib/api/client';
+import type { CodeIndex } from '@/lib/code-index';
 import { blocksText, type Block } from '@/lib/markdown';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 
 const HEADING_CLASS: Record<number, string> = {
   1: 'font-display text-2xl leading-8 font-bold tracking-heading max-[600px]:text-xl max-[600px]:leading-7',

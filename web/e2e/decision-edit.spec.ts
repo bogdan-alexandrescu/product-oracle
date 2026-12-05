@@ -1,6 +1,5 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /*
  * #341 Edit a proposed decision, driven through the UI on the mock layer. The mock seeds

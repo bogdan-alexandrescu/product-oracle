@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_GUIDE, MOCK_INTERVIEW_TOKEN } from '../lib/api/mock/interviews';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 // QA pass 4, docs-share lane, the "public-interview" group: the roadmap's Public version page
 // (Usage alerts roadmap: its items serve no confirmed goal, so its public page is empty), and

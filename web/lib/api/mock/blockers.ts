@@ -10,9 +10,10 @@
  */
 import type { Schemas } from '@/lib/api/client';
 
-import type { BaselineState } from './baseline';
 import { reply } from './typed';
 import { V2_IDS, type V2Db } from './v2';
+
+import type { BaselineState } from './baseline';
 
 type BlockerRow = Omit<Schemas['BlockerOut'], 'gate' | 'impacted' | 'limit_kind_label'>;
 type Option = Schemas['BlockerOptionOut'];
@@ -795,7 +796,7 @@ export async function routeBlockers(
       const last = [...ctx.v2.blocker_events]
         .reverse()
         .find((e) => e.blocker_id === b.id && e.to_status);
-      const byOwner = (last?.data as Record<string, unknown> | undefined)?.by_decider === true;
+      const byOwner = last?.data?.by_decider === true;
       const pending =
         !gating(before) &&
         gating(after) &&
@@ -850,7 +851,7 @@ export async function routeBlockers(
                 to: ['planned', 'running'].includes(x.status) ? 'planned' : x.status,
               }
             : undefined;
-          if (x && experiment) x.status = experiment.to as typeof x.status;
+          if (x && experiment) x.status = experiment.to;
           const data = {
             change: 'reopened_by_reclassification',
             withdrawn: b.status,
@@ -955,7 +956,7 @@ export async function routeBlockers(
       const f = flags({
         title: input.title,
         description: input.description,
-        details: input.details as Record<string, unknown>,
+        details: input.details,
       });
       const o: Option = {
         id: crypto.randomUUID(),
@@ -1037,7 +1038,7 @@ export async function routeBlockers(
           })
         );
       }
-      const next = { ...o, ...given(input, ['lock_version', 'reason']) } as Option;
+      const next = { ...o, ...given(input, ['lock_version', 'reason']) };
       const f = flags(next);
       if (f.length && input.compliance === 'compliant')
         return (

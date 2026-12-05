@@ -1,6 +1,5 @@
-import { expect, test, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #1586 (phase 2, the pages outside Home, Simple, PRDs and the Inbox): a read that failed says

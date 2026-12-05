@@ -1,3 +1,5 @@
 # Bulk reformats: git blame skips these (git config blame.ignoreRevsFile .git-blame-ignore-revs).
 # Prettier reformat of web/ (#1584).
 133e0aeed87b8c300addc17e0356f6f1925d91fc
+# ESLint autofix of web/ (#1727).
+4c85b2c8059b0307dbdf7e0c05e347f8e9b156d3

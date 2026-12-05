@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useRouter } from '@/lib/nav';
 import {
   useEffect,
   useId,
@@ -12,6 +11,7 @@ import {
   type FormEvent,
 } from 'react';
 
+import { assess, goalViews } from '@/app/home/_goals';
 import {
   Button,
   Chip,
@@ -33,12 +33,12 @@ import { RequestsBehind } from '@/components/RequestsBehind';
 import { ThemeThumbnail } from '@/components/ThemePreview';
 import { ErrorNote, INPUT, Loading } from '@/components/ui';
 import { ApiError, api, unwrap, type Schemas } from '@/lib/api/client';
+import { unwrapProblems, ProblemsError } from '@/lib/api/problems';
 import { namedText } from '@/lib/codes';
 import { sortGoals } from '@/lib/goal-order';
-import { unwrapProblems, ProblemsError } from '@/lib/api/problems';
-import { assess, goalViews } from '@/app/home/_goals';
-import { useMe } from '@/lib/me';
 import { holdLeaving } from '@/lib/leave-guard';
+import { useMe } from '@/lib/me';
+import { Link, useRouter } from '@/lib/nav';
 import { PRD_LIST } from '@/lib/prd-list-name';
 import { useLive } from '@/lib/use-live';
 import { errorMessage, useQuery } from '@/lib/use-query';
@@ -541,9 +541,9 @@ export function useDraftChoice(
   // (for the recommended template) or the chosen template's suggestion.
   let themeKey: string | null = null;
   if (themePick && (themePick.key === null || hasTheme(themePick.key))) themeKey = themePick.key;
-  else if (useLast && hasTheme(last?.theme)) themeKey = last!.theme!;
+  else if (useLast && hasTheme(last?.theme)) themeKey = last.theme!;
   else if (templateKey === rec?.template.key) themeKey = rec?.theme?.key ?? null;
-  else if (hasTheme(template?.suggested_theme)) themeKey = template!.suggested_theme;
+  else if (hasTheme(template?.suggested_theme)) themeKey = template.suggested_theme;
   else themeKey = rec?.theme?.key ?? null;
 
   return {

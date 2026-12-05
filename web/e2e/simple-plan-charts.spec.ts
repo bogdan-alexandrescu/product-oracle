@@ -1,9 +1,10 @@
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, login } from './helpers';
 import { expect, test, type Locator, type Page } from './test';
-import { countRowOf } from './vxe-counts';
 import { dateIntoThisQuarter } from './this-quarter';
+import { countRowOf } from './vxe-counts';
 
 /*
  * The plan-charts lane (the owner's picks of 2026-10-28): Priorities' Goal buckets header is
@@ -214,7 +215,7 @@ for (const v of VIEWS) {
             const text = e.querySelector<HTMLElement>('[data-label]')!;
             const [s, t] = [e.getBoundingClientRect(), text.getBoundingClientRect()];
             return {
-              label: text.textContent!,
+              label: text.textContent,
               shown:
                 text.dataset.testid === 'goal-bar-label' && getComputedStyle(text).opacity === '1',
               fits: t.width + 12 <= e.clientWidth,

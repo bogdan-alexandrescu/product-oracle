@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { GROUND_TRUTH_FLAGS_SCENARIO } from '../lib/api/mock/ground-truth';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openRoadmapItem, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * The Ground Truth check on Detailed's Ground Truth page (docs/ground-truth.md; the owner,

@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * The Ask panel's thread (qa-shell-20, qa-shell-21), on the mock API as a person would use

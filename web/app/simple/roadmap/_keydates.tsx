@@ -1,15 +1,16 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useRef, useState } from 'react';
 
 import { Button, InfoTip } from '@/components/ds';
 import { useFitViewport } from '@/lib/fit-viewport';
 import { keyDateWords } from '@/lib/milestone-code';
+import { Link } from '@/lib/nav';
 
-import type { Act } from './_card';
 import { DayField } from './_dayfield';
 import { shortDay, type KeyDate, type Roadmap } from './_lib';
+
+import type { Act } from './_card';
 
 type Draft = { name: string; date: string; note: string };
 const EMPTY: Draft = { name: '', date: '', note: '' };

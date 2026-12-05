@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { ALERTS_APPROVED_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * QA round 4 fixes on the Plan's sub-tabs: Reports and a report, Dates, Documents, Outcomes and

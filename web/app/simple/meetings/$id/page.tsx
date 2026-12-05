@@ -1,13 +1,13 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { notFound, useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
+import { PageSkeleton } from '@/components/ds';
+import { notFound, useParams } from '@/lib/nav';
 import { SIMPLE_MODE } from '@/lib/simple-mode';
 
 import { MeetingScreen } from './_meeting';
-import { PageSkeleton } from '@/components/ds';
 
 function Body() {
   const { id } = useParams<{ id: string }>();

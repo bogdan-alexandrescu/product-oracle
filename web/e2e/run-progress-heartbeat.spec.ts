@@ -1,8 +1,8 @@
-import { expect, test } from './test';
-
 import { MOCK_TICK_ERRORS_KEY } from '../lib/api/mock/runs';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // run-progress: a running step whose agents send no heartbeat but wrote proposals shows that
 // work, not "no heartbeat yet", and a cost SwarmCloud has not reported reads "Cost not

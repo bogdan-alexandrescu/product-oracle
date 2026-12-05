@@ -1,6 +1,5 @@
-import { expect, test, type Page, mockNow } from './test';
-
 import { login, openSection, searchSources, section, selectText, signOut } from './helpers';
+import { expect, test, type Page, mockNow } from './test';
 
 /*
  * H8 Board and investor drafts (issue #198, criterion 10): Company › Updates, the New update

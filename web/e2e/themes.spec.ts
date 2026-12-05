@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 test('themes: list, live preview, a low-contrast colour blocks saving', async ({ page }) => {
   await login(page);

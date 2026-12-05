@@ -12,8 +12,8 @@ import {
 import { Button } from '@/components/ds';
 import { peopleByIds } from '@/components/PersonPicker';
 import { IGNORE_ATTR } from '@/lib/anchor';
-import { calendarDay } from '@/lib/dates';
 import { api, unwrap, type DateMarkOut } from '@/lib/api/client';
+import { calendarDay } from '@/lib/dates';
 
 /**
  * What a marker needs to act (F3): the roadmap's PRD, its sections' text (for the reference

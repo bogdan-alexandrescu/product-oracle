@@ -1,4 +1,5 @@
 import { GOAL_BUCKETS_THREE_GOALS_SCENARIO, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test } from './test';
 

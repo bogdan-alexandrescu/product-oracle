@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 import { Button, Chip, Icon, Page, PageHeader, SegmentedControl, toast } from '@/components/ds';
@@ -9,11 +8,13 @@ import { ErrorNote, INPUT } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { named, namedText } from '@/lib/codes';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { sortPrds, usePrds } from '@/lib/prd-order';
 import { errorMessage } from '@/lib/use-query';
 
-import type { BriefsCheck, CheckpointOut, RunOut } from '../../../_lib';
 import { NewRunDialog, type RunStart } from '../../../_new-run-dialog';
+
+import type { BriefsCheck, CheckpointOut, RunOut } from '../../../_lib';
 
 type Review = Schemas['CheckpointReview'];
 type Action = Review['items'][number]['actions'][number];

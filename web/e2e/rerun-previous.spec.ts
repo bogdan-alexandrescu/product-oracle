@@ -1,6 +1,5 @@
-import { expect, test } from './test';
-
 import { login } from './helpers';
+import { expect, test } from './test';
 
 // D5 Re-run keeps its output: a segment sent back runs again from its previous files, and
 // the run page keeps a link to the previous attempt's files.

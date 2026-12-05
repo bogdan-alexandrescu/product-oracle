@@ -8,7 +8,6 @@
  * opens Simple's one feature panel; the menus rename, add, move and trash, each with Undo, and open
  * the goal map's own editors (a gate, a proposed milestone, a goal's metric, a PRD from a milestone).
  */
-import { Link, useRouter, useSearchParams } from '@/lib/nav';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 import { Button, toast as dsToast, type ToastAsk } from '@/components/ds';
@@ -30,10 +29,12 @@ import { joinTwins } from '@/lib/goal-map-twins';
 import { keyResults, type KeyResults } from '@/lib/key-results';
 import { useMe } from '@/lib/me';
 import { codedName, milestoneName } from '@/lib/milestone-code';
+import { Link, useRouter, useSearchParams } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { PendingMark, useFeatureOrder } from '../priorities/feature-order';
 import { ChangeFailed, propose, resultWords, undo, type ChangeResult } from '../roadmap/_lib';
+
 import { Editor, type Edit, type EditSave } from './_editors';
 import { FeaturePanel, type Placement } from './_panel';
 

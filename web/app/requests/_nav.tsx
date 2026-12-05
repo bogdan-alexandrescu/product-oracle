@@ -1,8 +1,7 @@
 'use client';
 
-import { Link, usePathname } from '@/lib/nav';
-
 import { ScrollStrip } from '@/components/ds';
+import { Link, usePathname } from '@/lib/nav';
 
 import { useRequestsState } from './_components/RequestsState';
 

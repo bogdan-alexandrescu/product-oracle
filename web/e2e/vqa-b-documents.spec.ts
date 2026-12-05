@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 
-import { expect, test, type Page } from './test';
-
 import { VERSION_WARNINGS_SCENARIO } from '../lib/api/mock/roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection } from './helpers';
+import { expect, test, type Page } from './test';
 
 /**
  * Visual QA pass B, PRDs and documents, on the mock layer, driven as a person would. Each test
@@ -96,7 +96,7 @@ test("B-05: the roadmap's share preview and its HTML export read the stored as-o
   await page.getByRole('button', { name: 'Export', exact: true }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export HTML', exact: true }).click();
-  const html = await readFile((await (await download).path())!, 'utf8');
+  const html = await readFile(await (await download).path(), 'utf8');
   const text = html.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
   expect(text).toContain('As of Oct 2, 2026');
   expect(text).not.toMatch(/\d{4}-\d{2}-\d{2}/);

@@ -1,14 +1,14 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
-import { InlineError, Menu } from '@/components/review/parts';
-import { Button, Chip } from '@/components/ds';
 import { DownloadNote, useDownloadNote } from '@/components/DownloadNote';
+import { Button, Chip } from '@/components/ds';
+import { InlineError, Menu } from '@/components/review/parts';
 import { api, unwrap } from '@/lib/api/client';
 import { downloadedNote } from '@/lib/export-note';
 import { formatDate } from '@/lib/format';
+import { Link } from '@/lib/nav';
 import { invalidateWaiting, waitingChanged } from '@/lib/waiting';
 
 // O1f: Full (as before), Brief and Deck. Full keeps its labels ("Export PDF").

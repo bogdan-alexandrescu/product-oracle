@@ -1,9 +1,10 @@
-import type { Page } from '@playwright/test';
-
 import { GROUND_TRUTH_FLAGS_SCENARIO } from '../lib/api/mock/ground-truth';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test } from './test';
+
+import type { Page } from '@playwright/test';
 
 /**
  * prio-unranked: on Simple Priorities, a live roadmap item with no ranked feature is listed under

@@ -123,7 +123,7 @@ function useSimpleCounts(
         if (signal.aborted) return;
         const next: Got = {};
         results.forEach((r, i) => {
-          const p = parts[i]!;
+          const p = parts[i];
           if (seq.current[p] !== mine[i]) return;
           fails.current[p] = r.status === 'fulfilled' ? 0 : (fails.current[p] ?? 0) + 1;
           Object.assign(next, {
@@ -184,7 +184,7 @@ function useSimpleCounts(
   if (PARTS.some((p) => !got[p])) return null;
   const value = <P extends Part>(p: P): Reads[P] | null => {
     const r = got[p];
-    return r?.ok ? (r.value as Reads[P]) : null;
+    return r?.ok ? r.value : null;
   };
   const waiting = value('waiting');
   const roadmap = value('roadmap');

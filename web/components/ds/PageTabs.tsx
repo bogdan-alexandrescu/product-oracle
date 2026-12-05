@@ -1,7 +1,8 @@
 'use client';
 
-import { usePathname } from '@/lib/nav';
 import { createContext, useContext, type ReactNode } from 'react';
+
+import { usePathname } from '@/lib/nav';
 
 const TabsContext = createContext<ReactNode>(null);
 const SectionContext = createContext<string | null>(null);

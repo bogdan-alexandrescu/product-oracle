@@ -1,7 +1,7 @@
-import { expect, type Page, test } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, pickZone } from './helpers';
+import { expect, type Page, test } from './test';
 
 /**
  * #447: the shared formatters (lib/format.ts) show days and times in the Company time zone,

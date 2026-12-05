@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useId, useRef, useState, type ReactNode } from 'react';
 
 import { Button, Chip, CodeText, Panel, withCodes } from '@/components/ds';
@@ -10,6 +9,7 @@ import { nameCodes } from '@/lib/code-index';
 import { useCompanyCodes } from '@/lib/codes';
 import { useCompanyZone, zoneDay } from '@/lib/dates';
 import { formatDateTime } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 import { ACCEPT_LOCKS, codedTitleOf, fieldLabel, titleOf, valueWords } from './common';
 import { LIMIT_LABEL, suggestedBlocker } from './PromoteBlocker';
@@ -381,7 +381,7 @@ function AlsoProposed({
   if (differ.length > 0) {
     options.push({ id: p.id, label: choiceWords((p.payload as Payload).fields, type), by: '' });
     for (const a of differ) {
-      const label = choiceWords(a.fields as Record<string, unknown>, type);
+      const label = choiceWords(a.fields, type);
       const same = options.find((o) => o.label === label);
       if (same) same.by = same.by ? `${same.by}, ${a.by}` : a.by;
       else options.push({ id: a.id, label, by: a.by });

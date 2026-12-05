@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useState } from 'react';
 
 import { dismissWelcome, useWelcomeCopy } from '@/app/home/_welcome';
@@ -8,6 +7,7 @@ import { HomeCard, HomeRow } from '@/app/simple/_home/cards';
 import { Icon } from '@/components/ds/Icon';
 import type { Schemas } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { Link } from '@/lib/nav';
 import { errorMessage } from '@/lib/use-query';
 
 /**

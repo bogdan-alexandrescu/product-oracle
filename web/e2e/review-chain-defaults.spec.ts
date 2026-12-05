@@ -1,7 +1,7 @@
-import { expect, test } from './test';
-
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login, openSection, outlineRow } from './helpers';
+import { expect, test } from './test';
 
 /**
  * Engineering defaults of the PRD review chain: the outline rail marks a lapsed approval

@@ -4,21 +4,19 @@
  * overrun pause. Agents "finish" a segment on POST /v1/internal/tick, at 90% of its
  * estimate, as the API's FakeRuntime does.
  */
-import { SHOP_BRIEFS } from './engcheck-shop';
 import type { Schemas } from '@/lib/api/client';
-import { rawReply, reply } from './typed';
-import { mockName as displayName } from './people';
 
-import { AGENT_RUN, baselineReviewStatus } from './baseline';
-import { companyDayInWords, companyDayIso, companyStamp } from './connections';
-import { FORMULAS, ranking } from './lane-f';
-import type { RowTally } from './from-run';
-import { fileItems } from './checkpoint-review';
 import { agentQuestionsOut, seedAgentQuestions, type StoredAgentQuestion } from './agent-questions';
-import { readableRefusal } from './refusal';
+import { AGENT_RUN, baselineReviewStatus } from './baseline';
+import { fileItems } from './checkpoint-review';
 import { mockNowMs } from './clock';
+import { companyDayInWords, companyDayIso, companyStamp } from './connections';
+import { SHOP_BRIEFS } from './engcheck-shop';
 import { MOCK_SCENARIO_KEY } from './ids';
 import { shownCode } from './item-code';
+import { FORMULAS, ranking } from './lane-f';
+import { mockName as displayName } from './people';
+import { readableRefusal } from './refusal';
 import {
   answerCode,
   applySuggestion,
@@ -33,6 +31,9 @@ import {
   scopeSendBack,
   type StoredScope,
 } from './scope';
+import { rawReply, reply } from './typed';
+
+import type { RowTally } from './from-run';
 
 type RunOut = Schemas['RunOut'];
 type SegmentOut = Schemas['SegmentOut'];
@@ -1492,11 +1493,7 @@ function recheck(check: ItemsCheck, text: string, edits: DraftActionRow[]): Item
     const h = /^\s*- \{?id: .*\bhorizon: (\w+)/.exec(l)?.[1];
     if (h) by_horizon[h] = (by_horizon[h] ?? 0) + 1;
   }
-  return withReasons(
-    { items: ids.length, by_horizon: by_horizon as ItemsCheck['by_horizon'], problems },
-    reasons,
-    check.base,
-  );
+  return withReasons({ items: ids.length, by_horizon, problems }, reasons, check.base);
 }
 
 /** A staged action is this reason's fix: the same item, kind, field and value. */
@@ -2156,8 +2153,8 @@ function proposeOrder(
   const live = Object.fromEntries(ranking(spec.method).features.map((f) => [f.key, f]));
   const titles = Object.fromEntries(spec.order.filter((o) => o.title).map((o) => [o.key, o]));
   const liveRows = Object.values(live);
-  const rows = check
-    .order!.filter((o) => live[o.key] || titles[o.key])
+  const rows = check.order
+    .filter((o) => live[o.key] || titles[o.key])
     .map((o) =>
       live[o.key]
         ? { ...live[o.key], rank: o.rank, live_rank: o.live_rank, run_explanation: o.explanation }
@@ -3815,7 +3812,7 @@ export async function routeRuns(
       cp.payload = {
         ...cp.payload,
         wait: {
-          ...((cp.payload.wait as object | undefined) ?? {}),
+          ...(cp.payload.wait ?? {}),
           posting: { redo: false, at, tries: 1, error, tried_at: at },
         },
       };
@@ -7310,13 +7307,13 @@ async function routeDraft(
         ? (a.answers ?? []).some((c) => OWNER_WAIVES.includes(c))
           ? 'owner'
           : null
-        : a.kind === 'waive' && (a.answers ?? []).length === 1 && a.answers![0].includes(REF_MARK)
+        : a.kind === 'waive' && (a.answers ?? []).length === 1 && a.answers[0].includes(REF_MARK)
           ? // As the API: one problem waived by its own ref is its own action, with its own reason.
-            a.answers![0]
+            a.answers[0]
           : a.kind === 'accept' &&
               (cp.kind === 'feature_set' || cp.kind === 'roadmap_items') &&
               (a.answers ?? []).length === 1
-            ? a.answers![0]
+            ? a.answers[0]
             : (a.field ?? null);
     const existing = draft.actions.find(
       (x) => x.item_key === a.item_key && x.kind === a.kind && (x.field ?? '') === (field ?? ''),
@@ -7661,7 +7658,7 @@ function buildReview(
             else if (f.startsWith('clear:')) changes[f.slice(6)] = null;
             else if (RENAMED[f])
               changes[RENAMED[f][0]] = {
-                ...((changes[RENAMED[f][0]] as object | undefined) ?? {}),
+                ...(changes[RENAMED[f][0]] ?? {}),
                 [RENAMED[f][1]]: e.value,
               };
             else changes[f] = e.value;
@@ -7692,7 +7689,7 @@ function buildReview(
     checkpoint: cp.kind,
     run: r.id,
     segment: seg?.name ?? null,
-    attempt: (cp.payload?.attempt as number | undefined) ?? null,
+    attempt: cp.payload?.attempt ?? null,
     file: cp.kind === 'roadmap_items' ? 'roadmap_items.yaml' : scoped ? 'feature_set.yaml' : null,
     items: entries,
     unchanged: items.filter((k) => !entered.has(k) && !open.some((x) => x.item === k)),

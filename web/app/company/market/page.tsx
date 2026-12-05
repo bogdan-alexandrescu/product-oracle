@@ -1,7 +1,6 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useSearchParams } from '@/lib/nav';
 import { Suspense, useRef, useState, type KeyboardEvent } from 'react';
 
 import { Button, PageSkeleton, ScrollStrip, ViewOnly } from '@/components/ds';
@@ -9,10 +8,12 @@ import { usePhone } from '@/components/ds/page-info';
 import { Loading } from '@/components/ui';
 import { api, unwrap } from '@/lib/api/client';
 import { useMe } from '@/lib/me';
+import { useSearchParams } from '@/lib/nav';
 import { useQuery } from '@/lib/use-query';
 import { useSetParams } from '@/lib/use-set-params';
 
 import { CompanyHeader } from '../_nav';
+
 import { Alternatives } from './_components/Alternatives';
 import { ChangeDiff } from './_components/ChangeDiff';
 import { ChangeLog, type ChangeView } from './_components/ChangeLog';

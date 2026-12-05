@@ -492,7 +492,7 @@ export function requestDecisions(ctx: DecisionsContext, db: () => DecisionsDb) {
         driver: `user:${ctx.me.id}`,
         created_by: ctx.me.id,
         entity_ids: input.entity_ids,
-        source: { kind: 'product_request', id: input.request_id } as Row['source'],
+        source: { kind: 'product_request', id: input.request_id },
         subjects: [{ kind: 'request', id: input.request_id, ref: input.request_title }],
       });
       log.decisions.push(row);
@@ -702,7 +702,7 @@ export function logMeetingDecision(
     decided_at: d.at,
     created_by: d.approver_id,
     created_at: d.at,
-    source: { kind: 'simple_meeting_decision', id: ctx.uuid() } as Row['source'],
+    source: { kind: 'simple_meeting_decision', id: ctx.uuid() },
     subjects: d.subjects,
   });
   // The meeting's own id and number (one decisions table in the API).
@@ -1118,7 +1118,7 @@ export async function routeDecisions(
         lock_version: 1,
         supersedes_id: d.id,
         options: d.options.map((o) => ({ ...o, recommended: false })),
-      } as Partial<Row> & Pick<Row, 'title' | 'approver_id' | 'origin'>);
+      });
       copy.id = ctx.uuid();
       copy.number = Math.max(...db.decisions.map((x) => x.number)) + 1;
       db.decisions.push(copy);

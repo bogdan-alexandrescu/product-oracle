@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { AREA_PRDS, COMPANY_SLUG, OLD_PRD } from '../lib/api/mock/one-roadmap';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
 import { expect, test, type Page } from './test';
 
@@ -24,7 +25,7 @@ async function exportMarkdown(page: Page, path: string): Promise<string> {
     .click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export Markdown (.md)' }).click();
-  return readFileSync((await (await download).path())!, 'utf8');
+  return readFileSync(await (await download).path(), 'utf8');
 }
 
 test("a roadmap's Markdown export names its PRD under the title", async ({ page }) => {

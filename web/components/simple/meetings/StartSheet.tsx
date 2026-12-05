@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@/lib/nav';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -10,6 +9,7 @@ import { ErrorNote, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { formatInZone, useCompanyZone } from '@/lib/dates';
 import { useMe } from '@/lib/me';
+import { useRouter } from '@/lib/nav';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { CHECK, SimpleSelect } from './SimpleSelect';

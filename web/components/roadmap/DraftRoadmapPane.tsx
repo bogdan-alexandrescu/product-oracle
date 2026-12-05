@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import {
@@ -20,7 +19,6 @@ import { ItemInspector } from '@/components/review/ItemInspector';
 import { ItemsTable } from '@/components/review/ItemsTable';
 import { ErrorNote, Loading } from '@/components/ui';
 import { api, unwrap, type Schemas } from '@/lib/api/client';
-import { named, namedText } from '@/lib/codes';
 import {
   deriveDraftRoadmap,
   getDraftRoadmap,
@@ -28,9 +26,11 @@ import {
   type DraftRoadmapOut,
   type DraftRoadmapProblem,
 } from '@/lib/api/draft-roadmap';
+import { named, namedText } from '@/lib/codes';
+import { failedAt, formatDateTime } from '@/lib/format';
+import { Link, usePathname, useRouter, useSearchParams } from '@/lib/nav';
 import { sectionHref } from '@/lib/section-link';
 import { errorMessage, useQuery } from '@/lib/use-query';
-import { failedAt, formatDateTime } from '@/lib/format';
 
 import { baseName, CompareBar } from './CompareBar';
 import { HORIZONS, needsAttention, toItemRow, type ItemRow } from './item-row';

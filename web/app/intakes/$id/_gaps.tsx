@@ -46,7 +46,7 @@ const SORT_LABEL = 'Set importance and owner';
 /** A section key as a person reads it: "success_metrics" is "Success metrics". */
 function sectionWords(key: string): string {
   const words = key.replace(/[-_.]+/g, ' ').trim();
-  return words ? words[0]!.toUpperCase() + words.slice(1) : key;
+  return words ? words[0].toUpperCase() + words.slice(1) : key;
 }
 
 /** "a.b, c.d" → ["a.b", "c.d"]. */

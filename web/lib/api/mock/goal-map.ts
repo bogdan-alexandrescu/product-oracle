@@ -22,9 +22,6 @@ import type { Schemas } from '@/lib/api/client';
 import { CURRENCY_SIGNS, goalFigure } from '@/lib/goal-figure';
 import { goalName } from '@/lib/placeholders';
 
-import type { LadderMilestones } from './simple-changes';
-import type { TrashDb, TrashEntryRow } from './trash';
-
 import { FIT_COMPANY_SCENARIO } from './fit-date';
 import {
   LADDER_KR_CODES_SCENARIO,
@@ -41,6 +38,9 @@ import { oneNumberGoalMap } from './milestone-one-number';
 import { COMPANY_SLUG } from './one-roadmap';
 import { canEditRoadmap, type SimpleDb } from './simple-roadmap';
 import { reply } from './typed';
+
+import type { LadderMilestones } from './simple-changes';
+import type { TrashDb, TrashEntryRow } from './trash';
 
 export type GoalMap = Schemas['GoalMapOut'];
 export type GmGoal = Schemas['GmGoal'];
@@ -1095,7 +1095,7 @@ function afterOf(
   for (
     let step: GmMilestone | undefined = up, n = 0;
     m && step && n < 100;
-    step = map.milestones.find((x) => x.id === step!.depends[0]), n++
+    step = map.milestones.find((x) => x.id === step.depends[0]), n++
   )
     if (step.id === m.id)
       return json(422, { detail: 'A milestone cannot come after one that comes after it' });

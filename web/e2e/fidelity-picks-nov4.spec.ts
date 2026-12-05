@@ -1,6 +1,3 @@
-import { expect, test, type Locator, type Page } from './test';
-
-import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import {
   ENG_CHECK_RUN,
   PRIORITY_DUPLICATE_RUN,
@@ -9,7 +6,10 @@ import {
   PRIORITY_RUN,
   PRIORITY_STALE_GOAL_RUN,
 } from '../lib/api/mock/runs';
+import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /**
  * Fidelity fixes on three of the owner's picks (re-confirmed Nov 4), on the mock layer, driven

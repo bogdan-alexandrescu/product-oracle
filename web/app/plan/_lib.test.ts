@@ -1,5 +1,6 @@
-import { wantedRow, type PlanItem } from './_lib';
 import { expect, test } from 'vitest';
+
+import { wantedRow, type PlanItem } from './_lib';
 
 /**
  * Card plan-open-from-simple (fix round): protects = a /plan?item= link that names a roadmap

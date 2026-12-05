@@ -19,6 +19,7 @@ import { useMe } from '@/lib/me';
 import { useQuery } from '@/lib/use-query';
 
 import { CompanyEmpty } from '../../_empty';
+
 import { FindingCard } from './FindingCard';
 import {
   LABEL_TITLE,

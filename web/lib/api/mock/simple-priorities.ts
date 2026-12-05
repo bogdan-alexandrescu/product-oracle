@@ -633,7 +633,7 @@ export function priorityBefore(db: SimpleDb, key: string, op: string, itemId: st
     const e = estimates(db, key, itemId);
     return { goal_value: e.valueEstimated ? e.value : null, effort: e.effort };
   }
-  return { override: (stored(db, itemId).override as Values | undefined) ?? null };
+  return { override: stored(db, itemId).override ?? null };
 }
 
 /** targets.py's stored `after` of the two ops (a pin at a rank; the estimates rounded). */

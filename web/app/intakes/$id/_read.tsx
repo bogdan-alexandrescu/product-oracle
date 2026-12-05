@@ -1,12 +1,11 @@
 'use client';
 
-import { Link } from '@/lib/nav';
 import { useEffect, useState } from 'react';
 
 import { Button, InfoTip } from '@/components/ds';
 import type { Schemas } from '@/lib/api/client';
-
 import { plural } from '@/lib/format';
+import { Link } from '@/lib/nav';
 
 import { dayMonth, when } from './_lib';
 

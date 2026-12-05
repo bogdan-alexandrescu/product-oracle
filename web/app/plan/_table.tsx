@@ -1,10 +1,8 @@
-import { Link } from '@/lib/nav';
-
 import { MarkFor, WithFeatureMarks } from '@/components/current-state/CurrentState';
 import { Button, Chip, CodeChip, DataTable, type Column } from '@/components/ds';
 import { namedText } from '@/lib/codes';
+import { Link } from '@/lib/nav';
 
-import type { GoalView } from '../home/_goals';
 import {
   driftMarker,
   engineeringParts,
@@ -17,6 +15,8 @@ import {
   stateChip,
   type PlanItem,
 } from './_lib';
+
+import type { GoalView } from '../home/_goals';
 
 export type GroupBy = 'horizon' | 'goal' | 'prd';
 const NO_GOAL = 'No goal';

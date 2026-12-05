@@ -1,6 +1,5 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { login } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /** A box shows its whole text: nothing is scrolled out of sight inside it. */
 async function expectNotClipped(box: Locator) {

@@ -1,8 +1,8 @@
-import { expect, test, type Page } from './test';
-
 import { RUN_DISCUSSION_OPEN } from '../lib/api/mock/discussions';
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
+
 import { login } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * ask-phone row 12 (Nov 12 QA): a linked discussion (the Inbox's Review changes, a run agent's

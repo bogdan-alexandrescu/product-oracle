@@ -1,8 +1,8 @@
 'use client';
 
 import { Chip, HoverCard } from '@/components/ds';
-import type { CitationOut } from '@/lib/api/client';
 import { IGNORE_ATTR } from '@/lib/anchor';
+import type { CitationOut } from '@/lib/api/client';
 import {
   citationConfidence,
   citationHref,

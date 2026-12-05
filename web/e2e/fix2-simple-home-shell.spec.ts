@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { ADMIN, clearName } from './helpers';
+import { expect, test, type Locator, type Page } from './test';
 
 /*
  * QA fixes on Simple's shell, Home and the plan strip (qa-simple-home-1, 2, 11, 12, 25, 29, 30,

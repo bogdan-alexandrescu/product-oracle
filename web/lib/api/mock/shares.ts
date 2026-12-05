@@ -12,11 +12,12 @@
 import type { Schemas } from '@/lib/api/client';
 import { formatInZone } from '@/lib/dates';
 import { displayName as nameOf } from '@/lib/names';
-import { mockName as personName } from './people';
 
 import { NO_GOAL_FLAG, boardGroup, type BoardItem } from './audience';
-import type { SectionSeed } from './fixtures';
+import { mockName as personName } from './people';
 import { reply, rawReply } from './typed';
+
+import type { SectionSeed } from './fixtures';
 
 type Role = 'viewer' | 'commenter' | 'approver' | 'owner';
 type Audience = Schemas['ShareLinkOut']['audience'];
@@ -1584,34 +1585,34 @@ export async function routePublicShares(
   if (p[4] === 'status' && m === 'GET') {
     if (!open) return reply('/v1/public/shares/{token}/status', 'get', { state: 'locked' });
     // allow_download only once the passcode opened the link (owner decision 2026-10-26).
-    if (state(link!, at) !== 'active')
+    if (state(link, at) !== 'active')
       return reply('/v1/public/shares/{token}/status', 'get', {
         state: 'ended',
-        allow_download: link!.allow_download,
+        allow_download: link.allow_download,
       });
     // qa-docs-71: as the API, an active link also names its roadmap, the company, the person
     // who made the link and its end (its day in the Company time zone, as the footer).
-    const doc = ctx.documents.find((d) => d.id === link!.document_id);
-    const creator = ctx.members.find((x) => x.id === link!.created_by);
+    const doc = ctx.documents.find((d) => d.id === link.document_id);
+    const creator = ctx.members.find((x) => x.id === link.created_by);
     const zone = ctx.zone?.() ?? 'America/Los_Angeles';
     return reply('/v1/public/shares/{token}/status', 'get', {
       state: 'active',
-      allow_download: link!.allow_download,
+      allow_download: link.allow_download,
       title: doc?.title ?? null,
       shared_by: ctx.company.trim() || null,
       shared_by_name: creator ? personName(creator.email, creator.name) : null,
-      expires_at: link!.expires_at,
-      expires_on: day(link!.expires_at, zone),
+      expires_at: link.expires_at,
+      expires_on: day(link.expires_at, zone),
     });
   }
   if (!open)
     return p[4] === 'pdf'
       ? json(404, { reason: 'not_found' })
       : html(401, page('Enter the passcode', '<h1>Enter the passcode</h1>'));
-  if (state(link!, at) !== 'active') return html(410, page('Link ended', `<p>${esc(ENDED)}</p>`));
+  if (state(link, at) !== 'active') return html(410, page('Link ended', `<p>${esc(ENDED)}</p>`));
   if (p[4] === 'pdf' && m === 'GET') {
-    if (!link!.allow_download) return json(404, { reason: 'not_found' });
-    record(ctx, link!, 'download');
+    if (!link.allow_download) return json(404, { reason: 'not_found' });
+    record(ctx, link, 'download');
     return rawReply(
       '/v1/public/shares/{token}/pdf',
       'get',
@@ -1625,7 +1626,7 @@ export async function routePublicShares(
     );
   }
   if (!p[4] && m === 'GET')
-    return rawReply('/v1/public/shares/{token}', 'get', showPage(ctx, link!, 'page'));
+    return rawReply('/v1/public/shares/{token}', 'get', showPage(ctx, link, 'page'));
   return null;
 }
 
@@ -1665,7 +1666,7 @@ function showPage(ctx: SharesContext, link: LinkRow, kind: 'page'): Response {
   const footer = `Shared with you${by} on ${day(link.created_at, zone)}`;
   let content: string;
   if (link.audience === 'public') {
-    if (!publicChecked(ctx, doc, pub!)) content = page(UPDATING, `<p>${UPDATING}.</p>`);
+    if (!publicChecked(ctx, doc, pub)) content = page(UPDATING, `<p>${UPDATING}.</p>`);
     // E-14: the page's header says when the link ends; only the PDF (no header) says it too.
     else
       content = forReader(

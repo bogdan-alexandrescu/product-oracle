@@ -1,10 +1,12 @@
-import type { Locator, Page } from '@playwright/test';
 import { COMPANY_TITLE, OLD_ITEM } from '../lib/api/mock/one-roadmap';
 import { MOCK_ROLE_KEY, MOCK_SCENARIO_KEY } from '../lib/api/mock/server';
 import { THEME_KEY } from '../lib/theme';
+
 import { lineOptionsSettled, login } from './helpers';
 import { expect, test } from './test';
 import { dateIntoThisQuarter } from './this-quarter';
+
+import type { Locator, Page } from '@playwright/test';
 
 /*
  * prio-company (the owner, Nov 4: "a person always sees what is happening to a roadmap shared

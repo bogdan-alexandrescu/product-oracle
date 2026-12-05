@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter, useSearchParams } from '@/lib/nav';
 import { useEffect, useState, type FormEvent } from 'react';
 
 import { AuthCard } from '@/app/login/_components/AuthCard';
@@ -9,6 +8,7 @@ import { INPUT } from '@/components/ui';
 import { api, MOCK_MODE } from '@/lib/api/client';
 import { MOCK_LOGIN } from '@/lib/api/mock/fixtures';
 import { loadLanding } from '@/lib/experience';
+import { useRouter, useSearchParams } from '@/lib/nav';
 import { safeNextPath } from '@/lib/safe-next';
 
 /** How long the session check may take before the form shows anyway. */

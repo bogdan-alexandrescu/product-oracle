@@ -1,11 +1,11 @@
 'use client';
 
 import { createFileRoute } from '@tanstack/react-router';
-import { useParams } from '@/lib/nav';
 import { Suspense } from 'react';
 
-import { VersionView } from '@/components/VersionView';
 import { PageSkeleton } from '@/components/ds';
+import { VersionView } from '@/components/VersionView';
+import { useParams } from '@/lib/nav';
 
 /** A roadmap version's Items tab (E2); a PRD version's /items opens the version itself. */
 function Items() {

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from './test';
-
 import { MOCK_SCENARIO_KEY, MOCK_SIMPLE_MODE_KEY } from '../lib/api/mock/server';
+
 import { ADMIN, signOut } from './helpers';
+import { expect, test, type Page } from './test';
 
 /*
  * #723 S1: the [Simple | Detailed] switch, Simple's shell and routes, and the remembered mode.
