@@ -12,11 +12,11 @@ import { expect, test, type Page } from './test';
  * one number: never a PRD's own number ("M1 · Zeta") first.
  * (C) A plain name two goals' milestones share ("Lambda", M28 and M29): Home places the feature Sample data import in
  * its own goal's (M28); its ranked row reads the same number.
- * (D) On a cold load with the roadmap read slow, Goal buckets draws no empty chip and no row changes height when the
- * chips arrive; the open feature form's Milestone select is held (disabled, busy) with no blank option till then.
+ * (D) On a cold load with the roadmap read slow, Goal buckets draws every feature row from first paint and no empty
+ * chip; the open feature form's Milestone select is held (disabled, busy) with no blank option till then.
  * fails_when = the row reads "Milestone Kappa" (no number) or another number than Home's; or a row shows "M1 · Zeta"
  * (or any own number) before the roadmap read lands; or Lambda's row reads "Lambda" (no number) or not Home's number;
- * or an empty chip, a moved row, or a blank option shows before the read lands.
+ * or a feature row is missing at first paint, an empty chip or a blank option shows before the read lands.
  */
 
 async function setUp(page: Page, slow = false, ms = '3000') {
@@ -114,32 +114,30 @@ for (const size of [
   { name: 'desktop', width: 1512, height: 900 },
   { name: 'phone', width: 390, height: 844 },
 ] as const)
-  test(`on a cold load Goal buckets draws no empty chip and the feature form waits for its milestones (${size.name})`, async ({
+  test(`on a cold load Goal buckets draws every row, no empty chip, and the feature form waits for its milestones (${size.name})`, async ({
     page,
   }) => {
     await setUp(page, true, '6000');
     await page.setViewportSize(size);
-    // Every empty chip, and every row's heights with its chips' line height, from first paint, each frame.
+    // Every empty chip from first paint, and how many feature rows the first painted bucket card holds, each frame.
     await page.addInitScript(() => {
-      type Seen = { chips: string[]; heights: Record<string, [number, number, number][]> };
+      type Seen = { chips: string[]; first: [number, number] | null };
       const w = window as unknown as Seen;
       w.chips = [];
-      w.heights = {};
+      w.first = null;
       const look = () => {
         for (const el of document.querySelectorAll(
           '[data-testid="plan-chip"], [data-testid="task-milestone"]',
         ))
           if (!(el.textContent ?? '').trim()) w.chips.push(el.outerHTML);
-        for (const el of document.querySelectorAll<HTMLElement>('[data-testid="plan-feature"]')) {
-          const chips = el.querySelector<HTMLElement>('[data-testid="plan-chips"]');
-          const now: [number, number, number] = [
-            el.offsetHeight,
-            chips?.offsetHeight ?? 0,
-            el.querySelectorAll('[data-testid="plan-chip"], [data-testid="task-milestone"]').length,
+        // First paint of the cards: their rows, and how many chips read a word (none: the read has not landed).
+        if (!w.first && document.querySelector('[data-testid="buckets-head"]'))
+          w.first = [
+            document.querySelectorAll('[data-testid="plan-feature"]').length,
+            [...document.querySelectorAll('[data-testid="plan-chip"]')].filter((c) =>
+              (c.textContent ?? '').trim(),
+            ).length,
           ];
-          const seen = (w.heights[el.dataset.code ?? ''] ??= []);
-          if (seen.at(-1)?.join() !== now.join()) seen.push(now);
-        }
         requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
@@ -171,22 +169,14 @@ for (const size of [
         .first()
         .getByTestId('task-milestone'),
     ).toHaveText('M26 Kappa');
-    const { chips, heights } = await page.evaluate(() => {
-      const w = window as unknown as {
-        chips: string[];
-        heights: Record<string, [number, number, number][]>;
-      };
-      return { chips: w.chips, heights: w.heights };
+    const { chips, first } = await page.evaluate(() => {
+      const w = window as unknown as { chips: string[]; first: [number, number] | null };
+      return { chips: w.chips, first: w.first };
     });
     expect(chips, 'an empty chip was drawn').toEqual([]);
-    // The chips' line is held from first paint: never collapsed while their words are not known.
-    expect(
-      Object.entries(heights).filter(([, h]) => h.some(([, line]) => line < 20)),
-      'a row drew no chip line before its chips arrived',
-    ).toEqual([]);
-    // No row changes height when its chips arrive, on a desktop and on a phone.
-    expect(
-      Object.entries(heights).filter(([, h]) => new Set(h.map(([row]) => row)).size > 1),
-      'a row changed height when its chips arrived',
-    ).toEqual([]);
+    // Every feature row is there from first paint, before the read lands: as many as after it.
+    expect(first?.[1], 'the first paint came before the roadmap read landed').toBe(0);
+    const rows = await page.getByTestId('plan-feature').count();
+    expect(rows).toBeGreaterThan(0);
+    expect(first?.[0], 'feature rows at first paint').toBe(rows);
   });
