@@ -89,6 +89,15 @@ export function oneNumberGoalMap<
 /** A PRD-only milestone: the plan's own M4 "Theta", which no roadmap milestone is (the roadmap's M4 is another one). */
 const LONE = { code: 'M4', name: 'Theta', title: 'Plan limits', feature: 'F-14' };
 
+/**
+ * #1894 leftover (A): an undated milestone of the plan's PRD whose stored name carries its own number ("M5 · Kappa",
+ * its code field empty; the roadmap's M5 is another milestone), which the roadmap numbers M26; a goal's milestone of the
+ * same name is the roadmap's M27. One plan feature names it by its typed words only (no id, in no milestone's items):
+ * Home places it by its words, so Priorities must too.
+ */
+const KAPPA = { own: 'M5', name: 'Kappa', code: 'M26', twin: 'M27', title: 'Setup error report' };
+const KAPPA_WORDS = `${KAPPA.own} · ${KAPPA.name}`;
+
 const rowWords = (code: string) => {
   const p = PLAN[code];
   return p.name.startsWith('(') ? `${code} ${p.name}` : `${code} · ${p.name}`;
@@ -153,6 +162,27 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
       can_change: false,
       can_propose: false,
     })),
+    ...[
+      { key: 'kappa', name: KAPPA_WORDS, code: KAPPA.code, prd, goal: null },
+      { key: 'kappa-twin', name: KAPPA.name, code: KAPPA.twin, prd: null, goal: MAP_GOAL },
+    ].map((x) => ({
+      id: stableUuid(`simple-gm/one-number-${x.key}`),
+      roadmap_id: roadmap.id,
+      track_id: null,
+      goal_id: x.goal,
+      code: '',
+      roadmap_code: x.code,
+      name: x.name,
+      date: null,
+      item_ids: [],
+      gates: [],
+      counts_when: '',
+      progress: 'not_started' as const,
+      prd: x.prd && { id: x.prd.id, slug: x.prd.slug, title: x.prd.title },
+      goal_target: false,
+      can_change: false,
+      can_propose: false,
+    })),
   ] as typeof out.goal_milestones;
   const kds = (out.key_dates ?? []).filter((k) => k.prd?.slug === PRD_SLUG);
   const key_dates = [
@@ -164,28 +194,35 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
     })),
   ];
   const lone = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === LONE.title);
+  const kappa = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === KAPPA.title);
+  const freed = [lone?.id, kappa?.id].filter((x): x is string => !!x);
   const free = <T extends { item_ids: string[] }>(m: T): T =>
-    lone && m.item_ids.includes(lone.id)
-      ? { ...m, item_ids: m.item_ids.filter((x) => x !== lone.id) }
+    m.item_ids.some((x) => freed.includes(x))
+      ? { ...m, item_ids: m.item_ids.filter((x) => !freed.includes(x)) }
       : m;
   const items = out.items.map((i) =>
-    i === lone
+    i === kappa
       ? {
           ...i,
-          milestone: null,
-          slices: i.slices
-            .slice(0, 1)
-            .map((s) => ({ ...s, milestone: LONE.code, milestone_name: LONE.name })),
+          milestone: { source: 'item' as const, id: null, record_id: null, name: KAPPA_WORDS },
         }
-      : i.prd?.slug === PRD_SLUG
+      : i === lone
         ? {
             ...i,
-            slices: i.slices.map((s) => ({
-              ...s,
-              milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
-            })),
+            milestone: null,
+            slices: i.slices
+              .slice(0, 1)
+              .map((s) => ({ ...s, milestone: LONE.code, milestone_name: LONE.name })),
           }
-        : i,
+        : i.prd?.slug === PRD_SLUG
+          ? {
+              ...i,
+              slices: i.slices.map((s) => ({
+                ...s,
+                milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
+              })),
+            }
+          : i,
   );
   return {
     ...out,
@@ -216,6 +253,7 @@ export function oneNumberPriorities(
       })),
     ],
     rows: out.rows.map((r) => {
+      if (r.title === KAPPA.title) return { ...r, milestone: KAPPA_WORDS };
       if (r.own_key === LONE.feature) return { ...r, milestone: `${LONE.code} · ${LONE.name}` };
       const code = r.own_key ? first.get(r.own_key) : undefined;
       return code && PLAN[code] ? { ...r, milestone: rowWords(code) } : r;
