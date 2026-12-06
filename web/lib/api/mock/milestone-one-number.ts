@@ -104,6 +104,9 @@ const KAPPA_WORDS = `${KAPPA.own} · ${KAPPA.name}`;
  */
 const LAMBDA = { name: 'Lambda', code: 'M28', twin: 'M29', title: 'Sample data import' };
 
+/** #1894 leftover (E): a slice whose plan milestone the plan no longer holds (Load test's, M7): no name to show. */
+const GONE = { code: 'M7', feature: 'F-19' };
+
 const rowWords = (code: string) => {
   const p = PLAN[code];
   return p.name.startsWith('(') ? `${code} ${p.name}` : `${code} · ${p.name}`;
@@ -292,7 +295,9 @@ export function oneNumberPriorities(
       slices: plan.slices.map((s) =>
         s.feature_code === LONE.feature
           ? { ...s, milestone: LONE.code, milestone_name: LONE.name }
-          : { ...s, milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name },
+          : s.feature_code === GONE.feature
+            ? { ...s, milestone: GONE.code, milestone_name: '' }
+            : { ...s, milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name },
       ),
     },
   };
