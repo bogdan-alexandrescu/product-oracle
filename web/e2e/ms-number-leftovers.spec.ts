@@ -15,7 +15,8 @@ import { expect, test, type Page } from './test';
  * (D) On a cold load with the roadmap read slow, Goal buckets draws every feature row from first paint and no empty
  * chip; the open feature form's Milestone select is held (disabled, busy) with no blank option till then.
  * (E) On a cold load with the roadmap read slow, a goal's archive dialog names the milestones its features have work in
- * by their plain names, none empty and none numbered, until the read lands; then by the numbers Home shows.
+ * by their plain names, none empty and none numbered, until the read lands (a milestone the plan no longer holds, as
+ * Reliability's Load test has work in, is left out); then by the numbers Home shows.
  * fails_when = the row reads "Milestone Kappa" (no number) or another number than Home's; or a row shows "M1 · Zeta"
  * (or any own number) before the roadmap read lands; or Lambda's row reads "Lambda" (no number) or not Home's number;
  * or a feature row is missing at first paint, an empty chip or a blank option shows before the read lands; or the archive
@@ -191,10 +192,13 @@ test('on a cold load a goal’s archive dialog names its milestones plainly, the
   await page.goto('/simple/priorities?tab=buckets');
   const revenue = page.locator('[data-testid="plan-goal"][data-goal="Revenue"]');
   await expect(revenue).toBeVisible();
-  const words = async () => {
-    await revenue.getByRole('button', { name: 'More for Revenue' }).click();
+  const words = async (goal = 'Revenue') => {
+    await page
+      .locator(`[data-testid="plan-goal"][data-goal="${goal}"]`)
+      .getByRole('button', { name: `More for ${goal}` })
+      .click();
     await page.getByRole('menuitem', { name: 'Archive goal' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Archive Revenue' });
+    const dialog = page.getByRole('dialog', { name: `Archive ${goal}` });
     const text = await dialog.getByText(/^It holds /).innerText();
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
@@ -213,6 +217,14 @@ test('on a cold load a goal’s archive dialog names its milestones plainly, the
       '(Delta for every team, held a month) and Theta. The milestones stay as planned; their work moves with the features.',
   );
   expect(before).not.toMatch(/, ,| and \.| {2}|\bin \.|\bM\d+\b/);
+  // Reliability's Load test has work in a plan milestone the plan no longer holds: it is left out, never an empty name.
+  const lone = await words('Reliability');
+  await expect(kappa).toHaveCount(0);
+  expect(lone).toBe(
+    'It holds 5 features with work in Zeta, (Epsilon per agent per day, held a week) and ' +
+      '(Delta for every team, held a month). The milestones stay as planned; their work moves with the features.',
+  );
+  expect(lone).not.toMatch(/, ,| and \.| {2}|\bin \.|\bM\d+\b/);
 
   await expect(kappa).toHaveText('M26 Kappa', { timeout: 15_000 });
   const after = await words();
