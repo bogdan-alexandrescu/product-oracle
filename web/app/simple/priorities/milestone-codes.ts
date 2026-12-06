@@ -1,5 +1,6 @@
 import { api, type Schemas } from '@/lib/api/client';
 import { codeHeld, linkedCodes, oneCode, prdMilestoneCode } from '@/lib/milestone-link';
+import { homeMilestoneCode } from '@/lib/simple-home';
 import { useQuery } from '@/lib/use-query';
 
 export { bareName } from '@/lib/milestone-link';
@@ -78,11 +79,17 @@ function matching(all: Known[], name: string, own: RegExpExecArray | null, by: B
 
 /**
  * #1894: the roadmap code of the milestone a name with a PRD's own number means, by its real link: the roadmap
- * milestone the row's item is in, else (the PRD plan's milestone of that number and name) the one its features are in.
+ * milestone the row's item is in, as Home's plan strip places it (homeMilestoneCode, one rule for both pages), else
+ * (the PRD plan's milestone of that number and name) the one its features are in.
  */
 function linkedCode(read: Read, name: string, own: RegExpExecArray, by: By): string | null {
   const item = by.itemId ? read.items.find((i) => i.id === by.itemId) : undefined;
-  const mine = oneCode(linkedCodes(item, read.goal_milestones ?? [], read.milestones));
+  const home = item ? homeMilestoneCode(read, item.id) : undefined;
+  const mine =
+    home ??
+    (home === undefined
+      ? oneCode(linkedCodes(item, read.goal_milestones ?? [], read.milestones))
+      : null);
   if (mine) return mine;
   const planned = by.plan?.find((m) => m.code.toUpperCase() === own[1].toUpperCase());
   if (!by.prd || !planned || bare(planned.name) !== bare(own[2] || name)) return null;
@@ -103,16 +110,21 @@ function withoutOwnNumber(read: Read, name: string, own: RegExpExecArray, by: By
   return tail || name;
 }
 
+/** #1894: the read not landed: nothing (never a number that will change); failed: the name without its own number. */
+const unread = (read: null | undefined, name: string): string =>
+  read === undefined ? '' : (OWN.exec(name.trim())?.[2].trim() ?? name);
+
 /**
  * qa-nov17 G8: a milestone's code and name as the roadmap reads it ("M6 Beta"), so one milestone has one name on
  * Priorities, the Goal buckets and the Roadmap: by its id (a goal milestone or a dated one), else by its PRD and the
  * PRD's own code (a PRD's key date "M1 · Beta"), else by its name (the one the item is in first). Its name alone when
  * the roadmap gives it no code, or two codes share the name.
  * #1894: a name that carries a PRD's own number ("M1 · Beta") shows the roadmap's one code in its place ("M6 Beta"),
- * never both, so "M1" never names two milestones.
+ * never both, so "M1" never names two milestones. `read` undefined: not landed yet, nothing is drawn (never a number
+ * that will change); null: it failed, the name without its own number.
  */
 export function codedMilestone(
-  read: Read | undefined,
+  read: Read | null | undefined,
   name: string,
   by: {
     id?: string | null;
@@ -122,9 +134,9 @@ export function codedMilestone(
     plan?: readonly { code: string; name: string }[];
   } = {},
 ): string {
+  if (!read) return unread(read, name);
   const own = OWN.exec(name.trim());
   if (!own && CODED.test(name)) return name;
-  if (!read) return name;
   const linked = own ? linkedCode(read, name, own, by) : null;
   if (linked) return `${linked} ${own![2].trim() || own![1].toUpperCase()}`;
   const named = matching(known(read), name, own, by);
@@ -147,7 +159,8 @@ export function codedMilestone(
 
 /**
  * The page's coder: the roadmap's read (the one the buckets' tasks read, task-edit's useRoadmapItems) gives each
- * milestone its code. ``ready``: the read has landed (or failed), so a milestone is drawn once, with its code (#1882).
+ * milestone its code. ``ready``: the read has landed (or failed), so a milestone is drawn once, with its code (#1882);
+ * until then it reads '' (#1894).
  */
 export function useCodedMilestone(): ((name: string, by?: By) => string) & { ready: boolean } {
   const q = useQuery('simple-roadmap:{}', async () => {
@@ -155,7 +168,7 @@ export function useCodedMilestone(): ((name: string, by?: By) => string) & { rea
     if (!data) throw new Error('Could not read the roadmap');
     return data;
   });
-  const read = q.data;
+  const read = q.data ?? (q.error ? null : undefined);
   return Object.assign((name: string, by?: By) => codedMilestone(read, name, by), {
     ready: !!read || !!q.error,
   });
@@ -177,7 +190,9 @@ export function codedLine(
   const at = words.lastIndexOf(' · ');
   if (at < 0) return words;
   const id = l.key.startsWith('milestone:') ? l.key.slice('milestone:'.length) : null;
-  return `${coded(words.slice(0, at), { id, prd: l.kind === 'key_date' ? l.prd : null })}${words.slice(at)}`;
+  const head = coded(words.slice(0, at), { id, prd: l.kind === 'key_date' ? l.prd : null });
+  // Not landed yet: its date alone, never a number that will change.
+  return head ? `${head}${words.slice(at)}` : words.slice(at + ' · '.length);
 }
 
 /**
@@ -194,6 +209,7 @@ export function planMilestone(
 ): { code: string | null; name: string } {
   const m = plan.milestones.find((x) => x.code === code);
   const words = coded(`${code} · ${m?.name || code}`, { prd: plan.prd, plan: plan.milestones });
+  if (!words) return { code: null, name: '' };
   const own = OWN.exec(words);
   return own
     ? { code: own[1].toUpperCase(), name: own[2] || m?.name || '' }

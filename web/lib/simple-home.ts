@@ -804,6 +804,7 @@ export function homePlanInputs(data: Roadmap): PlanInput[] {
     return m
       ? {
           ...base,
+          roadmapCode: ('gm' in h! ? h.gm.roadmap_code : h!.tm.roadmap_code) ?? null,
           milestone: m.name,
           milestoneDate: m.date,
           record: {
@@ -817,6 +818,24 @@ export function homePlanInputs(data: Roadmap): PlanInput[] {
         }
       : base;
   });
+}
+
+const placed = new WeakMap<Roadmap, Map<string, string | null>>();
+
+/**
+ * #1894: the roadmap code of the milestone Home's plan strip places an item in (homePlanInputs: by id, by holding, by
+ * its record, by its typed words), null when that milestone has none, undefined when Home reads no such item.
+ * Priorities reads an item's milestone code here, so one milestone has one number on both pages.
+ */
+export function homeMilestoneCode(data: Roadmap, itemId: string): string | null | undefined {
+  let codes = placed.get(data);
+  if (!codes) {
+    codes = new Map(
+      homePlanInputs(data).flatMap((i) => (i.id ? [[i.id, i.roadmapCode ?? null] as const] : [])),
+    );
+    placed.set(data, codes);
+  }
+  return codes.get(itemId);
 }
 
 /**
