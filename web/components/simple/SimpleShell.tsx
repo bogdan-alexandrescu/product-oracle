@@ -528,7 +528,7 @@ export function SimpleNavs({ account }: { account: (placement: 'rail' | 'sheet')
               // The destination is the link's name; its count is the description (never "Meetings 3").
               aria-label={d.label}
               aria-describedby={shownOf(d) ? `${d.testId}-count` : undefined}
-              className="flex h-12 items-center gap-3 rounded-xl px-3 text-[length:var(--simple-rail-label)] leading-6 font-medium text-rail-text hover:bg-rail-hover hover:text-rail-active-text aria-[current=page]:bg-rail-active aria-[current=page]:font-semibold aria-[current=page]:text-rail-active-text"
+              className="flex h-12 items-center gap-3 rounded-xl px-3 text-lg leading-6 font-medium text-rail-text hover:bg-rail-hover hover:text-rail-active-text aria-[current=page]:bg-rail-active aria-[current=page]:font-semibold aria-[current=page]:text-rail-active-text"
             >
               <Icon name={d.icon} stroke={1.7} />
               <span className="min-w-0 flex-1 truncate">{d.label}</span>
@@ -556,7 +556,7 @@ export function SimpleNavs({ account }: { account: (placement: 'rail' | 'sheet')
           aria-expanded={askOpen}
           aria-controls={SIMPLE_ASK_PANEL_ID}
           onClick={() => setPanelOpen(!askOpen)}
-          className={`mb-2 flex h-12 items-center gap-3 rounded-xl border px-3 text-[length:var(--simple-rail-label)] font-semibold ${
+          className={`mb-2 flex h-12 items-center gap-3 rounded-xl border px-3 text-lg/[inherit] font-semibold ${
             askOpen
               ? 'border-accent bg-accent-soft text-accent-ink'
               : 'border-line text-rail-active-text hover:bg-rail-hover'

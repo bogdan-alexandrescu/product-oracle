@@ -94,19 +94,33 @@ const NAV_RULE = [
 
 // #1589: text sizes are the type scale's steps (app/globals.css, @theme), never an arbitrary
 // text-[Npx]. A rule of its own, so no file's no-restricted-syntax override turns it off.
-const TEXT_SIZE = /(?:^|[\s"'`:!])text-\[\d+(?:\.\d+)?px\]/;
+// #1728: any unit (px, rem, em, %, ...), a length: hint, calc()/clamp()/min()/max() and the
+// [font-size:...] property form, not only px. [font-size:inherit] sets no size of its own.
+const TEXT_SIZE =
+  /(?:^|[\s"'`:!])(?:text-\[(?:length:|(?:calc|clamp|min|max)\(|[-+]?(?:\d*\.)?\d+(?:px|r?em|%|pt|pc|in|cm|mm|q|ex|ch|r?lh|vw|vh|vmin|vmax|[sld]v[hw]|cq[whib]|cqmin|cqmax)(?![\w-]))|\[font-size:(?!inherit\]))/i;
+// #1728: the sizes off the scale that stay as they are until the owner picks their step
+// (handoff.md, questions.json), each only in its own file, as the value inside text-[...].
+// Nothing else goes here.
+const TEXT_SIZE_EXEMPT = {
+  // The presented one-pager's fluid slide title and slide headings.
+  'components/simple/OnePagerSlides.tsx': ['clamp(30px,4vw,52px)', 'clamp(20px,2.4vw,30px)'],
+};
 const TEXT_SIZE_RULE = {
   meta: {
     type: 'problem',
     messages: {
       arbitrary:
-        'Use a type scale step (text-xs, text-sm, text-base, text-lg, text-xl, text-2xl, text-3xl, text-4xl), not an arbitrary text-[Npx].',
+        'Use a type scale step (text-xs, text-sm, text-base, text-lg, text-h2, text-xl, text-2xl, text-3xl, text-4xl), not an arbitrary text size in any unit or as a font-size property.',
     },
   },
   create(context) {
+    const exempt = Object.entries(TEXT_SIZE_EXEMPT)
+      .filter(([file]) => context.filename.replaceAll('\\', '/').endsWith(`/web/${file}`))
+      .flatMap(([, sizes]) => sizes.map((size) => `text-[${size}]`));
     const check = (node, text) => {
-      if (typeof text === 'string' && TEXT_SIZE.test(text))
-        context.report({ node, messageId: 'arbitrary' });
+      if (typeof text !== 'string') return;
+      const rest = exempt.reduce((t, size) => t.replaceAll(size, ''), text);
+      if (TEXT_SIZE.test(rest)) context.report({ node, messageId: 'arbitrary' });
     };
     return {
       Literal: (node) => check(node, node.value),

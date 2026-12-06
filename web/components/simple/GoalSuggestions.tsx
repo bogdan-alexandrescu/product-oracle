@@ -216,10 +216,10 @@ function RejectDialog({
         className="w-full max-w-md rounded-[var(--simple-card-radius)] border border-line bg-surface p-4 shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-[length:var(--simple-h2)] leading-[var(--simple-h2-leading)] font-semibold">
+        <h2 className="text-h2 leading-[var(--simple-h2-leading)] font-semibold">
           Reject {s.title}
         </h2>
-        <p className="mb-2 text-[length:var(--simple-small)] text-text2">
+        <p className="mb-2 text-base/[inherit] text-text2">
           Oracle will not suggest it again for {servedName(s.goal)}. Saying why is optional.
         </p>
         <form
@@ -228,10 +228,7 @@ function RejectDialog({
             onReject(reason);
           }}
         >
-          <label
-            className="block text-[length:var(--simple-small)] font-medium"
-            htmlFor={`reject-${s.id}`}
-          >
+          <label className="block text-base/[inherit] font-medium" htmlFor={`reject-${s.id}`}>
             Why (optional)
           </label>
           <input
@@ -240,7 +237,7 @@ function RejectDialog({
             maxLength={500}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-[length:var(--simple-small)]"
+            className="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-base/[inherit]"
           />
           <div className="mt-3 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
@@ -281,15 +278,13 @@ export function SuggestionCard({ s, api: a }: { s: GoalSuggestion; api: GoalSugg
       data-testid="goal-suggestion"
       data-title={s.title}
       data-wide={wide && !phone ? 'true' : 'false'}
-      className="rounded-[var(--simple-card-radius)] border border-dashed border-accent bg-accent-soft/40 p-3 text-[length:var(--simple-small)]"
+      className="rounded-[var(--simple-card-radius)] border border-dashed border-accent bg-accent-soft/40 p-3 text-base/[inherit]"
     >
       {/* The text takes the card's full width; the actions sit on their own row under it (no thumbnail glyph). */}
       <div className="flex flex-col gap-2">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2">
-            <span className="text-[length:var(--simple-text)] font-semibold text-text">
-              {s.title}
-            </span>
+            <span className="text-lg/[inherit] font-semibold text-text">{s.title}</span>
             <span
               className="rounded-full bg-surface2 px-2 text-text2"
               data-testid="oracle-suggested"
@@ -663,11 +658,11 @@ function PersonCard({ s, api: a }: { s: GoalSuggestion; api: GoalSuggestionsApi 
     <li
       data-testid="person-suggestion"
       data-title={s.title}
-      className="rounded-[var(--simple-card-radius)] border border-line bg-surface p-3 text-[length:var(--simple-small)]"
+      className="rounded-[var(--simple-card-radius)] border border-line bg-surface p-3 text-base/[inherit]"
     >
       <div className="flex flex-col gap-2">
         <div className="min-w-0">
-          <p className="text-[length:var(--simple-text)] font-semibold text-text">{s.title}</p>
+          <p className="text-lg/[inherit] font-semibold text-text">{s.title}</p>
           <p data-testid="suggestion-outcome">{s.outcome}</p>
           <p className="text-text2" data-testid="suggestion-by">
             From {s.proposed_by_name ?? 'someone'} · {zoneDateTime(s.created_at, zone)}

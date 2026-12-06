@@ -88,7 +88,7 @@ export function StartSheet({
         role="dialog"
         aria-modal="true"
         aria-label="Start a review"
-        className="max-h-[92vh] w-full overflow-auto rounded-t-2xl border border-border bg-surface p-5 text-[length:var(--simple-body)] text-text shadow-xl sm:max-w-[560px] sm:rounded-2xl"
+        className="max-h-[92vh] w-full overflow-auto rounded-t-2xl border border-border bg-surface p-5 text-lg/[inherit] text-text shadow-xl sm:max-w-[560px] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-baseline justify-between gap-2">
