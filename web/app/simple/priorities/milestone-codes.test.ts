@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Schemas } from '@/lib/api/client';
 import { homeMilestoneCode } from '@/lib/simple-home';
 
-import { codedLine, codedMilestone, planMilestone } from './milestone-codes';
+import { codedLine, codedMilestone, planMilestone, planMilestoneWords } from './milestone-codes';
 
 // #1894 leftovers: Priorities reads an item's milestone number the way Home's plan strip does. Invented data.
 type Read = Schemas['SimpleRoadmapOut'];
@@ -116,5 +116,27 @@ describe('codedMilestone, one number with Home', () => {
     expect(homeMilestoneCode(read, 'w') ?? null).toBeNull();
     expect(codedMilestone(read, 'Lambda', { itemId: 'w' })).toBe('Lambda');
     expect(codedMilestone(read, 'Lambda')).toBe('Lambda');
+  });
+});
+
+describe('planMilestoneWords, a goal dialog’s milestones', () => {
+  const pending = Object.assign((name: string) => codedMilestone(undefined, name), {
+    ready: false,
+  });
+  const plan = {
+    prd: PRD,
+    milestones: [
+      { code: 'M1', name: 'Zeta' },
+      { code: 'M5', name: 'M5 · Kappa' },
+      { code: 'M6', name: '' },
+    ],
+  };
+
+  it('names each by its plain name before the read lands, never its stored own number', () => {
+    expect(planMilestoneWords(pending, plan, ['M1', 'M5'])).toEqual(['Zeta', 'Kappa']);
+  });
+
+  it('never names an empty one before the read lands', () => {
+    expect(planMilestoneWords(pending, plan, ['M1', 'M6', 'M9'])).toEqual(['Zeta']);
   });
 });
