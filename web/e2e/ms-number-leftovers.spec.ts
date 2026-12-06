@@ -184,16 +184,11 @@ for (const size of [
       Object.entries(heights).filter(([, h]) => h.some(([, line]) => line < 20)),
       'a row drew no chip line before its chips arrived',
     ).toEqual([]);
-    // On a phone the chips sit on their own line: a row whose chips fill one line keeps its height in the frame they
-    // arrive. (On a desktop a row may wrap when long words arrive: their width is not known before the read.)
-    if (size.name === 'phone') {
-      const moved = Object.entries(heights).filter(([, h]) => {
-        const at = h.findIndex(([, , n]) => n > 0);
-        // A row whose chips need two lines grows by their second line: their widths are not known before the read.
-        return at > 0 && h[at][1] <= 20 && h[at - 1][0] !== h[at][0];
-      });
-      expect(moved, 'a row changed height when its chips arrived').toEqual([]);
-      // Each row was seen before its chips arrived (the slow read is in play).
-      expect(Object.values(heights).filter((h) => h[0][2] === 0).length).toBeGreaterThan(0);
-    }
+    // No row changes height when its chips arrive, on a desktop and on a phone.
+    expect(
+      Object.entries(heights).filter(([, h]) => new Set(h.map(([row]) => row)).size > 1),
+      'a row changed height when its chips arrived',
+    ).toEqual([]);
+    // Each row was seen before its chips arrived (the slow read is in play).
+    expect(Object.values(heights).filter((h) => h[0][2] === 0).length).toBeGreaterThan(0);
   });
