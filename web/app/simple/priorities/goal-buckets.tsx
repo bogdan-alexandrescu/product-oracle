@@ -679,7 +679,7 @@ function OwnMilestone({ own, words }: { own: string | null; words: (name: string
       {shown}
     </span>
   ) : (
-    <ChipSlot />
+    <ChipSlot className="px-2" />
   );
 }
 
@@ -695,7 +695,6 @@ export function FeatureRows({
   task,
   tail,
   ranked,
-  held,
 }: {
   plan: Plan;
   goal: string | null;
@@ -717,8 +716,6 @@ export function FeatureRows({
   };
   /** Rows after the plan's: tasks added since, and "+ Add a task". */
   tail?: ReactNode;
-  /** #1894: the goal links' read is in flight: rows wait for it (a grip, "+n goals" would move them). */
-  held?: boolean;
   /** prioritize: the features in rank order, moved by Alt+Arrow, a proposer's move marked. */
   ranked?: {
     sort: (codes: string[]) => string[];
@@ -743,8 +740,7 @@ export function FeatureRows({
       {!features.length && (
         <li className="py-[5px] text-base text-text2">Nothing in the plan yet</li>
       )}
-      {/* #1894: each row drawn once, at its height: when its milestones' words and its goal links are known. */}
-      {(coded.ready && !held ? features : []).map((f) => {
+      {features.map((f) => {
         const form = task?.form(f);
         if (form)
           return (
@@ -862,7 +858,7 @@ export function FeatureRows({
                   : weeksWords(of.reduce((n, x) => n + (x.effort_weeks ?? 0), 0));
                 // #1894: no chip until its words are known; its height held till then.
                 return !shown.code && !shown.name ? (
-                  <ChipSlot key={code} />
+                  <ChipSlot key={code} className="gap-1 px-2" />
                 ) : (
                   <span
                     key={code}
@@ -957,10 +953,16 @@ export function ArchiveDialog({
   const rest = list.length - multi.length;
   const ms = [...new Set(list.flatMap((f) => f.slices.map((s) => s.milestone)))].sort();
   // #1894: the roadmap's one code and the name, else the name alone.
+  // Until the read lands: the milestones' names without numbers, never an empty one.
   const msLabel = (code: string) => {
-    const m = plan ? planMilestone(coded, plan, code) : { code, name: '' };
+    const m = !plan
+      ? { code, name: '' }
+      : coded.ready
+        ? planMilestone(coded, plan, code)
+        : { code: null, name: plan.milestones.find((x) => x.code === code)?.name ?? '' };
     return [m.code, m.name].filter(Boolean).join(' ');
   };
+  const msLabels = ms.map(msLabel).filter(Boolean);
   const feats = `${list.length} ${list.length === 1 ? 'feature' : 'features'}`;
   const inPlan = list.filter((f) => f.slices.length).length;
   const picked = mode === 'none' || !!to || rest === 0;
@@ -996,9 +998,9 @@ export function ArchiveDialog({
         <p className="mt-1 text-base text-text2">
           {!list.length
             ? 'It holds no features.'
-            : !plan || !ms.length
+            : !plan || !msLabels.length
               ? `It holds ${feats}.`
-              : `It holds ${feats}${inPlan < list.length ? `, ${inPlan} with work in` : ' with work in'} ${andList(ms.map(msLabel))}. The milestones stay as planned; their work moves with the features.`}
+              : `It holds ${feats}${inPlan < list.length ? `, ${inPlan} with work in` : ' with work in'} ${andList(msLabels)}. The milestones stay as planned; their work moves with the features.`}
         </p>
         {list.length > 0 && (
           <ul

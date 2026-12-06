@@ -4216,8 +4216,6 @@ function PlanBuckets({
     setError,
   });
   const taskRows = (goal: string | null, rec: Schemas['GoalBucketGoal'] | undefined) => ({
-    // #1894: a feature's goal links not read yet (nor failed): its row waits, drawn once at its height.
-    held: !readGb && !bucketsQ.error,
     task: {
       name: (f: { code: string; name: string }) => tasks.taskOf(f.code, f.name)?.name ?? f.name,
       cut: (f: { code: string; name: string }) => tasks.isCut(f.code, f.name),

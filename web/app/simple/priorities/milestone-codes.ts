@@ -234,6 +234,12 @@ export function planMilestone(
     : { code: null, name: m?.name || words };
 }
 
-/** #1894: a chip's place while its words are not known: nothing drawn, the chip's height held (no row moves). */
-export const ChipSlot = () =>
-  createElement('span', { 'aria-hidden': true, className: 'inline-block h-5 w-0 flex-none' });
+/** #1894: a chip's place while its words are not known: nothing drawn, the empty pill's own size held (no row moves). */
+export const ChipSlot = ({ className = '' }: { className?: string }) =>
+  createElement('span', {
+    'aria-hidden': true,
+    className: `invisible inline-flex h-5 items-center whitespace-nowrap ${className}`,
+  });
+
+/** #1894: a milestone's name without its own number ("M5 · Kappa" reads "Kappa"), while the roadmap read loads. */
+export const ownName = (name: string): string => OWN.exec(name.trim())?.[2].trim() || name;

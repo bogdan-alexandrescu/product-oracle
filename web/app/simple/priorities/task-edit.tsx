@@ -10,7 +10,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { BTN, nextNoteId, TaskActions, type Note } from './goal-buckets';
-import { ChipSlot, useCodedMilestone } from './milestone-codes';
+import { ChipSlot, ownName, useCodedMilestone } from './milestone-codes';
 import { gtCode } from './plan-buckets';
 
 export { TaskActions };
@@ -168,7 +168,9 @@ export function TaskForm({
           aria-busy={!coded.ready || undefined}
         >
           {!coded.ready ? (
-            <option value={f.milestone}>{f.milestone ? 'Loading…' : 'No milestone'}</option>
+            <option value={f.milestone}>
+              {f.milestone ? ownName(f.milestone) : 'No milestone'}
+            </option>
           ) : (
             <>
               <option value="">No milestone</option>
@@ -636,7 +638,7 @@ export function TaskRow({
               {msWords}
             </span>
           ) : (
-            <ChipSlot />
+            <ChipSlot className="px-2" />
           )}
         </span>
       )}
