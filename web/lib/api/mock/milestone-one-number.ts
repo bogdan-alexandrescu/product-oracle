@@ -98,6 +98,12 @@ const LONE = { code: 'M4', name: 'Theta', title: 'Plan limits', feature: 'F-14' 
 const KAPPA = { own: 'M5', name: 'Kappa', code: 'M26', twin: 'M27', title: 'Setup error report' };
 const KAPPA_WORDS = `${KAPPA.own} · ${KAPPA.name}`;
 
+/**
+ * #1894 leftover (C): a plain name two goals' milestones share ("Lambda": the item's goal's is M28, another goal's M29).
+ * One feature with a goal names it by its words only: Home places it in its own goal's (M28), so Priorities must too.
+ */
+const LAMBDA = { name: 'Lambda', code: 'M28', twin: 'M29', title: 'Sample data import' };
+
 const rowWords = (code: string) => {
   const p = PLAN[code];
   return p.name.startsWith('(') ? `${code} ${p.name}` : `${code} · ${p.name}`;
@@ -122,6 +128,7 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
         }
       : m;
   });
+  const lambda = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === LAMBDA.title);
   const goal_milestones = [
     ...(out.goal_milestones ?? []).map((m) =>
       m.roadmap_code && FREE[m.roadmap_code] ? { ...m, roadmap_code: FREE[m.roadmap_code] } : m,
@@ -165,6 +172,18 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
     ...[
       { key: 'kappa', name: KAPPA_WORDS, code: KAPPA.code, prd, goal: null },
       { key: 'kappa-twin', name: KAPPA.name, code: KAPPA.twin, prd: null, goal: MAP_GOAL },
+      ...(lambda?.goal
+        ? [
+            {
+              key: 'lambda',
+              name: LAMBDA.name,
+              code: LAMBDA.code,
+              prd: null,
+              goal: lambda.goal.id,
+            },
+            { key: 'lambda-twin', name: LAMBDA.name, code: LAMBDA.twin, prd: null, goal: MAP_GOAL },
+          ]
+        : []),
     ].map((x) => ({
       id: stableUuid(`simple-gm/one-number-${x.key}`),
       roadmap_id: roadmap.id,
@@ -195,16 +214,21 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
   ];
   const lone = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === LONE.title);
   const kappa = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === KAPPA.title);
-  const freed = [lone?.id, kappa?.id].filter((x): x is string => !!x);
+  const freed = [lone?.id, kappa?.id, lambda?.id].filter((x): x is string => !!x);
   const free = <T extends { item_ids: string[] }>(m: T): T =>
     m.item_ids.some((x) => freed.includes(x))
       ? { ...m, item_ids: m.item_ids.filter((x) => !freed.includes(x)) }
       : m;
   const items = out.items.map((i) =>
-    i === kappa
+    i === kappa || i === lambda
       ? {
           ...i,
-          milestone: { source: 'item' as const, id: null, record_id: null, name: KAPPA_WORDS },
+          milestone: {
+            source: 'item' as const,
+            id: null,
+            record_id: null,
+            name: i === kappa ? KAPPA_WORDS : LAMBDA.name,
+          },
         }
       : i === lone
         ? {
@@ -254,6 +278,7 @@ export function oneNumberPriorities(
     ],
     rows: out.rows.map((r) => {
       if (r.title === KAPPA.title) return { ...r, milestone: KAPPA_WORDS };
+      if (r.title === LAMBDA.title) return { ...r, milestone: LAMBDA.name };
       if (r.own_key === LONE.feature) return { ...r, milestone: `${LONE.code} · ${LONE.name}` };
       const code = r.own_key ? first.get(r.own_key) : undefined;
       return code && PLAN[code] ? { ...r, milestone: rowWords(code) } : r;

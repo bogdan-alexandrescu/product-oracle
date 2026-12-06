@@ -10,21 +10,26 @@ import { expect, test, type Page } from './test';
  * it by its typed words only. Home's plan strip reads it "M26 · Kappa": the ranked row reads the same number.
  * (B) On a cold load with the roadmap read slow, a ranked row shows no milestone words until the read lands, then its
  * one number: never a PRD's own number ("M1 · Zeta") first.
+ * (C) A plain name two goals' milestones share ("Lambda", M28 and M29): Home places the feature Sample data import in
+ * its own goal's (M28); its ranked row reads the same number.
+ * (D) On a cold load with the roadmap read slow, Goal buckets draws every feature row from first paint and no empty
+ * chip; the open feature form's Milestone select is held (disabled, busy) with no blank option till then.
  * fails_when = the row reads "Milestone Kappa" (no number) or another number than Home's; or a row shows "M1 · Zeta"
- * (or any own number) before the roadmap read lands.
+ * (or any own number) before the roadmap read lands; or Lambda's row reads "Lambda" (no number) or not Home's number;
+ * or a feature row is missing at first paint, an empty chip or a blank option shows before the read lands.
  */
 
-async function setUp(page: Page, slow = false) {
+async function setUp(page: Page, slow = false, ms = '3000') {
   await page.setViewportSize({ width: 1512, height: 900 });
   await page.context().addInitScript(
-    ([key, value, slowKey, msKey, isSlow]) => {
+    ([key, value, slowKey, msKey, isSlow, wait]) => {
       localStorage.setItem(key, value);
       if (isSlow) {
         localStorage.setItem(slowKey, '/v1/simple/roadmap');
-        localStorage.setItem(msKey, '3000');
+        localStorage.setItem(msKey, wait);
       }
     },
-    [MOCK_SCENARIO_KEY, 'milestone-one-number', MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY, slow] as const,
+    [MOCK_SCENARIO_KEY, 'milestone-one-number', MOCK_SLOW_KEY, MOCK_SLOW_MS_KEY, slow, ms] as const,
   );
   await login(page, ADMIN.email);
 }
@@ -89,3 +94,89 @@ test('on a cold load no ranked row shows a PRD’s own number before the roadmap
   ).toEqual([]);
   expect(seen.filter((t) => /\bM[1-5] ·/.test(t))).toEqual([]);
 });
+
+test('a plain name two milestones share reads the number Home gives its feature', async ({
+  page,
+}) => {
+  await setUp(page);
+  await page.goto('/simple');
+  const lambda = page.getByTestId('home-strip-label').filter({ hasText: 'Lambda' });
+  await expect(lambda).toHaveCount(1);
+  const home = /\b(M\d+) · Lambda\b/.exec(await lambda.innerText());
+  expect(home?.[1], 'Home numbers Lambda').toBe('M28');
+
+  await page.goto('/simple/priorities');
+  await expect(page.getByTestId('simple-priorities')).toBeVisible();
+  await expect(row(page, 'Sample data import')).toHaveText(`${home![1]} Lambda`);
+});
+
+for (const size of [
+  { name: 'desktop', width: 1512, height: 900 },
+  { name: 'phone', width: 390, height: 844 },
+] as const)
+  test(`on a cold load Goal buckets draws every row, no empty chip, and the feature form waits for its milestones (${size.name})`, async ({
+    page,
+  }) => {
+    await setUp(page, true, '6000');
+    await page.setViewportSize(size);
+    // Every empty chip from first paint, and how many feature rows the first painted bucket card holds, each frame.
+    await page.addInitScript(() => {
+      type Seen = { chips: string[]; first: [number, number] | null };
+      const w = window as unknown as Seen;
+      w.chips = [];
+      w.first = null;
+      const look = () => {
+        for (const el of document.querySelectorAll(
+          '[data-testid="plan-chip"], [data-testid="task-milestone"]',
+        ))
+          if (!(el.textContent ?? '').trim()) w.chips.push(el.outerHTML);
+        // First paint of the cards: their rows, and how many chips read a word (none: the read has not landed).
+        if (!w.first && document.querySelector('[data-testid="buckets-head"]'))
+          w.first = [
+            document.querySelectorAll('[data-testid="plan-feature"]').length,
+            [...document.querySelectorAll('[data-testid="plan-chip"]')].filter((c) =>
+              (c.textContent ?? '').trim(),
+            ).length,
+          ];
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    await page.goto('/simple/priorities?tab=buckets');
+    await expect(page.getByTestId('buckets-head')).toBeVisible();
+    // The read has not landed: the form's Milestone select is held, with no blank option.
+    await page.getByRole('button', { name: '+ Add a feature' }).first().click();
+    const select = page.getByTestId('task-form').getByRole('combobox');
+    await expect(select).toBeDisabled();
+    await expect(select).toHaveAttribute('aria-busy', 'true');
+    const pending = await select.locator('option').allTextContents();
+    expect(
+      pending.filter((t) => !t.trim()),
+      pending.join(' | '),
+    ).toEqual([]);
+    // Then it lists each milestone by its one number.
+    await expect(select).toBeEnabled({ timeout: 15_000 });
+    await expect(select).not.toHaveAttribute('aria-busy');
+    await expect(select.locator('option', { hasText: 'M25 Zeta' })).toHaveCount(1);
+    const listed = await select.locator('option').allTextContents();
+    expect(
+      listed.filter((t) => !t.trim()),
+      listed.join(' | '),
+    ).toEqual([]);
+    await expect(
+      page
+        .locator('[data-testid="plan-feature"][data-code="F-06"]')
+        .first()
+        .getByTestId('task-milestone'),
+    ).toHaveText('M26 Kappa');
+    const { chips, first } = await page.evaluate(() => {
+      const w = window as unknown as { chips: string[]; first: [number, number] | null };
+      return { chips: w.chips, first: w.first };
+    });
+    expect(chips, 'an empty chip was drawn').toEqual([]);
+    // Every feature row is there from first paint, before the read lands: as many as after it.
+    expect(first?.[1], 'the first paint came before the roadmap read landed').toBe(0);
+    const rows = await page.getByTestId('plan-feature').count();
+    expect(rows).toBeGreaterThan(0);
+    expect(first?.[0], 'feature rows at first paint').toBe(rows);
+  });

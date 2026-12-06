@@ -10,7 +10,7 @@ import { api, unwrap, type Schemas } from '@/lib/api/client';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { BTN, nextNoteId, TaskActions, type Note } from './goal-buckets';
-import { useCodedMilestone } from './milestone-codes';
+import { ChipSlot, ownName, useCodedMilestone } from './milestone-codes';
 import { gtCode } from './plan-buckets';
 
 export { TaskActions };
@@ -159,13 +159,28 @@ export function TaskForm({
         />
       </Field>
       <Field label="Milestone">
-        <select value={f.milestone} onChange={set('milestone')} className={INPUT}>
-          <option value="">No milestone</option>
-          {options.map((m) => (
-            <option key={m.name} value={m.name}>
-              {coded(m.name)}
+        {/* #1894: never a blank option: held until the roadmap read lands (or fails), then each by its number. */}
+        <select
+          value={f.milestone}
+          onChange={set('milestone')}
+          className={INPUT}
+          disabled={!coded.ready}
+          aria-busy={!coded.ready || undefined}
+        >
+          {!coded.ready ? (
+            <option value={f.milestone}>
+              {f.milestone ? ownName(f.milestone) : 'No milestone'}
             </option>
-          ))}
+          ) : (
+            <>
+              <option value="">No milestone</option>
+              {options.map((m) => (
+                <option key={m.name} value={m.name}>
+                  {coded(m.name)}
+                </option>
+              ))}
+            </>
+          )}
         </select>
       </Field>
       <div className="mt-1 flex items-center gap-2">
@@ -504,6 +519,7 @@ export function TaskRow({
 }) {
   // qa-nov17 G8: the milestone by its code and name as the roadmap reads it ("M6 Beta").
   const coded = useCodedMilestone();
+  const msWords = milestone ? coded(milestone, { itemId: msItem }) : '';
   const [renaming, setRenaming] = useState(false);
   // The new name shows at once, till the row reads it back (or a refusal brings the old one).
   const [typed, setTyped] = useState<{ was: string; to: string } | null>(null);
@@ -613,12 +629,17 @@ export function TaskRow({
       </span>
       {milestone && (
         <span className="flex flex-none gap-1 max-sm:order-last max-sm:basis-full max-sm:pl-[60px]">
-          <span
-            data-testid="task-milestone"
-            className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
-          >
-            {coded(milestone, { itemId: msItem })}
-          </span>
+          {/* #1894: no chip until its words are known; its height held till then. */}
+          {msWords ? (
+            <span
+              data-testid="task-milestone"
+              className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
+            >
+              {msWords}
+            </span>
+          ) : (
+            <ChipSlot className="px-2" />
+          )}
         </span>
       )}
       <span

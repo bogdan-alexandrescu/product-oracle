@@ -44,7 +44,12 @@ const item = (id: string, milestone: string | null) => ({
  * goal's "Kappa" is M27; the roadmap's M5 is Beta. Feature x names Kappa by its typed words only.
  */
 const read = {
-  items: [item('x', 'M5 · Kappa'), item('y', null)],
+  items: [
+    item('x', 'M5 · Kappa'),
+    item('y', null),
+    { ...item('z', 'Lambda'), goal: { id: 'g-2', title: 'Retention' } },
+    item('w', 'Lambda'),
+  ],
   milestones: [
     {
       id: 'beta',
@@ -61,6 +66,8 @@ const read = {
   goal_milestones: [
     gm('kappa', 'M5 · Kappa', 'M26', { prd: PRD }),
     gm('kappa-twin', 'Kappa', 'M27', { goal_id: 'g-1' }),
+    gm('lambda', 'Lambda', 'M28', { goal_id: 'g-1' }),
+    gm('lambda-twin', 'Lambda', 'M29', { goal_id: 'g-2' }),
   ],
   roadmap: { id: ROADMAP },
 } as unknown as Read;
@@ -96,5 +103,18 @@ describe('codedMilestone, one number with Home', () => {
   it('shows the name without any own number when the read failed', () => {
     expect(codedMilestone(null, 'M1 · Zeta', { itemId: 'x', prd: PRD })).toBe('Zeta');
     expect(codedMilestone(null, 'Zeta')).toBe('Zeta');
+  });
+
+  it('reads a plain name two milestones share by the number Home places its item in', () => {
+    // z's goal is g-2: Home places it in g-2's Lambda (M29), so the row reads M29 too.
+    expect(homeMilestoneCode(read, 'z')).toBe('M29');
+    expect(codedMilestone(read, 'Lambda', { itemId: 'z' })).toBe('M29 Lambda');
+  });
+
+  it('keeps the plain shared name alone for an item Home does not place, or no item', () => {
+    // w has no goal: of two goals' Lambda, Home never guesses.
+    expect(homeMilestoneCode(read, 'w') ?? null).toBeNull();
+    expect(codedMilestone(read, 'Lambda', { itemId: 'w' })).toBe('Lambda');
+    expect(codedMilestone(read, 'Lambda')).toBe('Lambda');
   });
 });

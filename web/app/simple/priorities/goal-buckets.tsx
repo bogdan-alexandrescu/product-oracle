@@ -12,7 +12,7 @@ import { useMe } from '@/lib/me';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { PendingMark } from './feature-order';
-import { planMilestone, useCodedMilestone } from './milestone-codes';
+import { ChipSlot, planMilestone, useCodedMilestone } from './milestone-codes';
 import {
   CodeTag,
   goalLabel,
@@ -666,6 +666,23 @@ export function TaskActions({
 
 type Feature = ReturnType<typeof planFeatures>[number];
 
+/** A feature's own milestone beside its plan chips; #1894: no chip until its words are known, its height held. */
+function OwnMilestone({ own, words }: { own: string | null; words: (name: string) => string }) {
+  const shown = own ? words(own) : '';
+  if (!own) return null;
+  return shown ? (
+    <span
+      data-testid="task-milestone"
+      title={`Its own milestone: ${own}`}
+      className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
+    >
+      {shown}
+    </span>
+  ) : (
+    <ChipSlot className="px-2" />
+  );
+}
+
 /** A feature's rows in its bucket: grip (who may move), code, name (+n goals), named milestone chips, weeks. */
 export function FeatureRows({
   plan,
@@ -839,7 +856,10 @@ export function FeatureRows({
                 const weeks = of.every((x) => x.pm_owned || x.effort_weeks == null)
                   ? 'PM-owned'
                   : weeksWords(of.reduce((n, x) => n + (x.effort_weeks ?? 0), 0));
-                return (
+                // #1894: no chip until its words are known; its height held till then.
+                return !shown.code && !shown.name ? (
+                  <ChipSlot key={code} className="gap-1 px-2" />
+                ) : (
                   <span
                     key={code}
                     data-testid="plan-chip"
@@ -851,15 +871,7 @@ export function FeatureRows({
                   </span>
                 );
               })}
-              {own && (
-                <span
-                  data-testid="task-milestone"
-                  title={`Its own milestone: ${own}`}
-                  className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
-                >
-                  {coded(own, { itemId: task?.item?.(f) })}
-                </span>
-              )}
+              <OwnMilestone own={own} words={(m) => coded(m, { itemId: task?.item?.(f) })} />
             </span>
             <span
               data-testid="plan-feature-total"
@@ -941,10 +953,16 @@ export function ArchiveDialog({
   const rest = list.length - multi.length;
   const ms = [...new Set(list.flatMap((f) => f.slices.map((s) => s.milestone)))].sort();
   // #1894: the roadmap's one code and the name, else the name alone.
+  // Until the read lands: the milestones' names without numbers, never an empty one.
   const msLabel = (code: string) => {
-    const m = plan ? planMilestone(coded, plan, code) : { code, name: '' };
+    const m = !plan
+      ? { code, name: '' }
+      : coded.ready
+        ? planMilestone(coded, plan, code)
+        : { code: null, name: plan.milestones.find((x) => x.code === code)?.name ?? '' };
     return [m.code, m.name].filter(Boolean).join(' ');
   };
+  const msLabels = ms.map(msLabel).filter(Boolean);
   const feats = `${list.length} ${list.length === 1 ? 'feature' : 'features'}`;
   const inPlan = list.filter((f) => f.slices.length).length;
   const picked = mode === 'none' || !!to || rest === 0;
@@ -980,9 +998,9 @@ export function ArchiveDialog({
         <p className="mt-1 text-base text-text2">
           {!list.length
             ? 'It holds no features.'
-            : !plan || !ms.length
+            : !plan || !msLabels.length
               ? `It holds ${feats}.`
-              : `It holds ${feats}${inPlan < list.length ? `, ${inPlan} with work in` : ' with work in'} ${andList(ms.map(msLabel))}. The milestones stay as planned; their work moves with the features.`}
+              : `It holds ${feats}${inPlan < list.length ? `, ${inPlan} with work in` : ' with work in'} ${andList(msLabels)}. The milestones stay as planned; their work moves with the features.`}
         </p>
         {list.length > 0 && (
           <ul
