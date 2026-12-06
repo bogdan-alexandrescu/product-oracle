@@ -14,9 +14,12 @@ import { expect, test, type Page } from './test';
  * its own goal's (M28); its ranked row reads the same number.
  * (D) On a cold load with the roadmap read slow, Goal buckets draws every feature row from first paint and no empty
  * chip; the open feature form's Milestone select is held (disabled, busy) with no blank option till then.
+ * (E) On a cold load with the roadmap read slow, a goal's archive dialog names the milestones its features have work in
+ * by their plain names, none empty and none numbered, until the read lands; then by the numbers Home shows.
  * fails_when = the row reads "Milestone Kappa" (no number) or another number than Home's; or a row shows "M1 · Zeta"
  * (or any own number) before the roadmap read lands; or Lambda's row reads "Lambda" (no number) or not Home's number;
- * or a feature row is missing at first paint, an empty chip or a blank option shows before the read lands.
+ * or a feature row is missing at first paint, an empty chip or a blank option shows before the read lands; or the archive
+ * dialog names an empty milestone or a number before the read lands, or not Home's numbers after it.
  */
 
 async function setUp(page: Page, slow = false, ms = '3000') {
@@ -180,3 +183,50 @@ for (const size of [
     expect(rows).toBeGreaterThan(0);
     expect(first?.[0], 'feature rows at first paint').toBe(rows);
   });
+
+test('on a cold load a goal’s archive dialog names its milestones plainly, then by Home’s numbers', async ({
+  page,
+}) => {
+  await setUp(page, true, '6000');
+  await page.goto('/simple/priorities?tab=buckets');
+  const revenue = page.locator('[data-testid="plan-goal"][data-goal="Revenue"]');
+  await expect(revenue).toBeVisible();
+  const words = async () => {
+    await revenue.getByRole('button', { name: 'More for Revenue' }).click();
+    await page.getByRole('menuitem', { name: 'Archive goal' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Archive Revenue' });
+    const text = await dialog.getByText(/^It holds /).innerText();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    return text;
+  };
+  const kappa = page
+    .locator('[data-testid="plan-feature"][data-code="F-06"]')
+    .first()
+    .getByTestId('task-milestone');
+  // The read has not landed: the feature's milestone is not drawn yet.
+  await expect(kappa).toHaveCount(0);
+  const before = await words();
+  await expect(kappa).toHaveCount(0);
+  expect(before).toBe(
+    'It holds 5 features with work in Zeta, (Epsilon per agent per day, held a week), ' +
+      '(Delta for every team, held a month) and Theta. The milestones stay as planned; their work moves with the features.',
+  );
+  expect(before).not.toMatch(/, ,| and \.| {2}|\bin \.|\bM\d+\b/);
+
+  await expect(kappa).toHaveText('M26 Kappa', { timeout: 15_000 });
+  const after = await words();
+
+  await page.goto('/simple');
+  const home: Record<string, string> = {};
+  for (const name of ['Zeta', 'Epsilon', 'Delta']) {
+    const label = page.getByTestId('home-strip-label').filter({ hasText: ` · ${name} · ` });
+    await expect(label).toHaveCount(1, { timeout: 15_000 });
+    home[name] = /\b(M\d+) · /.exec(await label.innerText())![1];
+  }
+  expect(home).toEqual({ Zeta: 'M25', Epsilon: 'M24', Delta: 'M23' });
+  expect(after).toBe(
+    `It holds 5 features with work in ${home.Zeta} Zeta, ${home.Epsilon} (Epsilon per agent per day, held a week), ` +
+      `${home.Delta} (Delta for every team, held a month) and Theta. The milestones stay as planned; their work moves with the features.`,
+  );
+});

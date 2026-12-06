@@ -234,6 +234,27 @@ export function planMilestone(
     : { code: null, name: m?.name || words };
 }
 
+/**
+ * #1894: the plan milestones a goal's features have work in, as its delete or archive dialog names them: the roadmap's
+ * one code and the name, else the name alone. Until the read lands: the milestones' names without numbers, never an
+ * empty one.
+ */
+export function planMilestoneWords(
+  coded: ((name: string, by?: By) => string) & { ready: boolean },
+  plan: Parameters<typeof planMilestone>[1] | null | undefined,
+  codes: readonly string[],
+): string[] {
+  const label = (code: string) => {
+    const m = !plan
+      ? { code, name: '' }
+      : coded.ready
+        ? planMilestone(coded, plan, code)
+        : { code: null, name: plan.milestones.find((x) => x.code === code)?.name ?? '' };
+    return [m.code, m.name].filter(Boolean).join(' ');
+  };
+  return codes.map(label).filter(Boolean);
+}
+
 /** #1894: a chip's place while its words are not known: nothing drawn, the empty pill's own size held (no row moves). */
 export const ChipSlot = ({ className = '' }: { className?: string }) =>
   createElement('span', {
