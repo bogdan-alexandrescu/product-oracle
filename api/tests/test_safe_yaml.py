@@ -346,21 +346,39 @@ def test_baseline_parse_refuses_probe(name):
     assert took < BUDGET.get(name, FAST)
 
 
-@pytest.mark.timing
 @pytest.mark.parametrize("name", ["deep_sequence", "billion_laughs", "nan", "duplicate_key"])
-async def test_baseline_yaml_import_answers_422(client, name):
-    """Importing baseline YAML with an unsafe probe answers 422 quickly."""
+async def test_baseline_yaml_import_answers_422(client, monkeypatch, name):
+    """Importing baseline YAML with an unsafe probe answers 422 without doing the probe's
+    work: the probe is prepended to the baseline, and the loader reads no YAML past the
+    probe's own lines, except a duplicate key, refused as its mapping is built once the
+    document is read: that check is only that it reads no further than the stream's end.
+    Counted, not timed, so a busy runner can not fail it (#1936); an alias bomb the loader
+    let through reads on, and expands."""
     _, auth = await seed_auth()
     headers = {**auth, "Content-Type": "application/yaml"}
     await client.post("/v1/baseline/yaml", content=BASELINE.encode(), headers=headers)
-    start = time.perf_counter()
-    resp = await client.post(
-        "/v1/baseline/yaml", content=(REFUSED[name][0] + BASELINE).encode(), headers=headers
-    )
-    took = time.perf_counter() - start
+    lines: list[int] = []  # the line of each YAML event the loader read
+
+    def counted(read):
+        def spy(loader):
+            event = read(loader)
+            lines.append(event.start_mark.line)
+            return event
+
+        return spy
+
+    for read in ("peek_event", "get_event"):  # the composer peeks at each event it refuses
+        monkeypatch.setattr(
+            safe_yaml.SafeYamlLoader, read, counted(getattr(safe_yaml.SafeYamlLoader, read))
+        )
+    text = REFUSED[name][0] + BASELINE
+    resp = await client.post("/v1/baseline/yaml", content=text.encode(), headers=headers)
     assert resp.status_code == 422, resp.text
     assert [e["code"] for e in resp.json()["errors"]] == ["invalid_yaml"]
-    assert took < FAST, f"{name} took {took:.3f}s"
+    # The first line it must not read: the baseline's first, or for a duplicate key (refused
+    # as its mapping is built) past the stream's end, which follows the baseline's last line.
+    stop = text.count("\n") + 1 if name == "duplicate_key" else REFUSED[name][0].count("\n")
+    assert lines and max(lines) < stop, f"{name} read to line {max(lines)}"
 
 
 async def test_baseline_yaml_import_caps_the_body(client):
