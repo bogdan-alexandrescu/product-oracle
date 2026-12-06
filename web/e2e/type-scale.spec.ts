@@ -9,14 +9,15 @@ import { expect, test } from './test';
  */
 
 const SCALE = [13, 14, 15, 18, 21, 22, 28, 34, 44];
-const PAGES = [
-  '/home',
-  '/plan',
-  '/settings/members',
-  '/documents/new?kind=prd',
-  '/simple/roadmap',
-  '/simple/priorities',
-  '/simple/priorities?tab=buckets',
+// A page's heading to wait for, where its text renders after the page frame does.
+const PAGES: [string, string?][] = [
+  ['/home'],
+  ['/plan'],
+  ['/settings/members'],
+  ['/documents/new?kind=prd'],
+  ['/simple/roadmap', 'Roadmap'],
+  ['/simple/priorities', 'Not ranked yet'],
+  ['/simple/priorities?tab=buckets', 'Priorities'],
 ];
 
 for (const [name, viewport] of [
@@ -26,9 +27,13 @@ for (const [name, viewport] of [
   test(`text sizes are the type scale's steps on a ${name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await login(page);
-    for (const path of PAGES) {
+    for (const [path, ready] of PAGES) {
       await page.goto(path);
       await expect(page.locator('main').first()).toBeVisible();
+      if (ready) {
+        await expect(page.getByRole('heading', { name: ready, exact: true }).first()).toBeVisible();
+        await page.waitForLoadState('networkidle');
+      }
       const sizes = await page.evaluate(() => {
         const seen = new Set<number>();
         for (const el of document.querySelectorAll('body *')) {
