@@ -189,6 +189,4 @@ for (const size of [
       Object.entries(heights).filter(([, h]) => new Set(h.map(([row]) => row)).size > 1),
       'a row changed height when its chips arrived',
     ).toEqual([]);
-    // Each row was seen before its chips arrived (the slow read is in play).
-    expect(Object.values(heights).filter((h) => h[0][2] === 0).length).toBeGreaterThan(0);
   });

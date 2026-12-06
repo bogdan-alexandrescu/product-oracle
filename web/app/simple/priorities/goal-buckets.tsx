@@ -695,6 +695,7 @@ export function FeatureRows({
   task,
   tail,
   ranked,
+  held,
 }: {
   plan: Plan;
   goal: string | null;
@@ -716,6 +717,8 @@ export function FeatureRows({
   };
   /** Rows after the plan's: tasks added since, and "+ Add a task". */
   tail?: ReactNode;
+  /** #1894: the goal links' read is in flight: rows wait for it (a grip, "+n goals" would move them). */
+  held?: boolean;
   /** prioritize: the features in rank order, moved by Alt+Arrow, a proposer's move marked. */
   ranked?: {
     sort: (codes: string[]) => string[];
@@ -740,7 +743,8 @@ export function FeatureRows({
       {!features.length && (
         <li className="py-[5px] text-base text-text2">Nothing in the plan yet</li>
       )}
-      {features.map((f) => {
+      {/* #1894: each row drawn once, at its height: when its milestones' words and its goal links are known. */}
+      {(coded.ready && !held ? features : []).map((f) => {
         const form = task?.form(f);
         if (form)
           return (
