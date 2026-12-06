@@ -249,7 +249,7 @@ export function planMilestoneWords(
       ? { code, name: '' }
       : coded.ready
         ? planMilestone(coded, plan, code)
-        : { code: null, name: plan.milestones.find((x) => x.code === code)?.name ?? '' };
+        : { code: null, name: ownName(plan.milestones.find((x) => x.code === code)?.name ?? '') };
     return [m.code, m.name].filter(Boolean).join(' ');
   };
   return codes.map(label).filter(Boolean);
