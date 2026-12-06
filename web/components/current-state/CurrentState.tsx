@@ -188,7 +188,7 @@ export function ShowFilter({ total }: { total: number }) {
   // qa-prio-twins: All counts every feature listed.
   return (
     <div
-      className="flex flex-wrap items-center gap-1.5 text-[length:var(--simple-small)]"
+      className="flex flex-wrap items-center gap-1.5 text-base/[inherit]"
       data-testid="cs-legend"
       role="group"
       aria-label="Show features that are"

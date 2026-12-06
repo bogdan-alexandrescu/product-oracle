@@ -585,10 +585,8 @@ export function FlowPanel({
     }
   }
 
-  if (q.error)
-    return <p className="mt-3 text-[length:var(--simple-small)] text-danger">{q.error}</p>;
-  if (!q.data)
-    return <p className="mt-3 text-[length:var(--simple-small)] text-text2">Loading the flow…</p>;
+  if (q.error) return <p className="mt-3 text-base/[inherit] text-danger">{q.error}</p>;
+  if (!q.data) return <p className="mt-3 text-base/[inherit] text-text2">Loading the flow…</p>;
   // raw-tokens-everywhere: the drawing's words never show a writer's "[c:id]".
   const v = { ...q.data, flow: cleanFlow(q.data.flow) };
   const flow = cleanFlow(old) ?? v.flow;

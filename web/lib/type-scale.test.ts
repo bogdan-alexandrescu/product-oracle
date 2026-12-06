@@ -6,17 +6,19 @@ import { expect, test } from 'vitest';
 
 /*
  * #1589: one type scale. Text sizes are the steps in app/globals.css (@theme), never an
- * arbitrary pixel size.
+ * arbitrary size (#1728: in any unit, through length:, calc() or clamp(), or [font-size:...]).
  * protects=the type scale: no page sets its own text size;
  * fails_when=a source or style file has an arbitrary pixel text size, the lint rule that bans it
  * is off or not an error for some files, or a suppression or disable comment names it;
- * no_claim=fluid sizes (text-[clamp(...)]) and the Simple size tokens (text-[length:var(--simple-*)]).
+ * no_claim=the sizes eslint.config.mjs names in TEXT_SIZE_EXEMPT, each in its own file only.
  */
 
 const WEB = join(__dirname, '..');
 const RULE = 'typography/no-arbitrary-text-size';
 // Built from parts, so this file does not match itself.
-const ARBITRARY = new RegExp(['text-', '\\[\\d+(?:\\.\\d+)?px\\]'].join(''));
+const ARBITRARY = new RegExp(
+  ['text-', '\\[(?:length:|calc\\(|\\d+(?:\\.\\d+)?(?:px|r?em)\\])'].join(''),
+);
 
 function sources(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
@@ -59,3 +61,35 @@ test.each(['components/x.tsx', 'app/x/page.tsx', 'lib/api/mock/x.ts', 'e2e/x.spe
   },
   30_000,
 );
+
+// #1728: the ban is not only px.
+test.each([
+  ['text-', '[0.8125rem]'],
+  ['text-', '[1.1em]'],
+  ['text-', '[90%]'],
+  ['text-', '[length:13px]'],
+  ['text-', '[length:var(--x)]'],
+  ['text-', '[calc(1rem+2px)]'],
+  ['text-', '[clamp(1rem,2vw,2rem)]'],
+  ['[font-', 'size:13px]'],
+])(
+  'lint fails %s%s',
+  async (...parts) => {
+    const eslint = new ESLint({ cwd: WEB });
+    const size = parts.join('');
+    const [result] = await eslint.lintText(`export const a = 'p-2 ${size}';\n`, {
+      filePath: 'components/x.tsx',
+    });
+    expect(result.messages.filter((m) => m.ruleId === RULE && m.severity === 2)).toHaveLength(1);
+  },
+  30_000,
+);
+
+test('lint passes a scale step, a colour and [font-size:inherit]', async () => {
+  const eslint = new ESLint({ cwd: WEB });
+  const code = ['text-h2', 'text-base/[inherit]', 'text-[#fff]', '![font-size:inherit]']
+    .map((c, i) => `export const a${i} = '${c}';`)
+    .join('\n');
+  const [result] = await eslint.lintText(`${code}\n`, { filePath: 'components/x.tsx' });
+  expect(result.messages.filter((m) => m.ruleId === RULE)).toEqual([]);
+}, 30_000);

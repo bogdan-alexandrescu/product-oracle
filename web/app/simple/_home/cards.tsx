@@ -138,7 +138,7 @@ export function SkeletonRows({ n = 2 }: { n?: number }) {
           <span className="block size-9 flex-none animate-pulse rounded-full bg-surface2" />
           <div className="flex min-w-0 flex-col gap-1">
             <Bar className="w-2/3" />
-            <Bar className="w-1/3 text-[length:var(--simple-small)]" />
+            <Bar className="w-1/3 text-base/[inherit]" />
           </div>
         </div>
       ))}

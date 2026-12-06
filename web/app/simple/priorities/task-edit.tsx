@@ -219,7 +219,7 @@ export function CutDialog({
         className="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[var(--simple-card-radius)] border border-line bg-surface p-4 shadow-lg sm:rounded-[var(--simple-card-radius)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+        <h2 className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
           Cut {task.name} from the roadmap?
         </h2>
         <p

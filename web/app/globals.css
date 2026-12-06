@@ -208,18 +208,18 @@
  * S6 priorities adds only what S1 lacks: --simple-ghost, the colour of Oracle's-rank ghosts.
  */
 [data-mode='simple'] {
-  --simple-text: 18px;
+  --simple-text: var(--text-lg);
   --simple-leading: 28px;
-  --simple-h1: 34px;
+  --simple-h1: var(--text-3xl);
   --simple-h1-leading: 42px;
-  --simple-h2: 21px;
+  --simple-h2: var(--text-h2);
   --simple-h2-leading: 28px;
-  --simple-small: 15px;
+  --simple-small: var(--text-base);
   --simple-space: 36px;
   --simple-gap: 16px;
   --simple-card-pad: 24px;
   --simple-card-radius: 18px;
-  --simple-lead: 22px;
+  --simple-lead: var(--text-xl);
   --simple-ghost: #7d8ea3;
   /* plan-charts: the milestones' colours (M1 light to M3 deep, M4 aside) and the text on them. */
   --simple-m1: #b6daf2;
@@ -258,7 +258,7 @@
 }
 @media (max-width: 600px) {
   [data-mode='simple'] {
-    --simple-h1: 28px;
+    --simple-h1: var(--text-2xl);
     --simple-h1-leading: 34px;
     --simple-space: 28px;
     --simple-card-pad: 18px;
@@ -270,7 +270,7 @@
  * .simple-mode (18 px body type); the values follow the light and dark tokens above.
  */
 :root {
-  --simple-body: 18px;
+  --simple-body: var(--text-lg);
   --simple-canvas: var(--bg);
   --simple-card: var(--surface);
   --simple-radius: 14px;
@@ -396,7 +396,7 @@
   --tracking-heading: -0.015em;
 
   /* Type scale (tokens.json): nothing under 13 px; body 15/22. #1589: every text size is one of
-     these steps; an arbitrary text-[Npx] fails lint (eslint.config.mjs, TEXT_SIZE_RULE). */
+     these steps; an arbitrary text size fails lint (eslint.config.mjs, TEXT_SIZE_RULE). */
   --text-xs: 13px;
   --text-xs--line-height: 18px;
   --text-sm: 14px;
@@ -405,6 +405,9 @@
   --text-base--line-height: 22px;
   --text-lg: 18px;
   --text-lg--line-height: 24px;
+  /* #1728: Simple's section headings (--simple-h2), 21/28. */
+  --text-h2: 21px;
+  --text-h2--line-height: 28px;
   --text-xl: 22px;
   --text-xl--line-height: 27px;
   --text-2xl: 28px;
@@ -741,13 +744,13 @@ code .date-mark {
  * rail (Simple's rail and the phone bars read the same --rail-* tokens Detailed's do).
  */
 [data-mode='simple'] {
-  --simple-text: 18px;
+  --simple-text: var(--text-lg);
   --simple-leading: 28px;
-  --simple-h1: 34px;
+  --simple-h1: var(--text-3xl);
   --simple-h1-leading: 42px;
-  --simple-h2: 21px;
+  --simple-h2: var(--text-h2);
   --simple-h2-leading: 28px;
-  --simple-small: 15px;
+  --simple-small: var(--text-base);
   --simple-space: 36px;
   --simple-gap: 16px;
   --simple-pad-x: 48px;
@@ -763,10 +766,10 @@ code .date-mark {
   /* S1 restyle (the owner's picks, 2026-10-26): the light 232 px rail, its 18 px labels and the
      yellow counts shown only where something waits on the signed-in person. */
   --simple-rail-width: 232px;
-  --simple-rail-label: 18px;
+  --simple-rail-label: var(--text-lg);
   --simple-count-bg: #f6c344;
   --simple-count-text: #3d2c00;
-  --simple-lead: 22px;
+  --simple-lead: var(--text-xl);
   --simple-bar: var(--accent-soft);
   --simple-bar-text: var(--accent-ink);
   --simple-plan-bar: var(--accent-soft);
@@ -797,7 +800,7 @@ code .date-mark {
 }
 @media (max-width: 600px) {
   [data-mode='simple'] {
-    --simple-h1: 28px;
+    --simple-h1: var(--text-2xl);
     --simple-h1-leading: 34px;
     --simple-space: 28px;
     --simple-pad-x: 16px;
@@ -1281,7 +1284,7 @@ code .date-mark {
 /* Simple (#723, owner amendment 2026-10-26): Oracle's tokens plus these, 18 px body type,
    light and dark. S5's one-pager ("A · Paper") reads them. */
 :root {
-  --simple-body: 18px;
+  --simple-body: var(--text-lg);
   --simple-paper: #ffffff;
   --simple-desk: #f3f1ec;
   --simple-rule: #e3e0d8;

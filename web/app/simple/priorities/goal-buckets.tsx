@@ -969,7 +969,7 @@ export function ArchiveDialog({
         className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-y-auto rounded-t-[var(--simple-card-radius)] border border-line bg-surface p-4 shadow-lg sm:rounded-[var(--simple-card-radius)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+        <h2 className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
           {heading} {goal.title}?
         </h2>
         {kind === 'delete' && (
@@ -1284,7 +1284,7 @@ export function DeleteArchivedDialog({
         className="max-h-[88vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[var(--simple-card-radius)] border border-line bg-surface p-4 shadow-lg sm:rounded-[var(--simple-card-radius)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+        <h2 className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
           Delete {goal.title}?
         </h2>
         <p className="mt-1 text-base text-text">It goes to Settings &gt; Trash for 30 days.</p>

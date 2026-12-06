@@ -22,7 +22,7 @@ export function PaletteEntry({
         onClick={openPalette}
         data-testid="palette-entry"
         aria-keyshortcuts="Meta+K Control+K"
-        className={`mb-1 flex h-12 w-full items-center gap-3 rounded-xl border border-rail-sep px-3 text-left text-[length:var(--simple-rail-label)] font-medium text-rail-text hover:bg-rail-hover hover:text-rail-active-text ${wait}`}
+        className={`mb-1 flex h-12 w-full items-center gap-3 rounded-xl border border-rail-sep px-3 text-left text-lg/[inherit] font-medium text-rail-text hover:bg-rail-hover hover:text-rail-active-text ${wait}`}
       >
         <Icon name="search" stroke={1.7} />
         <span className="flex-1">Find</span>

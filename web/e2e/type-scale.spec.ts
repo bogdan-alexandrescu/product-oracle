@@ -3,11 +3,21 @@ import { expect, test } from './test';
 
 /*
  * #1589: one type scale. Every text a person sees on these pages is one of the scale's sizes
- * (app/globals.css, @theme: 13, 14, 15, 18, 22, 28, 34 and 44 px), on a desktop and a phone.
+ * (app/globals.css, @theme: 13, 14, 15, 18, 21, 22, 28, 34 and 44 px), on a desktop and a phone.
+ * #1728: Simple's Roadmap and Priorities (Ranked list and Goal buckets) too; 21 px is Simple's
+ * section heading step.
  */
 
-const SCALE = [13, 14, 15, 18, 22, 28, 34, 44];
-const PAGES = ['/home', '/plan', '/settings/members', '/documents/new?kind=prd'];
+const SCALE = [13, 14, 15, 18, 21, 22, 28, 34, 44];
+const PAGES = [
+  '/home',
+  '/plan',
+  '/settings/members',
+  '/documents/new?kind=prd',
+  '/simple/roadmap',
+  '/simple/priorities',
+  '/simple/priorities?tab=buckets',
+];
 
 for (const [name, viewport] of [
   ['desktop', { width: 1440, height: 900 }],

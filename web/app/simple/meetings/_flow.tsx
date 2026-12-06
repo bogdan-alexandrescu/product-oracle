@@ -63,7 +63,7 @@ export function DecidedItem({
           </div>
         ) : (
           <span
-            className="rounded-md border border-dashed border-line px-2 py-1 text-[length:var(--simple-small)] text-text2"
+            className="rounded-md border border-dashed border-line px-2 py-1 text-base/[inherit] text-text2"
             data-testid="flow-none"
           >
             No flow yet

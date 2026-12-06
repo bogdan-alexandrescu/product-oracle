@@ -245,7 +245,7 @@ function DeletePrdDialog({
         className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-[var(--simple-card-radius)] border border-line bg-surface p-4 text-left shadow-lg sm:rounded-[var(--simple-card-radius)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+        <h2 className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
           Delete {doc.title}?
         </h2>
         <p className="mt-1 text-base text-text2">It goes to Settings &gt; Trash for 30 days.</p>

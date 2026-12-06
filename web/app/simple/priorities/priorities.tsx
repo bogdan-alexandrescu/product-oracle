@@ -141,7 +141,7 @@ function OwnKey({ r }: { r: { own_key?: string | null } }) {
   return r.own_key ? (
     <span
       data-testid="prio-own-key"
-      className="ml-1.5 whitespace-nowrap text-[length:var(--simple-small)] font-normal tabular-nums text-text2"
+      className="ml-1.5 whitespace-nowrap text-base/[inherit] font-normal tabular-nums text-text2"
     >
       {r.own_key}
     </span>
@@ -398,12 +398,12 @@ export function Priorities() {
 
   return (
     <div
-      className="mx-auto w-full max-w-6xl px-4 py-6 text-[length:var(--simple-text)] leading-[var(--simple-leading)] text-text"
+      className="mx-auto w-full max-w-6xl px-4 py-6 text-lg leading-[var(--simple-leading)] text-text"
       data-testid="simple-priorities"
     >
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-[length:var(--simple-h1)] font-semibold leading-[var(--simple-h1-leading)]">
+          <h1 className="text-3xl [@media(max-width:600px)]:text-2xl font-semibold leading-[var(--simple-h1-leading)]">
             Priorities
           </h1>
           {/* Demo 9 / P-7: the view's explanation sits behind an (i); the line under the heading says only which quarter or plan. */}
@@ -440,7 +440,7 @@ export function Priorities() {
         </div>
         <Link
           href="/priorities"
-          className="text-[length:var(--simple-small)] font-medium text-accent-ink underline"
+          className="text-base/[inherit] font-medium text-accent-ink underline"
         >
           Open the detailed view
         </Link>
@@ -465,7 +465,7 @@ export function Priorities() {
               tabIndex={tab === t.key ? 0 : -1}
               onKeyDown={(e) => tabKey(e, k)}
               onClick={() => pickTab(t.key)}
-              className={`whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-[length:var(--simple-small)] font-medium sm:px-3 ${tab === t.key ? 'bg-accent text-on-accent' : 'text-text2 hover:bg-surface2'}`}
+              className={`whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-base/[inherit] font-medium sm:px-3 ${tab === t.key ? 'bg-accent text-on-accent' : 'text-text2 hover:bg-surface2'}`}
             >
               {t.label}
             </button>
@@ -473,7 +473,7 @@ export function Priorities() {
         </div>
         {data && !blank && tab !== 'buckets' && <LinePicker data={data} onPick={pickLine} />}
         {tab === 'ranked' && !blank && (
-          <label className="flex cursor-pointer items-center gap-2 text-[length:var(--simple-small)]">
+          <label className="flex cursor-pointer items-center gap-2 text-base/[inherit]">
             <button
               role="switch"
               aria-checked={compare}
@@ -622,7 +622,7 @@ function MovedTag({ words }: { words: string }) {
   return (
     <span
       data-testid="moved"
-      className="flex-none whitespace-nowrap rounded-full bg-accent px-2 text-[length:var(--simple-small)] font-medium text-on-accent"
+      className="flex-none whitespace-nowrap rounded-full bg-accent px-2 text-base/[inherit] font-medium text-on-accent"
     >
       {words}
     </span>
@@ -634,7 +634,7 @@ function MovedTag({ words }: { words: string }) {
 function PartOf({ r }: { r: Row }) {
   if (!r.part_of) return null;
   return (
-    <span data-testid="prio-part-of" className="text-[length:var(--simple-small)] text-text2">
+    <span data-testid="prio-part-of" className="text-base/[inherit] text-text2">
       part of {[r.part_of.code, r.part_of.title].filter(Boolean).join(' ')}
       {r.part_of.in_trash ? ' (in Trash)' : ''}
     </span>
@@ -648,7 +648,7 @@ function CodeChip({ r }: { r: Row }) {
     <span
       data-testid="prio-code"
       title={r.title}
-      className="min-w-[3.25rem] flex-none whitespace-nowrap rounded-md border border-line-strong bg-surface px-1.5 text-center text-[length:var(--simple-small)] font-semibold tabular-nums text-text"
+      className="min-w-[3.25rem] flex-none whitespace-nowrap rounded-md border border-line-strong bg-surface px-1.5 text-center text-base/[inherit] font-semibold tabular-nums text-text"
     >
       {r.own_key}
     </span>
@@ -739,7 +739,7 @@ function Ranked({
               role="radio"
               aria-checked={side === s}
               onClick={() => setSide(s)}
-              className={`flex-1 rounded-[10px] px-3 py-1.5 text-[length:var(--simple-small)] ${side === s ? 'bg-accent text-on-accent' : 'text-text2'}`}
+              className={`flex-1 rounded-[10px] px-3 py-1.5 text-base/[inherit] ${side === s ? 'bg-accent text-on-accent' : 'text-text2'}`}
             >
               {s === 'yours' ? 'Yours' : "Oracle's"}
             </button>
@@ -748,7 +748,7 @@ function Ranked({
       )}
       {compare && data.rows.every((r) => r.oracle_rank == null || r.oracle_rank === r.rank) && (
         <p
-          className="mb-3 rounded-lg bg-accent-soft px-3 py-2 text-[length:var(--simple-small)] text-accent-ink"
+          className="mb-3 rounded-lg bg-accent-soft px-3 py-2 text-base/[inherit] text-accent-ink"
           data-testid="compare-same"
         >
           Same as Oracle&apos;s order: no one has moved a feature.
@@ -757,7 +757,7 @@ function Ranked({
       {compare && !phone ? (
         <div className="grid grid-cols-2 gap-4">
           <section aria-label="Your order">
-            <h2 className="mb-2 text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+            <h2 className="mb-2 text-h2 font-semibold leading-[var(--simple-h2-leading)]">
               Your order
             </h2>
             {list}
@@ -957,7 +957,7 @@ function YourList({
         : !apart && <LineCaption data={data} />}
       {adds && (
         <p
-          className="mb-2 flex items-center gap-1.5 text-[length:var(--simple-small)] text-text2"
+          className="mb-2 flex items-center gap-1.5 text-base/[inherit] text-text2"
           data-testid="prio-adds-note"
         >
           <AddsTag title={adds.title} />
@@ -1029,7 +1029,7 @@ function YourList({
                         : 'Drag to propose a new rank (or use the arrow keys): the decider decides'
                     }
                     data-handle={r.feature_id}
-                    className="-my-3 flex min-h-11 min-w-11 cursor-grab touch-none items-center justify-center rounded-md px-1 text-[length:var(--simple-h2)] leading-none text-text2 hover:bg-surface2 sm:my-0 sm:min-h-0 sm:min-w-[22px]"
+                    className="-my-3 flex min-h-11 min-w-11 cursor-grab touch-none items-center justify-center rounded-md px-1 text-h2 leading-none text-text2 hover:bg-surface2 sm:my-0 sm:min-h-0 sm:min-w-[22px]"
                     onPointerDown={(e) => start(e, i)}
                     onPointerMove={(e) =>
                       drag && setDrag({ ...drag, to: targetIndex(e.clientY, drag.from) })
@@ -1054,7 +1054,7 @@ function YourList({
                   />
                 )}
                 <span
-                  className="w-8 text-right text-[length:var(--simple-lead)] font-semibold tabular-nums"
+                  className="w-8 text-right text-xl/[inherit] font-semibold tabular-nums"
                   data-testid="prio-rank"
                   title={apart ? `Rank ${r.rank}` : undefined}
                 >
@@ -1113,7 +1113,7 @@ function YourList({
                 {/* walkb-priorities: no ml-auto, so details that wrap under the title start at the left on every row. */}
                 <span
                   data-testid="prio-details"
-                  className="flex min-w-0 max-w-full basis-full flex-wrap items-center gap-x-3 gap-y-1 text-[length:var(--simple-small)] text-text2 sm:pl-12"
+                  className="flex min-w-0 max-w-full basis-full flex-wrap items-center gap-x-3 gap-y-1 text-base/[inherit] text-text2 sm:pl-12"
                 >
                   {/* The chips stay together, wrapping as one group. */}
                   <span className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">
@@ -1161,7 +1161,7 @@ function YourList({
                     <span
                       data-testid="prio-ghost"
                       title="Oracle's rank"
-                      className="flex-none whitespace-nowrap rounded-full border border-dashed border-[var(--simple-ghost)] px-2 text-[length:var(--simple-small)] text-text2"
+                      className="flex-none whitespace-nowrap rounded-full border border-dashed border-[var(--simple-ghost)] px-2 text-base/[inherit] text-text2"
                     >
                       Oracle #{r.oracle_rank}
                     </span>
@@ -1187,7 +1187,7 @@ function YourList({
               )}
               {mayChange && !r.can_reorder && (
                 <p
-                  className="mt-1 text-[length:var(--simple-small)] text-text2 sm:pl-12"
+                  className="mt-1 text-base/[inherit] text-text2 sm:pl-12"
                   data-testid="prio-locked"
                 >
                   {/* prio-company: never the owner's (an owner moves every row); someone who truly lacks the right. A feature not
@@ -1199,7 +1199,7 @@ function YourList({
               )}
               {r.after && (
                 <p
-                  className="mt-1 text-[length:var(--simple-small)] text-text2 sm:pl-12"
+                  className="mt-1 text-base/[inherit] text-text2 sm:pl-12"
                   data-testid="prio-after"
                 >
                   After {r.after.title}, which it needs.
@@ -1207,7 +1207,7 @@ function YourList({
               )}
               {r.override && (
                 <p
-                  className="mt-1 flex flex-wrap items-center gap-x-3 text-[length:var(--simple-small)] text-text2 sm:pl-12"
+                  className="mt-1 flex flex-wrap items-center gap-x-3 text-base/[inherit] text-text2 sm:pl-12"
                   data-testid="prio-override"
                 >
                   <span>
@@ -1246,7 +1246,7 @@ function Unranked({ items }: { items: Out['unranked'] }) {
     <section aria-labelledby="prio-unranked-head" data-testid="prio-unranked" className="mt-4">
       <h2
         id="prio-unranked-head"
-        className="mb-2 flex items-center gap-1.5 text-[length:var(--simple-small)] font-semibold text-text2"
+        className="mb-2 flex items-center gap-1.5 text-base/[inherit] font-semibold text-text2"
       >
         No ranked feature
         <InfoTip label="No ranked feature" align="start">
@@ -1285,9 +1285,7 @@ function Unranked({ items }: { items: Out['unranked'] }) {
                   <span className="min-w-0 font-medium">{u.title}</span>
                 )}
               </span>
-              <span className="text-[length:var(--simple-small)]">
-                {u.goal?.title ?? 'No goal'}
-              </span>
+              <span className="text-base/[inherit]">{u.goal?.title ?? 'No goal'}</span>
             </div>
           </li>
         ))}
@@ -1349,7 +1347,7 @@ function OracleOrder({ data }: { data: Out }) {
   const open = useContext(OpenRow);
   return (
     <section aria-label="Oracle's order">
-      <h2 className="mb-2 text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+      <h2 className="mb-2 text-h2 font-semibold leading-[var(--simple-h2-leading)]">
         Oracle&apos;s order
       </h2>
       <ol className="flex flex-col gap-[var(--simple-gap)]">
@@ -1362,7 +1360,7 @@ function OracleOrder({ data }: { data: Out }) {
             className={`rounded-[var(--simple-card-radius)] border border-dashed p-3 ${r.oracle_rank !== r.rank ? 'border-accent bg-accent-soft' : 'border-line-strong bg-surface'}`}
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="w-8 text-right text-[length:var(--simple-lead)] font-semibold tabular-nums">
+              <span className="w-8 text-right text-xl/[inherit] font-semibold tabular-nums">
                 {r.oracle_rank ?? '–'}
               </span>
               <span
@@ -1386,7 +1384,7 @@ function OracleOrder({ data }: { data: Out }) {
                 <OwnKey r={r} />
                 {!r.own_key && <NotInGt />}
               </span>
-              <span className="flex flex-wrap items-center gap-x-3 text-[length:var(--simple-small)] text-text2">
+              <span className="flex flex-wrap items-center gap-x-3 text-base/[inherit] text-text2">
                 {goalOf(r) ? (
                   <span data-testid="oracle-goal">{goalOf(r)}</span>
                 ) : (
@@ -1403,10 +1401,7 @@ function OracleOrder({ data }: { data: Out }) {
               </span>
             </div>
             {r.oracle_rank !== r.rank && (
-              <p
-                className="mt-1 text-[length:var(--simple-small)] text-text2 sm:pl-12"
-                data-testid="oracle-why"
-              >
+              <p className="mt-1 text-base/[inherit] text-text2 sm:pl-12" data-testid="oracle-why">
                 {r.override
                   ? `Yours: #${r.rank}. ${r.override.by_name} moved it: “${r.override.reason}”`
                   : `Yours: #${r.rank} (${pushedBy(data.rows, r)})`}
@@ -1509,13 +1504,10 @@ function MoveDialog({
           className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[var(--simple-card-radius)] border border-line bg-surface p-4 shadow-lg"
           onClick={(e) => e.stopPropagation()}
         >
-          <h2 className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+          <h2 className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
             {nameOf(row)} stays #{row.rank}
           </h2>
-          <p
-            className="mt-1 text-[length:var(--simple-small)] text-text2"
-            data-testid="move-refused"
-          >
+          <p className="mt-1 text-base/[inherit] text-text2" data-testid="move-refused">
             {refused}
           </p>
           <div className="mt-3 flex justify-end">
@@ -1540,23 +1532,20 @@ function MoveDialog({
         className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[var(--simple-card-radius)] border border-line bg-surface p-4 shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+        <h2 className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
           {verb} {nameOf(row)} to rank {position}
         </h2>
         {lands && (
-          <p className="mt-1 text-[length:var(--simple-small)] text-text2" data-testid="move-lands">
+          <p className="mt-1 text-base/[inherit] text-text2" data-testid="move-lands">
             {lands}
           </p>
         )}
         {stopped && (
-          <p
-            className="mt-1 text-[length:var(--simple-small)] text-text2"
-            data-testid="move-stopped"
-          >
+          <p className="mt-1 text-base/[inherit] text-text2" data-testid="move-stopped">
             {stopped}
           </p>
         )}
-        <p className="mb-2 text-[length:var(--simple-small)] text-text2">
+        <p className="mb-2 text-base/[inherit] text-text2">
           Oracle ranks it #{row.oracle_rank ?? row.rank}.{' '}
           {row.applies
             ? "Your order replaces Oracle's for it: say why in one line."
@@ -1568,10 +1557,7 @@ function MoveDialog({
             void submit();
           }}
         >
-          <label
-            className="block text-[length:var(--simple-small)] font-medium"
-            htmlFor="prio-reason"
-          >
+          <label className="block text-base/[inherit] font-medium" htmlFor="prio-reason">
             Reason <span className="font-normal text-text2">(required)</span>
           </label>
           <input
@@ -1584,12 +1570,12 @@ function MoveDialog({
               setReason(e.target.value.replace(/[\r\n]/g, ' '));
               setError(null);
             }}
-            className="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-[length:var(--simple-small)]"
+            className="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-base/[inherit]"
           />
           {pushback && (
             <div
               role="alert"
-              className="mt-3 rounded-lg bg-warn-bg p-2 text-[length:var(--simple-small)] text-warn"
+              className="mt-3 rounded-lg bg-warn-bg p-2 text-base/[inherit] text-warn"
             >
               Oracle disagrees: {pushback}
               <div className="mt-2">
@@ -1600,7 +1586,7 @@ function MoveDialog({
             </div>
           )}
           {error && (
-            <p role="alert" className="mt-2 text-[length:var(--simple-small)] text-crit">
+            <p role="alert" className="mt-2 text-base/[inherit] text-crit">
               {error}
             </p>
           )}
@@ -1677,7 +1663,7 @@ function ProposalCard({ p, row, changed }: { p: Proposal; row?: Row; changed: Ch
     <div
       data-testid="prio-proposal"
       data-wide={open && !phone ? 'true' : 'false'}
-      className={`mt-2 rounded-[var(--simple-card-radius)] border border-dashed border-accent bg-accent-soft p-3 text-[length:var(--simple-small)] transition-all ${open && !phone ? 'ml-0' : 'max-w-xl sm:ml-12'}`}
+      className={`mt-2 rounded-[var(--simple-card-radius)] border border-dashed border-accent bg-accent-soft p-3 text-base/[inherit] transition-all ${open && !phone ? 'ml-0' : 'max-w-xl sm:ml-12'}`}
     >
       <div className="flex flex-wrap items-center gap-3">
         {p.flow ? (
@@ -1759,7 +1745,7 @@ function Drafts({
 }) {
   return (
     <section aria-label="Not ranked yet" className="mt-6">
-      <h2 className="mb-2 text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+      <h2 className="mb-2 text-h2 font-semibold leading-[var(--simple-h2-leading)]">
         Not ranked yet
       </h2>
       <ul className="flex flex-col gap-[var(--simple-gap)]">
@@ -1847,10 +1833,10 @@ function DraftItem({
       }
     >
       <div
-        className={`flex flex-wrap items-center ${onRow ? 'gap-2 text-[length:var(--simple-small)]' : 'gap-3'}`}
+        className={`flex flex-wrap items-center ${onRow ? 'gap-2 text-base/[inherit]' : 'gap-3'}`}
       >
         <span
-          className="rounded-full bg-na-bg px-2 text-[length:var(--simple-small)] text-na"
+          className="rounded-full bg-na-bg px-2 text-base/[inherit] text-na"
           title={
             onRow
               ? d.linked
@@ -1874,9 +1860,7 @@ function DraftItem({
           </button>
         </span>
         {!onRow && (
-          <span className="text-[length:var(--simple-small)] text-text2">
-            {d.goal?.title ?? 'No goal'}
-          </span>
+          <span className="text-base/[inherit] text-text2">{d.goal?.title ?? 'No goal'}</span>
         )}
         {mayChange && (
           <span className="flex gap-2">
@@ -1948,14 +1932,14 @@ function DraftItem({
             );
           }}
         >
-          <label htmlFor={`merge-${d.item_id}`} className="text-[length:var(--simple-small)]">
+          <label htmlFor={`merge-${d.item_id}`} className="text-base/[inherit]">
             Merge into
           </label>
           <select
             id={`merge-${d.item_id}`}
             value={into}
             onChange={(e) => setInto(e.target.value)}
-            className="rounded-lg border border-line bg-bg px-2 py-1 text-[length:var(--simple-small)]"
+            className="rounded-lg border border-line bg-bg px-2 py-1 text-base/[inherit]"
           >
             <option value="">Choose a feature…</option>
             {d.merge_into.map((m) => (
@@ -1967,10 +1951,7 @@ function DraftItem({
           <Button type="submit" disabled={!into}>
             {d.applies ? 'Merge' : 'Propose'}
           </Button>
-          <p
-            className="w-full text-[length:var(--simple-small)] text-text2"
-            data-testid="merge-hint"
-          >
+          <p className="w-full text-base/[inherit] text-text2" data-testid="merge-hint">
             {into ? '' : 'Choose the feature it repeats. '}Only features on{' '}
             {d.roadmap?.title ? `the ${d.roadmap.title} roadmap` : 'its own roadmap'}, the same as
             the draft&apos;s, are listed.
@@ -2094,7 +2075,7 @@ function Twins({
             key={id}
             data-testid="prio-twin"
             data-code={t.code}
-            className="rounded-lg border border-dashed border-line-strong px-2 py-1.5 text-[length:var(--simple-small)]"
+            className="rounded-lg border border-dashed border-line-strong px-2 py-1.5 text-base/[inherit]"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -3323,7 +3304,7 @@ function LineCaption({ data, compact = false }: { data: Out; compact?: boolean }
   return (
     <div
       data-testid="line-caption"
-      className={`mb-2 text-[length:var(--simple-small)] text-text2 ${compact ? 'leading-[21px]' : ''}`}
+      className={`mb-2 text-base/[inherit] text-text2 ${compact ? 'leading-[21px]' : ''}`}
     >
       <p className="flex flex-wrap items-center gap-x-2">
         <span className="font-medium text-accent-ink">
@@ -3377,7 +3358,7 @@ function MissesTag({ data, row, compact = false }: { data: Out; row?: Row; compa
       <span
         data-testid="prio-misses"
         data-own="true"
-        className="min-w-0 max-w-full rounded-full bg-crit-bg px-2 text-[length:var(--simple-small)] font-medium text-crit"
+        className="min-w-0 max-w-full rounded-full bg-crit-bg px-2 text-base/[inherit] font-medium text-crit"
       >
         Misses its own milestone, {lineWordsOf(data)}
       </span>
@@ -3395,7 +3376,7 @@ function MissesTag({ data, row, compact = false }: { data: Out; row?: Row; compa
   return (
     <span
       data-testid="prio-misses"
-      className="flex-none whitespace-nowrap rounded-full border border-line-strong bg-surface px-2 text-[length:var(--simple-small)] text-text2"
+      className="flex-none whitespace-nowrap rounded-full border border-line-strong bg-surface px-2 text-base/[inherit] text-text2"
     >
       Misses {lineWordsOf(data)}
     </span>
@@ -3410,10 +3391,10 @@ function PartHead({ data, makes, n }: { data: Out; makes: boolean; n: number }) 
       aria-label={`${makes ? 'Makes' : 'Misses'} ${lineWordsOf(data)}`}
       className={`flex flex-wrap items-baseline gap-x-2 pt-2 ${makes ? '' : 'mt-2 border-t-2 border-accent-ink pt-3'}`}
     >
-      <span className="text-[length:var(--simple-h2)] font-semibold leading-[var(--simple-h2-leading)]">
+      <span className="text-h2 font-semibold leading-[var(--simple-h2-leading)]">
         {makes ? 'Makes' : 'Misses'} {lineWordsOf(data)}
       </span>
-      <span className="text-[length:var(--simple-small)] text-text2" data-testid="prio-part-count">
+      <span className="text-base/[inherit] text-text2" data-testid="prio-part-count">
         {n} {n === 1 ? 'feature' : 'features'}, in rank order
       </span>
       {makes && <ScoreTip id="prio-score-text-makes" />}
@@ -3426,7 +3407,7 @@ function AddsTag({ title }: { title: string }) {
   return (
     <span
       data-testid="prio-adds"
-      className="whitespace-nowrap rounded-full border border-line px-2 text-[length:var(--simple-small)] text-text2"
+      className="whitespace-nowrap rounded-full border border-line px-2 text-base/[inherit] text-text2"
     >
       Not on {title}
     </span>
@@ -3443,10 +3424,7 @@ function TriageHead({ n, open, onToggle }: { n: number; open: boolean; onToggle:
       <Button variant="ghost" aria-expanded={open} onClick={onToggle} className="-ml-2.5">
         {open ? '▾' : '▸'} Needs triage
       </Button>
-      <span
-        className="text-[length:var(--simple-small)] text-text2"
-        data-testid="prio-triage-count"
-      >
+      <span className="text-base/[inherit] text-text2" data-testid="prio-triage-count">
         {featureWord(n)}
       </span>
       <InfoTip label="Needs triage" align="start">
@@ -3612,7 +3590,7 @@ function LineDivider({ data, compact = false }: { data: Out; compact?: boolean }
     <li
       role="separator"
       data-testid="line-divider"
-      className={`flex items-center gap-2 text-[length:var(--simple-small)] font-medium text-accent-ink ${compact ? 'py-0.5 leading-[21px]' : 'py-1'}`}
+      className={`flex items-center gap-2 text-base/[inherit] font-medium text-accent-ink ${compact ? 'py-0.5 leading-[21px]' : 'py-1'}`}
     >
       <span aria-hidden className="h-0.5 w-6 flex-none bg-accent-ink" />
       {/* qa-simple-plan-19: "misses it" kept together, so no word is left alone on a line. */}
@@ -3848,7 +3826,7 @@ function UndatedBuckets({
       )}
       {planned && (
         <figure className="hidden sm:block" data-testid="bucket-bar">
-          <figcaption className="mb-1 text-[length:var(--simple-small)] text-text2">
+          <figcaption className="mb-1 text-base/[inherit] text-text2">
             Share of engineer-weeks by goal
           </figcaption>
           <div className="flex overflow-hidden rounded-[var(--simple-card-radius)] border border-line">
@@ -3861,7 +3839,7 @@ function UndatedBuckets({
                   style={{ width: `${b.share * 100}%` }}
                   // V-5: neighbouring goals alternate the soft and mid accent fills, so two segments never read as one (dark included).
                   data-fill={b.no_goal ? 'warn' : k % 2 ? 'mid' : 'soft'}
-                  className={`min-h-12 min-w-0 border-r border-surface p-2 text-[length:var(--simple-small)] ${b.no_goal ? 'bg-warn-bg text-warn' : k % 2 ? 'bg-accent-mid text-accent-ink' : 'bg-accent-soft text-accent-ink'}`}
+                  className={`min-h-12 min-w-0 border-r border-surface p-2 text-base/[inherit] ${b.no_goal ? 'bg-warn-bg text-warn' : k % 2 ? 'bg-accent-mid text-accent-ink' : 'bg-accent-soft text-accent-ink'}`}
                 >
                   {/* qa-simple-plan-40: the numbers are said once, on the cards below. */}
                   <span className="block truncate font-medium" title={b.title}>
@@ -3984,14 +3962,12 @@ function UndatedBuckets({
                 />
               </div>
               {b.no_goal && (
-                <p className="mt-1 text-[length:var(--simple-small)] text-warn">
-                  ⚠ Serves no confirmed goal
-                </p>
+                <p className="mt-1 text-base/[inherit] text-warn">⚠ Serves no confirmed goal</p>
               )}
               {b.codes.length || drafts.length || add ? (
                 <ul className="mt-1" data-testid="bucket-features">
                   {b.codes.length === 0 && drafts.length === 0 && (
-                    <li className="py-[5px] text-[length:var(--simple-small)] text-text2">
+                    <li className="py-[5px] text-base/[inherit] text-text2">
                       Nothing this quarter
                     </li>
                   )}
@@ -4083,9 +4059,7 @@ function UndatedBuckets({
                   {add}
                 </ul>
               ) : (
-                <p className="mt-1 text-[length:var(--simple-small)] text-text2">
-                  Nothing this quarter
-                </p>
+                <p className="mt-1 text-base/[inherit] text-text2">Nothing this quarter</p>
               )}
               {over && (
                 <p

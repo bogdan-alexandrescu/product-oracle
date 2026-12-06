@@ -170,7 +170,7 @@ export function MeetingScreen({ id }: { id: string }) {
     // qa-simple-decide-48: on a phone the page itself scrolls (no inner scrolling layer), still over the shell.
     <div
       ref={screen}
-      className="fixed inset-0 z-40 overflow-auto max-[600px]:absolute max-[600px]:bottom-auto max-[600px]:z-50 max-[600px]:min-h-dvh max-[600px]:overflow-visible bg-bg text-[length:var(--simple-body)] text-text"
+      className="fixed inset-0 z-40 overflow-auto max-[600px]:absolute max-[600px]:bottom-auto max-[600px]:z-50 max-[600px]:min-h-dvh max-[600px]:overflow-visible bg-bg text-lg/[inherit] text-text"
       data-testid="meeting-screen"
     >
       {q.data.status === 'ended' ? (
@@ -1688,7 +1688,7 @@ function EndScreen({ m, reload }: { m: Meeting; reload: () => Promise<unknown> }
                     </InfoTip>
                     {/* qa4-simple-decide-32: drawn as a link, not grey like the note beside it. */}
                     <Link
-                      className={`text-[length:var(--simple-small)] ${LINK}`}
+                      className={`text-base/[inherit] ${LINK}`}
                       href="/settings/connections"
                       data-testid="slack-connect-link"
                     >

@@ -841,7 +841,7 @@ export function OnePager({
       <div
         ref={root}
         data-backdrop={presenting ? '' : undefined}
-        className={`simple-calm min-h-screen ${presenting ? 'bg-[var(--simple-desk)]' : ''} text-[length:var(--simple-body)] text-text ${presenting ? 'fixed inset-0 z-50 overflow-auto' : ''}`}
+        className={`simple-calm min-h-screen ${presenting ? 'bg-[var(--simple-desk)]' : ''} text-lg/[inherit] text-text ${presenting ? 'fixed inset-0 z-50 overflow-auto' : ''}`}
         data-testid="one-pager"
         data-presenting={presenting ? 'true' : undefined}
       >
