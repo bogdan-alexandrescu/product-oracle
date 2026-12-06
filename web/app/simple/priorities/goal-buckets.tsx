@@ -666,6 +666,23 @@ export function TaskActions({
 
 type Feature = ReturnType<typeof planFeatures>[number];
 
+/** A feature's own milestone beside its plan chips; #1894: no chip until its words are known, its height held. */
+function OwnMilestone({ own, words }: { own: string | null; words: (name: string) => string }) {
+  const shown = own ? words(own) : '';
+  if (!own) return null;
+  return shown ? (
+    <span
+      data-testid="task-milestone"
+      title={`Its own milestone: ${own}`}
+      className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
+    >
+      {shown}
+    </span>
+  ) : (
+    <ChipSlot />
+  );
+}
+
 /** A feature's rows in its bucket: grip (who may move), code, name (+n goals), named milestone chips, weeks. */
 export function FeatureRows({
   plan,
@@ -754,7 +771,6 @@ export function FeatureRows({
           !milestones.some((code) => plan.milestones.find((m) => m.code === code)?.name === mine)
             ? mine
             : null;
-        const ownWords = own ? coded(own, { itemId: task?.item?.(f) }) : '';
         return (
           <li
             key={f.code}
@@ -836,13 +852,14 @@ export function FeatureRows({
                 const c = milestoneColour(plan, code);
                 // #1894: the roadmap's one code and the name, else the name alone.
                 const shown = planMilestone(coded, plan, code);
-                // #1894: no chip until its words are known; its height held till then.
-                if (!shown.code && !shown.name) return <ChipSlot key={code} />;
                 const of = f.slices.filter((x) => x.milestone === code);
                 const weeks = of.every((x) => x.pm_owned || x.effort_weeks == null)
                   ? 'PM-owned'
                   : weeksWords(of.reduce((n, x) => n + (x.effort_weeks ?? 0), 0));
-                return (
+                // #1894: no chip until its words are known; its height held till then.
+                return !shown.code && !shown.name ? (
+                  <ChipSlot key={code} />
+                ) : (
                   <span
                     key={code}
                     data-testid="plan-chip"
@@ -854,18 +871,7 @@ export function FeatureRows({
                   </span>
                 );
               })}
-              {own &&
-                (ownWords ? (
-                  <span
-                    data-testid="task-milestone"
-                    title={`Its own milestone: ${own}`}
-                    className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
-                  >
-                    {ownWords}
-                  </span>
-                ) : (
-                  <ChipSlot />
-                ))}
+              <OwnMilestone own={own} words={(m) => coded(m, { itemId: task?.item?.(f) })} />
             </span>
             <span
               data-testid="plan-feature-total"

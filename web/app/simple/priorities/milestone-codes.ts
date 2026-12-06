@@ -112,6 +112,20 @@ function withoutOwnNumber(read: Read, name: string, own: RegExpExecArray, by: By
   return tail || name;
 }
 
+/**
+ * #1894: a plain name (two milestones may share it) reads the number Home's plan strip places its item in, when a
+ * milestone of that number carries the name; else null (today's reading by name).
+ */
+function homeCode(
+  read: Read,
+  own: RegExpExecArray | null,
+  named: Known[],
+  itemId: string | null | undefined,
+): string | null {
+  const home = !own && itemId ? homeMilestoneCode(read, itemId) : null;
+  return home && named.some((m) => m.code === home) ? home : null;
+}
+
 /** #1894: the read not landed: nothing (never a number that will change); failed: the name without its own number. */
 const unread = (read: null | undefined, name: string): string =>
   read === undefined ? '' : (OWN.exec(name.trim())?.[2].trim() ?? name);
@@ -142,10 +156,8 @@ export function codedMilestone(
   const linked = own ? linkedCode(read, name, own, by) : null;
   if (linked) return `${linked} ${own![2].trim() || own![1].toUpperCase()}`;
   const named = matching(known(read), name, own, by);
-  // #1894: a plain name (two milestones may share it) reads the number Home's plan strip places its item in, when a
-  // milestone of that number carries the name.
-  const home = !own && by.itemId ? homeMilestoneCode(read, by.itemId) : null;
-  if (home && named.some((m) => m.code === home)) return `${home} ${name}`;
+  const home = homeCode(read, own, named, by.itemId);
+  if (home) return `${home} ${name}`;
   const held = by.itemId ? named.filter((m) => m.item_ids.includes(by.itemId!)) : [];
   const codes = [
     ...new Set((held.length ? held : named).map((m) => m.code).filter((c): c is string => !!c)),
