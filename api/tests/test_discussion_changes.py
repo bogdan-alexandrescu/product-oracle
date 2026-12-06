@@ -245,7 +245,11 @@ async def test_a_reply_with_changes_streams_prose_and_stores_one_proposed_change
 # entries are dropped, one audit event each with no text; fails_when=a dropped entry is
 # stored or its text audited; no_claim=the prompt's listing.
 async def test_invalid_entries_are_dropped_and_audited_without_text(client, monkeypatch):
-    """Invalid change entries are dropped and audited without their text."""
+    """Invalid change entries are dropped and audited without their text.
+
+    The reasons are compared without their order: all five events are written in one
+    transaction, so they share created_at and the read gives them in no fixed order.
+    """
     ctx, doc = await company(client)
     d = await start(client, ctx, subject=section(doc))
 
@@ -277,8 +281,8 @@ async def test_invalid_entries_are_dropped_and_audited_without_text(client, monk
         await s.commit()
     dropped = await events(ctx, "discussion.change_dropped")
     assert [c.payload["section_key"] for c in made] == ["problem"], [e.data for e in dropped]
-    assert [e.data["reason"] for e in dropped] == [
-        "unavailable", "not_allowed", "bad_payload", "locked", "basis"]  # fmt: skip
+    assert sorted(e.data["reason"] for e in dropped) == sorted([
+        "unavailable", "not_allowed", "bad_payload", "locked", "basis"])  # fmt: skip
     assert "SECRET" not in json.dumps([e.data for e in dropped])
 
 
