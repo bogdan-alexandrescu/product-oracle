@@ -49,6 +49,15 @@ test('a ranked row reads the number Home’s plan strip gives its undated plan m
   await page.goto('/simple/priorities');
   await expect(page.getByTestId('simple-priorities')).toBeVisible();
   await expect(row(page, 'Setup error report')).toHaveText(`${home![1]} Kappa`);
+
+  // Goal buckets: the feature's own milestone beside its plan chips reads the same number.
+  await page.getByRole('tab', { name: 'Goal buckets' }).click();
+  await expect(
+    page
+      .locator('[data-testid="plan-feature"][data-code="F-06"]')
+      .first()
+      .getByTestId('task-milestone'),
+  ).toHaveText(`${home![1]} Kappa`);
 });
 
 test('on a cold load no ranked row shows a PRD’s own number before the roadmap read lands', async ({
