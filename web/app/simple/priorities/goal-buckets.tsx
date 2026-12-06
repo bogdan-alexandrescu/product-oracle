@@ -12,7 +12,7 @@ import { useMe } from '@/lib/me';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { PendingMark } from './feature-order';
-import { ChipSlot, planMilestone, useCodedMilestone } from './milestone-codes';
+import { ChipSlot, planMilestone, planMilestoneWords, useCodedMilestone } from './milestone-codes';
 import {
   CodeTag,
   goalLabel,
@@ -952,17 +952,7 @@ export function ArchiveDialog({
   const multi = list.filter((f) => otherGoal(gb, f, goal.id));
   const rest = list.length - multi.length;
   const ms = [...new Set(list.flatMap((f) => f.slices.map((s) => s.milestone)))].sort();
-  // #1894: the roadmap's one code and the name, else the name alone.
-  // Until the read lands: the milestones' names without numbers, never an empty one.
-  const msLabel = (code: string) => {
-    const m = !plan
-      ? { code, name: '' }
-      : coded.ready
-        ? planMilestone(coded, plan, code)
-        : { code: null, name: plan.milestones.find((x) => x.code === code)?.name ?? '' };
-    return [m.code, m.name].filter(Boolean).join(' ');
-  };
-  const msLabels = ms.map(msLabel).filter(Boolean);
+  const msLabels = planMilestoneWords(coded, plan, ms);
   const feats = `${list.length} ${list.length === 1 ? 'feature' : 'features'}`;
   const inPlan = list.filter((f) => f.slices.length).length;
   const picked = mode === 'none' || !!to || rest === 0;
