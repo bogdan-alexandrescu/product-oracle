@@ -4000,6 +4000,7 @@ function UndatedBuckets({
                         code={r?.short_code || c}
                         name={name}
                         milestone={(t && tasks.milestoneName(t)) ?? r?.milestone ?? null}
+                        msItem={t && tasks.milestoneName(t) ? null : r?.item_id}
                         weeks={r ? weeksOf(r) : ''}
                         grip={
                           movable
@@ -4048,6 +4049,7 @@ function UndatedBuckets({
                         code={d.code}
                         name={d.title}
                         milestone={tasks.milestoneName(t)}
+                        msItem={d.item_id}
                         weeks=""
                         draft
                         grip={draftGrip(t, rec?.id ?? null)}
@@ -4224,6 +4226,7 @@ function PlanBuckets({
       },
       milestone: (f: { code: string; name: string }) =>
         tasks.ownMilestone(tasks.taskOf(f.code, f.name)),
+      item: (f: { code: string; name: string }) => tasks.taskOf(f.code, f.name)?.itemId ?? null,
     },
     tail: (
       <>
@@ -4247,6 +4250,7 @@ function PlanBuckets({
                 code={d.code}
                 name={d.title}
                 milestone={tasks.milestoneName(t)}
+                msItem={d.item_id}
                 weeks=""
                 draft
                 grip={draftGrip(t, rec?.id ?? null)}

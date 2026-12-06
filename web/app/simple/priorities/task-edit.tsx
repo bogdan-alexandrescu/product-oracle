@@ -463,6 +463,7 @@ export function TaskRow({
   code,
   name,
   milestone,
+  msItem,
   weeks,
   draft,
   grip,
@@ -478,6 +479,8 @@ export function TaskRow({
   code: string;
   name: string;
   milestone: string | null;
+  /** #1894: the roadmap item whose milestone it is, so it reads the number Home's plan strip gives it. */
+  msItem?: string | null;
   weeks: string;
   draft?: boolean;
   /** Who may move it: its grip's handlers. */
@@ -614,7 +617,7 @@ export function TaskRow({
             data-testid="task-milestone"
             className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
           >
-            {coded(milestone)}
+            {coded(milestone, { itemId: msItem })}
           </span>
         </span>
       )}
