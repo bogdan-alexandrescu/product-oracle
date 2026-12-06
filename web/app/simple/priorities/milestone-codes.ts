@@ -1,3 +1,5 @@
+import { createElement } from 'react';
+
 import { api, type Schemas } from '@/lib/api/client';
 import { codeHeld, linkedCodes, oneCode, prdMilestoneCode } from '@/lib/milestone-link';
 import { homeMilestoneCode } from '@/lib/simple-home';
@@ -140,6 +142,10 @@ export function codedMilestone(
   const linked = own ? linkedCode(read, name, own, by) : null;
   if (linked) return `${linked} ${own![2].trim() || own![1].toUpperCase()}`;
   const named = matching(known(read), name, own, by);
+  // #1894: a plain name (two milestones may share it) reads the number Home's plan strip places its item in, when a
+  // milestone of that number carries the name.
+  const home = !own && by.itemId ? homeMilestoneCode(read, by.itemId) : null;
+  if (home && named.some((m) => m.code === home)) return `${home} ${name}`;
   const held = by.itemId ? named.filter((m) => m.item_ids.includes(by.itemId!)) : [];
   const codes = [
     ...new Set((held.length ? held : named).map((m) => m.code).filter((c): c is string => !!c)),
@@ -215,3 +221,7 @@ export function planMilestone(
     ? { code: own[1].toUpperCase(), name: own[2] || m?.name || '' }
     : { code: null, name: m?.name || words };
 }
+
+/** #1894: a chip's place while its words are not known: nothing drawn, the chip's height held (no row moves). */
+export const ChipSlot = () =>
+  createElement('span', { 'aria-hidden': true, className: 'inline-block h-5 w-0 flex-none' });

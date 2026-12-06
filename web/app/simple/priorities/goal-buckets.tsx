@@ -12,7 +12,7 @@ import { useMe } from '@/lib/me';
 import { errorMessage, useQuery } from '@/lib/use-query';
 
 import { PendingMark } from './feature-order';
-import { planMilestone, useCodedMilestone } from './milestone-codes';
+import { ChipSlot, planMilestone, useCodedMilestone } from './milestone-codes';
 import {
   CodeTag,
   goalLabel,
@@ -754,6 +754,7 @@ export function FeatureRows({
           !milestones.some((code) => plan.milestones.find((m) => m.code === code)?.name === mine)
             ? mine
             : null;
+        const ownWords = own ? coded(own, { itemId: task?.item?.(f) }) : '';
         return (
           <li
             key={f.code}
@@ -835,6 +836,8 @@ export function FeatureRows({
                 const c = milestoneColour(plan, code);
                 // #1894: the roadmap's one code and the name, else the name alone.
                 const shown = planMilestone(coded, plan, code);
+                // #1894: no chip until its words are known; its height held till then.
+                if (!shown.code && !shown.name) return <ChipSlot key={code} />;
                 const of = f.slices.filter((x) => x.milestone === code);
                 const weeks = of.every((x) => x.pm_owned || x.effort_weeks == null)
                   ? 'PM-owned'
@@ -851,15 +854,18 @@ export function FeatureRows({
                   </span>
                 );
               })}
-              {own && (
-                <span
-                  data-testid="task-milestone"
-                  title={`Its own milestone: ${own}`}
-                  className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
-                >
-                  {coded(own, { itemId: task?.item?.(f) })}
-                </span>
-              )}
+              {own &&
+                (ownWords ? (
+                  <span
+                    data-testid="task-milestone"
+                    title={`Its own milestone: ${own}`}
+                    className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
+                  >
+                    {ownWords}
+                  </span>
+                ) : (
+                  <ChipSlot />
+                ))}
             </span>
             <span
               data-testid="plan-feature-total"

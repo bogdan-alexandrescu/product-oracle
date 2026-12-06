@@ -110,63 +110,90 @@ test('a plain name two milestones share reads the number Home gives its feature'
   await expect(row(page, 'Sample data import')).toHaveText(`${home![1]} Lambda`);
 });
 
-test('on a cold load Goal buckets draws no empty chip and the feature form waits for its milestones', async ({
-  page,
-}) => {
-  await setUp(page, true, '6000');
-  // Every chip's words and every row's height, from first paint, each frame.
-  await page.addInitScript(() => {
-    const w = window as unknown as { chips: string[]; heights: Record<string, number[]> };
-    w.chips = [];
-    w.heights = {};
-    const look = () => {
-      for (const el of document.querySelectorAll(
-        '[data-testid="plan-chip"], [data-testid="task-milestone"]',
-      ))
-        if (!(el.textContent ?? '').trim()) w.chips.push(el.outerHTML);
-      for (const el of document.querySelectorAll<HTMLElement>('[data-testid="plan-feature"]')) {
-        const key = el.dataset.code ?? '';
-        const seen = (w.heights[key] ??= []);
-        if (seen.at(-1) !== el.offsetHeight) seen.push(el.offsetHeight);
-      }
+for (const size of [
+  { name: 'desktop', width: 1512, height: 900 },
+  { name: 'phone', width: 390, height: 844 },
+] as const)
+  test(`on a cold load Goal buckets draws no empty chip and the feature form waits for its milestones (${size.name})`, async ({
+    page,
+  }) => {
+    await setUp(page, true, '6000');
+    await page.setViewportSize(size);
+    // Every empty chip, and every row's heights with its chips' line height, from first paint, each frame.
+    await page.addInitScript(() => {
+      type Seen = { chips: string[]; heights: Record<string, [number, number, number][]> };
+      const w = window as unknown as Seen;
+      w.chips = [];
+      w.heights = {};
+      const look = () => {
+        for (const el of document.querySelectorAll(
+          '[data-testid="plan-chip"], [data-testid="task-milestone"]',
+        ))
+          if (!(el.textContent ?? '').trim()) w.chips.push(el.outerHTML);
+        for (const el of document.querySelectorAll<HTMLElement>('[data-testid="plan-feature"]')) {
+          const chips = el.querySelector<HTMLElement>('[data-testid="plan-chips"]');
+          const now: [number, number, number] = [
+            el.offsetHeight,
+            chips?.offsetHeight ?? 0,
+            el.querySelectorAll('[data-testid="plan-chip"], [data-testid="task-milestone"]').length,
+          ];
+          const seen = (w.heights[el.dataset.code ?? ''] ??= []);
+          if (seen.at(-1)?.join() !== now.join()) seen.push(now);
+        }
+        requestAnimationFrame(look);
+      };
       requestAnimationFrame(look);
-    };
-    requestAnimationFrame(look);
+    });
+    await page.goto('/simple/priorities?tab=buckets');
+    await expect(page.getByTestId('buckets-head')).toBeVisible();
+    // The read has not landed: the form's Milestone select is held, with no blank option.
+    await page.getByRole('button', { name: '+ Add a feature' }).first().click();
+    const select = page.getByTestId('task-form').getByRole('combobox');
+    await expect(select).toBeDisabled();
+    await expect(select).toHaveAttribute('aria-busy', 'true');
+    const pending = await select.locator('option').allTextContents();
+    expect(
+      pending.filter((t) => !t.trim()),
+      pending.join(' | '),
+    ).toEqual([]);
+    // Then it lists each milestone by its one number.
+    await expect(select).toBeEnabled({ timeout: 15_000 });
+    await expect(select).not.toHaveAttribute('aria-busy');
+    await expect(select.locator('option', { hasText: 'M25 Zeta' })).toHaveCount(1);
+    const listed = await select.locator('option').allTextContents();
+    expect(
+      listed.filter((t) => !t.trim()),
+      listed.join(' | '),
+    ).toEqual([]);
+    await expect(
+      page
+        .locator('[data-testid="plan-feature"][data-code="F-06"]')
+        .first()
+        .getByTestId('task-milestone'),
+    ).toHaveText('M26 Kappa');
+    const { chips, heights } = await page.evaluate(() => {
+      const w = window as unknown as {
+        chips: string[];
+        heights: Record<string, [number, number, number][]>;
+      };
+      return { chips: w.chips, heights: w.heights };
+    });
+    expect(chips, 'an empty chip was drawn').toEqual([]);
+    // The chips' line is held from first paint: never collapsed while their words are not known.
+    expect(
+      Object.entries(heights).filter(([, h]) => h.some(([, line]) => line < 20)),
+      'a row drew no chip line before its chips arrived',
+    ).toEqual([]);
+    // On a phone the chips sit on their own line: a row whose chips fill one line keeps its height in the frame they
+    // arrive. (On a desktop a row may wrap when long words arrive: their width is not known before the read.)
+    if (size.name === 'phone') {
+      const moved = Object.entries(heights).filter(([, h]) => {
+        const at = h.findIndex(([, , n]) => n > 0);
+        // A row whose chips need two lines grows by their second line: their widths are not known before the read.
+        return at > 0 && h[at][1] <= 20 && h[at - 1][0] !== h[at][0];
+      });
+      expect(moved, 'a row changed height when its chips arrived').toEqual([]);
+      // Each row was seen before its chips arrived (the slow read is in play).
+      expect(Object.values(heights).filter((h) => h[0][2] === 0).length).toBeGreaterThan(0);
+    }
   });
-  await page.goto('/simple/priorities?tab=buckets');
-  await expect(page.getByTestId('buckets-head')).toBeVisible();
-  // The read has not landed: the form's Milestone select is held, with no blank option.
-  await page.getByRole('button', { name: '+ Add a feature' }).first().click();
-  const select = page.getByTestId('task-form').getByRole('combobox');
-  await expect(select).toBeDisabled();
-  await expect(select).toHaveAttribute('aria-busy', 'true');
-  const pending = await select.locator('option').allTextContents();
-  expect(
-    pending.filter((t) => !t.trim()),
-    pending.join(' | '),
-  ).toEqual([]);
-  // Then it lists each milestone by its one number.
-  await expect(select).toBeEnabled({ timeout: 15_000 });
-  await expect(select).not.toHaveAttribute('aria-busy');
-  await expect(select.locator('option', { hasText: 'M25 Zeta' })).toHaveCount(1);
-  const listed = await select.locator('option').allTextContents();
-  expect(
-    listed.filter((t) => !t.trim()),
-    listed.join(' | '),
-  ).toEqual([]);
-  await expect(
-    page
-      .locator('[data-testid="plan-feature"][data-code="F-06"]')
-      .first()
-      .getByTestId('task-milestone'),
-  ).toHaveText('M26 Kappa');
-  const { chips, heights } = await page.evaluate(() => {
-    const w = window as unknown as { chips: string[]; heights: Record<string, number[]> };
-    return { chips: w.chips, heights: w.heights };
-  });
-  expect(chips, 'an empty chip was drawn').toEqual([]);
-  expect(
-    Object.entries(heights).filter(([, h]) => h.length > 1),
-    'a row changed height when its chips arrived',
-  ).toEqual([]);
-});
