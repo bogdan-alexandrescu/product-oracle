@@ -694,6 +694,8 @@ export function FeatureRows({
     actions: (f: Feature) => ReactNode;
     form: (f: Feature) => ReactNode | null;
     milestone: (f: Feature) => string | null;
+    /** #1894: the roadmap item whose milestone that is, so it reads the number Home's plan strip gives it. */
+    item?: (f: Feature) => string | null;
   };
   /** Rows after the plan's: tasks added since, and "+ Add a task". */
   tail?: ReactNode;
@@ -855,7 +857,7 @@ export function FeatureRows({
                   title={`Its own milestone: ${own}`}
                   className="inline-flex h-5 items-center whitespace-nowrap rounded-full bg-surface2 px-2 text-xs font-[650] text-text2"
                 >
-                  {coded(own)}
+                  {coded(own, { itemId: task?.item?.(f) })}
                 </span>
               )}
             </span>

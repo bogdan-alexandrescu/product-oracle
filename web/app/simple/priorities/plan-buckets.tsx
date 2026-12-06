@@ -259,7 +259,7 @@ function GoalBar({
     return [m.code, m.name].filter(Boolean).join(' ');
   };
   const label = (p: { milestone: string; weeks: number }) =>
-    p.milestone ? `${named(p.milestone)} · ${weeksWords(p.weeks)}` : weeksWords(p.weeks);
+    named(p.milestone) ? `${named(p.milestone)} · ${weeksWords(p.weeks)}` : weeksWords(p.weeks);
   const fitting = useFittingLabels(track, width, parts.map(label).join('|'));
   return (
     <li

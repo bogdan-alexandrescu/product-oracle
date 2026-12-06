@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+
+import type { Schemas } from '@/lib/api/client';
+import { homeMilestoneCode } from '@/lib/simple-home';
+
+import { codedLine, codedMilestone, planMilestone } from './milestone-codes';
+
+// #1894 leftovers: Priorities reads an item's milestone number the way Home's plan strip does. Invented data.
+type Read = Schemas['SimpleRoadmapOut'];
+const PRD = { id: 'prd-1', slug: 'guided-setup', title: 'Guided setup' };
+const ROADMAP = 'rm-1';
+
+const gm = (id: string, name: string, roadmap_code: string, extra = {}) => ({
+  id,
+  roadmap_id: ROADMAP,
+  track_id: null,
+  goal_id: null,
+  code: '',
+  roadmap_code,
+  name,
+  date: null,
+  item_ids: [] as string[],
+  prd: null,
+  goal_target: false,
+  ...extra,
+});
+const item = (id: string, milestone: string | null) => ({
+  id,
+  title: `Feature ${id}`,
+  status: 'planned',
+  estimated: false,
+  start: { date: '2026-11-02' },
+  end: { date: '2026-11-27' },
+  roadmap: { id: ROADMAP, title: 'Onboarding' },
+  track: null,
+  goal: null,
+  prd: PRD,
+  slices: [],
+  milestone: milestone ? { source: 'item', name: milestone } : null,
+});
+
+/**
+ * An undated milestone of the plan's PRD stored "M5 · Kappa" (its code field empty), numbered M26 by the roadmap; a
+ * goal's "Kappa" is M27; the roadmap's M5 is Beta. Feature x names Kappa by its typed words only.
+ */
+const read = {
+  items: [item('x', 'M5 · Kappa'), item('y', null)],
+  milestones: [
+    {
+      id: 'beta',
+      name: 'Beta',
+      roadmap_code: 'M5',
+      item_ids: ['y'],
+      track_id: 't-1',
+      status: 'planned',
+      date: '2026-12-15',
+      start_date: null,
+      end_date: null,
+    },
+  ],
+  goal_milestones: [
+    gm('kappa', 'M5 · Kappa', 'M26', { prd: PRD }),
+    gm('kappa-twin', 'Kappa', 'M27', { goal_id: 'g-1' }),
+  ],
+  roadmap: { id: ROADMAP },
+} as unknown as Read;
+
+describe('codedMilestone, one number with Home', () => {
+  it('reads an undated plan milestone by the number Home gives it', () => {
+    expect(homeMilestoneCode(read, 'x')).toBe('M26');
+    expect(codedMilestone(read, 'M5 · Kappa', { itemId: 'x', prd: PRD })).toBe('M26 Kappa');
+  });
+
+  it('never shows an own number the roadmap gives another milestone', () => {
+    // No item to place it by, and two codes share the name: the name alone, never "M5" (Beta's).
+    expect(codedMilestone(read, 'M5 · Kappa', { prd: PRD })).toBe('Kappa');
+    expect(codedMilestone(read, 'M5 · Kappa', { itemId: 'x', prd: PRD })).not.toMatch(/^M5\b/);
+  });
+
+  it('draws nothing while the roadmap read has not landed', () => {
+    expect(codedMilestone(undefined, 'M1 · Zeta', { itemId: 'x', prd: PRD })).toBe('');
+    expect(codedMilestone(undefined, 'Zeta')).toBe('');
+    const pending = (name: string) => codedMilestone(undefined, name);
+    expect(
+      codedLine(
+        pending,
+        { key: 'milestone:kappa', kind: 'milestone' },
+        'M5 · Kappa · Dec 25, 2026',
+      ),
+    ).toBe('Dec 25, 2026');
+    expect(
+      planMilestone(pending, { prd: PRD, milestones: [{ code: 'M1', name: 'Zeta' }] }, 'M1'),
+    ).toEqual({ code: null, name: '' });
+  });
+
+  it('shows the name without any own number when the read failed', () => {
+    expect(codedMilestone(null, 'M1 · Zeta', { itemId: 'x', prd: PRD })).toBe('Zeta');
+    expect(codedMilestone(null, 'Zeta')).toBe('Zeta');
+  });
+});
