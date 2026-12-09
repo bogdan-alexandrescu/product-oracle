@@ -58,7 +58,7 @@ def test_chains_on_the_single_head():
     """It chains onto its prior revision; a later one (OAuth last-used) is the one head."""
     script = ScriptDirectory.from_config(Config(str(API_DIR / "alembic.ini")))
     assert script.get_revision(REVISION).down_revision == PREVIOUS
-    assert script.get_heads() == ["0139_task_tracker_push_error"]
+    assert script.get_heads() == ["0140_audit_clock_time"]
 
 
 async def _item(tenant_id, key: str, goal_id) -> tuple[uuid.UUID, uuid.UUID, uuid.UUID]:

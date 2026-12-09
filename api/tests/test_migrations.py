@@ -192,8 +192,8 @@ def test_baseline_flow_check_up_down_up(scratch_db):
     # removed-tracks, prd-order, feature-parts, qaC-numfix, item-milestone, milestone-kinds,
     # tb-mk, feature-panel, track-order, ritual-failed-at, simple-change-indexes,
     # outcomes-edit, roadmap-dates, stale-approval, comments, unique-codes,
-    # stale-by-meaning, mcp-connect, task-push: renumbered on merge.
-    assert script.get_heads() == ["0139_task_tracker_push_error"]
+    # stale-by-meaning, mcp-connect, task-push, audit-clock: renumbered on merge.
+    assert script.get_heads() == ["0140_audit_clock_time"]
 
     upgrade(cfg, previous)
     assert "'baseline'" not in _flow_check()

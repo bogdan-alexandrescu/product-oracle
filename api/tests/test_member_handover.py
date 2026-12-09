@@ -3,7 +3,7 @@
 Synthetic placeholders only (example.com)."""
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from oracle import readiness
 from oracle.auth.models import User
@@ -44,6 +44,17 @@ async def _actions(ctx, *names) -> list[AuditEvent]:
                 .order_by(AuditEvent.created_at)
             )
         )
+
+
+async def _xids(ctx, events: list[AuditEvent]) -> set[tuple[str, str]]:
+    """Each event's writing transaction (its row's xmin): events of one transaction share
+    it; created_at is each row's own clock time (#1936)."""
+    async with tenant_session(ctx.tenant_id) as s:
+        rows = await s.execute(
+            text("SELECT action, xmin::text FROM audit_events WHERE id = ANY(:ids)"),
+            {"ids": [e.id for e in events]},
+        )
+        return {(action, xid) for action, xid in rows.all()}
 
 
 async def _assign(client, ctx, key: str, owner=None, reviewers=()) -> None:
@@ -98,10 +109,12 @@ async def test_disable_hands_the_decider_to_the_owner(client):
         {"kind": "review_decider", "to": str(boss.user_id), "count": 2,
          "refs": ["review_policy:company", f"document:{DOC}"]}
     ]  # fmt: skip
-    # One transaction: the hand-over and the disable share their commit time.
-    assert by["member.hand_over"].created_at == by["member.disable"].created_at
-    after = [e for e in events if e.created_at == by["member.disable"].created_at]
-    assert {e.action for e in after} >= {"review_policy.update", "setting.update"}
+    # One transaction: the hand-over, the disable and the policy updates share it.
+    xids = await _xids(ctx, events)
+    [xid] = {x for a, x in xids if a == "member.hand_over"}
+    assert {a for a, x in xids if x == xid} >= {
+        "member.disable", "review_policy.update", "setting.update"
+    }  # fmt: skip
     check = await client.get(ctx.v(1, "/publish-check"), headers=ctx.auth)
     assert check.status_code == 200, check.text
     assert "decider_not_current" not in [b["code"] for b in check.json()["blockers"]]
@@ -214,7 +227,7 @@ async def test_a_demotion_with_and_without_a_hand_over(client):
     assert doc["mandatory_reviewer_ids"] == [str(b.user_id)]
     [moved] = await _actions(ctx, "member.hand_over")
     [role] = await _actions(ctx, "member.role")
-    assert moved.created_at == role.created_at
+    assert len({x for _, x in await _xids(ctx, [moved, role])}) == 1
 
     # Without a hand-over the demotion still succeeds; the policy keeps the id.
     resp = await client.patch(

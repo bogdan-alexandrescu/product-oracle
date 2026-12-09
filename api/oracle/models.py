@@ -5,9 +5,10 @@ Importing this module imports every model, so ``Base.metadata`` is complete
 """
 
 import uuid
+from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Index, Text, Uuid
+from sqlalchemy import DateTime, Index, Text, Uuid, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -32,6 +33,11 @@ class AuditEvent(TenantScoped, Base):
         Index("ix_audit_events_tenant_id_action_entity_id", "tenant_id", "action", "entity_id"),
     )
 
+    # The clock time of the row, not the transaction's start (IdMixin's now()), so events
+    # written in one transaction keep their order (#1936, 0140_audit_clock_time).
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.clock_timestamp()
+    )
     # "user:<uuid>", "token:<uuid>", "oracle" (oracle.audit.ORACLE) or "system".
     actor: Mapped[str] = mapped_column(Text, nullable=False)
     # The API token the actor acted through (also a token acting for a user), C2.

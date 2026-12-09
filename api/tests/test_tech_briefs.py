@@ -11,6 +11,7 @@ import uuid
 
 import pytest
 from sqlalchemy import select
+from sqlalchemy import text as sql
 
 import oracle.main  # noqa: F401  (registers the lanes' change handlers)
 from oracle.auth.service import create_user, make_session_cookie
@@ -472,13 +473,22 @@ async def test_a_new_prd_gets_its_briefs_with_the_prd_draft_import(client, eng_f
         registered = (
             await s.scalars(select(AuditEvent).where(AuditEvent.action == "tech_brief.registered"))
         ).all()
+        # Each row's writing transaction (its xmin); created_at is the row's own clock
+        # time (#1936), so one transaction no longer means one timestamp.
+        xids = dict(
+            (
+                await s.execute(
+                    sql("SELECT id, xmin::text FROM audit_events WHERE id = ANY(:ids)"),
+                    {"ids": [imported.id, *(a.id for a in registered)]},
+                )
+            ).all()
+        )
     for req, av in rows:
         assert req.source_document_id == version.document_id
         assert req.source_version_id == version.id
         assert av.source_version_id == version.id
         assert av.status == "approved" and av.approved_by is not None
-    # now() is the transaction's start: one transaction, one timestamp.
-    assert {a.created_at for a in registered} == {imported.created_at}
+    assert {xids[a.id] for a in registered} == {xids[imported.id]}
 
 
 async def test_with_the_engineering_check_off_briefs_are_registered_as_drafts(
