@@ -15,10 +15,11 @@ from alembic import command
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from sqlalchemy import select, text
+from sqlalchemy.dialects import postgresql
 from sqlalchemy.engine import make_url
 
 from oracle.audit import ORACLE, record
-from oracle.models import AuditEvent
+from oracle.models import AuditEvent, Tenant
 from oracle.tenancy import tenant_session
 from tests.conftest import API_DIR, TEST_DATABASE_URL, _reset_schema
 from tests.migration_db import upgrade
@@ -84,6 +85,18 @@ def scratch_db():
     asyncio.run(_reset_schema(SCRATCH_URL))
 
 
+def _model_default(model) -> str:
+    """The created_at default a database made from the models gets, as Postgres DDL."""
+    arg = model.__table__.c.created_at.server_default.arg
+    return str(arg.compile(dialect=postgresql.dialect()))
+
+
+def test_model_default_matches_the_migration():
+    """AuditEvent's model default is clock_timestamp(); IdMixin tables keep now()."""
+    assert _model_default(AuditEvent) == "clock_timestamp()"
+    assert _model_default(Tenant) == "now()"
+
+
 def test_chains_on_the_single_head():
     """The migration chains after the branch's own single head."""
     script = ScriptDirectory.from_config(_cfg())
@@ -93,7 +106,7 @@ def test_chains_on_the_single_head():
 def test_upgrade_and_downgrade(scratch_db):
     """The upgrade sets clock_timestamp(); the downgrade puts now() back; both run twice."""
     upgrade(_cfg(), REVISION)
-    assert _default() == "clock_timestamp()"
+    assert _default() == "clock_timestamp()" == _model_default(AuditEvent)
     command.downgrade(_cfg(), PREVIOUS)
     assert _default() == "now()"
     upgrade(_cfg(), REVISION)
