@@ -107,6 +107,13 @@ const LAMBDA = { name: 'Lambda', code: 'M28', twin: 'M29', title: 'Sample data i
 /** #1894 leftover (E): a slice whose plan milestone the plan no longer holds (Load test's, M7): no name to show. */
 const GONE = { code: 'M7', feature: 'F-19' };
 
+/**
+ * #1894 leftover (F), the live shape of Dec 8: a track milestone stored with a PRD's own number and brackets ("M3 (Mu)",
+ * the roadmap's M30, holding nothing); one feature names it by its bare name ("Mu") on its row and its item.
+ * Home places it in M30 by its words, so its ranked row and its panel must read "M30 Mu" too.
+ */
+const MU = { own: 'M3', name: 'Mu', code: 'M30', title: 'Welcome video' };
+
 const rowWords = (code: string) => {
   const p = PLAN[code];
   return p.name.startsWith('(') ? `${code} ${p.name}` : `${code} · ${p.name}`;
@@ -132,6 +139,25 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
       : m;
   });
   const lambda = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === LAMBDA.title);
+  const mu = out.items.find((i) => i.prd?.slug === PRD_SLUG && i.title === MU.title);
+  const muTrack = mu?.track;
+  const muMilestone =
+    mu && muTrack && out.milestones[0]
+      ? [
+          {
+            ...out.milestones[0],
+            id: stableUuid('simple-ms/one-number-mu'),
+            name: `${MU.own} (${MU.name})`,
+            roadmap_code: MU.code,
+            track_id: muTrack.id,
+            status: 'planned' as const,
+            date: null,
+            start_date: null,
+            end_date: null,
+            item_ids: [],
+          },
+        ]
+      : [];
   const goal_milestones = [
     ...(out.goal_milestones ?? []).map((m) =>
       m.roadmap_code && FREE[m.roadmap_code] ? { ...m, roadmap_code: FREE[m.roadmap_code] } : m,
@@ -253,10 +279,14 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
   );
   return {
     ...out,
-    milestones: milestones.map(free),
+    milestones: [...milestones.map(free), ...muMilestone],
     goal_milestones: goal_milestones?.map(free),
     key_dates,
-    items,
+    items: items.map((i) =>
+      i.id === mu?.id && muMilestone.length
+        ? { ...i, milestone: { source: 'item' as const, id: null, record_id: null, name: MU.name } }
+        : i,
+    ),
   };
 }
 
@@ -282,6 +312,7 @@ export function oneNumberPriorities(
     rows: out.rows.map((r) => {
       if (r.title === KAPPA.title) return { ...r, milestone: KAPPA_WORDS };
       if (r.title === LAMBDA.title) return { ...r, milestone: LAMBDA.name };
+      if (r.title === MU.title) return { ...r, milestone: MU.name };
       if (r.own_key === LONE.feature) return { ...r, milestone: `${LONE.code} · ${LONE.name}` };
       const code = r.own_key ? first.get(r.own_key) : undefined;
       return code && PLAN[code] ? { ...r, milestone: rowWords(code) } : r;

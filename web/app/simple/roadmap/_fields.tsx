@@ -21,6 +21,8 @@ import { byPrdOrderOf, usePrdOrder } from '@/lib/prd-order';
 import { byTrackOrder } from '@/lib/track-order';
 import { dataChanged, errorMessage, useQuery } from '@/lib/use-query';
 
+import { useCodedMilestone } from '../priorities/milestone-codes';
+
 import {
   confidenceWord,
   datesFrom,
@@ -381,18 +383,24 @@ function datesKind(item: Item): string {
 }
 
 /** item-milestone: the milestone a feature reads: the goal milestone picked for it, else its
- * PRD plan's (its slices'), else its own (with its roadmap code, as the Timeline names it: QA
- * Nov 12 #5), else the one a page shows it under (the Goal map's, GM2); "" with none. */
+ * own by the number Home gives it, the words its ranked row reads (#1894, the owner's "The plan's
+ * on both" of Dec 8: Priorities' coder, one rule), else its PRD plan's (its slices'), else its own
+ * (with its roadmap code, as the Timeline names it: QA Nov 12 #5), else the one a page shows it
+ * under (the Goal map's, GM2); "" with none. */
 function milestoneShown(
   item: Item,
   milestones: readonly GoalMilestone[],
   planned: readonly Milestone[],
   served?: string | null,
+  coded?: ReturnType<typeof useCodedMilestone>,
 ): string {
   const picked = item.milestone?.id
     ? milestones.find((m) => m.id === item.milestone!.id)
     : undefined;
   if (picked) return goalMilestoneWords(picked, milestones);
+  const own = item.milestone?.name;
+  const row = !item.milestone?.id && own && coded?.ready ? coded(own, { itemId: item.id }) : '';
+  if (row) return row;
   if (!item.milestone?.id && item.slices.length) {
     // #1894: the roadmap's one code of that milestone (the one the item is in, else by name), never the PRD's number.
     return [
@@ -579,7 +587,8 @@ export function PanelFields({
   // The track just picked, shown while its change is made.
   const [picking, setPicking] = useState<{ title: string | null } | null>(null);
   const prdOrderOf = usePrdOrder();
-  const shownMilestone = milestoneShown(item, milestones, planned, served);
+  const coded = useCodedMilestone();
+  const shownMilestone = milestoneShown(item, milestones, planned, served, coded);
   const goal = item.goal;
   const people = useQuery(`people:panel:${canChange}`, () =>
     canChange

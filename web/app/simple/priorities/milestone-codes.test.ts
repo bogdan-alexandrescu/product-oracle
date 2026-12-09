@@ -140,3 +140,50 @@ describe('planMilestoneWords, a goal dialog’s milestones', () => {
     expect(planMilestoneWords(pending, plan, ['M1', 'M6', 'M9'])).toEqual(['Zeta']);
   });
 });
+
+describe('codedMilestone, a name stored with a PRD’s own number', () => {
+  // Dec 8 (live shape, invented names): a track milestone stored with a PRD's own number ("M3 (Mu)", "M3 · Nu"),
+  // numbered M30 / M31 by the roadmap; the item names it by its bare name. Home places it there by its words.
+  const track = (id: string, name: string, roadmap_code: string, track_id = 't-b') => ({
+    id,
+    name,
+    roadmap_code,
+    item_ids: [] as string[],
+    track_id,
+    status: 'planned',
+    date: null,
+    start_date: null,
+    end_date: null,
+  });
+  const stored = {
+    ...read,
+    items: [
+      { ...item('a', 'Mu'), track: { id: 't-a', title: 'Setup' } },
+      { ...item('b', null), track: { id: 't-b', title: 'Growth' } },
+      { ...item('c', 'Nu'), track: { id: 't-b', title: 'Growth' } },
+      item('d', 'Xi'),
+    ],
+    milestones: [
+      track('mu', 'M3 (Mu)', 'M30'),
+      track('nu', 'M3 · Nu', 'M31'),
+      track('xi', 'M3 (Xi)', 'M32', 't-c'),
+    ],
+    goal_milestones: [],
+  } as unknown as Read;
+
+  it('reads a bare name by Home’s number when the milestone is stored with its own number in brackets', () => {
+    expect(homeMilestoneCode(stored, 'a')).toBe('M30');
+    expect(codedMilestone(stored, 'Mu', { itemId: 'a' })).toBe('M30 Mu');
+  });
+
+  it('reads a bare name by Home’s number when the milestone is stored with its own number unbracketed', () => {
+    expect(homeMilestoneCode(stored, 'c')).toBe('M31');
+    expect(codedMilestone(stored, 'Nu', { itemId: 'c' })).toBe('M31 Nu');
+  });
+
+  it('keeps today’s reading for an item Home does not place', () => {
+    // No item is on Xi's track, so it is on no roadmap: Home places d nowhere.
+    expect(homeMilestoneCode(stored, 'd') ?? null).toBeNull();
+    expect(codedMilestone(stored, 'Xi', { itemId: 'd' })).toBe('Xi');
+  });
+});
