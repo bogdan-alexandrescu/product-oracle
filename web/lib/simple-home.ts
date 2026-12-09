@@ -299,6 +299,10 @@ const byCodePoint = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 // M1..M99: "M1.5 · X" and "M2026 roadmap" are texts, not codes.
 const MILESTONE_CODE = /^(M\d{1,2})(?![\w.])\s*[·:\-–—]?\s*(.*)$/i;
+const codeOf = (name: string) => MILESTONE_CODE.exec(name.trim())?.[1].toUpperCase() ?? null;
+/** A milestone name without its own code ("M3 (Mu)" reads "(Mu)"), as Home reads a stored name. */
+export const restOf = (name: string) =>
+  codeOf(name) ? MILESTONE_CODE.exec(name.trim())![2] : name;
 
 /**
  * A milestone text's group key and its row label, as the API's plan_strip.milestone_of
@@ -507,7 +511,7 @@ export const planInput = (i: Item): PlanInput => ({
 });
 
 /** A name wrapped whole in one pair of brackets ("[Launch (beta)]", "(Pilot)"): its words inside. */
-const unwrap = (name: string) => {
+export const unwrap = (name: string) => {
   const m = /^([[(])(.*)([\])])$/.exec(name);
   if (!m || (m[1] === '[') !== (m[3] === ']')) return name;
   // "(Launch) (beta)" is two pairs, not one round it.
@@ -540,7 +544,7 @@ export const goalMilestoneName = (m: {
   roadmap_code?: string | null;
   name: string;
 }) => wholeName((m.roadmap_code ?? m.code).trim().toUpperCase() || null, m.name);
-const sameWords = (a: string, b: string) =>
+export const sameWords = (a: string, b: string) =>
   a.trim().replace(/\s+/g, ' ').toLowerCase() === b.trim().replace(/\s+/g, ' ').toLowerCase();
 
 /**
@@ -579,8 +583,6 @@ export function homePlanInputs(data: Roadmap): PlanInput[] {
   const tracks = data.milestones.filter(
     (m) => m.status !== 'dropped' && !(m.start_date && m.end_date),
   );
-  const codeOf = (name: string) => MILESTONE_CODE.exec(name.trim())?.[1].toUpperCase() ?? null;
-  const restOf = (name: string) => (codeOf(name) ? MILESTONE_CODE.exec(name.trim())![2] : name);
   type Gm = (typeof goals)[number];
   type Tm = (typeof tracks)[number];
   const goalCode = (gm: Gm) => gm.code.trim().toUpperCase() || codeOf(gm.name);
