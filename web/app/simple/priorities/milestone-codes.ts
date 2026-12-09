@@ -2,7 +2,7 @@ import { createElement } from 'react';
 
 import { api, type Schemas } from '@/lib/api/client';
 import { codeHeld, linkedCodes, oneCode, prdMilestoneCode } from '@/lib/milestone-link';
-import { homeMilestoneCode } from '@/lib/simple-home';
+import { homeMilestoneCode, restOf, sameWords, unwrap } from '@/lib/simple-home';
 import { useQuery } from '@/lib/use-query';
 
 export { bareName } from '@/lib/milestone-link';
@@ -114,16 +114,22 @@ function withoutOwnNumber(read: Read, name: string, own: RegExpExecArray, by: By
 
 /**
  * #1894: a plain name (two milestones may share it) reads the number Home's plan strip places its item in, when a
- * milestone of that number carries the name; else null (today's reading by name).
+ * milestone of that number carries the name (Dec 8: or carries it once its own number and one pair of wrapping
+ * brackets are removed, "M3 (Mu)", as Home reads it); else null (today's reading by name).
  */
 function homeCode(
   read: Read,
+  name: string,
   own: RegExpExecArray | null,
   named: Known[],
   itemId: string | null | undefined,
 ): string | null {
   const home = !own && itemId ? homeMilestoneCode(read, itemId) : null;
-  return home && named.some((m) => m.code === home) ? home : null;
+  if (!home) return null;
+  if (named.some((m) => m.code === home)) return home;
+  return known(read).some((m) => m.code === home && sameWords(unwrap(restOf(m.name)), name))
+    ? home
+    : null;
 }
 
 /** #1894: the read not landed: nothing (never a number that will change); failed: the name without its own number. */
@@ -156,7 +162,7 @@ export function codedMilestone(
   const linked = own ? linkedCode(read, name, own, by) : null;
   if (linked) return `${linked} ${own![2].trim() || own![1].toUpperCase()}`;
   const named = matching(known(read), name, own, by);
-  const home = homeCode(read, own, named, by.itemId);
+  const home = homeCode(read, name, own, named, by.itemId);
   if (home) return `${home} ${name}`;
   const held = by.itemId ? named.filter((m) => m.item_ids.includes(by.itemId!)) : [];
   const codes = [
