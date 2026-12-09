@@ -249,45 +249,44 @@ export function oneNumberRoadmap(out: Schemas['SimpleRoadmapOut']): Schemas['Sim
       ? { ...m, item_ids: m.item_ids.filter((x) => !freed.includes(x)) }
       : m;
   const items = out.items.map((i) =>
-    i === mu && muMilestone.length
+    i === kappa || i === lambda
       ? {
           ...i,
-          milestone: { source: 'item' as const, id: null, record_id: null, name: MU.name },
+          milestone: {
+            source: 'item' as const,
+            id: null,
+            record_id: null,
+            name: i === kappa ? KAPPA_WORDS : LAMBDA.name,
+          },
         }
-      : i === kappa || i === lambda
+      : i === lone
         ? {
             ...i,
-            milestone: {
-              source: 'item' as const,
-              id: null,
-              record_id: null,
-              name: i === kappa ? KAPPA_WORDS : LAMBDA.name,
-            },
+            milestone: null,
+            slices: i.slices
+              .slice(0, 1)
+              .map((s) => ({ ...s, milestone: LONE.code, milestone_name: LONE.name })),
           }
-        : i === lone
+        : i.prd?.slug === PRD_SLUG
           ? {
               ...i,
-              milestone: null,
-              slices: i.slices
-                .slice(0, 1)
-                .map((s) => ({ ...s, milestone: LONE.code, milestone_name: LONE.name })),
+              slices: i.slices.map((s) => ({
+                ...s,
+                milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
+              })),
             }
-          : i.prd?.slug === PRD_SLUG
-            ? {
-                ...i,
-                slices: i.slices.map((s) => ({
-                  ...s,
-                  milestone_name: PLAN[s.milestone]?.name ?? s.milestone_name,
-                })),
-              }
-            : i,
+          : i,
   );
   return {
     ...out,
     milestones: [...milestones.map(free), ...muMilestone],
     goal_milestones: goal_milestones?.map(free),
     key_dates,
-    items,
+    items: items.map((i) =>
+      i.id === mu?.id && muMilestone.length
+        ? { ...i, milestone: { source: 'item' as const, id: null, record_id: null, name: MU.name } }
+        : i,
+    ),
   };
 }
 
