@@ -17,8 +17,11 @@ import { expect, test, type Page } from './test';
  * (E) On a cold load with the roadmap read slow, a goal's archive dialog names the milestones its features have work in
  * by their plain names, none empty and none numbered, until the read lands (a milestone the plan no longer holds, as
  * Reliability's Load test has work in, is left out); then by the numbers Home shows.
+ * (F) A track milestone stored with a PRD's own number and brackets ("M3 (Mu)", the roadmap's M30); the feature Welcome
+ * video names it by its bare name ("Mu"). Home's plan strip reads it "M30 · Mu": the ranked row reads the same number.
  * fails_when = the row reads "Milestone Kappa" (no number) or another number than Home's; or a row shows "M1 · Zeta"
  * (or any own number) before the roadmap read lands; or Lambda's row reads "Lambda" (no number) or not Home's number;
+ * or Mu's row reads "Milestone Mu" (no number) or not Home's number;
  * or a feature row is missing at first paint, an empty chip or a blank option shows before the read lands; or the archive
  * dialog names an empty milestone or a number before the read lands, or not Home's numbers after it.
  */
@@ -112,6 +115,21 @@ test('a plain name two milestones share reads the number Home gives its feature'
   await page.goto('/simple/priorities');
   await expect(page.getByTestId('simple-priorities')).toBeVisible();
   await expect(row(page, 'Sample data import')).toHaveText(`${home![1]} Lambda`);
+});
+
+test('a bare name of a milestone stored with its own number reads the number Home gives it', async ({
+  page,
+}) => {
+  await setUp(page);
+  await page.goto('/simple');
+  const mu = page.getByTestId('home-strip-label').filter({ hasText: 'Mu' });
+  await expect(mu).toHaveCount(1);
+  const home = /\b(M\d+) · Mu\b/.exec(await mu.innerText());
+  expect(home?.[1], 'Home numbers Mu').toBe('M30');
+
+  await page.goto('/simple/priorities');
+  await expect(page.getByTestId('simple-priorities')).toBeVisible();
+  await expect(row(page, 'Welcome video')).toHaveText(`${home![1]} Mu`);
 });
 
 for (const size of [
